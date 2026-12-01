@@ -1,0 +1,44 @@
+---
+slug: rds-multi-az-read-replica
+title: RDS Multi-AZ とリードレプリカ
+domain: 高可用性・災害対策
+---
+
+# RDS Multi-AZ とリードレプリカ
+
+## 仕組みの要点
+
+- MultiAZ / multi_az = true（Multi-AZ 配置）は、別 AZ に同期レプリケーションのスタンバイを置き、障害時に自動フェイルオーバーします。従来の Multi-AZ インスタンス配置のスタンバイは読み取りに使えません。
+- SourceDBInstanceIdentifier / replicate_source_db（リードレプリカ）は非同期で複製し、読み取り専用の別エンドポイントを持ちます。重い集計の読み取りを逃がすのに使います。
+
+## よく混同する点・勘太さんの誤答傾向
+
+- 2026-11-19 に「Multi-AZ のスタンバイに集計を読ませる」を選びました。スタンバイは可用性用で、読み取りの負荷分散はリードレプリカです。
+
+## 実際の会社だと
+
+本番の受注 DB は Multi-AZ で可用性を確保し、BI ツールの集計はリードレプリカに向けて、受注処理を遅くしないようにします。
+
+## 出題履歴
+
+<!-- AUTO:history:start -->
+| 日付 | 問題 | 論点 | 結果 |
+|---|---|---|---|
+| 2026-11-17 | [Set 11 Q2](../sets/2026-11-17-set11.md) | RDS Multi-AZ 配置 | 期限切れ |
+| 2026-11-17 | [Set 11 Q3](../sets/2026-11-17-set11.md) | RDS リードレプリカと Multi-AZ の違い | 期限切れ |
+| 2026-11-18 | [Set 12 Q5](../sets/2026-11-18-set12.md) | RDS Multi-AZ 配置 | 期限切れ |
+| 2026-11-18 | [Set 13 Q5](../sets/2026-11-18-set13.md) | RDS Multi-AZ 配置 | 期限切れ |
+| 2026-11-19 | [Set 14 Q2](../sets/2026-11-19-set14.md) | RDS Multi-AZ 配置 | ⭕ |
+| 2026-11-19 | [Set 14 Q3](../sets/2026-11-19-set14.md) | RDS リードレプリカと Multi-AZ の違い | ❌（B→A） |
+<!-- AUTO:history:end -->
+
+## 図
+
+- まだありません。
+- 作るなら：Multi-AZ スタンバイとリードレプリカの違いの図
+
+## 関連トピック
+
+- [マルチ AZ 構成（ALB ＋ Auto Scaling グループ）](multi-az-alb-asg.md)：Web 層と DB 層のマルチ AZ
+- [リージョン間の複製](cross-region-replication.md)：Multi-AZ は同一リージョン、リージョンをまたぐのはクロスリージョンレプリカ
+- [Aurora の高可用性と RDS Proxy](aurora-ha.md)：Aurora のレプリカは読み取りとフェイルオーバーの両方に使える

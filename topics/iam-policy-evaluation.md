@@ -1,0 +1,49 @@
+---
+slug: iam-policy-evaluation
+title: ポリシーの評価と条件キー
+domain: IAM・アクセス管理
+---
+
+# ポリシーの評価と条件キー
+
+## 仕組みの要点
+
+- 評価の順は、明示的な Deny（拒否）＞ Allow（許可）＞ 何も書かれていない場合の暗黙の拒否です。
+- aws_s3_bucket_policy（バケットポリシー）のようなリソースベースポリシーには、Principal（呼び出し元）の要素があります。アイデンティティベースポリシーは付けた相手が呼び出し元なので Principal を書きません。
+- aws:PrincipalOrgID（組織 ID の条件キー）で、自社の AWS Organizations 内からの呼び出しだけに絞れます。
+- ABAC（タグによるアクセス制御）は aws:PrincipalTag と aws:ResourceTag を Condition で比べて権限を決めます。
+
+## よく混同する点・勘太さんの誤答傾向
+
+- リソースベースポリシーにだけある要素を Action と答えたことがあり、2回目は「分からない」でした。Principal と Action の役割の区別が曖昧なまま残っています（混同2回で苦手確定）。
+
+## 実際の会社だと
+
+S3 バケットポリシーに aws:PrincipalOrgID を書いて、グループ会社の全アカウントからだけ読めるようにする設定がよく使われます。明示的な Deny で「決まった経路以外は拒否」を書くのも定番です。
+
+## 出題履歴
+
+<!-- AUTO:history:start -->
+| 日付 | 問題 | 論点 | 結果 |
+|---|---|---|---|
+| 2026-11-12 | [Set 1 Q3](../sets/2026-11-12-set1.md) | ポリシー評価（明示的Deny優先） | 期限切れ |
+| 2026-11-12 | [Set 3 Q1](../sets/2026-11-12-set3.md) | リソースベースポリシー（Principal要素） | ❌（B→C） |
+| 2026-11-12 | [Set 3 Q5](../sets/2026-11-12-set3.md) | 条件キー aws:PrincipalOrgID | 期限切れ |
+| 2026-11-13 | [Set 6 Q5](../sets/2026-11-13-set6.md) | リソースベースポリシー（Principal要素） | 期限切れ |
+| 2026-11-14 | [Set 7 Q3](../sets/2026-11-14-set7.md) | リソースベースポリシー（Principal要素） | ❌（?→C） |
+| 2026-11-14 | [Set 7 Q5](../sets/2026-11-14-set7.md) | 条件キー aws:PrincipalOrgID | ⭕ |
+| 2026-11-16 | [Set 8 Q1](../sets/2026-11-16-set8.md) | リソースベースポリシー（Principal要素） | ⭕ |
+| 2026-11-16 | [Set 8 Q5](../sets/2026-11-16-set8.md) | ABAC（タグで権限を制御） | ⭕ |
+<!-- AUTO:history:end -->
+
+## 図
+
+- まだありません。
+- 作るなら：IAM ポリシーの評価フロー図（明示的 Deny → SCP → リソースベース → アイデンティティベース → 権限境界）
+
+## 関連トピック
+
+- [権限境界（Permissions Boundary）](permissions-boundary.md)：権限境界も評価に入り、交わりだけが有効
+- [Organizations と SCP](organizations-scp.md)：SCP も評価の上限として効く
+- [S3 バケットポリシーと経路の制限](s3-bucket-policy.md)：リソースベースポリシーの代表例（Principal 要素）
+- [ルートユーザーの保護と MFA](root-user-mfa.md)：条件キー aws:MultiFactorAuthPresent

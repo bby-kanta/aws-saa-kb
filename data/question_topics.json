@@ -1,0 +1,344 @@
+{
+ "_note": "問題 ID → topics/ のスラッグ。新しい問題を作ったら必ず追記する。",
+ "1": [
+  "iam-roles"
+ ],
+ "2": [
+  "iam-users-groups"
+ ],
+ "3": [
+  "iam-policy-evaluation"
+ ],
+ "4": [
+  "root-user-mfa"
+ ],
+ "5": [
+  "iam-roles"
+ ],
+ "6": [
+  "iam-roles"
+ ],
+ "7": [
+  "iam-roles"
+ ],
+ "8": [
+  "identity-federation"
+ ],
+ "9": [
+  "cross-account-access"
+ ],
+ "10": [
+  "organizations-scp"
+ ],
+ "11": [
+  "iam-policy-evaluation"
+ ],
+ "12": [
+  "permissions-boundary"
+ ],
+ "13": [
+  "permissions-boundary"
+ ],
+ "14": [
+  "cross-account-access",
+  "s3-bucket-policy"
+ ],
+ "15": [
+  "iam-policy-evaluation"
+ ],
+ "16": [
+  "root-user-mfa"
+ ],
+ "17": [
+  "iam-audit-tools"
+ ],
+ "18": [
+  "iam-audit-tools"
+ ],
+ "19": [
+  "iam-audit-tools"
+ ],
+ "20": [
+  "cognito"
+ ],
+ "21": [
+  "cognito"
+ ],
+ "22": [
+  "cognito"
+ ],
+ "23": [
+  "identity-federation",
+  "cognito"
+ ],
+ "24": [
+  "iam-roles"
+ ],
+ "25": [
+  "directory-service"
+ ],
+ "26": [
+  "directory-service"
+ ],
+ "27": [
+  "directory-service"
+ ],
+ "28": [
+  "identity-federation",
+  "directory-service"
+ ],
+ "29": [
+  "iam-passrole"
+ ],
+ "30": [
+  "root-user-mfa"
+ ],
+ "31": [
+  "cross-account-access"
+ ],
+ "32": [
+  "iam-policy-evaluation"
+ ],
+ "33": [
+  "sqs"
+ ],
+ "34": [
+  "sqs"
+ ],
+ "35": [
+  "sqs"
+ ],
+ "36": [
+  "sqs"
+ ],
+ "37": [
+  "sqs"
+ ],
+ "38": [
+  "sns-fanout"
+ ],
+ "39": [
+  "sns-fanout"
+ ],
+ "40": [
+  "sns-fanout"
+ ],
+ "41": [
+  "sqs",
+  "sns-fanout"
+ ],
+ "42": [
+  "multi-az-alb-asg"
+ ],
+ "43": [
+  "rds-multi-az-read-replica"
+ ],
+ "44": [
+  "rds-multi-az-read-replica"
+ ],
+ "45": [
+  "auto-scaling"
+ ],
+ "46": [
+  "multi-az-alb-asg"
+ ],
+ "47": [
+  "dr-strategies",
+  "aws-backup"
+ ],
+ "48": [
+  "dr-strategies"
+ ],
+ "49": [
+  "route53-routing"
+ ],
+ "50": [
+  "dr-strategies",
+  "route53-routing"
+ ],
+ "51": [
+  "aurora-ha"
+ ],
+ "52": [
+  "aurora-ha"
+ ],
+ "53": [
+  "aurora-ha"
+ ],
+ "54": [
+  "aurora-ha"
+ ],
+ "55": [
+  "cross-region-replication"
+ ],
+ "56": [
+  "cross-region-replication"
+ ],
+ "57": [
+  "cross-region-replication"
+ ],
+ "58": [
+  "cross-region-replication"
+ ],
+ "59": [
+  "aws-backup"
+ ],
+ "60": [
+  "elb-nlb"
+ ],
+ "61": [
+  "elb-nlb"
+ ],
+ "62": [
+  "auto-scaling"
+ ],
+ "63": [
+  "auto-scaling"
+ ],
+ "64": [
+  "elb-nlb"
+ ],
+ "65": [
+  "vpc-endpoints"
+ ],
+ "66": [
+  "efs"
+ ],
+ "67": [
+  "secrets-manager"
+ ],
+ "68": [
+  "spot-instances"
+ ],
+ "69": [
+  "global-accelerator"
+ ],
+ "70": [
+  "cloudfront"
+ ],
+ "71": [
+  "route53-routing"
+ ],
+ "72": [
+  "ec2-auto-recovery"
+ ],
+ "73": [
+  "route53-routing"
+ ],
+ "74": [
+  "security-groups-nacl"
+ ],
+ "75": [
+  "security-groups-nacl"
+ ],
+ "76": [
+  "security-groups-nacl"
+ ],
+ "77": [
+  "security-groups-nacl"
+ ],
+ "78": [
+  "security-groups-nacl"
+ ],
+ "79": [
+  "nat-gateway"
+ ],
+ "80": [
+  "vpc-endpoints"
+ ],
+ "81": [
+  "privatelink"
+ ],
+ "82": [
+  "transit-gateway"
+ ],
+ "83": [
+  "egress-only-igw"
+ ],
+ "84": [
+  "waf"
+ ],
+ "85": [
+  "waf"
+ ],
+ "86": [
+  "network-firewall"
+ ],
+ "87": [
+  "shield"
+ ],
+ "88": [
+  "cloudfront",
+  "waf"
+ ],
+ "89": [
+  "vpc-flow-logs"
+ ],
+ "90": [
+  "traffic-mirroring"
+ ],
+ "91": [
+  "reachability-analyzer"
+ ],
+ "92": [
+  "nat-gateway"
+ ],
+ "93": [
+  "vpc-flow-logs"
+ ],
+ "94": [
+  "aws-config",
+  "cloudtrail"
+ ],
+ "95": [
+  "traffic-mirroring"
+ ],
+ "96": [
+  "reachability-analyzer"
+ ],
+ "97": [
+  "vpc-flow-logs",
+  "traffic-mirroring"
+ ],
+ "98": [
+  "vpc-flow-logs",
+  "reachability-analyzer",
+  "aws-config",
+  "cloudtrail"
+ ],
+ "99": [
+  "site-to-site-vpn"
+ ],
+ "100": [
+  "direct-connect"
+ ],
+ "101": [
+  "direct-connect"
+ ],
+ "102": [
+  "site-to-site-vpn"
+ ],
+ "103": [
+  "transit-gateway",
+  "site-to-site-vpn"
+ ],
+ "104": [
+  "vpc-endpoints"
+ ],
+ "105": [
+  "vpc-endpoints",
+  "s3-bucket-policy"
+ ],
+ "106": [
+  "vpc-endpoints",
+  "privatelink"
+ ],
+ "107": [
+  "vpc-endpoints",
+  "s3-bucket-policy"
+ ],
+ "108": [
+  "vpc-endpoints",
+  "privatelink"
+ ]
+}

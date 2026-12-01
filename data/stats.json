@@ -1,0 +1,836 @@
+{
+ "generated_at": "2026-12-02 01:59 JST",
+ "overall": {
+  "answered": 84,
+  "correct": 63,
+  "accuracy": 75.0,
+  "questions": 108,
+  "lessons": 22,
+  "sets": 25,
+  "open_sets": [
+   25
+  ]
+ },
+ "domains": [
+  {
+   "id": 1,
+   "name": "IAM・アクセス管理",
+   "weight": 13.5,
+   "confidence": 2,
+   "cleared_at": "2026-11-15 23:19:04",
+   "answered": 20,
+   "correct": 14,
+   "accuracy": 70.0,
+   "last_wrong": "2026-11-16"
+  },
+  {
+   "id": 2,
+   "name": "ネットワークセキュリティ",
+   "weight": 10.0,
+   "confidence": 1,
+   "cleared_at": null,
+   "answered": 31,
+   "correct": 22,
+   "accuracy": 71.0,
+   "last_wrong": "2026-12-01"
+  },
+  {
+   "id": 3,
+   "name": "データ保護・暗号化",
+   "weight": 8.0,
+   "confidence": 1,
+   "cleared_at": null,
+   "answered": 1,
+   "correct": 1,
+   "accuracy": 100.0,
+   "last_wrong": null
+  },
+  {
+   "id": 4,
+   "name": "疎結合・サーバーレス",
+   "weight": 13.0,
+   "confidence": 2,
+   "cleared_at": "2026-11-17 09:33:30",
+   "answered": 9,
+   "correct": 9,
+   "accuracy": 100.0,
+   "last_wrong": null
+  },
+  {
+   "id": 5,
+   "name": "高可用性・災害対策",
+   "weight": 13.0,
+   "confidence": 2,
+   "cleared_at": "2026-11-24 09:46:14",
+   "answered": 21,
+   "correct": 16,
+   "accuracy": 76.2,
+   "last_wrong": "2026-11-24"
+  },
+  {
+   "id": 6,
+   "name": "ストレージ",
+   "weight": 7.0,
+   "confidence": 1,
+   "cleared_at": null,
+   "answered": 1,
+   "correct": 0,
+   "accuracy": 0.0,
+   "last_wrong": "2026-11-21"
+  },
+  {
+   "id": 7,
+   "name": "コンピューティング",
+   "weight": 5.0,
+   "confidence": 1,
+   "cleared_at": null,
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "last_wrong": null
+  },
+  {
+   "id": 8,
+   "name": "データベース・キャッシュ",
+   "weight": 7.0,
+   "confidence": 1,
+   "cleared_at": null,
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "last_wrong": null
+  },
+  {
+   "id": 9,
+   "name": "配信・データ取り込み",
+   "weight": 5.0,
+   "confidence": 1,
+   "cleared_at": null,
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "last_wrong": null
+  },
+  {
+   "id": 10,
+   "name": "コンピューティングのコスト",
+   "weight": 8.0,
+   "confidence": 1,
+   "cleared_at": null,
+   "answered": 1,
+   "correct": 1,
+   "accuracy": 100.0,
+   "last_wrong": null
+  },
+  {
+   "id": 11,
+   "name": "ストレージ・DBのコスト",
+   "weight": 6.0,
+   "confidence": 1,
+   "cleared_at": null,
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "last_wrong": null
+  },
+  {
+   "id": 12,
+   "name": "ネットワークのコストと管理ツール",
+   "weight": 6.0,
+   "confidence": 1,
+   "cleared_at": null,
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "last_wrong": null
+  },
+  {
+   "id": 13,
+   "name": "5",
+   "weight": 1.0,
+   "confidence": 2,
+   "cleared_at": null,
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "last_wrong": null
+  }
+ ],
+ "topics": {
+  "aurora-ha": {
+   "title": "Aurora の高可用性と RDS Proxy",
+   "domain": "高可用性・災害対策",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "auto-scaling": {
+   "title": "Auto Scaling のヘルスチェックとスケーリング",
+   "domain": "高可用性・災害対策",
+   "answered": 3,
+   "correct": 2,
+   "accuracy": 66.7,
+   "unknown_answers": 0,
+   "last_wrong": "2026-11-19",
+   "self_reported": [],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 66.7%"
+   ],
+   "priority": 1
+  },
+  "aws-backup": {
+   "title": "AWS Backup",
+   "domain": "高可用性・災害対策",
+   "answered": 1,
+   "correct": 0,
+   "accuracy": 0.0,
+   "unknown_answers": 0,
+   "last_wrong": "2026-11-21",
+   "self_reported": [],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 0.0%",
+    "直近の回答が誤答"
+   ],
+   "priority": 1
+  },
+  "aws-config": {
+   "title": "AWS Config（設定履歴）",
+   "domain": "ネットワークセキュリティ",
+   "answered": 2,
+   "correct": 2,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [
+    "ログ・調査系"
+   ],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "cloudfront": {
+   "title": "Amazon CloudFront",
+   "domain": "高可用性・災害対策",
+   "answered": 2,
+   "correct": 1,
+   "accuracy": 50.0,
+   "unknown_answers": 1,
+   "last_wrong": "2026-11-29",
+   "self_reported": [],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 50.0%",
+    "直近の回答が誤答",
+    "「不明」で回答"
+   ],
+   "priority": 4
+  },
+  "cloudtrail": {
+   "title": "AWS CloudTrail（API の操作履歴）",
+   "domain": "ネットワークセキュリティ",
+   "answered": 2,
+   "correct": 2,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [
+    "ログ・調査系"
+   ],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "cognito": {
+   "title": "Amazon Cognito",
+   "domain": "IAM・アクセス管理",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "cross-account-access": {
+   "title": "クロスアカウントアクセスと外部 ID",
+   "domain": "IAM・アクセス管理",
+   "answered": 4,
+   "correct": 3,
+   "accuracy": 75.0,
+   "unknown_answers": 0,
+   "last_wrong": "2026-11-16",
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "cross-region-replication": {
+   "title": "リージョン間の複製",
+   "domain": "高可用性・災害対策",
+   "answered": 5,
+   "correct": 4,
+   "accuracy": 80.0,
+   "unknown_answers": 0,
+   "last_wrong": "2026-11-21",
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "direct-connect": {
+   "title": "AWS Direct Connect",
+   "domain": "ネットワークセキュリティ",
+   "answered": 2,
+   "correct": 1,
+   "accuracy": 50.0,
+   "unknown_answers": 1,
+   "last_wrong": "2026-12-01",
+   "self_reported": [
+    "オンプレとの接続"
+   ],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 50.0%",
+    "直近の回答が誤答",
+    "「不明」で回答"
+   ],
+   "priority": 6
+  },
+  "directory-service": {
+   "title": "AWS Directory Service",
+   "domain": "IAM・アクセス管理",
+   "answered": 1,
+   "correct": 0,
+   "accuracy": 0.0,
+   "unknown_answers": 1,
+   "last_wrong": "2026-11-14",
+   "self_reported": [],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 0.0%",
+    "直近の回答が誤答",
+    "「不明」で回答"
+   ],
+   "priority": 3
+  },
+  "dr-strategies": {
+   "title": "DR 戦略と RTO・RPO",
+   "domain": "高可用性・災害対策",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "ec2-auto-recovery": {
+   "title": "EC2 の自動復旧",
+   "domain": "高可用性・災害対策",
+   "answered": 1,
+   "correct": 1,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "efs": {
+   "title": "Amazon EFS",
+   "domain": "ストレージ",
+   "answered": 1,
+   "correct": 0,
+   "accuracy": 0.0,
+   "unknown_answers": 0,
+   "last_wrong": "2026-11-21",
+   "self_reported": [],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 0.0%",
+    "直近の回答が誤答"
+   ],
+   "priority": 1
+  },
+  "egress-only-igw": {
+   "title": "送信専用インターネットゲートウェイ（IPv6）",
+   "domain": "ネットワークセキュリティ",
+   "answered": 1,
+   "correct": 0,
+   "accuracy": 0.0,
+   "unknown_answers": 1,
+   "last_wrong": "2026-11-26",
+   "self_reported": [],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 0.0%",
+    "直近の回答が誤答",
+    "「不明」で回答"
+   ],
+   "priority": 4
+  },
+  "elb-nlb": {
+   "title": "ELB の運用設定（NLB とターゲットグループ）",
+   "domain": "高可用性・災害対策",
+   "answered": 3,
+   "correct": 3,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "global-accelerator": {
+   "title": "AWS Global Accelerator",
+   "domain": "高可用性・災害対策",
+   "answered": 1,
+   "correct": 1,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "iam-audit-tools": {
+   "title": "IAM の監査ツール",
+   "domain": "IAM・アクセス管理",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "iam-passrole": {
+   "title": "iam:PassRole（サービスにロールを渡す権限）",
+   "domain": "IAM・アクセス管理",
+   "answered": 2,
+   "correct": 1,
+   "accuracy": 50.0,
+   "unknown_answers": 0,
+   "last_wrong": "2026-11-16",
+   "self_reported": [],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 50.0%"
+   ],
+   "priority": 1
+  },
+  "iam-policy-evaluation": {
+   "title": "ポリシーの評価と条件キー",
+   "domain": "IAM・アクセス管理",
+   "answered": 5,
+   "correct": 3,
+   "accuracy": 60.0,
+   "unknown_answers": 1,
+   "last_wrong": "2026-11-15",
+   "self_reported": [],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 60.0%",
+    "混同2回以上で確定: リソースベースポリシーの Principal と Action（2026-11-12・11-15）"
+   ],
+   "priority": 7
+  },
+  "iam-roles": {
+   "title": "IAM ロールとインスタンスプロファイル",
+   "domain": "IAM・アクセス管理",
+   "answered": 2,
+   "correct": 2,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "iam-users-groups": {
+   "title": "IAM ユーザーとグループ",
+   "domain": "IAM・アクセス管理",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "identity-federation": {
+   "title": "フェデレーションと IAM Identity Center",
+   "domain": "IAM・アクセス管理",
+   "answered": 1,
+   "correct": 1,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "multi-az-alb-asg": {
+   "title": "マルチ AZ 構成（ALB ＋ Auto Scaling グループ）",
+   "domain": "高可用性・災害対策",
+   "answered": 2,
+   "correct": 2,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "nat-gateway": {
+   "title": "NAT ゲートウェイ",
+   "domain": "ネットワークセキュリティ",
+   "answered": 2,
+   "correct": 2,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "network-firewall": {
+   "title": "AWS Network Firewall",
+   "domain": "ネットワークセキュリティ",
+   "answered": 1,
+   "correct": 1,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "organizations-scp": {
+   "title": "Organizations と SCP",
+   "domain": "IAM・アクセス管理",
+   "answered": 2,
+   "correct": 1,
+   "accuracy": 50.0,
+   "unknown_answers": 1,
+   "last_wrong": "2026-11-12",
+   "self_reported": [],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 50.0%"
+   ],
+   "priority": 3
+  },
+  "permissions-boundary": {
+   "title": "権限境界（Permissions Boundary）",
+   "domain": "IAM・アクセス管理",
+   "answered": 2,
+   "correct": 2,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "privatelink": {
+   "title": "AWS PrivateLink（エンドポイントサービス）",
+   "domain": "ネットワークセキュリティ",
+   "answered": 1,
+   "correct": 0,
+   "accuracy": 0.0,
+   "unknown_answers": 0,
+   "last_wrong": "2026-11-26",
+   "self_reported": [],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 0.0%",
+    "直近の回答が誤答"
+   ],
+   "priority": 2
+  },
+  "rds-multi-az-read-replica": {
+   "title": "RDS Multi-AZ とリードレプリカ",
+   "domain": "高可用性・災害対策",
+   "answered": 2,
+   "correct": 1,
+   "accuracy": 50.0,
+   "unknown_answers": 0,
+   "last_wrong": "2026-11-19",
+   "self_reported": [],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 50.0%",
+    "直近の回答が誤答"
+   ],
+   "priority": 1
+  },
+  "reachability-analyzer": {
+   "title": "VPC Reachability Analyzer",
+   "domain": "ネットワークセキュリティ",
+   "answered": 3,
+   "correct": 1,
+   "accuracy": 33.3,
+   "unknown_answers": 0,
+   "last_wrong": "2026-11-30",
+   "self_reported": [
+    "ログ・調査系"
+   ],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 33.3%",
+    "混同2回以上で確定: Reachability Analyzer と Trusted Advisor（2026-11-30 に2回）"
+   ],
+   "priority": 8
+  },
+  "root-user-mfa": {
+   "title": "ルートユーザーの保護と MFA",
+   "domain": "IAM・アクセス管理",
+   "answered": 1,
+   "correct": 1,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "route53-routing": {
+   "title": "Route 53 のルーティングポリシー",
+   "domain": "高可用性・災害対策",
+   "answered": 2,
+   "correct": 1,
+   "accuracy": 50.0,
+   "unknown_answers": 0,
+   "last_wrong": "2026-11-24",
+   "self_reported": [],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 50.0%"
+   ],
+   "priority": 1
+  },
+  "s3-bucket-policy": {
+   "title": "S3 バケットポリシーと経路の制限",
+   "domain": "ネットワークセキュリティ",
+   "answered": 1,
+   "correct": 1,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "secrets-manager": {
+   "title": "AWS Secrets Manager",
+   "domain": "データ保護・暗号化",
+   "answered": 1,
+   "correct": 1,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "security-groups-nacl": {
+   "title": "セキュリティグループとネットワーク ACL",
+   "domain": "ネットワークセキュリティ",
+   "answered": 5,
+   "correct": 5,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "shield": {
+   "title": "AWS Shield",
+   "domain": "ネットワークセキュリティ",
+   "answered": 1,
+   "correct": 1,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "site-to-site-vpn": {
+   "title": "Site-to-Site VPN",
+   "domain": "ネットワークセキュリティ",
+   "answered": 3,
+   "correct": 2,
+   "accuracy": 66.7,
+   "unknown_answers": 1,
+   "last_wrong": "2026-12-01",
+   "self_reported": [
+    "オンプレとの接続"
+   ],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 66.7%",
+    "直近の回答が誤答",
+    "「不明」で回答"
+   ],
+   "priority": 6
+  },
+  "sns-fanout": {
+   "title": "Amazon SNS とファンアウト",
+   "domain": "疎結合・サーバーレス",
+   "answered": 4,
+   "correct": 4,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "spot-instances": {
+   "title": "スポットインスタンス",
+   "domain": "コンピューティングのコスト",
+   "answered": 1,
+   "correct": 1,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "sqs": {
+   "title": "Amazon SQS",
+   "domain": "疎結合・サーバーレス",
+   "answered": 6,
+   "correct": 6,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "traffic-mirroring": {
+   "title": "VPC Traffic Mirroring",
+   "domain": "ネットワークセキュリティ",
+   "answered": 3,
+   "correct": 1,
+   "accuracy": 33.3,
+   "unknown_answers": 0,
+   "last_wrong": "2026-11-30",
+   "self_reported": [
+    "ログ・調査系"
+   ],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 33.3%",
+    "直近の回答が誤答",
+    "混同2回以上で確定: Traffic Mirroring とフローログ（ペイロードか／送り先は S3 ではなく ENI・NLB）"
+   ],
+   "priority": 8
+  },
+  "transit-gateway": {
+   "title": "Transit Gateway",
+   "domain": "ネットワークセキュリティ",
+   "answered": 2,
+   "correct": 1,
+   "accuracy": 50.0,
+   "unknown_answers": 1,
+   "last_wrong": "2026-12-01",
+   "self_reported": [
+    "オンプレとの接続"
+   ],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 50.0%",
+    "直近の回答が誤答",
+    "「不明」で回答"
+   ],
+   "priority": 6
+  },
+  "vpc-endpoints": {
+   "title": "VPC エンドポイント（ゲートウェイ型・インターフェイス型）",
+   "domain": "ネットワークセキュリティ",
+   "answered": 2,
+   "correct": 2,
+   "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "vpc-flow-logs": {
+   "title": "VPC フローログ",
+   "domain": "ネットワークセキュリティ",
+   "answered": 4,
+   "correct": 3,
+   "accuracy": 75.0,
+   "unknown_answers": 0,
+   "last_wrong": "2026-11-30",
+   "self_reported": [
+    "ログ・調査系"
+   ],
+   "weak": true,
+   "weak_reasons": [
+    "混同2回以上で確定: フローログと Traffic Mirroring（メタデータを S3 に出せるのはフローログ）"
+   ],
+   "priority": 7
+  },
+  "waf": {
+   "title": "AWS WAF",
+   "domain": "ネットワークセキュリティ",
+   "answered": 3,
+   "correct": 2,
+   "accuracy": 66.7,
+   "unknown_answers": 1,
+   "last_wrong": "2026-11-29",
+   "self_reported": [],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 66.7%",
+    "直近の回答が誤答",
+    "「不明」で回答"
+   ],
+   "priority": 4
+  }
+ },
+ "unmapped_questions": []
+}

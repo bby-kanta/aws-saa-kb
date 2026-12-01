@@ -1,0 +1,42 @@
+---
+slug: elb-nlb
+title: ELB の運用設定（NLB とターゲットグループ）
+domain: 高可用性・災害対策
+---
+
+# ELB の運用設定（NLB とターゲットグループ）
+
+## 仕組みの要点
+
+- NLB（aws_lb、load_balancer_type = network）は AZ ごとに固定 IP（Elastic IP も可）を持てます。
+- enable_cross_zone_load_balancing（クロスゾーン負荷分散）を有効にすると、AZ ごとの台数の偏りがあっても均等に分散します。NLB は既定で無効です。
+- deregistration_delay（登録解除の遅延）は、外すインスタンスへの処理中のリクエストを終わらせるための待ち時間です。
+
+## よく混同する点・勘太さんの誤答傾向
+
+- まだ誤答はありません。誤答や混同が出たら、日付と選んだ選択肢を書き足します。
+
+## 実際の会社だと
+
+取引先のファイアウォールで IP を許可してもらう必要があるシステムでは、NLB に Elastic IP を付けて固定 IP を渡します。
+
+## 出題履歴
+
+<!-- AUTO:history:start -->
+| 日付 | 問題 | 論点 | 結果 |
+|---|---|---|---|
+| 2026-11-21 | [Set 16 Q1](../sets/2026-11-21-set16.md) | NLB のクロスゾーン負荷分散 | ⭕ |
+| 2026-11-21 | [Set 16 Q2](../sets/2026-11-21-set16.md) | ターゲットグループの登録解除の遅延 | ⭕ |
+| 2026-11-21 | [Set 16 Q5](../sets/2026-11-21-set16.md) | NLB の AZ ごとの固定 IP | ⭕ |
+<!-- AUTO:history:end -->
+
+## 図
+
+- まだありません。
+
+## 関連トピック
+
+- [マルチ AZ 構成（ALB ＋ Auto Scaling グループ）](multi-az-alb-asg.md)：ロードバランサーの運用設定
+- [AWS Global Accelerator](global-accelerator.md)：固定 IP が必要な場面での使い分け
+- [AWS PrivateLink（エンドポイントサービス）](privatelink.md)：エンドポイントサービスの背後には NLB を置く
+- [VPC Traffic Mirroring](traffic-mirroring.md)：ミラーターゲットに NLB を使う

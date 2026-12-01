@@ -1,0 +1,1171 @@
+{
+ "generated_at": "2026-12-02 01:59 JST",
+ "today": "2026-12-02",
+ "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
+ "items": [
+  {
+   "due": "2026-11-18",
+   "overdue": true,
+   "question_id": 10,
+   "set_id": 13,
+   "no": 6,
+   "set_file": "sets/2026-11-18-set13.md",
+   "topics": [
+    "organizations-scp"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "Organizations と SCP",
+   "interval_days": 3,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-19",
+   "overdue": true,
+   "question_id": 11,
+   "set_id": 8,
+   "no": 1,
+   "set_file": "sets/2026-11-16-set8.md",
+   "topics": [
+    "iam-policy-evaluation"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "リソースベースポリシー（Principal要素）",
+   "interval_days": 3,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-20",
+   "overdue": true,
+   "question_id": 29,
+   "set_id": 10,
+   "no": 5,
+   "set_file": "sets/2026-11-17-set10.md",
+   "topics": [
+    "iam-passrole"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "iam:PassRole（サービスにロールを渡す権限）",
+   "interval_days": 3,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-20",
+   "overdue": true,
+   "question_id": 31,
+   "set_id": 10,
+   "no": 6,
+   "set_file": "sets/2026-11-17-set10.md",
+   "topics": [
+    "cross-account-access"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "外部ID（sts:ExternalId）と混乱した代理問題",
+   "interval_days": 3,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-20",
+   "overdue": true,
+   "question_id": 44,
+   "set_id": 14,
+   "no": 3,
+   "set_file": "sets/2026-11-19-set14.md",
+   "topics": [
+    "rds-multi-az-read-replica"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "RDS リードレプリカと Multi-AZ の違い",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-11-20",
+   "overdue": true,
+   "question_id": 45,
+   "set_id": 14,
+   "no": 4,
+   "set_file": "sets/2026-11-19-set14.md",
+   "topics": [
+    "auto-scaling"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "Auto Scaling グループのヘルスチェック種類",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-11-22",
+   "overdue": true,
+   "question_id": 59,
+   "set_id": 15,
+   "no": 5,
+   "set_file": "sets/2026-11-19-set15.md",
+   "topics": [
+    "aws-backup"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "AWS Backup",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-11-22",
+   "overdue": true,
+   "question_id": 66,
+   "set_id": 17,
+   "no": 2,
+   "set_file": "sets/2026-11-21-set17.md",
+   "topics": [
+    "efs"
+   ],
+   "domain": "ストレージ",
+   "point": "複数 AZ で共有する POSIX ファイルシステム（EFS）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-11-24",
+   "overdue": true,
+   "question_id": 55,
+   "set_id": 17,
+   "no": 3,
+   "set_file": "sets/2026-11-21-set17.md",
+   "topics": [
+    "cross-region-replication"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "クロスリージョンリードレプリカ",
+   "interval_days": 3,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-25",
+   "overdue": true,
+   "question_id": 71,
+   "set_id": 18,
+   "no": 3,
+   "set_file": "sets/2026-11-21-set18.md",
+   "topics": [
+    "route53-routing"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "Route 53 位置情報ルーティング",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-11-26",
+   "overdue": true,
+   "question_id": 6,
+   "set_id": 2,
+   "no": 1,
+   "set_file": "sets/2026-11-12-set2.md",
+   "topics": [
+    "iam-roles"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "IAMロール",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-26",
+   "overdue": true,
+   "question_id": 7,
+   "set_id": 2,
+   "no": 2,
+   "set_file": "sets/2026-11-12-set2.md",
+   "topics": [
+    "iam-roles"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "EC2にロールを付与（インスタンスプロファイル）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-26",
+   "overdue": true,
+   "question_id": 8,
+   "set_id": 2,
+   "no": 3,
+   "set_file": "sets/2026-11-12-set2.md",
+   "topics": [
+    "identity-federation"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "フェデレーション（SAML/IAM Identity Center）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-26",
+   "overdue": true,
+   "question_id": 9,
+   "set_id": 2,
+   "no": 4,
+   "set_file": "sets/2026-11-12-set2.md",
+   "topics": [
+    "cross-account-access"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "クロスアカウントのAssumeRole（信頼ポリシー）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-26",
+   "overdue": true,
+   "question_id": 12,
+   "set_id": 3,
+   "no": 2,
+   "set_file": "sets/2026-11-12-set3.md",
+   "topics": [
+    "permissions-boundary"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "権限境界（Permissions Boundary）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-27",
+   "overdue": true,
+   "question_id": 81,
+   "set_id": 20,
+   "no": 3,
+   "set_file": "sets/2026-11-25-set20.md",
+   "topics": [
+    "privatelink"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "AWS PrivateLink（エンドポイントサービス）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-11-27",
+   "overdue": true,
+   "question_id": 83,
+   "set_id": 20,
+   "no": 5,
+   "set_file": "sets/2026-11-25-set20.md",
+   "topics": [
+    "egress-only-igw"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "送信専用インターネットゲートウェイ（IPv6）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-11-28",
+   "overdue": true,
+   "question_id": 13,
+   "set_id": 7,
+   "no": 1,
+   "set_file": "sets/2026-11-14-set7.md",
+   "topics": [
+    "permissions-boundary"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "権限境界の評価（交わり）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-29",
+   "overdue": true,
+   "question_id": 14,
+   "set_id": 7,
+   "no": 4,
+   "set_file": "sets/2026-11-14-set7.md",
+   "topics": [
+    "cross-account-access",
+    "s3-bucket-policy"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "クロスアカウントのリソースアクセス（IAMポリシー＋バケットポリシー）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-29",
+   "overdue": true,
+   "question_id": 15,
+   "set_id": 7,
+   "no": 5,
+   "set_file": "sets/2026-11-14-set7.md",
+   "topics": [
+    "iam-policy-evaluation"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "条件キー aws:PrincipalOrgID",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-30",
+   "overdue": true,
+   "question_id": 30,
+   "set_id": 8,
+   "no": 3,
+   "set_file": "sets/2026-11-16-set8.md",
+   "topics": [
+    "root-user-mfa"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "条件キー aws:MultiFactorAuthPresent（MFA必須）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-30",
+   "overdue": true,
+   "question_id": 32,
+   "set_id": 8,
+   "no": 5,
+   "set_file": "sets/2026-11-16-set8.md",
+   "topics": [
+    "iam-policy-evaluation"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "ABAC（タグで権限を制御）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-30",
+   "overdue": true,
+   "question_id": 33,
+   "set_id": 9,
+   "no": 1,
+   "set_file": "sets/2026-11-16-set9.md",
+   "topics": [
+    "sqs"
+   ],
+   "domain": "疎結合・サーバーレス",
+   "point": "SQS による疎結合（同期処理の切り離し）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-11-30",
+   "overdue": true,
+   "question_id": 88,
+   "set_id": 21,
+   "no": 5,
+   "set_file": "sets/2026-11-26-set21.md",
+   "topics": [
+    "cloudfront",
+    "waf"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "CloudFront と WAF のスコープ",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-01",
+   "overdue": true,
+   "question_id": 34,
+   "set_id": 9,
+   "no": 2,
+   "set_file": "sets/2026-11-16-set9.md",
+   "topics": [
+    "sqs"
+   ],
+   "domain": "疎結合・サーバーレス",
+   "point": "可視性タイムアウト（二重処理）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-01",
+   "overdue": true,
+   "question_id": 35,
+   "set_id": 9,
+   "no": 3,
+   "set_file": "sets/2026-11-16-set9.md",
+   "topics": [
+    "sqs"
+   ],
+   "domain": "疎結合・サーバーレス",
+   "point": "デッドレターキュー（RedrivePolicy）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-01",
+   "overdue": true,
+   "question_id": 36,
+   "set_id": 9,
+   "no": 4,
+   "set_file": "sets/2026-11-16-set9.md",
+   "topics": [
+    "sqs"
+   ],
+   "domain": "疎結合・サーバーレス",
+   "point": "FIFO キューと MessageGroupId",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-01",
+   "overdue": true,
+   "question_id": 37,
+   "set_id": 9,
+   "no": 5,
+   "set_file": "sets/2026-11-16-set9.md",
+   "topics": [
+    "sqs"
+   ],
+   "domain": "疎結合・サーバーレス",
+   "point": "ロングポーリング（受信待機時間）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-01",
+   "overdue": true,
+   "question_id": 38,
+   "set_id": 10,
+   "no": 1,
+   "set_file": "sets/2026-11-17-set10.md",
+   "topics": [
+    "sns-fanout"
+   ],
+   "domain": "疎結合・サーバーレス",
+   "point": "SNS→SQS ファンアウト",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-01",
+   "overdue": true,
+   "question_id": 39,
+   "set_id": 10,
+   "no": 2,
+   "set_file": "sets/2026-11-17-set10.md",
+   "topics": [
+    "sns-fanout"
+   ],
+   "domain": "疎結合・サーバーレス",
+   "point": "SNS→SQS のキューポリシー（sqs:SendMessage と aws:SourceArn）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-01",
+   "overdue": true,
+   "question_id": 40,
+   "set_id": 10,
+   "no": 3,
+   "set_file": "sets/2026-11-17-set10.md",
+   "topics": [
+    "sns-fanout"
+   ],
+   "domain": "疎結合・サーバーレス",
+   "point": "SNS サブスクリプションフィルターポリシー",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-01",
+   "overdue": true,
+   "question_id": 41,
+   "set_id": 10,
+   "no": 4,
+   "set_file": "sets/2026-11-17-set10.md",
+   "topics": [
+    "sqs",
+    "sns-fanout"
+   ],
+   "domain": "疎結合・サーバーレス",
+   "point": "SNS FIFO トピック＋SQS FIFO キュー（MessageGroupId）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-01",
+   "overdue": true,
+   "question_id": 90,
+   "set_id": 22,
+   "no": 2,
+   "set_file": "sets/2026-11-29-set22.md",
+   "topics": [
+    "traffic-mirroring"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Traffic Mirroring によるパケット検査",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-01",
+   "overdue": true,
+   "question_id": 91,
+   "set_id": 22,
+   "no": 3,
+   "set_file": "sets/2026-11-29-set22.md",
+   "topics": [
+    "reachability-analyzer"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Reachability Analyzer による経路の検証",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-01",
+   "overdue": true,
+   "question_id": 96,
+   "set_id": 23,
+   "no": 3,
+   "set_file": "sets/2026-11-30-set23.md",
+   "topics": [
+    "reachability-analyzer"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Reachability Analyzer による経路の検証（パケットを流さない分析）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-01",
+   "overdue": true,
+   "question_id": 97,
+   "set_id": 23,
+   "no": 4,
+   "set_file": "sets/2026-11-30-set23.md",
+   "topics": [
+    "vpc-flow-logs",
+    "traffic-mirroring"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "VPC フローログの TrafficType と出力先（ALL と S3）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-02",
+   "overdue": false,
+   "question_id": 101,
+   "set_id": 24,
+   "no": 3,
+   "set_file": "sets/2026-11-30-set24.md",
+   "topics": [
+    "direct-connect"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Direct Connect gateway",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-02",
+   "overdue": false,
+   "question_id": 103,
+   "set_id": 24,
+   "no": 5,
+   "set_file": "sets/2026-11-30-set24.md",
+   "topics": [
+    "transit-gateway",
+    "site-to-site-vpn"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Transit Gateway と VPN の ECMP",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-03",
+   "overdue": false,
+   "question_id": 42,
+   "set_id": 14,
+   "no": 1,
+   "set_file": "sets/2026-11-19-set14.md",
+   "topics": [
+    "multi-az-alb-asg"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "マルチAZ（ALB + Auto Scaling グループ）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-03",
+   "overdue": false,
+   "question_id": 43,
+   "set_id": 14,
+   "no": 2,
+   "set_file": "sets/2026-11-19-set14.md",
+   "topics": [
+    "rds-multi-az-read-replica"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "RDS Multi-AZ 配置",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-03",
+   "overdue": false,
+   "question_id": 46,
+   "set_id": 14,
+   "no": 5,
+   "set_file": "sets/2026-11-19-set14.md",
+   "topics": [
+    "multi-az-alb-asg"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "AZ 障害を見込んだ台数設計",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-05",
+   "overdue": false,
+   "question_id": 56,
+   "set_id": 15,
+   "no": 2,
+   "set_file": "sets/2026-11-19-set15.md",
+   "topics": [
+    "cross-region-replication"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "S3 バッチレプリケーション",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-05",
+   "overdue": false,
+   "question_id": 57,
+   "set_id": 15,
+   "no": 3,
+   "set_file": "sets/2026-11-19-set15.md",
+   "topics": [
+    "cross-region-replication"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "Aurora Global Database",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-05",
+   "overdue": false,
+   "question_id": 58,
+   "set_id": 15,
+   "no": 4,
+   "set_file": "sets/2026-11-19-set15.md",
+   "topics": [
+    "cross-region-replication"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "DynamoDB グローバルテーブル",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-05",
+   "overdue": false,
+   "question_id": 60,
+   "set_id": 16,
+   "no": 1,
+   "set_file": "sets/2026-11-21-set16.md",
+   "topics": [
+    "elb-nlb"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "NLB のクロスゾーン負荷分散",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-05",
+   "overdue": false,
+   "question_id": 61,
+   "set_id": 16,
+   "no": 2,
+   "set_file": "sets/2026-11-21-set16.md",
+   "topics": [
+    "elb-nlb"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "ターゲットグループの登録解除の遅延",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-05",
+   "overdue": false,
+   "question_id": 62,
+   "set_id": 16,
+   "no": 3,
+   "set_file": "sets/2026-11-21-set16.md",
+   "topics": [
+    "auto-scaling"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "キュー滞留数に応じた Auto Scaling",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-05",
+   "overdue": false,
+   "question_id": 63,
+   "set_id": 16,
+   "no": 4,
+   "set_file": "sets/2026-11-21-set16.md",
+   "topics": [
+    "auto-scaling"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "ASG のヘルスチェック猶予期間",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-05",
+   "overdue": false,
+   "question_id": 64,
+   "set_id": 16,
+   "no": 5,
+   "set_file": "sets/2026-11-21-set16.md",
+   "topics": [
+    "elb-nlb"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "NLB の AZ ごとの固定 IP",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-05",
+   "overdue": false,
+   "question_id": 65,
+   "set_id": 17,
+   "no": 1,
+   "set_file": "sets/2026-11-21-set17.md",
+   "topics": [
+    "vpc-endpoints"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "S3 向けゲートウェイ型 VPC エンドポイント",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-05",
+   "overdue": false,
+   "question_id": 67,
+   "set_id": 17,
+   "no": 4,
+   "set_file": "sets/2026-11-21-set17.md",
+   "topics": [
+    "secrets-manager"
+   ],
+   "domain": "データ保護・暗号化",
+   "point": "Secrets Manager による RDS パスワードの自動ローテーション",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-05",
+   "overdue": false,
+   "question_id": 68,
+   "set_id": 17,
+   "no": 5,
+   "set_file": "sets/2026-11-21-set17.md",
+   "topics": [
+    "spot-instances"
+   ],
+   "domain": "コンピューティングのコスト",
+   "point": "中断可能なバッチ向けのスポットインスタンス",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-08",
+   "overdue": false,
+   "question_id": 69,
+   "set_id": 18,
+   "no": 1,
+   "set_file": "sets/2026-11-21-set18.md",
+   "topics": [
+    "global-accelerator"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "Global Accelerator（固定 IP とリージョン間の高速切り替え）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-08",
+   "overdue": false,
+   "question_id": 70,
+   "set_id": 18,
+   "no": 2,
+   "set_file": "sets/2026-11-21-set18.md",
+   "topics": [
+    "cloudfront"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "CloudFront オリジングループ（オリジンフェイルオーバー）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-08",
+   "overdue": false,
+   "question_id": 72,
+   "set_id": 18,
+   "no": 4,
+   "set_file": "sets/2026-11-21-set18.md",
+   "topics": [
+    "ec2-auto-recovery"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "EC2 の自動復旧（CloudWatch アラームの recover アクション）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-08",
+   "overdue": false,
+   "question_id": 73,
+   "set_id": 18,
+   "no": 5,
+   "set_file": "sets/2026-11-21-set18.md",
+   "topics": [
+    "route53-routing"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "Route 53 加重ルーティング（段階的な切り替え）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-09",
+   "overdue": false,
+   "question_id": 74,
+   "set_id": 19,
+   "no": 1,
+   "set_file": "sets/2026-11-24-set19.md",
+   "topics": [
+    "security-groups-nacl"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "セキュリティグループのステートフル（戻り通信）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-09",
+   "overdue": false,
+   "question_id": 75,
+   "set_id": 19,
+   "no": 2,
+   "set_file": "sets/2026-11-24-set19.md",
+   "topics": [
+    "security-groups-nacl"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "ネットワーク ACL による特定 IP の拒否",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-09",
+   "overdue": false,
+   "question_id": 76,
+   "set_id": 19,
+   "no": 3,
+   "set_file": "sets/2026-11-24-set19.md",
+   "topics": [
+    "security-groups-nacl"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "セキュリティグループ同士の参照（送信元にグループを指定）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-09",
+   "overdue": false,
+   "question_id": 77,
+   "set_id": 19,
+   "no": 4,
+   "set_file": "sets/2026-11-24-set19.md",
+   "topics": [
+    "security-groups-nacl"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "ネットワーク ACL のルール番号（小さい番号が優先）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-09",
+   "overdue": false,
+   "question_id": 78,
+   "set_id": 19,
+   "no": 5,
+   "set_file": "sets/2026-11-24-set19.md",
+   "topics": [
+    "security-groups-nacl"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "同一サブネット内の通信とネットワーク ACL",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-10",
+   "overdue": false,
+   "question_id": 79,
+   "set_id": 20,
+   "no": 1,
+   "set_file": "sets/2026-11-25-set20.md",
+   "topics": [
+    "nat-gateway"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "NAT ゲートウェイの配置とルート",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-10",
+   "overdue": false,
+   "question_id": 80,
+   "set_id": 20,
+   "no": 2,
+   "set_file": "sets/2026-11-25-set20.md",
+   "topics": [
+    "vpc-endpoints"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "ゲートウェイ型 VPC エンドポイント（DynamoDB）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-10",
+   "overdue": false,
+   "question_id": 82,
+   "set_id": 20,
+   "no": 4,
+   "set_file": "sets/2026-11-25-set20.md",
+   "topics": [
+    "transit-gateway"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Transit Gateway によるハブ＆スポーク",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-13",
+   "overdue": false,
+   "question_id": 84,
+   "set_id": 21,
+   "no": 1,
+   "set_file": "sets/2026-11-26-set21.md",
+   "topics": [
+    "waf"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "WAF の保護対象と L7 攻撃",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-13",
+   "overdue": false,
+   "question_id": 85,
+   "set_id": 21,
+   "no": 2,
+   "set_file": "sets/2026-11-26-set21.md",
+   "topics": [
+    "waf"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "WAF レートベースルール",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-13",
+   "overdue": false,
+   "question_id": 86,
+   "set_id": 21,
+   "no": 3,
+   "set_file": "sets/2026-11-26-set21.md",
+   "topics": [
+    "network-firewall"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Network Firewall のドメイン制御",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-13",
+   "overdue": false,
+   "question_id": 87,
+   "set_id": 21,
+   "no": 4,
+   "set_file": "sets/2026-11-26-set21.md",
+   "topics": [
+    "shield"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Shield Advanced の位置づけ",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-14",
+   "overdue": false,
+   "question_id": 89,
+   "set_id": 22,
+   "no": 1,
+   "set_file": "sets/2026-11-29-set22.md",
+   "topics": [
+    "vpc-flow-logs"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "VPC フローログの用途と出力先",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-14",
+   "overdue": false,
+   "question_id": 92,
+   "set_id": 22,
+   "no": 4,
+   "set_file": "sets/2026-11-29-set22.md",
+   "topics": [
+    "nat-gateway"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "NAT ゲートウェイの配置とルート",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-14",
+   "overdue": false,
+   "question_id": 93,
+   "set_id": 22,
+   "no": 5,
+   "set_file": "sets/2026-11-29-set22.md",
+   "topics": [
+    "vpc-flow-logs"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "VPC フローログで記録されない通信",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-14",
+   "overdue": false,
+   "question_id": 94,
+   "set_id": 23,
+   "no": 1,
+   "set_file": "sets/2026-11-30-set23.md",
+   "topics": [
+    "aws-config",
+    "cloudtrail"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Config と CloudTrail・フローログ・詳細モニタリングの違い（設定変更の履歴）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-14",
+   "overdue": false,
+   "question_id": 95,
+   "set_id": 23,
+   "no": 2,
+   "set_file": "sets/2026-11-30-set23.md",
+   "topics": [
+    "traffic-mirroring"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Traffic Mirroring によるパケット検査（セッション・フィルター・ターゲット）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-14",
+   "overdue": false,
+   "question_id": 98,
+   "set_id": 23,
+   "no": 5,
+   "set_file": "sets/2026-11-30-set23.md",
+   "topics": [
+    "vpc-flow-logs",
+    "reachability-analyzer",
+    "aws-config",
+    "cloudtrail"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "疎通できないときの調査の順番（フローログ REJECT → Reachability Analyzer → Config → CloudTrail）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-15",
+   "overdue": false,
+   "question_id": 99,
+   "set_id": 24,
+   "no": 1,
+   "set_file": "sets/2026-11-30-set24.md",
+   "topics": [
+    "site-to-site-vpn"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Site-to-Site VPN の位置づけ",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-15",
+   "overdue": false,
+   "question_id": 100,
+   "set_id": 24,
+   "no": 2,
+   "set_file": "sets/2026-11-30-set24.md",
+   "topics": [
+    "direct-connect"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Direct Connect の暗号化",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-15",
+   "overdue": false,
+   "question_id": 102,
+   "set_id": 24,
+   "no": 4,
+   "set_file": "sets/2026-11-30-set24.md",
+   "topics": [
+    "site-to-site-vpn"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "VPN の経路伝播",
+   "interval_days": 14,
+   "streak": 1
+  }
+ ]
+}

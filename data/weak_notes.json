@@ -1,0 +1,13 @@
+{
+ "_note": "AI が手で管理する苦手情報。export_kb.py が読み、index.md の苦手トピック一覧と data/stats.json に反映する。ルールは rules/weak-topic-detection.md。",
+ "self_reported": [
+  {"label": "ログ・調査系", "date": "2026-11-30", "topics": ["vpc-flow-logs", "traffic-mirroring", "reachability-analyzer", "aws-config", "cloudtrail"]},
+  {"label": "オンプレとの接続", "date": "2026-12-01", "topics": ["site-to-site-vpn", "direct-connect", "transit-gateway"]}
+ ],
+ "confirmed": [
+  {"topic": "reachability-analyzer", "confusion": "Reachability Analyzer と Trusted Advisor（2026-11-30 に2回）", "count": 2, "active": true},
+  {"topic": "traffic-mirroring", "confusion": "Traffic Mirroring とフローログ（ペイロードか／送り先は S3 ではなく ENI・NLB）", "count": 2, "active": true},
+  {"topic": "vpc-flow-logs", "confusion": "フローログと Traffic Mirroring（メタデータを S3 に出せるのはフローログ）", "count": 2, "active": true},
+  {"topic": "iam-policy-evaluation", "confusion": "リソースベースポリシーの Principal と Action（2026-11-12・11-15）", "count": 2, "active": true}
+ ]
+}

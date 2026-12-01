@@ -1,0 +1,38 @@
+---
+slug: cloudtrail
+title: AWS CloudTrail（API の操作履歴）
+domain: ネットワークセキュリティ
+---
+
+# AWS CloudTrail（API の操作履歴）
+
+## 仕組みの要点
+
+- AWS::CloudTrail::Trail / aws_cloudtrail（証跡）は、API 呼び出しを「誰が、いつ、何をしたか」記録します。
+- 管理イベント（設定変更の API）と、データイベント（S3 オブジェクトの読み書き、Lambda の呼び出しなど）があります。ネットワークのパケットや通信の記録ではありません。
+
+## よく混同する点・勘太さんの誤答傾向
+
+- 調査の順番は、フローログの REJECT → Reachability Analyzer → Config → CloudTrail です。CloudTrail は最後に「誰が変更したか」を確認するために使います。
+
+## 実際の会社だと
+
+Organizations の組織の証跡でログ集約アカウントの S3 に全アカウントの API 履歴を集め、SCP で証跡の停止を禁止します。
+
+## 出題履歴
+
+<!-- AUTO:history:start -->
+| 日付 | 問題 | 論点 | 結果 |
+|---|---|---|---|
+| 2026-11-30 | [Set 23 Q1](../sets/2026-11-30-set23.md) | Config と CloudTrail・フローログ・詳細モニタリングの違い（設定変更の履歴） | ⭕ |
+| 2026-11-30 | [Set 23 Q5](../sets/2026-11-30-set23.md) | 疎通できないときの調査の順番（フローログ REJECT → Reachability Analyzer → Config → CloudTrail） | ⭕ |
+<!-- AUTO:history:end -->
+
+## 図
+
+- まだありません。
+
+## 関連トピック
+
+- [VPC フローログ](vpc-flow-logs.md)：フローログは通信、CloudTrail は API の操作履歴
+- [AWS Config（設定履歴）](aws-config.md)：いつ変わったか（Config）の後に、誰が変えたか（CloudTrail）

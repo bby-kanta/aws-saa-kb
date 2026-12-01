@@ -1,0 +1,43 @@
+---
+slug: multi-az-alb-asg
+title: マルチ AZ 構成（ALB ＋ Auto Scaling グループ）
+domain: 高可用性・災害対策
+---
+
+# マルチ AZ 構成（ALB ＋ Auto Scaling グループ）
+
+## 仕組みの要点
+
+- AWS::ElasticLoadBalancingV2::LoadBalancer / aws_lb（ALB）と AWS::AutoScaling::AutoScalingGroup / aws_autoscaling_group（Auto Scaling グループ）を複数 AZ にまたがって配置し、1つの AZ が止まっても処理を続けます。
+- AZ 障害を見込むなら、1つの AZ が落ちても残りの AZ だけで必要台数を満たすように台数を設計します。
+
+## よく混同する点・勘太さんの誤答傾向
+
+- まだ誤答はありません。誤答や混同が出たら、日付と選んだ選択肢を書き足します。
+
+## 実際の会社だと
+
+本番は 3 AZ に Web サーバーを分散し、1 AZ が落ちても残り 2 AZ で通常負荷をさばける台数にしています。dev は 1 AZ でコストを抑えます。
+
+## 出題履歴
+
+<!-- AUTO:history:start -->
+| 日付 | 問題 | 論点 | 結果 |
+|---|---|---|---|
+| 2026-11-17 | [Set 11 Q1](../sets/2026-11-17-set11.md) | マルチAZ（ALB + Auto Scaling グループ） | 期限切れ |
+| 2026-11-17 | [Set 11 Q5](../sets/2026-11-17-set11.md) | AZ 障害を見込んだ台数設計 | 期限切れ |
+| 2026-11-19 | [Set 14 Q1](../sets/2026-11-19-set14.md) | マルチAZ（ALB + Auto Scaling グループ） | ⭕ |
+| 2026-11-19 | [Set 14 Q5](../sets/2026-11-19-set14.md) | AZ 障害を見込んだ台数設計 | ⭕ |
+<!-- AUTO:history:end -->
+
+## 図
+
+- まだありません。
+- 作るなら：ALB ＋ ASG のマルチ AZ 構成図
+
+## 関連トピック
+
+- [Auto Scaling のヘルスチェックとスケーリング](auto-scaling.md)：ASG のヘルスチェックで壊れた台を入れ替え
+- [RDS Multi-AZ とリードレプリカ](rds-multi-az-read-replica.md)：Web 層と DB 層のマルチ AZ
+- [ELB の運用設定（NLB とターゲットグループ）](elb-nlb.md)：ロードバランサーの運用設定
+- [Amazon EFS](efs.md)：複数 AZ の Web サーバーでファイルを共有
