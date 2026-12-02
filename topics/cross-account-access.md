@@ -42,3 +42,4 @@ domain: IAM・アクセス管理
 - [IAM ロールとインスタンスプロファイル](iam-roles.md)：AssumeRole で別アカウントのロールを使う
 - [権限境界（Permissions Boundary）](permissions-boundary.md)：外部 ID の代わりにはならない（誤答で混同）
 - [S3 バケットポリシーと経路の制限](s3-bucket-policy.md)：別アカウントからの S3 アクセスは両側の許可が必要
+- [フェデレーションと IAM Identity Center](identity-federation.md)：入口アカウントの AWSReservedSSO_* ロールからスイッチロールで dev / 本番へ移る
