@@ -84,6 +84,7 @@ domain: ネットワークセキュリティ
 
 ### 図のルール
 - 形式は `.drawio.svg`、ファイル名は「サービス名-何の図か」、1枚1テーマです。
+- 背景は白にします。ソースの `mxGraphModel` に `background="#ffffff"` を付け、`/home/box/tools/render-drawio.sh` で書き出します。透明背景は GitHub（特にダークモード）で見づらいので使いません。`-t` / `--transparent` は付けません。
 - 図を置いたら、(1) `diagrams/` に置く、(2) 関連トピックの「図」の欄に埋め込む、(3) `diagrams/index.md` の表に1行追記する、の3つをセットにします。修正は上書きし、Git の履歴で追います。
 
 ### 苦手の判定

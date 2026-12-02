@@ -2,6 +2,7 @@
 
 ## ルール
 - 形式は **`.drawio.svg`** にします。draw.io でそのまま開いて編集でき、GitHub や Markdown でも画像として表示されます。
+- 背景は白にします（ソースの `mxGraphModel` に `background="#ffffff"`）。書き出しは `/home/box/tools/render-drawio.sh input.drawio output.drawio.svg` を使います。透明背景は GitHub（特にダークモード）で見づらいので使いません。
 - ファイル名は **「サービス名-何の図か」**（英小文字とハイフン）にし、1枚1テーマにします。例：`traffic-mirroring-flow.drawio.svg`、`dx-gateway-multi-region.drawio.svg`
 - 図は必ず関連する `topics/` ページの「図」の欄に埋め込みます：`![通信の流れ](../diagrams/traffic-mirroring-flow.drawio.svg)`
 - 「AWSの質問窓口」bot が図を作ったら、(1) このフォルダに置く、(2) 関連トピックに埋め込む、(3) 下の表に1行追記する、の3つをセットで行います。
