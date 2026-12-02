@@ -40,3 +40,4 @@ domain: 疎結合・サーバーレス
 ## 関連トピック
 
 - [Amazon SQS](sqs.md)：SNS → SQS のファンアウト
+- [Step Functions](step-functions.md)：1 本の処理の順番を組むオーケストレーション。ファンアウトとは役割が違う

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02 15:46 JST",
+ "generated_at": "2026-12-02 23:26 JST",
  "overall": {
   "answered": 84,
   "correct": 63,
@@ -395,6 +395,19 @@
    "weak_reasons": [],
    "priority": 0
   },
+  "eventbridge-pipes": {
+   "title": "EventBridge Pipes",
+   "domain": "疎結合・サーバーレス",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
   "global-accelerator": {
    "title": "AWS Global Accelerator",
    "domain": "高可用性・災害対策",
@@ -675,6 +688,19 @@
    "weak_reasons": [],
    "priority": 0
   },
+  "ses": {
+   "title": "Amazon SES",
+   "domain": "配信・データ取り込み",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
   "shield": {
    "title": "AWS Shield",
    "domain": "ネットワークセキュリティ",
@@ -739,6 +765,19 @@
    "answered": 6,
    "correct": 6,
    "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "step-functions": {
+   "title": "Step Functions",
+   "domain": "疎結合・サーバーレス",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
    "unknown_answers": 0,
    "last_wrong": null,
    "self_reported": [],

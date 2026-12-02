@@ -20,7 +20,7 @@ domain: 疎結合・サーバーレス
 
 ## 実際の会社だと
 
-注文受付 API は SQS に積むだけにして、在庫引当や帳票作成は裏のワーカーが処理します。DLQ に溜まったメッセージは CloudWatch アラームで通知します。
+注文受付 API は SQS に積むだけにして、在庫引当や帳票作成は裏のワーカーが処理します。確認メールのように DynamoDB の読み取りと SES 送信だけで済む処理は、ワーカーを Lambda にせず、EventBridge Pipes と Step Functions に渡せます。DLQ に溜まったメッセージは CloudWatch アラームで通知します。
 
 ## 出題履歴
 
@@ -37,10 +37,16 @@ domain: 疎結合・サーバーレス
 
 ## 図
 
-- まだありません。
+![SQS から EventBridge Pipes と Step Functions を経て SES で送る流れ（Lambda を置いていた変更前との対比）](../diagrams/sqs-pipes-step-functions-ses.drawio.svg)
+
+アプリケーションが識別子だけをキューへ送り、Pipes と Express ワークフローが処理する流れです。可視性タイムアウトとデッドレターキューで失敗を扱います。
 
 ## 関連トピック
 
 - [Amazon SNS とファンアウト](sns-fanout.md)：SNS → SQS のファンアウト
+- [EventBridge Pipes](eventbridge-pipes.md)：SQS をソースに、Lambda を置かず Step Functions へ渡す
+- [Step Functions](step-functions.md)：キューの失敗再試行と Express ワークフローの同期起動を組み合わせる
+- [Amazon SES](ses.md)：キューから確認メール送信へ進むときの送り先
+- [クロスアカウントアクセスと外部 ID](cross-account-access.md)：別アカウントのキューへ送るときは、タスクロールとキューポリシーの両方が必要
 - [Auto Scaling のヘルスチェックとスケーリング](auto-scaling.md)：キューの滞留数でワーカーをスケール
 - [スポットインスタンス](spot-instances.md)：中断されても再実行できるキュー処理

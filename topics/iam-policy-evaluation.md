@@ -49,3 +49,4 @@ S3 バケットポリシーに aws:PrincipalOrgID を書いて、グループ会
 - [Organizations と SCP](organizations-scp.md)：SCP も評価の上限として効く
 - [S3 バケットポリシーと経路の制限](s3-bucket-policy.md)：リソースベースポリシーの代表例（Principal 要素）
 - [ルートユーザーの保護と MFA](root-user-mfa.md)：条件キー aws:MultiFactorAuthPresent
+- [EventBridge Pipes](eventbridge-pipes.md)：別アカウントの SQS へ送るときも、アイデンティティとキューポリシーの両方の Allow が必要

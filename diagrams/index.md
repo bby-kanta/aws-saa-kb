@@ -14,3 +14,4 @@
 |---|---|---|---|
 | [SCP・アイデンティティ・リソースベースの評価](iam-policy-evaluation-scp-identity-resource.drawio.svg) | [ポリシーの評価と条件キー](../topics/iam-policy-evaluation.md)、[Organizations と SCP](../topics/organizations-scp.md)、[S3 バケットポリシーと経路の制限](../topics/s3-bucket-policy.md) | SCP・アイデンティティポリシー・リソースベースポリシーの違い（同じアカウントと別アカウントの判定） | 2026-12-02 |
 | [IAM Identity Center とアクセスポータル](iam-identity-center-access-portal.drawio.svg) | [フェデレーションと IAM Identity Center](../topics/identity-federation.md)、[IAM ロールとインスタンスプロファイル](../topics/iam-roles.md) | アクセスポータルと IAM Identity Center の違い（Okta ログイン後の画面と、入口アカウントからスイッチロールする流れ） | 2026-12-02 |
+| [SQS → EventBridge Pipes → Step Functions → SES](sqs-pipes-step-functions-ses.drawio.svg) | [EventBridge Pipes](../topics/eventbridge-pipes.md)、[Step Functions](../topics/step-functions.md)、[Amazon SES](../topics/ses.md)、[Amazon SQS](../topics/sqs.md) | 実務で実装した確認メール送信（Lambda を外し、Pipes と Express ワークフローのサービス連携だけで完結させる） | 2026-12-02 |

@@ -10,6 +10,7 @@ domain: IAM・アクセス管理
 
 - 別アカウントのロールを使うには、ロールの信頼ポリシーで相手アカウントを許可し、相手側は sts:AssumeRole（ロールを引き受ける API）を呼びます。
 - 別アカウントの S3 を直接読む場合は、呼び出し側の IAM ポリシーと、バケットポリシーの両方で許可が必要です。
+- 別アカウントの SQS へ SendMessage する場合も同じで、送り側のアイデンティティベースのポリシーと、受け側のキューポリシーの両方で Allow します。
 - 外部の SaaS 事業者にロールを引き受けさせるときは、信頼ポリシーの Condition に sts:ExternalId（外部 ID）を付け、混乱した代理問題を防ぎます。
 
 ## よく混同する点・勘太さんの誤答傾向
@@ -43,3 +44,5 @@ domain: IAM・アクセス管理
 - [権限境界（Permissions Boundary）](permissions-boundary.md)：外部 ID の代わりにはならない（誤答で混同）
 - [S3 バケットポリシーと経路の制限](s3-bucket-policy.md)：別アカウントからの S3 アクセスは両側の許可が必要
 - [フェデレーションと IAM Identity Center](identity-federation.md)：入口アカウントの AWSReservedSSO_* ロールからスイッチロールで dev / 本番へ移る
+- [Amazon SQS](sqs.md)：別アカウントのキューへ送るときも、アイデンティティとキューポリシーの両方の Allow が必要
+- [EventBridge Pipes](eventbridge-pipes.md)：アプリアカウントから通知アカウントの SQS へ送り、Pipes で処理する例

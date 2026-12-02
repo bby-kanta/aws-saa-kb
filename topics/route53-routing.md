@@ -41,3 +41,4 @@ domain: 高可用性・災害対策
 - [DR 戦略と RTO・RPO](dr-strategies.md)：フェイルオーバールーティングで DR 側へ切り替え
 - [AWS Global Accelerator](global-accelerator.md)：DNS の切り替えと固定 IP での切り替えの違い
 - [Amazon CloudFront](cloudfront.md)：CloudFront のオリジンフェイルオーバーとの使い分け
+- [Amazon SES](ses.md)：送信ドメインの Easy DKIM 用 CNAME をホストゾーンへ登録する

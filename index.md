@@ -5,7 +5,7 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-02 15:46 JST（`export_kb.py`）_
+_自動生成: 2026-12-02 23:26 JST（`export_kb.py`）_
 
 - 全体の正答率: **75.0%**（63/84 問）
 - 問題数 108、レッスン 22 回、セット 25 個
@@ -126,8 +126,10 @@ _期日順。全件は [data/due.json](data/due.json)。_
 
 ### 疎結合・サーバーレス
 
+- [EventBridge Pipes](topics/eventbridge-pipes.md) — 回答なし
 - [Amazon SNS とファンアウト](topics/sns-fanout.md) — 100.0%（4/4）
 - [Amazon SQS](topics/sqs.md) — 100.0%（6/6）
+- [Step Functions](topics/step-functions.md) — 回答なし
 
 ### 高可用性・災害対策
 
@@ -147,6 +149,10 @@ _期日順。全件は [data/due.json](data/due.json)。_
 ### ストレージ
 
 - [Amazon EFS](topics/efs.md) — 0.0%（0/1） ⚠️苦手
+
+### 配信・データ取り込み
+
+- [Amazon SES](topics/ses.md) — 回答なし
 
 ### コンピューティングのコスト
 
