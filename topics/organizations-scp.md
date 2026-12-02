@@ -33,8 +33,9 @@ domain: IAM・アクセス管理
 
 ## 図
 
-- まだありません。
-- 作るなら：Organizations の OU 階層と SCP の継承図
+AWS::Organizations::Policy / aws_organizations_policy（SCP、サービスコントロールポリシー）は OU（組織単位）やアカウントに付ける許可の上限で、それ自体は権限を与えません。Principal（呼び出し元）も書けません。下図の左から 2 番目が、評価の中での SCP の位置です。管理アカウントには効きません。OU 階層と継承だけの図は、まだありません。
+
+![SCP・アイデンティティポリシー・リソースベースポリシーの評価](../diagrams/iam-policy-evaluation-scp-identity-resource.drawio.svg)
 
 ## 関連トピック
 

@@ -11,3 +11,4 @@
 
 | 図 | 関連トピック | 元になった質問 | 作成日 |
 |---|---|---|---|
+| [SCP・アイデンティティ・リソースベースの評価](iam-policy-evaluation-scp-identity-resource.drawio.svg) | [ポリシーの評価と条件キー](../topics/iam-policy-evaluation.md)、[Organizations と SCP](../topics/organizations-scp.md)、[S3 バケットポリシーと経路の制限](../topics/s3-bucket-policy.md) | SCP・アイデンティティポリシー・リソースベースポリシーの違い（同じアカウントと別アカウントの判定） | 2026-12-02 |

@@ -33,7 +33,9 @@ domain: ネットワークセキュリティ
 
 ## 図
 
-- まだありません。
+aws_s3_bucket_policy（バケットポリシー）はリソースベースポリシーの代表例で、Principal（呼び出し元）を書きます。別アカウントから読む場合は、下図の最終判定のとおり、呼び出し側の IAM ポリシーとバケットポリシーの両方の Allow（許可）が必要です。同じアカウントでは、いずれか一方の Allow でも足ります（明示的な Deny や SCP で禁止されていない場合）。
+
+![SCP・アイデンティティポリシー・リソースベースポリシーの評価](../diagrams/iam-policy-evaluation-scp-identity-resource.drawio.svg)
 
 ## 関連トピック
 
