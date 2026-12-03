@@ -13,6 +13,8 @@ domain: ネットワークセキュリティ
 - インターフェイス型はサブネットに ENI（aws_network_interface）とプライベート IP を作ります。aws_security_group（セキュリティグループ）で 443 を許可し、private_dns_enabled（プライベート DNS）を true にすると通常のサービス名で接続できます。オンプレミスからも使えます。
 - PolicyDocument / policy（エンドポイントポリシー）で、そのエンドポイントを通る呼び出しの Principal・Action・Resource を制限できます（例：自社バケットだけ）。
 - バケット側では aws_s3_bucket_policy（バケットポリシー）の aws:SourceVpce / aws:SourceVpc で経路を限定します（→ [S3 バケットポリシー](s3-bucket-policy.md)）。
+- バケット名は HTTPS の中身（仮想ホスト形式の Host ヘッダ、またはパス形式のパス）にあり、TLS で暗号化されています。aws_security_group（セキュリティグループ）と aws_network_acl（ネットワーク ACL）が見られるのは送信先 IP とポートだけです。aws_route_table（ルートテーブル）のプレフィックスリストも、そのリージョンの S3 全体の IP であり、特定バケットだけのルートはありません。バケット単位の許可・拒否は、エンドポイントポリシーや aws_s3_bucket_policy（バケットポリシー）など、S3 API を受け取る側（L7）で行います。
+- セキュリティグループやネットワーク ACL で拒否された場合は応答が返らずタイムアウトになります。エンドポイントポリシーやバケットポリシー、IAM で拒否された場合は 403 AccessDenied が返ります。
 
 ## よく混同する点・勘太さんの誤答傾向
 
@@ -41,8 +43,11 @@ domain: ネットワークセキュリティ
 
 ## 図
 
-- まだありません。
-- 作るなら：ゲートウェイ型（ルートテーブル経由）とインターフェイス型（ENI 経由・オンプレから利用可）の比較図
+ある VPC から特定のバケットだけにアクセスさせたいとき、aws_security_group（セキュリティグループ）や aws_network_acl（ネットワーク ACL）、aws_route_table（ルートテーブル）ではバケットを区別できません。下図のとおり、バケット名・アクション・プリンシパルを見て判定できるのは、エンドポイントポリシーと aws_s3_bucket_policy（バケットポリシー）（および IAM）です。拒否されたときの結果も層によって違います（L3/L4 はタイムアウト、L7 は AccessDenied）。
+
+![S3 ゲートウェイ型エンドポイントと L3/L4・L7 の判定](../diagrams/s3-gateway-endpoint-l3-l4-vs-policy.drawio.svg)
+
+- 作るなら（追加）：ゲートウェイ型（ルートテーブル経由）とインターフェイス型（ENI 経由・オンプレから利用可）の比較図
 
 ## 関連トピック
 
@@ -51,3 +56,4 @@ domain: ネットワークセキュリティ
 - [AWS PrivateLink（エンドポイントサービス）](privatelink.md)：インターフェイス型エンドポイントは PrivateLink の仕組み
 - [S3 バケットポリシーと経路の制限](s3-bucket-policy.md)：aws:SourceVpce でバケット側から経路を限定
 - [AWS Direct Connect](direct-connect.md)：オンプレから S3 へはインターフェイス型を使う
+- [AWS Network Firewall](network-firewall.md)：ドメインリストは TLS の SNI を見られるが、ゲートウェイ型エンドポイント経由の S3 通信は通常ファイアウォールを通らない
