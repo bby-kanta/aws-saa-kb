@@ -5,18 +5,18 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-02 23:26 JST（`export_kb.py`）_
+_自動生成: 2026-12-03 21:39 JST（`export_kb.py`）_
 
-- 全体の正答率: **75.0%**（63/84 問）
+- 全体の正答率: **74.2%**（66/89 問）
 - 問題数 108、レッスン 22 回、セット 25 個
-- 未回答のセット: [Set 25](sets/2026-12-01-set25.md)
+- 未回答のセット: なし
 
 ### 分野ごとの正答率
 
 | 分野 | 重み | 自信度 | 正答率 | 回答数 | 直近の誤答 | 卒業 |
 |---|---|---|---|---|---|---|
 | IAM・アクセス管理 | 13.5 | 2 | 70.0% | 20 | 2026-11-16 | 2026-11-15 |
-| ネットワークセキュリティ | 10.0 | 1 | 71.0% | 31 | 2026-12-01 | - |
+| ネットワークセキュリティ | 10.0 | 1 | 69.4% | 36 | 2026-12-03 | - |
 | データ保護・暗号化 | 8.0 | 1 | 100.0% | 1 | - | - |
 | 疎結合・サーバーレス | 13.0 | 2 | 100.0% | 9 | - | 2026-11-17 |
 | 高可用性・災害対策 | 13.0 | 2 | 76.2% | 21 | 2026-11-24 | 2026-11-24 |
@@ -46,9 +46,11 @@ _判定ルール: [rules/weak-topic-detection.md](rules/weak-topic-detection.md)
 | 4 | [Amazon CloudFront](topics/cloudfront.md) | 50.0%（1/2） | 2026-11-29 | 正答率 50.0%；直近の回答が誤答；「不明」で回答 | - |
 | 4 | [AWS WAF](topics/waf.md) | 66.7%（2/3） | 2026-11-29 | 正答率 66.7%；直近の回答が誤答；「不明」で回答 | - |
 | 4 | [送信専用インターネットゲートウェイ（IPv6）](topics/egress-only-igw.md) | 0.0%（0/1） | 2026-11-26 | 正答率 0.0%；直近の回答が誤答；「不明」で回答 | - |
+| 3 | [AWS PrivateLink（エンドポイントサービス）](topics/privatelink.md) | 33.3%（1/3） | 2026-12-03 | 正答率 33.3% | - |
 | 3 | [AWS Directory Service](topics/directory-service.md) | 0.0%（0/1） | 2026-11-14 | 正答率 0.0%；直近の回答が誤答；「不明」で回答 | - |
 | 3 | [Organizations と SCP](topics/organizations-scp.md) | 50.0%（1/2） | 2026-11-12 | 正答率 50.0% | - |
-| 2 | [AWS PrivateLink（エンドポイントサービス）](topics/privatelink.md) | 0.0%（0/1） | 2026-11-26 | 正答率 0.0%；直近の回答が誤答 | - |
+| 2 | [S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md) | 66.7%（2/3） | 2026-12-03 | 正答率 66.7%；直近の回答が誤答 | - |
+| 2 | [セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) | 83.3%（5/6） | 2026-12-03 | 直近の回答が誤答 | - |
 | 1 | [Route 53 のルーティングポリシー](topics/route53-routing.md) | 50.0%（1/2） | 2026-11-24 | 正答率 50.0% | - |
 | 1 | [AWS Backup](topics/aws-backup.md) | 0.0%（0/1） | 2026-11-21 | 正答率 0.0%；直近の回答が誤答 | - |
 | 1 | [Amazon EFS](topics/efs.md) | 0.0%（0/1） | 2026-11-21 | 正答率 0.0%；直近の回答が誤答 | - |
@@ -66,11 +68,11 @@ _期日順。全件は [data/due.json](data/due.json)。_
 
 | 期日 | 状態 | トピック | 論点 | 出題元 |
 |---|---|---|---|---|
-| 2026-12-02 | 予定 | [AWS Direct Connect](topics/direct-connect.md) | Direct Connect gateway | [Set 24 Q3](sets/2026-11-30-set24.md) |
-| 2026-12-02 | 予定 | [Transit Gateway](topics/transit-gateway.md)、[Site-to-Site VPN](topics/site-to-site-vpn.md) | Transit Gateway と VPN の ECMP | [Set 24 Q5](sets/2026-11-30-set24.md) |
 | 2026-12-03 | 予定 | [マルチ AZ 構成（ALB ＋ Auto Scaling グループ）](topics/multi-az-alb-asg.md) | マルチAZ（ALB + Auto Scaling グループ） | [Set 14 Q1](sets/2026-11-19-set14.md) |
 | 2026-12-03 | 予定 | [RDS Multi-AZ とリードレプリカ](topics/rds-multi-az-read-replica.md) | RDS Multi-AZ 配置 | [Set 14 Q2](sets/2026-11-19-set14.md) |
 | 2026-12-03 | 予定 | [マルチ AZ 構成（ALB ＋ Auto Scaling グループ）](topics/multi-az-alb-asg.md) | AZ 障害を見込んだ台数設計 | [Set 14 Q5](sets/2026-11-19-set14.md) |
+| 2026-12-04 | 予定 | [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md)、[AWS PrivateLink（エンドポイントサービス）](topics/privatelink.md) | インターフェイス型エンドポイントのセキュリティグループとプライベート DNS | [Set 25 Q3](sets/2026-12-01-set25.md) |
+| 2026-12-04 | 予定 | [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md)、[S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md)、[セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | [Set 25 Q4](sets/2026-12-01-set25.md) |
 | 2026-12-05 | 予定 | [リージョン間の複製](topics/cross-region-replication.md) | S3 バッチレプリケーション | [Set 15 Q2](sets/2026-11-19-set15.md) |
 | 2026-12-05 | 予定 | [リージョン間の複製](topics/cross-region-replication.md) | Aurora Global Database | [Set 15 Q3](sets/2026-11-19-set15.md) |
 | 2026-12-05 | 予定 | [リージョン間の複製](topics/cross-region-replication.md) | DynamoDB グローバルテーブル | [Set 15 Q4](sets/2026-11-19-set15.md) |
@@ -79,7 +81,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 | 2026-12-05 | 予定 | [Auto Scaling のヘルスチェックとスケーリング](topics/auto-scaling.md) | キュー滞留数に応じた Auto Scaling | [Set 16 Q3](sets/2026-11-21-set16.md) |
 | 2026-12-05 | 予定 | [Auto Scaling のヘルスチェックとスケーリング](topics/auto-scaling.md) | ASG のヘルスチェック猶予期間 | [Set 16 Q4](sets/2026-11-21-set16.md) |
 
-期日を過ぎた復習: 36 問（古い順の内訳は data/due.json）
+期日を過ぎた復習: 38 問（古い順の内訳は data/due.json）
 <!-- AUTO:due:end -->
 
 ## 分野ごとのトピック一覧
@@ -108,15 +110,15 @@ _期日順。全件は [data/due.json](data/due.json)。_
 - [送信専用インターネットゲートウェイ（IPv6）](topics/egress-only-igw.md) — 0.0%（0/1） ⚠️苦手
 - [NAT ゲートウェイ](topics/nat-gateway.md) — 100.0%（2/2）
 - [AWS Network Firewall](topics/network-firewall.md) — 100.0%（1/1）
-- [AWS PrivateLink（エンドポイントサービス）](topics/privatelink.md) — 0.0%（0/1） ⚠️苦手
+- [AWS PrivateLink（エンドポイントサービス）](topics/privatelink.md) — 33.3%（1/3） ⚠️苦手
 - [VPC Reachability Analyzer](topics/reachability-analyzer.md) — 33.3%（1/3） ⚠️苦手
-- [S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md) — 100.0%（1/1）
-- [セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) — 100.0%（5/5）
+- [S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md) — 66.7%（2/3） ⚠️苦手
+- [セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) — 83.3%（5/6） ⚠️苦手
 - [AWS Shield](topics/shield.md) — 100.0%（1/1）
 - [Site-to-Site VPN](topics/site-to-site-vpn.md) — 66.7%（2/3） ⚠️苦手
 - [VPC Traffic Mirroring](topics/traffic-mirroring.md) — 33.3%（1/3） ⚠️苦手
 - [Transit Gateway](topics/transit-gateway.md) — 50.0%（1/2） ⚠️苦手
-- [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md) — 100.0%（2/2）
+- [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md) — 71.4%（5/7）
 - [VPC フローログ](topics/vpc-flow-logs.md) — 75.0%（3/4） ⚠️苦手
 - [AWS WAF](topics/waf.md) — 66.7%（2/3） ⚠️苦手
 

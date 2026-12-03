@@ -1,15 +1,13 @@
 {
- "generated_at": "2026-12-02 23:26 JST",
+ "generated_at": "2026-12-03 21:39 JST",
  "overall": {
-  "answered": 84,
-  "correct": 63,
-  "accuracy": 75.0,
+  "answered": 89,
+  "correct": 66,
+  "accuracy": 74.2,
   "questions": 108,
   "lessons": 22,
   "sets": 25,
-  "open_sets": [
-   25
-  ]
+  "open_sets": []
  },
  "domains": [
   {
@@ -29,10 +27,10 @@
    "weight": 10.0,
    "confidence": 1,
    "cleared_at": null,
-   "answered": 31,
-   "correct": 22,
-   "accuracy": 71.0,
-   "last_wrong": "2026-12-01"
+   "answered": 36,
+   "correct": 25,
+   "accuracy": 69.4,
+   "last_wrong": "2026-12-03"
   },
   {
    "id": 3,
@@ -574,18 +572,17 @@
   "privatelink": {
    "title": "AWS PrivateLink（エンドポイントサービス）",
    "domain": "ネットワークセキュリティ",
-   "answered": 1,
-   "correct": 0,
-   "accuracy": 0.0,
+   "answered": 3,
+   "correct": 1,
+   "accuracy": 33.3,
    "unknown_answers": 0,
-   "last_wrong": "2026-11-26",
+   "last_wrong": "2026-12-03",
    "self_reported": [],
    "weak": true,
    "weak_reasons": [
-    "正答率 0.0%",
-    "直近の回答が誤答"
+    "正答率 33.3%"
    ],
-   "priority": 2
+   "priority": 3
   },
   "rds-multi-az-read-replica": {
    "title": "RDS Multi-AZ とリードレプリカ",
@@ -652,15 +649,18 @@
   "s3-bucket-policy": {
    "title": "S3 バケットポリシーと経路の制限",
    "domain": "ネットワークセキュリティ",
-   "answered": 1,
-   "correct": 1,
-   "accuracy": 100.0,
+   "answered": 3,
+   "correct": 2,
+   "accuracy": 66.7,
    "unknown_answers": 0,
-   "last_wrong": null,
+   "last_wrong": "2026-12-03",
    "self_reported": [],
-   "weak": false,
-   "weak_reasons": [],
-   "priority": 0
+   "weak": true,
+   "weak_reasons": [
+    "正答率 66.7%",
+    "直近の回答が誤答"
+   ],
+   "priority": 2
   },
   "secrets-manager": {
    "title": "AWS Secrets Manager",
@@ -678,15 +678,17 @@
   "security-groups-nacl": {
    "title": "セキュリティグループとネットワーク ACL",
    "domain": "ネットワークセキュリティ",
-   "answered": 5,
+   "answered": 6,
    "correct": 5,
-   "accuracy": 100.0,
+   "accuracy": 83.3,
    "unknown_answers": 0,
-   "last_wrong": null,
+   "last_wrong": "2026-12-03",
    "self_reported": [],
-   "weak": false,
-   "weak_reasons": [],
-   "priority": 0
+   "weak": true,
+   "weak_reasons": [
+    "直近の回答が誤答"
+   ],
+   "priority": 2
   },
   "ses": {
    "title": "Amazon SES",
@@ -826,11 +828,11 @@
   "vpc-endpoints": {
    "title": "VPC エンドポイント（ゲートウェイ型・インターフェイス型）",
    "domain": "ネットワークセキュリティ",
-   "answered": 2,
-   "correct": 2,
-   "accuracy": 100.0,
+   "answered": 7,
+   "correct": 5,
+   "accuracy": 71.4,
    "unknown_answers": 0,
-   "last_wrong": null,
+   "last_wrong": "2026-12-03",
    "self_reported": [],
    "weak": false,
    "weak_reasons": [],

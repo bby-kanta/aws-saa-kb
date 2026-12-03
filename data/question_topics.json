@@ -335,7 +335,8 @@
  ],
  "107": [
   "vpc-endpoints",
-  "s3-bucket-policy"
+  "s3-bucket-policy",
+  "security-groups-nacl"
  ],
  "108": [
   "vpc-endpoints",

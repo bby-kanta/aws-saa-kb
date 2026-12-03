@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-02 23:26 JST",
- "today": "2026-12-02",
+ "generated_at": "2026-12-03 21:39 JST",
+ "today": "2026-12-03",
  "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
  "items": [
   {
@@ -549,7 +549,7 @@
   },
   {
    "due": "2026-12-02",
-   "overdue": false,
+   "overdue": true,
    "question_id": 101,
    "set_id": 24,
    "no": 3,
@@ -564,7 +564,7 @@
   },
   {
    "due": "2026-12-02",
-   "overdue": false,
+   "overdue": true,
    "question_id": 103,
    "set_id": 24,
    "no": 5,
@@ -622,6 +622,39 @@
    "point": "AZ 障害を見込んだ台数設計",
    "interval_days": 14,
    "streak": 1
+  },
+  {
+   "due": "2026-12-04",
+   "overdue": false,
+   "question_id": 106,
+   "set_id": 25,
+   "no": 3,
+   "set_file": "sets/2026-12-01-set25.md",
+   "topics": [
+    "vpc-endpoints",
+    "privatelink"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "インターフェイス型エンドポイントのセキュリティグループとプライベート DNS",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-04",
+   "overdue": false,
+   "question_id": 107,
+   "set_id": 25,
+   "no": 4,
+   "set_file": "sets/2026-12-01-set25.md",
+   "topics": [
+    "vpc-endpoints",
+    "s3-bucket-policy",
+    "security-groups-nacl"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件",
+   "interval_days": 1,
+   "streak": 0
   },
   {
    "due": "2026-12-05",
@@ -1164,6 +1197,53 @@
    ],
    "domain": "ネットワークセキュリティ",
    "point": "VPN の経路伝播",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-17",
+   "overdue": false,
+   "question_id": 104,
+   "set_id": 25,
+   "no": 1,
+   "set_file": "sets/2026-12-01-set25.md",
+   "topics": [
+    "vpc-endpoints"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "VPC エンドポイントポリシーによるアクセス先の制限",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-17",
+   "overdue": false,
+   "question_id": 105,
+   "set_id": 25,
+   "no": 2,
+   "set_file": "sets/2026-12-01-set25.md",
+   "topics": [
+    "vpc-endpoints",
+    "s3-bucket-policy"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "S3 バケットポリシーの aws:SourceVpce 条件",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-17",
+   "overdue": false,
+   "question_id": 108,
+   "set_id": 25,
+   "no": 5,
+   "set_file": "sets/2026-12-01-set25.md",
+   "topics": [
+    "vpc-endpoints",
+    "privatelink"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "オンプレミスからの S3 プライベート接続（インターフェイス型エンドポイント）",
    "interval_days": 14,
    "streak": 1
   }
