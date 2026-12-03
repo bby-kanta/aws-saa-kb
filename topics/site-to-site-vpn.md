@@ -30,6 +30,7 @@ domain: ネットワークセキュリティ
 | 2026-11-30 | [Set 24 Q1](../sets/2026-11-30-set24.md) | Site-to-Site VPN の位置づけ | ⭕ |
 | 2026-11-30 | [Set 24 Q4](../sets/2026-11-30-set24.md) | VPN の経路伝播 | ⭕ |
 | 2026-11-30 | [Set 24 Q5](../sets/2026-11-30-set24.md) | Transit Gateway と VPN の ECMP | ❌（不明→C） |
+| 2026-12-03 | [Set 26 Q2](../sets/2026-12-03-set26.md) | VPC から社内ドメインを引く（アウトバウンドエンドポイントと転送ルール） | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -42,3 +43,4 @@ domain: ネットワークセキュリティ
 - [Transit Gateway](transit-gateway.md)：VPN を TGW に接続し ECMP で帯域を増やす
 - [AWS Direct Connect](direct-connect.md)：インターネット経由の IPsec と専用線の使い分け、DX の上に VPN を重ねる暗号化
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：VPN が UP でも届かないときの確認先
+- [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：VPN で疎通できても、名前解決の転送先は別途用意する

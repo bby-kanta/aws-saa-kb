@@ -5,11 +5,11 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-03 21:50 JST（`export_kb.py`）_
+_自動生成: 2026-12-03 22:27 JST（`export_kb.py`）_
 
 - 全体の正答率: **74.2%**（66/89 問）
-- 問題数 108、レッスン 22 回、セット 25 個
-- 未回答のセット: なし
+- 問題数 112、レッスン 23 回、セット 26 個
+- 未回答のセット: [Set 26](sets/2026-12-03-set26.md)
 
 ### 分野ごとの正答率
 
@@ -72,7 +72,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 | 2026-12-03 | 予定 | [RDS Multi-AZ とリードレプリカ](topics/rds-multi-az-read-replica.md) | RDS Multi-AZ 配置 | [Set 14 Q2](sets/2026-11-19-set14.md) |
 | 2026-12-03 | 予定 | [マルチ AZ 構成（ALB ＋ Auto Scaling グループ）](topics/multi-az-alb-asg.md) | AZ 障害を見込んだ台数設計 | [Set 14 Q5](sets/2026-11-19-set14.md) |
 | 2026-12-04 | 予定 | [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md)、[AWS PrivateLink（エンドポイントサービス）](topics/privatelink.md) | インターフェイス型エンドポイントのセキュリティグループとプライベート DNS | [Set 25 Q3](sets/2026-12-01-set25.md) |
-| 2026-12-04 | 予定 | [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md)、[S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md)、[セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | [Set 25 Q4](sets/2026-12-01-set25.md) |
+| 2026-12-04 | 予定 | [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md)、[S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md)、[セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | [Set 26 Q5](sets/2026-12-03-set26.md) |
 | 2026-12-05 | 予定 | [リージョン間の複製](topics/cross-region-replication.md) | S3 バッチレプリケーション | [Set 15 Q2](sets/2026-11-19-set15.md) |
 | 2026-12-05 | 予定 | [リージョン間の複製](topics/cross-region-replication.md) | Aurora Global Database | [Set 15 Q3](sets/2026-11-19-set15.md) |
 | 2026-12-05 | 予定 | [リージョン間の複製](topics/cross-region-replication.md) | DynamoDB グローバルテーブル | [Set 15 Q4](sets/2026-11-19-set15.md) |
@@ -112,6 +112,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 - [AWS Network Firewall](topics/network-firewall.md) — 100.0%（1/1）
 - [AWS PrivateLink（エンドポイントサービス）](topics/privatelink.md) — 33.3%（1/3） ⚠️苦手
 - [VPC Reachability Analyzer](topics/reachability-analyzer.md) — 33.3%（1/3） ⚠️苦手
+- [Route 53 Resolver（ハイブリッド DNS）](topics/route53-resolver.md) — 回答なし
 - [S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md) — 66.7%（2/3） ⚠️苦手
 - [セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) — 83.3%（5/6） ⚠️苦手
 - [AWS Shield](topics/shield.md) — 100.0%（1/1）

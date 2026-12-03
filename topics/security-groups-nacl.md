@@ -35,6 +35,7 @@ Web 層のセキュリティグループを DB 層のセキュリティグルー
 | 2026-11-24 | [Set 19 Q4](../sets/2026-11-24-set19.md) | ネットワーク ACL のルール番号（小さい番号が優先） | ⭕ |
 | 2026-11-24 | [Set 19 Q5](../sets/2026-11-24-set19.md) | 同一サブネット内の通信とネットワーク ACL | ⭕ |
 | 2026-12-01 | [Set 25 Q4](../sets/2026-12-01-set25.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | ❌（D→C） |
+| 2026-12-03 | [Set 26 Q5](../sets/2026-12-03-set26.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -53,3 +54,4 @@ S3 のバケット名は HTTPS の中身にあり、セキュリティグルー�
 - [S3 バケットポリシーと経路の制限](s3-bucket-policy.md)：ネットワーク ACL で拒否されるとタイムアウトになり、AccessDenied はバケットポリシー側の拒否
 - [Site-to-Site VPN](site-to-site-vpn.md)：VPN が UP でも届かないときの確認先
 - [AWS Network Firewall](network-firewall.md)：ドメインリストは TLS の SNI を見られる。セキュリティグループとネットワーク ACL は IP とポートだけを見る
+- [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：インバウンドエンドポイントの SG で本社 CIDR からの UDP/TCP 53 を許可する

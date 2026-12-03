@@ -39,6 +39,7 @@ domain: ネットワークセキュリティ
 | 2026-12-01 | [Set 25 Q3](../sets/2026-12-01-set25.md) | インターフェイス型エンドポイントのセキュリティグループとプライベート DNS | ❌（B→A） |
 | 2026-12-01 | [Set 25 Q4](../sets/2026-12-01-set25.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | ❌（D→C） |
 | 2026-12-01 | [Set 25 Q5](../sets/2026-12-01-set25.md) | オンプレミスからの S3 プライベート接続（インターフェイス型エンドポイント） | ⭕ |
+| 2026-12-03 | [Set 26 Q5](../sets/2026-12-03-set26.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -57,3 +58,4 @@ domain: ネットワークセキュリティ
 - [S3 バケットポリシーと経路の制限](s3-bucket-policy.md)：aws:SourceVpce でバケット側から経路を限定
 - [AWS Direct Connect](direct-connect.md)：オンプレから S3 へはインターフェイス型を使う
 - [AWS Network Firewall](network-firewall.md)：ドメインリストは TLS の SNI を見られるが、ゲートウェイ型エンドポイント経由の S3 通信は通常ファイアウォールを通らない
+- [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：インターフェイス型の private_dns_enabled はサービス名の上書きで、本社との双方向の名前解決とは別

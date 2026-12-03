@@ -42,3 +42,4 @@ domain: ネットワークセキュリティ
 - [VPC Traffic Mirroring](traffic-mirroring.md)：別アカウントのミラーターゲットへ TGW 経由で複製を送る
 - [VPC Reachability Analyzer](reachability-analyzer.md)：TGW 経由の経路も分析できる
 - [AWS Network Firewall](network-firewall.md)：検査用 VPC に TGW 経由で通信を集める
+- [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：複数 VPC を TGW でつないでも、転送ルールは使う VPC ごとに関連付けが必要

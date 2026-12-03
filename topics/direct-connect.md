@@ -29,6 +29,7 @@ domain: ネットワークセキュリティ
 |---|---|---|---|
 | 2026-11-30 | [Set 24 Q2](../sets/2026-11-30-set24.md) | Direct Connect の暗号化 | ⭕ |
 | 2026-11-30 | [Set 24 Q3](../sets/2026-11-30-set24.md) | Direct Connect gateway | ❌（不明→D） |
+| 2026-12-03 | [Set 26 Q1](../sets/2026-12-03-set26.md) | 本社からプライベートホストゾーンを引く（インバウンド Resolver エンドポイント） | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -42,3 +43,4 @@ domain: ネットワークセキュリティ
 - [Transit Gateway](transit-gateway.md)：Transit VIF で DX を TGW につなぐ
 - [Site-to-Site VPN](site-to-site-vpn.md)：インターネット経由の IPsec と専用線の使い分け、DX の上に VPN を重ねる暗号化
 - [リージョン間の複製](cross-region-replication.md)：DX ゲートウェイで複数リージョンにつなぐ
+- [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：専用線で疎通できても、本社からプライベートホストゾーンを引くにはインバウンドエンドポイントへの転送が必要

@@ -1,13 +1,15 @@
 {
- "generated_at": "2026-12-03 21:50 JST",
+ "generated_at": "2026-12-03 22:27 JST",
  "overall": {
   "answered": 89,
   "correct": 66,
   "accuracy": 74.2,
-  "questions": 108,
-  "lessons": 22,
-  "sets": 25,
-  "open_sets": []
+  "questions": 112,
+  "lessons": 23,
+  "sets": 26,
+  "open_sets": [
+   26
+  ]
  },
  "domains": [
   {
@@ -624,6 +626,19 @@
    "answered": 1,
    "correct": 1,
    "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "route53-resolver": {
+   "title": "Route 53 Resolver（ハイブリッド DNS）",
+   "domain": "ネットワークセキュリティ",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
    "unknown_answers": 0,
    "last_wrong": null,
    "self_reported": [],
