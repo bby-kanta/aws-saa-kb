@@ -1,15 +1,13 @@
 {
- "generated_at": "2026-12-03 22:27 JST",
+ "generated_at": "2026-12-05 01:52 JST",
  "overall": {
-  "answered": 89,
+  "answered": 94,
   "correct": 66,
-  "accuracy": 74.2,
+  "accuracy": 70.2,
   "questions": 112,
   "lessons": 23,
   "sets": 26,
-  "open_sets": [
-   26
-  ]
+  "open_sets": []
  },
  "domains": [
   {
@@ -29,10 +27,10 @@
    "weight": 10.0,
    "confidence": 1,
    "cleared_at": null,
-   "answered": 36,
+   "answered": 41,
    "correct": 25,
-   "accuracy": 69.4,
-   "last_wrong": "2026-12-03"
+   "accuracy": 61.0,
+   "last_wrong": "2026-12-05"
   },
   {
    "id": 3,
@@ -290,21 +288,21 @@
   "direct-connect": {
    "title": "AWS Direct Connect",
    "domain": "ネットワークセキュリティ",
-   "answered": 2,
+   "answered": 3,
    "correct": 1,
-   "accuracy": 50.0,
-   "unknown_answers": 1,
-   "last_wrong": "2026-12-01",
+   "accuracy": 33.3,
+   "unknown_answers": 2,
+   "last_wrong": "2026-12-05",
    "self_reported": [
     "オンプレとの接続"
    ],
    "weak": true,
    "weak_reasons": [
-    "正答率 50.0%",
+    "正答率 33.3%",
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 6
+   "priority": 9
   },
   "directory-service": {
    "title": "AWS Directory Service",
@@ -380,7 +378,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 4
+   "priority": 3
   },
   "elb-nlb": {
    "title": "ELB の運用設定（NLB とターゲットグループ）",
@@ -636,15 +634,21 @@
   "route53-resolver": {
    "title": "Route 53 Resolver（ハイブリッド DNS）",
    "domain": "ネットワークセキュリティ",
-   "answered": 0,
+   "answered": 4,
    "correct": 0,
-   "accuracy": null,
-   "unknown_answers": 0,
-   "last_wrong": null,
-   "self_reported": [],
-   "weak": false,
-   "weak_reasons": [],
-   "priority": 0
+   "accuracy": 0.0,
+   "unknown_answers": 4,
+   "last_wrong": "2026-12-05",
+   "self_reported": [
+    "ハイブリッド DNS（Route 53 Resolver）"
+   ],
+   "weak": true,
+   "weak_reasons": [
+    "正答率 0.0%",
+    "直近の回答が誤答",
+    "「不明」で回答"
+   ],
+   "priority": 15
   },
   "route53-routing": {
    "title": "Route 53 のルーティングポリシー",
@@ -664,18 +668,19 @@
   "s3-bucket-policy": {
    "title": "S3 バケットポリシーと経路の制限",
    "domain": "ネットワークセキュリティ",
-   "answered": 3,
+   "answered": 4,
    "correct": 2,
-   "accuracy": 66.7,
-   "unknown_answers": 0,
-   "last_wrong": "2026-12-03",
+   "accuracy": 50.0,
+   "unknown_answers": 1,
+   "last_wrong": "2026-12-05",
    "self_reported": [],
    "weak": true,
    "weak_reasons": [
-    "正答率 66.7%",
-    "直近の回答が誤答"
+    "正答率 50.0%",
+    "直近の回答が誤答",
+    "「不明」で回答"
    ],
-   "priority": 2
+   "priority": 5
   },
   "secrets-manager": {
    "title": "AWS Secrets Manager",
@@ -693,17 +698,18 @@
   "security-groups-nacl": {
    "title": "セキュリティグループとネットワーク ACL",
    "domain": "ネットワークセキュリティ",
-   "answered": 6,
+   "answered": 7,
    "correct": 5,
-   "accuracy": 83.3,
-   "unknown_answers": 0,
-   "last_wrong": "2026-12-03",
+   "accuracy": 71.4,
+   "unknown_answers": 1,
+   "last_wrong": "2026-12-05",
    "self_reported": [],
    "weak": true,
    "weak_reasons": [
-    "直近の回答が誤答"
+    "直近の回答が誤答",
+    "「不明」で回答"
    ],
-   "priority": 2
+   "priority": 5
   },
   "ses": {
    "title": "Amazon SES",
@@ -734,21 +740,21 @@
   "site-to-site-vpn": {
    "title": "Site-to-Site VPN",
    "domain": "ネットワークセキュリティ",
-   "answered": 3,
+   "answered": 4,
    "correct": 2,
-   "accuracy": 66.7,
-   "unknown_answers": 1,
-   "last_wrong": "2026-12-01",
+   "accuracy": 50.0,
+   "unknown_answers": 2,
+   "last_wrong": "2026-12-05",
    "self_reported": [
     "オンプレとの接続"
    ],
    "weak": true,
    "weak_reasons": [
-    "正答率 66.7%",
+    "正答率 50.0%",
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 6
+   "priority": 9
   },
   "sns-fanout": {
    "title": "Amazon SNS とファンアウト",
@@ -843,15 +849,19 @@
   "vpc-endpoints": {
    "title": "VPC エンドポイント（ゲートウェイ型・インターフェイス型）",
    "domain": "ネットワークセキュリティ",
-   "answered": 7,
+   "answered": 8,
    "correct": 5,
-   "accuracy": 71.4,
-   "unknown_answers": 0,
-   "last_wrong": "2026-12-03",
+   "accuracy": 62.5,
+   "unknown_answers": 1,
+   "last_wrong": "2026-12-05",
    "self_reported": [],
-   "weak": false,
-   "weak_reasons": [],
-   "priority": 0
+   "weak": true,
+   "weak_reasons": [
+    "正答率 62.5%",
+    "直近の回答が誤答",
+    "「不明」で回答"
+   ],
+   "priority": 6
   },
   "vpc-flow-logs": {
    "title": "VPC フローログ",

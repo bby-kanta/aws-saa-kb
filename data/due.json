@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-03 22:27 JST",
- "today": "2026-12-03",
+ "generated_at": "2026-12-05 01:52 JST",
+ "today": "2026-12-05",
  "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
  "items": [
   {
@@ -580,7 +580,7 @@
   },
   {
    "due": "2026-12-03",
-   "overdue": false,
+   "overdue": true,
    "question_id": 42,
    "set_id": 14,
    "no": 1,
@@ -595,7 +595,7 @@
   },
   {
    "due": "2026-12-03",
-   "overdue": false,
+   "overdue": true,
    "question_id": 43,
    "set_id": 14,
    "no": 2,
@@ -610,7 +610,7 @@
   },
   {
    "due": "2026-12-03",
-   "overdue": false,
+   "overdue": true,
    "question_id": 46,
    "set_id": 14,
    "no": 5,
@@ -625,7 +625,7 @@
   },
   {
    "due": "2026-12-04",
-   "overdue": false,
+   "overdue": true,
    "question_id": 106,
    "set_id": 25,
    "no": 3,
@@ -636,23 +636,6 @@
    ],
    "domain": "ネットワークセキュリティ",
    "point": "インターフェイス型エンドポイントのセキュリティグループとプライベート DNS",
-   "interval_days": 1,
-   "streak": 0
-  },
-  {
-   "due": "2026-12-04",
-   "overdue": false,
-   "question_id": 107,
-   "set_id": 26,
-   "no": 5,
-   "set_file": "sets/2026-12-03-set26.md",
-   "topics": [
-    "vpc-endpoints",
-    "s3-bucket-policy",
-    "security-groups-nacl"
-   ],
-   "domain": "ネットワークセキュリティ",
-   "point": "ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件",
    "interval_days": 1,
    "streak": 0
   },
@@ -820,6 +803,85 @@
    "point": "中断可能なバッチ向けのスポットインスタンス",
    "interval_days": 14,
    "streak": 1
+  },
+  {
+   "due": "2026-12-06",
+   "overdue": false,
+   "question_id": 107,
+   "set_id": 26,
+   "no": 5,
+   "set_file": "sets/2026-12-03-set26.md",
+   "topics": [
+    "vpc-endpoints",
+    "s3-bucket-policy",
+    "security-groups-nacl"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-06",
+   "overdue": false,
+   "question_id": 109,
+   "set_id": 26,
+   "no": 1,
+   "set_file": "sets/2026-12-03-set26.md",
+   "topics": [
+    "route53-resolver",
+    "direct-connect"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "本社からプライベートホストゾーンを引く（インバウンド Resolver エンドポイント）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-06",
+   "overdue": false,
+   "question_id": 110,
+   "set_id": 26,
+   "no": 2,
+   "set_file": "sets/2026-12-03-set26.md",
+   "topics": [
+    "route53-resolver",
+    "site-to-site-vpn"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "VPC から社内ドメインを引く（アウトバウンドエンドポイントと転送ルール）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-06",
+   "overdue": false,
+   "question_id": 111,
+   "set_id": 26,
+   "no": 3,
+   "set_file": "sets/2026-12-03-set26.md",
+   "topics": [
+    "route53-resolver"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "DHCP オプションセットを本社 DNS に変えたときの影響",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-06",
+   "overdue": false,
+   "question_id": 112,
+   "set_id": 26,
+   "no": 4,
+   "set_file": "sets/2026-12-03-set26.md",
+   "topics": [
+    "route53-resolver"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "転送ルールの VPC への関連付け",
+   "interval_days": 1,
+   "streak": 0
   },
   {
    "due": "2026-12-08",
