@@ -10,6 +10,7 @@ domain: 高可用性・災害対策
 
 - AWS::ElasticLoadBalancingV2::LoadBalancer / aws_lb（ALB）と AWS::AutoScaling::AutoScalingGroup / aws_autoscaling_group（Auto Scaling グループ）を複数 AZ にまたがって配置し、1つの AZ が止まっても処理を続けます。
 - AZ 障害を見込むなら、1つの AZ が落ちても残りの AZ だけで必要台数を満たすように台数を設計します。
+- aws_lb（ALB）の IP は台数の増減に応じて変わります。接続先は IP ではなく、ALB の DNS 名で指定します。
 
 ## よく混同する点・勘太さんの誤答傾向
 
@@ -41,3 +42,4 @@ domain: 高可用性・災害対策
 - [RDS Multi-AZ とリードレプリカ](rds-multi-az-read-replica.md)：Web 層と DB 層のマルチ AZ
 - [ELB の運用設定（NLB とターゲットグループ）](elb-nlb.md)：ロードバランサーの運用設定
 - [Amazon EFS](efs.md)：複数 AZ の Web サーバーでファイルを共有
+- [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：ALB の IP は増減するため、接続先は名前で指定する（DNS の基礎 Q&A）

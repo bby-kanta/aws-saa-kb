@@ -12,6 +12,7 @@ domain: 高可用性・災害対策
 - latency_routing_policy（レイテンシー）は、利用者に一番速いリージョンへ接続します。
 - geolocation_routing_policy（位置情報）は、利用者の国や大陸で接続先を決めます。どこにも当てはまらない利用者のためにデフォルトのレコードが必要です。
 - weighted_routing_policy（加重）は、重みの割合で振り分け、段階的な切り替えに使います。
+- 「Route 53」だけで出てきたら、公開ホストゾーンやこのページのルーティングポリシーの話です。VPC に最初からある DNS（Amazon Provided DNS / Route 53 Resolver）とは別の機能です。
 
 ## よく混同する点・勘太さんの誤答傾向
 

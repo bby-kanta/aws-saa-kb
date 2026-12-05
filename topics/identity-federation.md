@@ -50,4 +50,5 @@ Okta で認証し、アクセスポータルで権限セットを選んで入口
 - [クロスアカウントアクセスと外部 ID](cross-account-access.md)：入口アカウントのロールから sts:AssumeRole で別アカウントのロールへ移る
 - [Amazon Cognito](cognito.md)：社員向け（Identity Center）と利用者向け（Cognito）の使い分け
 - [AWS Directory Service](directory-service.md)：Identity Center の ID ソースに AD を使う
+- [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：Okta などの IdP はログイン（認証）を担当し、社内ドメインの名前解決は本社の Active Directory の DNS が担当する、という役割の違い
 - [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：許可セットごとに ssm:StartSession の範囲を分ける

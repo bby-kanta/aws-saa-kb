@@ -55,14 +55,69 @@ VPC に関連付けられる DHCP オプションセットは、同時に 1 つ�
 - **Q4（正解 C）**：転送ルールは VPC ごとに aws_route53_resolver_rule_association（転送ルールの関連付け）が必要。別アカウントの VPC で使うときは RAM で共有してから関連付ける。
 - **Q5（正解 C、Set 25 Q4 の復習）**：名前解決とは別の論点。ゲートウェイ型エンドポイント経由の S3 アクセスでは送信元がプライベート IP になるため、バケットポリシーの aws:SourceIp は一致しません。詳しくは [VPC エンドポイント](vpc-endpoints.md) を参照してください。
 
+## DNS の基礎 Q&A（2026-12-05）
+
+Set 26 の解説のあと、勘太さんから出た質問を整理しています。
+
+### Active Directory とは何か
+
+Active Directory（AD）は、Microsoft が作った、社内の利用者とパソコンをまとめて管理する仕組みです。社員のアカウントとパスワード、所属グループ、どの PC やサーバーに入れるかを、一か所で管理します。
+
+AD は社内用の DNS サーバーもセットで持ちます。`corp.example.com` のような社内ドメインの名前（社内のファイルサーバーや PC の名前）は、この AD の DNS が答えます。ハイブリッド DNS の図で「本社 DNS」と書いたものが、これに当たります。
+
+ログインの管理を Okta などの IdP（ID 管理サービス）が担当している会社でも、昔ながらの会社ではその役目を AD が担い、Windows PC へのログインも AD のアカウントで行います。Okta と AD をつないで両方使っている会社も多いです。
+
+AWS には AWS Directory Service（AWS 上で AD を扱うサービス）があります。SAA では「オンプレミスの AD のユーザーで AWS にログインさせたい」という形で、AWS::DirectoryService::MicrosoftAD / aws_directory_service_directory（type = MicrosoftAD、AWS Managed Microsoft AD）と、認証だけをオンプレミスの AD に中継する AD Connector（type = ADConnector）のどちらを使うか、という対比で出ます。詳しくは [AWS Directory Service](directory-service.md) を参照してください。
+
+### Amazon Provided DNS の呼び方が複数ある理由
+
+Amazon Provided DNS、Route 53 Resolver、+2 の DNS、`169.254.169.253` は、どれも同じ VPC の既定の DNS サーバーのことです。名前が違うのは、どこから見ているかが違うからです。
+
+- **Amazon Provided DNS** は、AWS::EC2::DHCPOptions / aws_vpc_dhcp_options（DHCP オプションセット）の画面での呼び方です。設定値には `AmazonProvidedDNS` と書きます。古くからある名前です。
+- **Route 53 Resolver** は、2018 年にインバウンド・アウトバウンドのエンドポイントや転送ルールが出たときに付いた、サービスとしての名前です。今の公式ドキュメントでは、だいたいこちらの名前です。
+- **+2 の DNS** と `169.254.169.253` は、名前ではなく IP アドレスでの呼び方です。VPC のプライマリ IPv4 CIDR の先頭アドレスに 2 を足した IP（例：`10.0.0.0/16` なら `10.0.0.2`）と、どの VPC からでも使えるリンクローカルの `169.254.169.253` です。
+
+試験では、どの呼び方で出てきても「VPC に最初からある DNS のこと」と読み替えれば大丈夫です。「Route 53」だけで出てきたら、公開ホストゾーンやルーティングポリシー（加重、フェイルオーバーなど）の話です。こちらは公開ドメインの DNS サービスなので、Resolver とは分けて考えてください。詳しくは [Route 53 のルーティングポリシー](route53-routing.md) を参照してください。
+
+答えられる名前は 3 種類です。VPC に関連付けた AWS::Route53::HostedZone / aws_route53_zone（プライベートホストゾーン）の名前（`app.internal` など）、AWS が付ける名前（EC2 のプライベート DNS 名や、インターフェイス型エンドポイントのプライベート DNS 名など）、インターネット上の一般の名前です。答えられないのは、本社の `corp.example.com` のように AWS が中身を知らない名前です。これを引けるようにするのが、アウトバウンドエンドポイントと転送ルールです。
+
+### DNS とルートテーブルの違い
+
+DNS と AWS::EC2::RouteTable / aws_route_table（ルートテーブル）は、通信の別々の段階を担当します。
+
+- **DNS** は「名前から IP を調べる」ところです。`app.internal` は `10.0.1.25` だ、と教えるだけで、パケットは運びません。
+- **ルートテーブル**は「その IP 宛てのパケットをどこへ送るか」を決めます。`10.0.0.0/16` なら VPC の中へ、`0.0.0.0/0` ならインターネットゲートウェイへ、本社の CIDR なら Direct Connect や VPN へ、という具合です。名前は一切見ません。
+
+EC2 が `app.internal` に接続するときは、次の順に進みます。
+
+1. Amazon Provided DNS に問い合わせて、IP を受け取る（DNS の担当）
+2. その IP 宛てにパケットを出し、ルートテーブルで行き先を決める（ルートテーブルの担当）
+3. aws_security_group（セキュリティグループ）と aws_network_acl（ネットワーク ACL）が通すかどうかを判定する
+
+ルートテーブルと Direct Connect が正しくても、名前が引けなければ 1 で失敗します。逆に名前が引けても、ルートがなければ 2 で失敗します。
+
+失敗したときの見え方も違います。名前解決で失敗すると、「名前が見つからない」（NXDOMAIN）や解決できない（SERVFAIL）というエラーがすぐ返ります。ルートがないときは届かずにタイムアウトになります。
+
+### 社内でも IP ではなく名前を使う理由
+
+Terraform や設定ファイルでマジックナンバー（意味の分かりにくい直書きの値）を避けることも理由の一つですが、いちばん大きいのは IP が変わるからです。名前を使っておけば、IP が変わっても DNS の向き先を直すだけで済み、使う側の設定を変えずに済みます。
+
+- **IP が勝手に変わる**ものが多いです。AWS::RDS::DBInstance / aws_db_instance（RDS）はフェイルオーバーすると、裏の IP が別のインスタンスのものに変わります。エンドポイント名（`xxx.rds.amazonaws.com`）を使っていれば、アプリはそのまま新しい方につながります。AWS::ElasticLoadBalancingV2::LoadBalancer / aws_lb（Application Load Balancer）は IP 自体が増えたり減ったりするので、IP では指定できません。
+- **入れ替えや移行のとき**も、EC2 を作り直したりサーバーを移したりしても、`app.internal` のレコードを書き換えるだけで、アプリや設定ファイルを直す必要がありません。
+- **TLS（HTTPS）の証明書**は名前に対して発行されます。そのため IP で接続すると、証明書の検証が通りません。
+- **人が読める**のも利点です。設定に `10.0.1.25` と書くより `db.app.internal` の方が、何につないでいるのか分かります。
+
+実務の Terraform でも、`aws_db_instance.main.address` のように名前を参照して渡すのが普通で、IP を直書きすることはほとんどありません。
+
 ## よく混同する点・勘太さんの誤答傾向
 
 - 2026-12-03：Set 26 Q1〜Q4 を「全部わからない、苦手部門です」と自己申告（未回答）。インバウンドとアウトバウンドの向き、DHCP オプションセットと転送ルールの違い、IP の疎通と名前解決の区別が、まだ整理できていない段階です。
+- 2026-12-05：Set 26 の解説のあと、Active Directory とは何か、Amazon Provided DNS の呼び方が複数ある理由、DNS とルートテーブルの違い、社内でも IP ではなく名前を使う理由、を質問し、上の「DNS の基礎 Q&A」に整理しました。
 - 混同しやすい点：VPN / Direct Connect の疎通と名前解決は別であること、プライベートホストゾーンを関連付けられるのは VPC だけであること、オンプレミスから +2 番へ直接転送できないこと、転送ルールは作成だけでなく VPC への関連付けが必要なこと、DHCP オプションセットで DNS を本社に切り替えると Amazon Provided DNS を使わなくなること。
 
 ## 実際の会社だと
 
-社員は Okta で認証し、入口の aws_iam_role（入口ロール）からスイッチロールして dev / 本番アカウントに入ります。本社の Active Directory が corp.example.com を管理し、本番 VPC には app.internal のプライベートホストゾーンがあります。Direct Connect で本社と本番 VPC をつないだうえで、インバウンドエンドポイントの IP を本社 DNS の条件付き転送先にし、アウトバウンドの転送ルールで corp.example.com を本社 DNS へ送ります。本社の運用サーバーから app.internal の名前で接続でき、VPC 内の EC2 は社内のディレクトリ名を解決できます。DHCP オプションセットを本社 DNS に切り替えてしまうと、app.internal やインターフェイス型エンドポイントの名前が引けなくなるため、社内ドメインだけを送りたい場合は転送ルールを使います。
+社員は Okta で認証し、入口の aws_iam_role（入口ロール）からスイッチロールして dev / 本番アカウントに入ります。本社の Active Directory が corp.example.com を管理し、本番 VPC には app.internal のプライベートホストゾーンがあります。Direct Connect で本社と本番 VPC をつないだうえで、インバウンドエンドポイントの IP を本社 DNS の条件付き転送先にし、アウトバウンドの転送ルールで corp.example.com を本社 DNS へ送ります。本社の運用サーバーから app.internal の名前で接続でき、VPC 内の EC2 は社内のディレクトリ名を解決できます。DHCP オプションセットを本社 DNS に切り替えてしまうと、app.internal やインターフェイス型エンドポイントの名前が引けなくなるため、社内ドメインだけを送りたい場合は転送ルールを使います。Terraform やアプリの設定では、RDS や ALB の IP を直書きせず、`aws_db_instance.main.address` のようなエンドポイント名や、`db.app.internal` などのプライベートホストゾーンの名前を使います。フェイルオーバーやサーバーの入れ替えがあっても、使う側の設定を変えずに済みます。
 
 ## 出題履歴
 <!-- AUTO:history:start -->
@@ -87,4 +142,8 @@ VPC に関連付けられる DHCP オプションセットは、同時に 1 つ�
 - [Site-to-Site VPN](site-to-site-vpn.md)：VPN で疎通できても、名前解決の転送先は別途用意する
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](vpc-endpoints.md)：インターフェイス型の private_dns_enabled はサービス名の上書きで、本社との双方向の名前解決とは別。ゲートウェイ型経由では aws:SourceIp が一致しない点は Set 26 Q5（Set 25 Q4 の復習）
 - [Transit Gateway](transit-gateway.md)：複数 VPC を TGW でつないでも、転送ルールは使う VPC ごとに関連付けが必要
-- [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：インバウンドエンドポイントの SG で本社 CIDR からの UDP/TCP 53 を許可する
+- [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：インバウンドエンドポイントの SG で本社 CIDR からの UDP/TCP 53 を許可する。接続の判定は、名前解決 → ルートテーブル → SG / NACL の順
+- [AWS Directory Service](directory-service.md)：本社 DNS は Active Directory の DNS であることが多い。AD Connector と AWS Managed Microsoft AD の使い分け
+- [フェデレーションと IAM Identity Center](identity-federation.md)：Okta などの IdP はログイン（認証）を担当し、社内ドメインの名前解決は本社の Active Directory の DNS が担当する、という役割の違い
+- [RDS Multi-AZ とリードレプリカ](rds-multi-az-read-replica.md)：フェイルオーバー後もエンドポイント名は変わらず、IP だけが変わるため、接続先は名前で指定する
+- [マルチ AZ 構成（ALB ＋ Auto Scaling グループ）](multi-az-alb-asg.md)：ALB の IP は増減するため、接続先は名前で指定する
