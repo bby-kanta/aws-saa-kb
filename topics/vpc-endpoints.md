@@ -41,6 +41,8 @@ domain: ネットワークセキュリティ
 | 2026-12-01 | [Set 25 Q4](../sets/2026-12-01-set25.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | ❌（D→C） |
 | 2026-12-01 | [Set 25 Q5](../sets/2026-12-01-set25.md) | オンプレミスからの S3 プライベート接続（インターフェイス型エンドポイント） | ⭕ |
 | 2026-12-03 | [Set 26 Q5](../sets/2026-12-03-set26.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | ❌（未回答→C） |
+| 2026-12-05 | [Set 27 Q2](../sets/2026-12-05-set27.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | 未回答 |
+| 2026-12-05 | [Set 27 Q5](../sets/2026-12-05-set27.md) | S3 向けゲートウェイ型 VPC エンドポイント | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -60,3 +62,4 @@ domain: ネットワークセキュリティ
 - [AWS Direct Connect](direct-connect.md)：オンプレから S3 へはインターフェイス型を使う
 - [AWS Network Firewall](network-firewall.md)：ドメインリストは TLS の SNI を見られるが、ゲートウェイ型エンドポイント経由の S3 通信は通常ファイアウォールを通らない
 - [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：インターフェイス型の private_dns_enabled はサービス名の上書きで、本社との双方向の名前解決とは別
+- [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：NAT なしで Session Manager を使うには ssm / ssmmessages / ec2messages のインターフェイス型エンドポイントが必要

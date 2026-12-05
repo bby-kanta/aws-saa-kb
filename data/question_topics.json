@@ -355,5 +355,20 @@
   ],
   "112": [
     "route53-resolver"
+  ],
+  "113": [
+    "ssm-session-manager"
+  ],
+  "114": [
+    "ssm-session-manager",
+    "vpc-endpoints"
+  ],
+  "115": [
+    "ssm-session-manager",
+    "cloudtrail"
+  ],
+  "116": [
+    "ssm-session-manager",
+    "identity-federation"
   ]
 }

@@ -56,3 +56,4 @@ S3 のバケット名は HTTPS の中身にあり、セキュリティグルー�
 - [Site-to-Site VPN](site-to-site-vpn.md)：VPN が UP でも届かないときの確認先
 - [AWS Network Firewall](network-firewall.md)：ドメインリストは TLS の SNI を見られる。セキュリティグループとネットワーク ACL は IP とポートだけを見る
 - [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：インバウンドエンドポイントの SG で本社 CIDR からの UDP/TCP 53 を許可する
+- [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：エージェントからの外向き 443 なので、インスタンスの受信ルールは不要

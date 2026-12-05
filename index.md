@@ -5,11 +5,11 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-05 01:55 JST（`export_kb.py`）_
+_自動生成: 2026-12-05 09:00 JST（`export_kb.py`）_
 
 - 全体の正答率: **70.2%**（66/94 問）
-- 問題数 112、レッスン 23 回、セット 26 個
-- 未回答のセット: なし
+- 問題数 116、レッスン 24 回、セット 27 個
+- 未回答のセット: [Set 27](sets/2026-12-05-set27.md)
 
 ### 分野ごとの正答率
 
@@ -78,7 +78,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 | 2026-12-05 | 予定 | [Auto Scaling のヘルスチェックとスケーリング](topics/auto-scaling.md) | キュー滞留数に応じた Auto Scaling | [Set 16 Q3](sets/2026-11-21-set16.md) |
 | 2026-12-05 | 予定 | [Auto Scaling のヘルスチェックとスケーリング](topics/auto-scaling.md) | ASG のヘルスチェック猶予期間 | [Set 16 Q4](sets/2026-11-21-set16.md) |
 | 2026-12-05 | 予定 | [ELB の運用設定（NLB とターゲットグループ）](topics/elb-nlb.md) | NLB の AZ ごとの固定 IP | [Set 16 Q5](sets/2026-11-21-set16.md) |
-| 2026-12-05 | 予定 | [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md) | S3 向けゲートウェイ型 VPC エンドポイント | [Set 17 Q1](sets/2026-11-21-set17.md) |
+| 2026-12-05 | 予定 | [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md) | S3 向けゲートウェイ型 VPC エンドポイント | [Set 27 Q5](sets/2026-12-05-set27.md) |
 | 2026-12-05 | 予定 | [AWS Secrets Manager](topics/secrets-manager.md) | Secrets Manager による RDS パスワードの自動ローテーション | [Set 17 Q4](sets/2026-11-21-set17.md) |
 | 2026-12-05 | 予定 | [スポットインスタンス](topics/spot-instances.md) | 中断可能なバッチ向けのスポットインスタンス | [Set 17 Q5](sets/2026-11-21-set17.md) |
 | 2026-12-06 | 予定 | [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md)、[S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md)、[セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | [Set 26 Q5](sets/2026-12-03-set26.md) |
@@ -119,6 +119,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 - [セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) — 71.4%（5/7） ⚠️苦手
 - [AWS Shield](topics/shield.md) — 100.0%（1/1）
 - [Site-to-Site VPN](topics/site-to-site-vpn.md) — 50.0%（2/4） ⚠️苦手
+- [踏み台なしのインスタンス接続（Session Manager）](topics/ssm-session-manager.md) — 回答なし
 - [VPC Traffic Mirroring](topics/traffic-mirroring.md) — 33.3%（1/3） ⚠️苦手
 - [Transit Gateway](topics/transit-gateway.md) — 50.0%（1/2） ⚠️苦手
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md) — 62.5%（5/8） ⚠️苦手

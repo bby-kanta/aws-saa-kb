@@ -44,3 +44,4 @@ domain: IAM・アクセス管理
 - [クロスアカウントアクセスと外部 ID](cross-account-access.md)：AssumeRole で別アカウントのロールを使う
 - [フェデレーションと IAM Identity Center](identity-federation.md)：Okta などの IdP からロールで AWS に入る
 - [IAM ユーザーとグループ](iam-users-groups.md)：長期の認証情報（ユーザー）と一時認証情報（ロール）の対比
+- [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：AmazonSSMManagedInstanceCore を付けたインスタンスプロファイルで SSM に登録する

@@ -37,3 +37,4 @@ domain: ネットワークセキュリティ
 
 - [送信専用インターネットゲートウェイ（IPv6）](egress-only-igw.md)：IPv4 は NAT ゲートウェイ、IPv6 は送信専用 IGW
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](vpc-endpoints.md)：S3 / DynamoDB 宛てをエンドポイントに逃がして NAT の料金を減らす
+- [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：NAT のない VPC では SSM 用のインターフェイス型エンドポイントで代える
