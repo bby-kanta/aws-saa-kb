@@ -62,4 +62,5 @@ domain: ネットワークセキュリティ
 - [AWS Direct Connect](direct-connect.md)：オンプレから S3 へはインターフェイス型を使う
 - [AWS Network Firewall](network-firewall.md)：ドメインリストは TLS の SNI を見られるが、ゲートウェイ型エンドポイント経由の S3 通信は通常ファイアウォールを通らない
 - [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：インターフェイス型の private_dns_enabled はサービス名の上書きで、本社との双方向の名前解決とは別
+- [DHCP オプションセット](vpc-dhcp-options.md)：インターフェイス型のプライベート DNS 名を引くには、インスタンスが AmazonProvidedDNS を使う必要がある
 - [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：NAT なしで Session Manager を使うには ssm / ssmmessages / ec2messages のインターフェイス型エンドポイントが必要

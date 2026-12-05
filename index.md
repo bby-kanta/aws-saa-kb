@@ -5,7 +5,7 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-05 09:21 JST（`export_kb.py`）_
+_自動生成: 2026-12-05 09:28 JST（`export_kb.py`）_
 
 - 全体の正答率: **70.2%**（66/94 問）
 - 問題数 116、レッスン 24 回、セット 27 個
@@ -122,6 +122,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 - [踏み台なしのインスタンス接続（Session Manager）](topics/ssm-session-manager.md) — 回答なし
 - [VPC Traffic Mirroring](topics/traffic-mirroring.md) — 33.3%（1/3） ⚠️苦手
 - [Transit Gateway](topics/transit-gateway.md) — 50.0%（1/2） ⚠️苦手
+- [DHCP オプションセット](topics/vpc-dhcp-options.md) — 回答なし
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md) — 62.5%（5/8） ⚠️苦手
 - [VPC フローログ](topics/vpc-flow-logs.md) — 75.0%（3/4） ⚠️苦手
 - [AWS WAF](topics/waf.md) — 66.7%（2/3） ⚠️苦手

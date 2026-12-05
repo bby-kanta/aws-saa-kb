@@ -41,3 +41,4 @@ domain: IAM・アクセス管理
 
 - [フェデレーションと IAM Identity Center](identity-federation.md)：Identity Center の ID ソースに AD を使う
 - [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：本社 DNS は Active Directory の DNS であることが多い（DNS の基礎 Q&A）
+- [DHCP オプションセット](vpc-dhcp-options.md)：本社 AD の DNS を domain-name-servers に指定すると、VPC 内のすべての問い合わせが本社へ行き、プライベートホストゾーンが引けなくなることがある
