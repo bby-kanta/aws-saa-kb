@@ -13,6 +13,7 @@ domain: ネットワークセキュリティ
 - TrafficType / traffic_type は ACCEPT・REJECT・ALL から選びます。拒否された通信も見たいなら ALL か REJECT です。
 - 出力先は CloudWatch Logs（aws_cloudwatch_log_group）・S3（aws_s3_bucket）・Kinesis Data Firehose です。長期保管と SQL 検索なら S3 ＋ Athena（aws_athena_workgroup）です。
 - Amazon DNS への問い合わせ、インスタンスメタデータ（169.254.169.254）、Amazon Time Sync などの通信は記録されません。
+- Session Manager でインスタンスに入ったときのコマンドも残りません。残るのは ENI を通る通信のメタデータだけです。コマンドの全文は [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md) のセッションログで保存します。
 
 ## よく混同する点・勘太さんの誤答傾向
 
@@ -36,8 +37,9 @@ domain: ネットワークセキュリティ
 
 ## 図
 
-- まだありません。
-- 作るなら：VPC 単位・サブネット単位・ENI 単位のフローログの範囲と、S3 → Athena の流れ図
+![監査ログ：それぞれ何が記録されるか（CloudTrail・フローログ・Traffic Mirroring・セッションログ）](../diagrams/audit-logging-what-each-records.drawio.svg)
+
+VPC 単位・サブネット単位・ENI 単位の範囲と、S3 → Athena の流れ図は、まだありません。
 
 ## 関連トピック
 
@@ -46,3 +48,4 @@ domain: ネットワークセキュリティ
 - [VPC Reachability Analyzer](reachability-analyzer.md)：REJECT を見た後、パケットを流さずに原因の設定を特定
 - [AWS Config（設定履歴）](aws-config.md)：フローログは通信、Config は設定の変更履歴
 - [AWS CloudTrail（API の操作履歴）](cloudtrail.md)：フローログは通信、CloudTrail は API の操作履歴
+- [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：フローログはメタデータだけ。セッション中のコマンドはセッションログに残す

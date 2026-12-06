@@ -9,11 +9,12 @@ domain: ネットワークセキュリティ
 ## 仕組みの要点
 
 - AWS::CloudTrail::Trail / aws_cloudtrail（証跡）は、API 呼び出しを「誰が、いつ、何をしたか」記録します。
-- 管理イベント（設定変更の API）と、データイベント（S3 オブジェクトの読み書き、Lambda の呼び出しなど）があります。ネットワークのパケットや通信の記録ではありません。
+- 管理イベント（設定変更の API。例：StartSession / TerminateSession / RunInstances）と、データイベント（S3 の GetObject / PutObject、Lambda の Invoke など）があります。データイベントも AWS の API の記録で、インスタンスの OS 上で打ったコマンドは含まれません。ネットワークのパケットや通信の記録でもありません。
 
 ## よく混同する点・勘太さんの誤答傾向
 
 - 調査の順番は、フローログの REJECT → Reachability Analyzer → Config → CloudTrail です。CloudTrail は最後に「誰が変更したか」を確認するために使います。
+- 2026-12-06 の Set 27 Q3 で、セッション中のコマンドの保存先として CloudTrail のデータイベントを選びました（正解は aws_ssm_document（SSM ドキュメント）の SSM-SessionManagerRunShell）。「データイベント」は中身まで取れるという意味ではなく、S3 の GetObject のような API の記録です。対比は [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md) にあります。
 
 ## 実際の会社だと
 
@@ -31,10 +32,11 @@ Organizations の組織の証跡でログ集約アカウントの S3 に全ア�
 
 ## 図
 
-- まだありません。
+![監査ログ：それぞれ何が記録されるか（CloudTrail・フローログ・Traffic Mirroring・セッションログ）](../diagrams/audit-logging-what-each-records.drawio.svg)
 
 ## 関連トピック
 
 - [VPC フローログ](vpc-flow-logs.md)：フローログは通信、CloudTrail は API の操作履歴
 - [AWS Config（設定履歴）](aws-config.md)：いつ変わったか（Config）の後に、誰が変えたか（CloudTrail）
-- [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：StartSession は記録されるが、セッション中のコマンドはセッションログ（S3 / CloudWatch Logs）に残す
+- [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：StartSession は記録されるが、セッション中のコマンドはセッションログ（S3 / CloudWatch Logs）に残す。データイベントでもコマンドは残らない
+- [VPC Traffic Mirroring](traffic-mirroring.md)：パケットのコピーは取れるが、Session Manager の通信は TLS のためコマンドは読めない。CloudTrail とは別の記録

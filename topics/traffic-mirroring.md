@@ -13,6 +13,7 @@ domain: ネットワークセキュリティ
 - 送り先（ターゲット）は ENI か NLB（aws_lb）、または Gateway Load Balancer エンドポイントです。S3 には直接出せません。S3 に残したい場合は、受け取った EC2 の分析ソフト（Suricata、Zeek、tcpdump など）が pcap やログを自分で S3 に保存します。
 - 複製されたパケットは、ミラー元の ENI 自身から VXLAN（UDP 4789 番）でカプセル化されてターゲットに送られます。外側の送信元 IP はミラー元 ENI、宛先はターゲットです。
 - 本来の通信には手を加えません。複製はミラー元のインスタンスの帯域を使い、帯域が足りないと複製のほうが捨てられます。ターゲット側のセキュリティグループで UDP 4789 を許可する必要があります。
+- 中身までコピーできても、TLS で暗号化された通信は読めません。Session Manager のセッションは TLS のため、ミラーしてもインスタンスの中で打ったコマンドは分かりません。コマンドの全文は [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md) のセッションログで保存します。
 
 ## よく混同する点・勘太さんの誤答傾向
 
@@ -36,8 +37,9 @@ domain: ネットワークセキュリティ
 
 ## 図
 
-- まだありません。
-- 作るなら：IGW → ALB → Web 用 EC2（eni-A、ミラー元）の本来の通信（実線）と、eni-A → NLB → IDS 用 EC2（eni-B）への VXLAN UDP 4789 の複製（点線）を分けた図。別アカウントの場合は Transit Gateway 経由も描く
+![監査ログ：それぞれ何が記録されるか（CloudTrail・フローログ・Traffic Mirroring・セッションログ）](../diagrams/audit-logging-what-each-records.drawio.svg)
+
+本来の通信と VXLAN（UDP 4789）の複製を分けた図は、まだありません。
 
 ## 関連トピック
 
@@ -45,3 +47,5 @@ domain: ネットワークセキュリティ
 - [VPC フローログ](vpc-flow-logs.md)：メタデータだけ（フローログ）か、ペイロードまで（ミラー）かの対比
 - [ELB の運用設定（NLB とターゲットグループ）](elb-nlb.md)：ミラーターゲットに NLB を使う
 - [AWS Network Firewall](network-firewall.md)：IDS / IPS での検査の使い分け
+- [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：パケットはコピーできるが、Session Manager の通信は TLS のためコマンドは読めない
+- [AWS CloudTrail（API の操作履歴）](cloudtrail.md)：API の操作履歴であり、パケットの中身は見ない
