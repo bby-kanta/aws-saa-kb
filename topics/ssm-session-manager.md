@@ -11,7 +11,7 @@ domain: ネットワークセキュリティ
 - インスタンス側に必要なもの：SSM Agent（Amazon Linux 2 / 2023 などには入っています）と、AmazonSSMManagedInstanceCore を付けた aws_iam_instance_profile（インスタンスプロファイル）。
 - NAT のないプライベートサブネットでは、com.amazonaws.<リージョン>.ssm / ssmmessages / ec2messages のインターフェイス型エンドポイント（aws_vpc_endpoint、vpc_endpoint_type = Interface、private_dns_enabled = true）が必要です。エンドポイントの SG でインスタンスからの 443 を許可します。ログを S3 に出すなら S3 のゲートウェイ型エンドポイントも置きます。
 - 誰が入れるかは IAM の ssm:StartSession（セッションを開始する権限）で決めます。Condition の ssm:resourceTag/<キー> でインスタンスのタグごとに絞れます。
-- 記録：開始・終了の API は AWS::CloudTrail::Trail / aws_cloudtrail（証跡）の StartSession / TerminateSession。セッション中の入力と出力は、AWS::SSM::Document / aws_ssm_document（SSM ドキュメント）の SSM-SessionManagerRunShell（document_type = Session）で s3BucketName / cloudWatchLogGroupName / kmsKeyId を指定して保存します。詳しくは下の比較を見てください。
+- 記録：開始・終了の API は AWS::CloudTrail::Trail / aws_cloudtrail（証跡）の StartSession / TerminateSession。セッション中の入力と出力は、AWS::SSM::Document / aws_ssm_document（SSM ドキュメント）の SSM-SessionManagerRunShell（document_type = Session）で s3BucketName / cloudWatchLogGroupName / kmsKeyId を指定して保存します。詳しくは下の比較を見てください。Session Manager の経路は途中で終端せず端から端まで TLS なので、フローログや Traffic Mirroring ではコマンドは読めません。中身の見える場所の対比は [TLS と終端する場所（中身を取れる場所）](tls-termination.md) を参照してください。
 - 似た選択肢：aws_ec2_instance_connect_endpoint（EC2 Instance Connect エンドポイント）は、パブリック IP なし・鍵の配布なしで SSH / RDP できますが、インスタンスの SG にエンドポイントからの 22 番（または 3389 番）の受信ルールが必要です。踏み台の aws_instance（EC2）は 22 番の受信ルール・鍵の管理・パッチ当てが残ります。
 
 ## セッションログと、ほかの記録との違い
@@ -90,6 +90,8 @@ resource "aws_ssm_document" "session_manager_prefs" {
 
 ![監査ログ：それぞれ何が記録されるか（CloudTrail・フローログ・Traffic Mirroring・セッションログ）](../diagrams/audit-logging-what-each-records.drawio.svg)
 
+![TLS：どこで中身が取れるか（Session Manager と、ALB で終端するよくある Web 構成の比較）](../diagrams/tls-where-content-is-visible.drawio.svg)
+
 ## 関連トピック
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](vpc-endpoints.md)：NAT なしのサブネットでは ssm / ssmmessages / ec2messages のインターフェイス型エンドポイントが必要
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：Session Manager はインスタンスの受信ルールが不要。エンドポイント側の SG で 443 を許可
@@ -98,4 +100,5 @@ resource "aws_ssm_document" "session_manager_prefs" {
 - [AWS CloudTrail（API の操作履歴）](cloudtrail.md)：StartSession は記録されるが、セッション中のコマンドは記録されない。データイベントでも残るのは API だけ
 - [VPC フローログ](vpc-flow-logs.md)：ENI の通信メタデータは残るが、コマンドの中身は残らない
 - [VPC Traffic Mirroring](traffic-mirroring.md)：パケットはコピーできるが、Session Manager の通信は TLS のため読めない
+- [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：端から端まで TLS。中身は復号する端点（セッションログ / OS の記録）で取る
 - [フェデレーションと IAM Identity Center](identity-federation.md)：許可セットごとに ssm:StartSession の範囲を分ける

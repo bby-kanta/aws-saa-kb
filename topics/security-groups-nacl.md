@@ -41,9 +41,11 @@ Web 層のセキュリティグループを DB 層のセキュリティグルー
 
 ## 図
 
-S3 のバケット名は HTTPS の中身にあり、セキュリティグループとネットワーク ACL からは見えません。拒否した場合はタイムアウトになり、AccessDenied は返りません。層ごとの見えるものと結果の違いは下図を参照してください。
+S3 のバケット名は HTTPS の中身にあり、セキュリティグループとネットワーク ACL からは見えません。拒否した場合はタイムアウトになり、AccessDenied は返りません。層ごとの見えるものと結果の違いは下図を参照してください。TLS の経路のどこで中身が取れるかは、[TLS と終端する場所（中身を取れる場所）](tls-termination.md) も参照してください。
 
 ![S3 ゲートウェイ型エンドポイントと L3/L4・L7 の判定](../diagrams/s3-gateway-endpoint-l3-l4-vs-policy.drawio.svg)
+
+![TLS：どこで中身が取れるか（Session Manager と、ALB で終端するよくある Web 構成の比較）](../diagrams/tls-where-content-is-visible.drawio.svg)
 
 - 作るなら（追加）：セキュリティグループ（ENI 単位）とネットワーク ACL（サブネット単位）の適用範囲の図
 
@@ -57,3 +59,4 @@ S3 のバケット名は HTTPS の中身にあり、セキュリティグルー�
 - [AWS Network Firewall](network-firewall.md)：ドメインリストは TLS の SNI を見られる。セキュリティグループとネットワーク ACL は IP とポートだけを見る
 - [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：インバウンドエンドポイントの SG で本社 CIDR からの UDP/TCP 53 を許可する
 - [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：エージェントからの外向き 443 なので、インスタンスの受信ルールは不要
+- [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：SG / NACL は IP とポートだけを見る。中身は暗号を解く端点で取る

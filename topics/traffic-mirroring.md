@@ -13,7 +13,7 @@ domain: ネットワークセキュリティ
 - 送り先（ターゲット）は ENI か NLB（aws_lb）、または Gateway Load Balancer エンドポイントです。S3 には直接出せません。S3 に残したい場合は、受け取った EC2 の分析ソフト（Suricata、Zeek、tcpdump など）が pcap やログを自分で S3 に保存します。
 - 複製されたパケットは、ミラー元の ENI 自身から VXLAN（UDP 4789 番）でカプセル化されてターゲットに送られます。外側の送信元 IP はミラー元 ENI、宛先はターゲットです。
 - 本来の通信には手を加えません。複製はミラー元のインスタンスの帯域を使い、帯域が足りないと複製のほうが捨てられます。ターゲット側のセキュリティグループで UDP 4789 を許可する必要があります。
-- 中身までコピーできても、TLS で暗号化された通信は読めません。Session Manager のセッションは TLS のため、ミラーしてもインスタンスの中で打ったコマンドは分かりません。コマンドの全文は [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md) のセッションログで保存します。
+- 中身までコピーできても、TLS で暗号化された通信は読めません。Session Manager のセッションは TLS のため、ミラーしてもインスタンスの中で打ったコマンドは分かりません。コマンドの全文は [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md) のセッションログで保存します。一方、ALB で終端したあとの VPC 内が平文 HTTP なら、ミラーで中身が読めます。対比は [TLS と終端する場所（中身を取れる場所）](tls-termination.md) を参照してください。
 
 ## よく混同する点・勘太さんの誤答傾向
 
@@ -39,6 +39,8 @@ domain: ネットワークセキュリティ
 
 ![監査ログ：それぞれ何が記録されるか（CloudTrail・フローログ・Traffic Mirroring・セッションログ）](../diagrams/audit-logging-what-each-records.drawio.svg)
 
+![TLS：どこで中身が取れるか（Session Manager と、ALB で終端するよくある Web 構成の比較）](../diagrams/tls-where-content-is-visible.drawio.svg)
+
 本来の通信と VXLAN（UDP 4789）の複製を分けた図は、まだありません。
 
 ## 関連トピック
@@ -48,4 +50,5 @@ domain: ネットワークセキュリティ
 - [ELB の運用設定（NLB とターゲットグループ）](elb-nlb.md)：ミラーターゲットに NLB を使う
 - [AWS Network Firewall](network-firewall.md)：IDS / IPS での検査の使い分け
 - [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：パケットはコピーできるが、Session Manager の通信は TLS のためコマンドは読めない
+- [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：TLS 区間では暗号化されたコピーしか取れない。VPC 内が平文なら中身が読める
 - [AWS CloudTrail（API の操作履歴）](cloudtrail.md)：API の操作履歴であり、パケットの中身は見ない

@@ -5,7 +5,7 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-06 16:47 JST（`export_kb.py`）_
+_自動生成: 2026-12-06 17:42 JST（`export_kb.py`）_
 
 - 全体の正答率: **70.7%**（70/99 問）
 - 問題数 116、レッスン 24 回、セット 27 個
@@ -120,6 +120,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 - [AWS Shield](topics/shield.md) — 100.0%（1/1）
 - [Site-to-Site VPN](topics/site-to-site-vpn.md) — 50.0%（2/4） ⚠️苦手
 - [踏み台なしのインスタンス接続（Session Manager）](topics/ssm-session-manager.md) — 75.0%（3/4）
+- [TLS と終端する場所（中身を取れる場所）](topics/tls-termination.md) — 回答なし
 - [VPC Traffic Mirroring](topics/traffic-mirroring.md) — 33.3%（1/3） ⚠️苦手
 - [Transit Gateway](topics/transit-gateway.md) — 50.0%（1/2） ⚠️苦手
 - [DHCP オプションセット](topics/vpc-dhcp-options.md) — 回答なし

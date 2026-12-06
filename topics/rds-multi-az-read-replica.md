@@ -11,6 +11,7 @@ domain: 高可用性・災害対策
 - MultiAZ / multi_az = true（Multi-AZ 配置）は、別 AZ に同期レプリケーションのスタンバイを置き、障害時に自動フェイルオーバーします。従来の Multi-AZ インスタンス配置のスタンバイは読み取りに使えません。
 - SourceDBInstanceIdentifier / replicate_source_db（リードレプリカ）は非同期で複製し、読み取り専用の別エンドポイントを持ちます。重い集計の読み取りを逃がすのに使います。
 - フェイルオーバーすると、接続先の IP はスタンバイ側に変わりますが、エンドポイント名（`aws_db_instance` の `address` / `endpoint`）は変わりません。アプリは IP ではなく、この名前で接続します。
+- アプリからの接続を TLS 必須にするには、PostgreSQL ではパラメータグループの `rds.force_ssl=1` を使います（MySQL では `require_secure_transport=ON`）。よくある Web 構成では ALB までが TLS、VPC 内は平文、RDS へは必要に応じて TLS、という分け方になります。詳しくは [TLS と終端する場所（中身を取れる場所）](tls-termination.md) を参照してください。
 
 ## よく混同する点・勘太さんの誤答傾向
 
@@ -35,8 +36,9 @@ domain: 高可用性・災害対策
 
 ## 図
 
-- まだありません。
-- 作るなら：Multi-AZ スタンバイとリードレプリカの違いの図
+![TLS：どこで中身が取れるか（Session Manager と、ALB で終端するよくある Web 構成の比較）](../diagrams/tls-where-content-is-visible.drawio.svg)
+
+Multi-AZ スタンバイとリードレプリカの違いの図は、まだありません。
 
 ## 関連トピック
 
@@ -44,3 +46,4 @@ domain: 高可用性・災害対策
 - [リージョン間の複製](cross-region-replication.md)：Multi-AZ は同一リージョン、リージョンをまたぐのはクロスリージョンレプリカ
 - [Aurora の高可用性と RDS Proxy](aurora-ha.md)：Aurora のレプリカは読み取りとフェイルオーバーの両方に使える
 - [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：フェイルオーバー後もエンドポイント名は変わらず、IP だけが変わるため、接続先は名前で指定する（DNS の基礎 Q&A）
+- [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：PostgreSQL は `rds.force_ssl=1` でアプリからの接続を TLS 必須にできる

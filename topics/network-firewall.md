@@ -35,6 +35,8 @@ domain: ネットワークセキュリティ
 
 ![S3 ゲートウェイ型エンドポイントと L3/L4・L7 の判定](../diagrams/s3-gateway-endpoint-l3-l4-vs-policy.drawio.svg)
 
+![TLS：どこで中身が取れるか（Session Manager と、ALB で終端するよくある Web 構成の比較）](../diagrams/tls-where-content-is-visible.drawio.svg)
+
 - 作るなら（追加）：Network Firewall を経由するルーティングの図
 
 ## 関連トピック
@@ -44,3 +46,4 @@ domain: ネットワークセキュリティ
 - [VPC Traffic Mirroring](traffic-mirroring.md)：IDS / IPS での検査の使い分け
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](vpc-endpoints.md)：ゲートウェイ型への経路は通常 Network Firewall を通らない。バケット単位の制限はエンドポイントポリシーで行う
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：セキュリティグループとネットワーク ACL は IP とポートだけを見る。ドメインリストは SNI を見られる
+- [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：TLS 検査なしでは SNI まで。中身を見るには検査（終端に近い処理）が必要

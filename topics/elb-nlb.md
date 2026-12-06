@@ -11,6 +11,7 @@ domain: 高可用性・災害対策
 - NLB（aws_lb、load_balancer_type = network）は AZ ごとに固定 IP（Elastic IP も可）を持てます。
 - enable_cross_zone_load_balancing（クロスゾーン負荷分散）を有効にすると、AZ ごとの台数の偏りがあっても均等に分散します。NLB は既定で無効です。
 - deregistration_delay（登録解除の遅延）は、外すインスタンスへの処理中のリクエストを終わらせるための待ち時間です。
+- NLB で TLS をパススルー（解読せずにそのまま転送）すると、NLB 自身は中身を見ません。見えるのは IP とポートまでです。ALB で終端する場合との対比は [TLS と終端する場所（中身を取れる場所）](tls-termination.md) を参照してください。
 
 ## よく混同する点・勘太さんの誤答傾向
 
@@ -32,7 +33,7 @@ domain: 高可用性・災害対策
 
 ## 図
 
-- まだありません。
+![TLS：どこで中身が取れるか（Session Manager と、ALB で終端するよくある Web 構成の比較）](../diagrams/tls-where-content-is-visible.drawio.svg)
 
 ## 関連トピック
 
@@ -40,3 +41,4 @@ domain: 高可用性・災害対策
 - [AWS Global Accelerator](global-accelerator.md)：固定 IP が必要な場面での使い分け
 - [AWS PrivateLink（エンドポイントサービス）](privatelink.md)：エンドポイントサービスの背後には NLB を置く
 - [VPC Traffic Mirroring](traffic-mirroring.md)：ミラーターゲットに NLB を使う
+- [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：NLB の TLS パススルーでは中身は見えず、IP / ポートまで。ALB で終端すると L7 が見える
