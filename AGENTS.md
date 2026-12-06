@@ -16,6 +16,8 @@
 | `data/question_topics.json` | 問題 ID → トピックのスラッグ | AI（新しい問題を作るたびに追記） |
 | `data/weak_notes.json` | 自己申告の苦手、混同で確定した苦手 | AI |
 | `diagrams/` | `.drawio.svg` の図と `index.md`（図の一覧） | AI（主に AWSの質問窓口 bot） |
+| `videos/` | 解説動画の HyperFrames ソースと YouTube URL。一覧は `videos/README.md` | AI（主に動画作成 bot）。新しい動画のたびに追加 |
+| `data/videos.json` | セット ID → 解説動画（`export_kb.py` が `sets/` の「解説動画」欄に出す） | AI |
 | `tools/export_kb.py` | 再生成スクリプトの控え（正本は box の `/home/box/study/export_kb.py`） | 自動コピー |
 
 ## 読む順番
@@ -23,6 +25,7 @@
 2. `data/due.json` と `data/stats.json`：今日が期日の復習、トピックごとの正答率と直近の誤答日。
 3. 必要な `topics/`：対象トピックを読み、末尾の「関連トピック」を **2段階までたどって** 読みます（A → B → C まで）。勘太さんの誤答傾向は「よく混同する点・勘太さんの誤答傾向」にあります。
 4. 必要なら `sets/`：過去の問題文・選択肢・解説を確認するときだけ開きます。
+5. 解説動画があるトピックでは `videos/` も参照します（一覧は `videos/README.md`）。
 
 出題やレッスンの前、深掘りの質問に答える前は、必ず 1〜3 を読みます。文体と出題形式は `rules/question-style.md` に従います。
 
@@ -73,6 +76,9 @@ domain: ネットワークセキュリティ
 ## 図
 （diagrams/ の図を埋め込む。なければ「作るなら：…」と図の案を書く）
 
+## 解説動画
+（該当する動画があれば `videos/<slug>/README.md` と YouTube URL を書く。詳細は「解説動画のルール」）
+
 ## 関連トピック
 - [Traffic Mirroring](traffic-mirroring.md)：メタデータだけか、ペイロードまでかの対比
 ```
@@ -86,6 +92,14 @@ domain: ネットワークセキュリティ
 - 形式は `.drawio.svg`、ファイル名は「サービス名-何の図か」、1枚1テーマです。
 - 背景は白にします。ソースの `mxGraphModel` に `background="#ffffff"` を付け、`/home/box/tools/render-drawio.sh` で書き出します。透明背景は GitHub（特にダークモード）で見づらいので使いません。`-t` / `--transparent` は付けません。
 - 図を置いたら、(1) `diagrams/` に置く、(2) 関連トピックの「図」の欄に埋め込む、(3) `diagrams/index.md` の表に1行追記する、の3つをセットにします。修正は上書きし、Git の履歴で追います。
+
+### 解説動画のルール
+- 新しい解説動画ができたら `videos/<slug>/` を作り、再ビルドに必要なソース（企画・台本・シーンコード・ツール・音声行 JSON・ユーザー辞書・制作ノート）と、その動画の `README.md` を置きます。
+- README にはタイトル、YouTube の URL（まだ公開前ならその旨を添える）、尺、構成、チャプター、クレジット、再ビルド手順を書きます。
+- 関連する `topics/` には「解説動画」欄を足し、動画 README からもトピックへリンクします（相互リンク）。「関連トピック」欄には動画へのリンクを書かないでください（片方向リンク検査の対象はトピック同士だけです）。
+- `sets/` は `export_kb.py` が再生成するので手で書かず、`data/videos.json` に `set_id` とパスを追記します。
+- `videos/README.md` の一覧と、`index.md` の案内も更新します。
+- レンダー済みの mp4、生成した音声 wav、OpenTracks の音源ファイルは置きません（音源の再配布は規約でできないため、入手先だけを記します）。公開リポジトリなので、トークンやアカウント ID も書きません。
 
 ### 苦手の判定
 `rules/weak-topic-detection.md` に従います。数字の判定は export_kb.py が行い、混同の確定と自己申告は AI が `data/weak_notes.json` に書きます。

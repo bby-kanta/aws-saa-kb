@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    #s03-label { position: absolute; left: 80px; top: 104px; height: 52px; padding: 0 22px; border-radius: 26px; background: #232F3E; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+    #s03-src { position: absolute; left: 270px; top: 110px; font-size: 28px; font-weight: 600; color: #6B7A8C; }
+    #s03-q { position: absolute; left: 80px; right: 80px; top: 170px; background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; padding: 20px 30px; font-size: 30px; line-height: 1.55; font-weight: 500; }
+    #s03-grid { position: absolute; left: 80px; right: 80px; top: 436px; height: 508px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px; }
+    .s03-opt { background: #fff; border: 3px solid #D0D5DD; border-radius: 18px; padding: 16px 24px 16px 88px; position: relative; font-size: 28px; line-height: 1.42; font-weight: 500; }
+    .s03-opt .k { position: absolute; left: 22px; top: 20px; width: 52px; height: 52px; border-radius: 12px; background: #232F3E; color: #fff; font-size: 30px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .s03-opt code { font-family: "Noto Sans JP", sans-serif; font-weight: 700; color: #0B5CAD; }
+    .hl { background-image: linear-gradient(transparent 58%, #FFD9B8 58%); background-repeat: no-repeat; background-size: 0% 100%; }
+    #s03-ask { position: absolute; right: 80px; top: 104px; height: 52px; padding: 0 24px; border-radius: 26px; background: #B8520F; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080">
+    <div id="s03-label">Q3</div>
+    <div id="s03-src">AWS SAA 勉強セット27 Q3</div>
+    <div id="s03-ask">最も適切な方法はどれか</div>
+    <div id="s03-q">運用チームは、本番のプライベートサブネットにある aws_instance（EC2）へ、<span class="hl" id="s03-h1">Session Manager（AWS Systems Manager の機能）でシェル接続</span>しています。誰がいつ接続を開始したかの <span class="hl" id="s03-h2">API の記録はすでに残っています</span>。監査対応で、<span class="hl" id="s03-h3">セッション中に実行したコマンドとその出力</span>も、後から確認できるように保存することになりました。最も適切な方法はどれですか？</div>
+    <div id="s03-grid">
+      <div class="s03-opt" id="s03-oa"><span class="k">A</span><code>aws_flow_log</code>（VPC フローログ）を traffic_type = ALL で作成し、インスタンスの ENI を通る通信の記録を S3 バケットへ出力して、保存期間をライフサイクルで管理する</div>
+      <div class="s03-opt" id="s03-ob"><span class="k">B</span><code>aws_ec2_traffic_mirror_session</code>（Traffic Mirroring）でインスタンスの ENI の通信を複製し、NLB の先にある分析サーバーで、パケットの中身から実行されたコマンドを取り出して保存する</div>
+      <div class="s03-opt" id="s03-oc"><span class="k">C</span><code>aws_cloudtrail</code>（CloudTrail の証跡）でデータイベントを有効にし、セッションの中でインスタンスに入力されたコマンドを、管理イベントと一緒に S3 へ保存する</div>
+      <div class="s03-opt" id="s03-od"><span class="k">D</span><code>aws_ssm_document</code>（SSM ドキュメント）の <code>SSM-SessionManagerRunShell</code> で s3BucketName か cloudWatchLogGroupName を指定し、入出力を保存する</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(["#s03-label", "#s03-src"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
+    tl.fromTo("#s03-q", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.3);
+    tl.fromTo(".s03-opt", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: "power2.out" }, 0.8);
+    tl.fromTo("#s03-h1", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.6 }, 1.4 + 2.5);
+    tl.fromTo("#s03-h2", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.6 }, 8.04 + 2.0);
+    tl.fromTo("#s03-h3", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.8 }, 13.677 + 1.0);
+    tl.fromTo("#s03-ask", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 21.17);
+    const opts = ["#s03-oa", "#s03-ob", "#s03-oc", "#s03-od"];
+    const cues = [24.815, 27.694, 30.391, 33.611];
+    opts.forEach((sel, i) => {
+      tl.to(opts.filter((s) => s !== sel), { opacity: 0.4, duration: 0.2 }, cues[i]);
+      tl.to(sel, { opacity: 1, borderColor: "#232F3E", backgroundColor: "#FFF7F0", duration: 0.2 }, cues[i]);
+      if (i < 3) tl.to(sel, { borderColor: "#D0D5DD", backgroundColor: "#FFFFFF", duration: 0.2 }, cues[i + 1]);
+    });
+    tl.to(opts, { opacity: 1, borderColor: "#D0D5DD", backgroundColor: "#FFFFFF", duration: 0.25 }, 37.016);
+    tl.to({}, { duration: 44.734 }, 0);
+    window.__timelines["s03"] = tl;
+  </script>
+</template>

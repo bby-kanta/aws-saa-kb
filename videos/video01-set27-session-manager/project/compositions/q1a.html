@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    #q1a-label { position: absolute; left: 80px; top: 96px; height: 52px; padding: 0 22px; border-radius: 26px; background: #232F3E; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+    #q1a-src { position: absolute; left: 230px; top: 102px; font-size: 28px; font-weight: 600; color: #6B7A8C; }
+    #q1a-ask { position: absolute; right: 80px; top: 96px; height: 52px; padding: 0 24px; border-radius: 26px; background: #B8520F; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+    #q1a-col { position: absolute; left: 80px; right: 80px; top: 164px; bottom: 136px; display: flex; flex-direction: column; gap: 18px; }
+    #q1a-q { background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; padding: 18px 28px; font-size: 29px; line-height: 1.5; font-weight: 500; flex: none; }
+    #q1a-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; min-height: 0; }
+    .q1a-qo { background: #fff; border: 3px solid #D0D5DD; border-radius: 18px; padding: 14px 22px 14px 86px; position: relative; font-size: 27px; line-height: 1.42; font-weight: 500; overflow: hidden; }
+    .q1a-qo .k { position: absolute; left: 20px; top: 16px; width: 50px; height: 50px; border-radius: 12px; background: #232F3E; color: #fff; font-size: 30px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  </style>
+  <div id="root" data-composition-id="q1a" data-width="1920" data-height="1080">
+    <div id="q1a-label">Q1</div>
+    <div id="q1a-src">AWS SAA 勉強セット27 Q1</div>
+    <div id="q1a-ask">最も適切な構成はどれか</div>
+    <div id="q1a-col">
+      <div id="q1a-q">本番アカウントのプライベートサブネットに aws_instance（EC2）が 20 台あります。運用チームがシェルで作業する必要がありますが、セキュリティ部門から「インスタンスの aws_security_group（セキュリティグループ）に受信ルールを1つも追加しないこと」「SSH の鍵を社員に配らないこと」「誰がどのインスタンスで何をしたかを記録すること」を求められました。最も適切な構成はどれですか？</div>
+      <div id="q1a-grid"><div class="q1a-qo" id="q1a-oa"><span class="k">A</span>パブリックサブネットに踏み台用の aws_instance（EC2）を置き、その aws_security_group で 22 番を本社の CIDR だけに許可し、鍵は踏み台にだけ置く</div><div class="q1a-qo" id="q1a-ob"><span class="k">B</span>aws_ec2_instance_connect_endpoint（EC2 Instance Connect エンドポイント）を作り、各インスタンスの aws_security_group で 22 番をエンドポイントからだけ許可する</div><div class="q1a-qo" id="q1a-oc"><span class="k">C</span>AmazonSSMManagedInstanceCore を付けた aws_iam_instance_profile（インスタンスプロファイル）を各インスタンスに設定し、受信ルールなしのままセッション記録を S3 に出す</div><div class="q1a-qo" id="q1a-od"><span class="k">D</span>aws_network_acl（ネットワーク ACL）で 22 番の受信を本社の CIDR だけに許可し、各インスタンスに aws_eip（Elastic IP）を付けて、操作は CloudTrail で記録する</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(["#q1a-label", "#q1a-src"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
+    tl.fromTo("#q1a-q", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.3);
+    tl.fromTo(".q1a-qo", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: "power2.out" }, 0.8);
+    tl.fromTo("#q1a-ask", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 28.362 - 0.8);
+    const opts = ["#q1a-oa", "#q1a-ob", "#q1a-oc", "#q1a-od"];
+    const cues = [28.362, 33.619, 38.834, 45.702];
+    opts.forEach((sel, i) => {
+      tl.to(opts.filter((s) => s !== sel), { opacity: 0.4, duration: 0.2 }, cues[i]);
+      tl.to(sel, { opacity: 1, borderColor: "#232F3E", backgroundColor: "#FFF7F0", duration: 0.2 }, cues[i]);
+      if (i < 3) tl.to(sel, { borderColor: "#D0D5DD", backgroundColor: "#FFFFFF", duration: 0.2 }, cues[i + 1]);
+    });
+    tl.to(opts, { opacity: 1, borderColor: "#D0D5DD", backgroundColor: "#FFFFFF", duration: 0.25 }, 54.014);
+    tl.to({}, { duration: 61.733 }, 0);
+    window.__timelines["q1a"] = tl;
+  </script>
+</template>

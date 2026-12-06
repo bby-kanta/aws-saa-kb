@@ -38,6 +38,12 @@ domain: IAM・アクセス管理
 - [フェデレーションと IAM Identity Center](identity-federation.md) に、Okta → アクセスポータル → 入口アカウントの `AWSReservedSSO_*` ロール → スイッチロールで dev / 本番へ、の図があります。
 - 作るなら：EC2 インスタンスプロファイルでロールを受け取る流れの図
 
+## 解説動画
+
+インスタンスプロファイル（AmazonSSMManagedInstanceCore）と、人が使う側の権限を扱っています。
+
+- [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
+
 ## 関連トピック
 
 - [iam:PassRole（サービスにロールを渡す権限）](iam-passrole.md)：ロールを EC2 や Lambda に渡すときの権限

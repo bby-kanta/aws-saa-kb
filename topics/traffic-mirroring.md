@@ -59,6 +59,12 @@ Traffic Mirroring は、アプリや OS がログを「送り先」として指�
 
 本来の通信と VXLAN（UDP 4789）の複製を分けた図は、まだありません。
 
+## 解説動画
+
+Q3。ミラーは ENI のパケットコピーであり、TLS 化されていれば中身は読めません。
+
+- [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
+
 ## 関連トピック
 
 - [Transit Gateway](transit-gateway.md)：別アカウントのミラーターゲットへ TGW 経由で複製を送る

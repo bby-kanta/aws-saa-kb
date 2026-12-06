@@ -1,0 +1,94 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q1c" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="q1c-e13" class="ln r" pathLength="1" d="M330 450 L366 450" marker-end="url(#q1c-ar)" style="opacity:0;"/>
+<path id="q1c-e23" class="ln r" pathLength="1" d="M960 460 L1004 460" marker-end="url(#q1c-ar)" style="opacity:0;"/>
+<path id="q1c-e31" class="ln r" pathLength="1" d="M1340 460 L1472 460" marker-end="url(#q1c-ar)" style="opacity:0;"/>
+    </svg>
+    <div id="q1c-e1" class="k-chip ng" style="left:80px;top:96px">Q1</div>
+    <div id="q1c-e2" class="v-title" style="left:210px;top:98px">陥りやすいポイント</div>
+    <div id="q1c-e3" class="k-card" style="left:80px;top:160px;width:560px;height:776px;"><div class="v-ct" style="color:#232F3E">A　踏み台</div></div>
+    <div id="q1c-e4" class="k-card" style="left:680px;top:160px;width:560px;height:776px;border-color:#E8772E;border-width:4px;"><div class="v-ct" style="color:#232F3E">B　EIC エンドポイント</div></div>
+    <div id="q1c-e5" class="k-card" style="left:1280px;top:160px;width:560px;height:776px;"><div class="v-ct" style="color:#232F3E">D　EIP＋NACL</div></div>
+    <div id="q1c-e6" class="v-vpc" style="left:100px;top:230px;width:520px;height:420px"><span class="v-tag">VPC</span></div>
+    <div id="q1c-e7" class="v-sub pub" style="left:120px;top:270px;width:230px;height:360px"><span class="v-tag">パブリック</span></div>
+    <div id="q1c-e8" class="v-sub" style="left:370px;top:270px;width:230px;height:360px"><span class="v-tag">プライベート</span></div>
+    <div id="q1c-e9" data-x="_eni" class="k-box c-ec2" style="left:170px;top:400px;width:160px;padding-left:56px;height:100px;">踏み台</div>
+    <div id="q1c-e10" class="v-eni " style="left:110px;top:426px">ENI</div>
+    <div id="q1c-e11" data-x="_eni" class="k-box c-ec2" style="left:430px;top:400px;width:150px;padding-left:56px;height:100px;">EC2</div>
+    <div id="q1c-e12" class="v-eni " style="left:372px;top:426px">ENI</div>
+    <div id="q1c-e14" class="k-chip ng" style="left:100px;top:680px;font-size:26px;">受信 22番が必要</div>
+    <div id="q1c-e15" class="k-chip ng" style="left:100px;top:750px;font-size:26px;">🔑 鍵の管理が残る</div>
+    <div id="q1c-e16" class="k-chip ng" style="left:100px;top:820px;font-size:26px;">踏み台のパッチ当て</div>
+    <div id="q1c-e17" class="v-vpc" style="left:700px;top:230px;width:520px;height:420px"><span class="v-tag">VPC</span></div>
+    <div id="q1c-e18" class="v-sub" style="left:720px;top:270px;width:480px;height:360px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q1c-e19" data-x="_eni" class="k-box c-ep" style="left:740px;top:410px;width:160px;padding-right:56px;height:100px;">EIC</div>
+    <div id="q1c-e20" class="v-eni " style="left:876px;top:436px">ENI</div>
+    <div id="q1c-e21" class="k-box c-ec2" style="left:1070px;top:410px;width:120px;height:100px;">EC2</div>
+    <div id="q1c-e22" class="v-eni " style="left:1010px;top:436px">ENI</div>
+    <div id="q1c-e24" class="k-chip ok" style="left:700px;top:680px;font-size:26px;">✓ パブリックIPなし・鍵配布なし</div>
+    <div id="q1c-e25" class="k-chip ng" style="left:700px;top:760px;font-size:26px;">SG：受信 22番 ← エンドポイント</div>
+    <div id="q1c-e26" class="k-chip ng" style="left:700px;top:840px;font-size:26px;">「受信ルール追加なし」を満たさない</div>
+    <div id="q1c-e27" class="v-vpc" style="left:1300px;top:230px;width:520px;height:420px"><span class="v-tag">VPC</span></div>
+    <div id="q1c-e28" class="v-sub pub" style="left:1320px;top:270px;width:480px;height:360px"><span class="v-tag">パブリックサブネット</span></div>
+    <div id="q1c-e29" data-x="_eni" class="k-box c-ec2" style="left:1520px;top:410px;width:200px;padding-left:56px;height:100px;">EC2<small>Elastic IP</small></div>
+    <div id="q1c-e30" class="v-eni " style="left:1478px;top:436px">ENI</div>
+    <div id="q1c-e32" class="k-t " style="left:1330px;top:300px;font-size:26px;color:#C0392B;font-weight:800;text-align:left;white-space:nowrap;">IGW 経由で外から 22番</div>
+    <div id="q1c-e33" class="k-chip ng" style="left:1300px;top:680px;font-size:26px;">インスタンスを外に出す</div>
+    <div id="q1c-e34" class="k-chip dark" style="left:1300px;top:760px;font-size:26px;">CloudTrail ＝ API 呼び出しの記録</div>
+    <div id="q1c-e35" class="k-chip ng" style="left:1300px;top:840px;font-size:26px;">SSH 内のコマンドは残らない</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q1c-e1", 0.1);
+    fi("#q1c-e2", 0.15);
+    fi("#q1c-e3", {{q1c-01}});
+    fi("#q1c-e4", {{q1c-03}});
+    fi("#q1c-e5", {{q1c-07}});
+    fi("#q1c-e6", {{q1c-01}});
+    fi("#q1c-e7", {{q1c-01}});
+    fi("#q1c-e8", {{q1c-01}});
+    fi("#q1c-e9", {{q1c-01}});
+    fi("#q1c-e10", {{q1c-01}});
+    fi("#q1c-e11", {{q1c-01}});
+    fi("#q1c-e12", {{q1c-01}});
+    draw("#q1c-e13", {{q1c-01}}+0.6, 0.5);
+    pop("#q1c-e14", {{q1c-01}}+1.0);
+    pop("#q1c-e15", {{q1c-01}}+2.5);
+    pop("#q1c-e16", {{q1c-02}}+0.4);
+    fi("#q1c-e17", {{q1c-03}});
+    fi("#q1c-e18", {{q1c-03}});
+    fi("#q1c-e19", {{q1c-03}});
+    fi("#q1c-e20", {{q1c-03}});
+    fi("#q1c-e21", {{q1c-03}});
+    fi("#q1c-e22", {{q1c-03}});
+    draw("#q1c-e23", {{q1c-05}}+0.8, 0.5);
+    pop("#q1c-e24", {{q1c-04}}+1.0);
+    pop("#q1c-e25", {{q1c-05}}+1.0);
+    pop("#q1c-e26", {{q1c-06}}+0.3);
+    fi("#q1c-e27", {{q1c-07}});
+    fi("#q1c-e28", {{q1c-07}});
+    fi("#q1c-e29", {{q1c-07}});
+    fi("#q1c-e30", {{q1c-07}});
+    draw("#q1c-e31", {{q1c-07}}+1.5, 0.5);
+    fi("#q1c-e32", {{q1c-07}}+1.8);
+    pop("#q1c-e33", {{q1c-07}}+1.0);
+    pop("#q1c-e34", {{q1c-08}}+0.3);
+    pop("#q1c-e35", {{q1c-08}}+3.0);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q1c"] = tl;
+  </script>
+</template>

@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="l02" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="l02-e10" class="ln g" pathLength="1" d="M764 450 L1240 450" marker-end="url(#l02-ag)" style="opacity:0;"/>
+<path id="l02-e14" class="ln g dash" pathLength="1" d="M500 570 L560 570 L560 450 L670 450"/>
+    </svg>
+    <div id="l02-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
+    <div id="l02-e2" class="v-title" style="left:270px;top:98px">2. Session Manager の仕組み</div>
+    <div id="l02-e3" class="v-vpc" style="left:80px;top:190px;width:1020px;height:720px"><span class="v-tag">VPC</span></div>
+    <div id="l02-e4" class="v-sub" style="left:110px;top:240px;width:960px;height:640px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="l02-e5" class="v-ec2f" style="left:160px;top:300px;width:560px;height:400px"><span>EC2</span></div>
+    <div id="l02-e6" class="k-box c-ec2" style="left:200px;top:370px;width:300px;height:100px;">SSM エージェント</div>
+    <div id="l02-e7" class="k-box c-ghost" style="left:200px;top:520px;width:300px;height:100px;">シェル</div>
+    <div id="l02-e8" class="v-eni " style="left:678px;top:426px">ENI</div>
+    <div id="l02-e9" class="k-box c-ssm v-cloud" style="left:1250px;top:300px;width:590px;height:230px;">AWS Systems Manager<small>ssm / ssmmessages / ec2messages</small></div>
+    <div id="l02-e11" class="k-t " style="left:790px;top:386px;font-size:30px;color:#1F6B41;font-weight:800;text-align:left;white-space:nowrap;">外向き HTTPS 443</div>
+    <div id="l02-e12" class="k-t " style="left:790px;top:470px;font-size:26px;color:#1F6B41;font-weight:700;text-align:left;white-space:nowrap;">インスタンスから →</div>
+    <div id="l02-e13" class="k-chip ok" style="left:1250px;top:570px;">この接続の上でシェルを中継</div>
+    <div id="l02-e15" class="k-chip dark" style="left:760px;top:560px;font-size:26px;">待ち受けポートなし</div>
+    <div id="l02-e16" class="k-chip ok" style="left:760px;top:300px;font-size:26px;">SG：受信ルール 0件</div>
+    <div id="l02-e17" class="k-chip ok" style="left:760px;top:650px;font-size:26px;">🔑 SSH鍵 不要</div>
+    <div id="l02-e18" class="k-box c-ghost" style="left:160px;top:730px;width:560px;height:110px;font-size:28px;">インスタンスプロファイル<small>AmazonSSMManagedInstanceCore</small></div>
+    <div id="l02-e19" class="k-t " style="left:1250px;top:660px;font-size:30px;color:#232F3E;font-weight:800;text-align:left;white-space:nowrap;">必要なもの</div>
+    <div id="l02-e20" class="k-chip ok" style="left:1250px;top:710px;">① SSM エージェント</div>
+    <div id="l02-e21" class="k-chip ok" style="left:1250px;top:780px;">② インスタンスプロファイル</div>
+    <div id="l02-e22" class="k-chip warn" style="left:1250px;top:860px;font-size:26px;">AL2 / AL2023 は最初から入っている</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#l02-e1", 0.1);
+    fi("#l02-e2", 0.15);
+    fi("#l02-e3", {{l02-01}}+0.3);
+    fi("#l02-e4", {{l02-01}}+0.3);
+    fi("#l02-e5", {{l02-01}}+0.3);
+    fi("#l02-e6", {{l02-01}}+0.3);
+    fi("#l02-e7", {{l02-01}}+0.3);
+    fi("#l02-e8", {{l02-01}}+0.3);
+    fi("#l02-e9", {{l02-01}}+1.2);
+    draw("#l02-e10", {{l02-02}}+1.0, 0.8);
+    fi("#l02-e11", {{l02-02}}+4.0);
+    fi("#l02-e12", {{l02-02}}+5.0);
+    pop("#l02-e13", {{l02-03}}+0.3);
+    fa("#l02-e14", {{l02-03}}+0.6);
+    pop("#l02-e15", {{l02-04}}+0.3);
+    pop("#l02-e16", {{l02-05}}+0.3);
+    pop("#l02-e17", {{l02-05}}+3.2);
+    fi("#l02-e18", {{l02-06}}+2.6);
+    fi("#l02-e19", {{l02-06}});
+    pop("#l02-e20", {{l02-06}}+1.0);
+    pop("#l02-e21", {{l02-06}}+2.6);
+    pop("#l02-e22", {{l02-07}}+0.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["l02"] = tl;
+  </script>
+</template>

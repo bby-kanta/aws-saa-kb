@@ -53,6 +53,12 @@ domain: ネットワークセキュリティ
 
 - 作るなら（追加）：ゲートウェイ型（ルートテーブル経由）とインターフェイス型（ENI 経由・オンプレから利用可）の比較図
 
+## 解説動画
+
+Q2 のインターフェイス型（ssm / ssmmessages / ec2messages）と、Q5 のゲートウェイ型を扱っています。
+
+- [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
+
 ## 関連トピック
 
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：インターフェイス型エンドポイントの SG で 443 を許可

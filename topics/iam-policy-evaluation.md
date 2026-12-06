@@ -43,6 +43,12 @@ S3 バケットポリシーに aws:PrincipalOrgID を書いて、グループ会
 
 ![SCP・アイデンティティポリシー・リソースベースポリシーの評価](../diagrams/iam-policy-evaluation-scp-identity-resource.drawio.svg)
 
+## 解説動画
+
+Q4。タグ条件で入れる範囲を絞ることと、SCP がアカウント・OU 単位で効くことを扱っています。
+
+- [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
+
 ## 関連トピック
 
 - [権限境界（Permissions Boundary）](permissions-boundary.md)：権限境界も評価に入り、交わりだけが有効

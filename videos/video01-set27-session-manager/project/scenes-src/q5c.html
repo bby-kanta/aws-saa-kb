@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q5c" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q5c-e1" class="k-chip ng" style="left:80px;top:96px">Q5</div>
+    <div id="q5c-e2" class="v-title" style="left:210px;top:98px">陥りやすいポイント</div>
+    <div id="q5c-e3" class="k-card" style="left:80px;top:160px;width:560px;height:776px;"><div class="v-ct" style="color:#232F3E">B　NAT ゲートウェイ</div></div>
+    <div id="q5c-e4" class="k-card" style="left:680px;top:160px;width:560px;height:776px;border-color:#E8772E;border-width:4px;"><div class="v-ct" style="color:#232F3E">C　S3 インターフェイス型</div></div>
+    <div id="q5c-e5" class="k-card" style="left:1280px;top:160px;width:560px;height:776px;"><div class="v-ct" style="color:#232F3E">D　EIP＋IGW</div></div>
+    <div id="q5c-e6" class="v-vpc" style="left:100px;top:230px;width:520px;height:420px"><span class="v-tag">VPC</span></div>
+    <div id="q5c-e7" class="v-sub pub" style="left:120px;top:270px;width:230px;height:360px"><span class="v-tag">パブリック</span></div>
+    <div id="q5c-e8" class="v-sub" style="left:370px;top:270px;width:230px;height:360px"><span class="v-tag">プライベート</span></div>
+    <div id="q5c-e9" class="k-box c-op" style="left:140px;top:420px;width:190px;height:90px;font-size:26px;">NAT GW</div>
+    <div id="q5c-e10" data-x="_eni" class="k-box c-ec2" style="left:420px;top:420px;width:160px;padding-left:56px;height:90px;">EC2</div>
+    <div id="q5c-e11" class="v-eni " style="left:380px;top:441px">ENI</div>
+    <div id="q5c-e12" class="k-box c-ghost" style="left:140px;top:300px;width:190px;height:70px;font-size:26px;">IGW</div>
+    <div id="q5c-e13" class="k-chip ng" style="left:100px;top:690px;font-size:26px;">時間課金＋データ処理料金</div>
+    <div id="q5c-e14" class="k-chip ng" style="left:100px;top:770px;font-size:26px;">パブリックサブネットに IGW が必要</div>
+    <div id="q5c-e15" class="v-vpc" style="left:700px;top:230px;width:520px;height:420px"><span class="v-tag">VPC</span></div>
+    <div id="q5c-e16" class="v-sub" style="left:720px;top:270px;width:230px;height:360px"><span class="v-tag">AZ-a</span></div>
+    <div id="q5c-e17" class="v-sub" style="left:970px;top:270px;width:230px;height:360px"><span class="v-tag">AZ-c</span></div>
+    <div id="q5c-e18" class="k-box c-ec2" style="left:745px;top:330px;width:180px;height:90px;font-size:26px;">EC2</div>
+    <div id="q5c-e19" class="k-box c-ec2" style="left:995px;top:330px;width:180px;height:90px;font-size:26px;">EC2</div>
+    <div id="q5c-e20" class="k-box c-ep" style="left:745px;top:500px;width:180px;height:90px;font-size:26px;">S3 IF型</div>
+    <div id="q5c-e21" class="v-eni " style="left:793px;top:600px">ENI</div>
+    <div id="q5c-e22" class="k-box c-ep" style="left:995px;top:500px;width:180px;height:90px;font-size:26px;">S3 IF型</div>
+    <div id="q5c-e23" class="v-eni " style="left:1043px;top:600px">ENI</div>
+    <div id="q5c-e24" class="k-chip ok" style="left:700px;top:690px;font-size:26px;">✓ Amazon のネットワーク内</div>
+    <div id="q5c-e25" class="k-chip warn" style="left:700px;top:770px;font-size:26px;">AZ ごとに ENI</div>
+    <div id="q5c-e26" class="k-chip ng" style="left:700px;top:850px;font-size:26px;">時間課金＋データ処理料金</div>
+    <div id="q5c-e27" class="v-vpc" style="left:1300px;top:230px;width:520px;height:420px"><span class="v-tag">VPC</span></div>
+    <div id="q5c-e28" class="v-sub pub" style="left:1320px;top:270px;width:480px;height:360px"><span class="v-tag">パブリック</span></div>
+    <div id="q5c-e29" data-x="_eni" class="k-box c-ec2" style="left:1380px;top:420px;width:220px;padding-left:56px;height:100px;">EC2<small>Elastic IP</small></div>
+    <div id="q5c-e30" class="v-eni " style="left:1338px;top:446px">ENI</div>
+    <div id="q5c-e31" class="k-box c-ghost" style="left:1640px;top:300px;width:150px;height:70px;font-size:26px;">IGW</div>
+    <div id="q5c-e32" class="k-chip ng" style="left:1300px;top:690px;font-size:26px;">インターネット側の経路を通る</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q5c-e1", 0.1);
+    fi("#q5c-e2", 0.15);
+    fi("#q5c-e3", {{q5c-01}});
+    fi("#q5c-e4", {{q5c-03}});
+    fi("#q5c-e5", {{q5c-05}});
+    fi("#q5c-e6", {{q5c-01}});
+    fi("#q5c-e7", {{q5c-01}});
+    fi("#q5c-e8", {{q5c-01}});
+    fi("#q5c-e9", {{q5c-01}});
+    fi("#q5c-e10", {{q5c-01}});
+    fi("#q5c-e11", {{q5c-01}});
+    fi("#q5c-e12", {{q5c-02}}+0.8);
+    pop("#q5c-e13", {{q5c-01}}+1.5);
+    pop("#q5c-e14", {{q5c-02}}+1.5);
+    fi("#q5c-e15", {{q5c-03}});
+    fi("#q5c-e16", {{q5c-03}});
+    fi("#q5c-e17", {{q5c-03}});
+    fi("#q5c-e18", {{q5c-03}});
+    fi("#q5c-e19", {{q5c-03}});
+    fi("#q5c-e20", {{q5c-04}}+0.4);
+    fi("#q5c-e21", {{q5c-04}}+0.6);
+    fi("#q5c-e22", {{q5c-04}}+0.4);
+    fi("#q5c-e23", {{q5c-04}}+0.6);
+    pop("#q5c-e24", {{q5c-03}}+1.5);
+    pop("#q5c-e25", {{q5c-04}}+1.0);
+    pop("#q5c-e26", {{q5c-04}}+2.5);
+    fi("#q5c-e27", {{q5c-05}});
+    fi("#q5c-e28", {{q5c-05}});
+    fi("#q5c-e29", {{q5c-05}});
+    fi("#q5c-e30", {{q5c-05}});
+    fi("#q5c-e31", {{q5c-05}});
+    pop("#q5c-e32", {{q5c-05}}+2.0);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q5c"] = tl;
+  </script>
+</template>

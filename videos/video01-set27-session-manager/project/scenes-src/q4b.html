@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q4b" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="q4b-e24" class="ln g" pathLength="1" d="M800 310 L800 420 L860 420 L860 570" marker-end="url(#q4b-ag)" style="opacity:0;"/>
+<path id="q4b-e25" class="ln r dash" pathLength="1" d="M880 310 L880 400 L1530 400 L1530 570" marker-end="url(#q4b-ar)"/>
+    </svg>
+    <div id="q4b-e1" class="k-chip ok" style="left:80px;top:96px">Q4</div>
+    <div id="q4b-e2" class="v-title" style="left:210px;top:98px">正解と理由</div>
+    <div id="q4b-e3" class="k-card" style="left:80px;top:160px;width:520px;height:300px;border-color:#2E8B57;border-width:4px;"></div>
+    <div id="q4b-e4" class="k-chip ok" style="left:104px;top:180px;font-size:34px;">正解 B</div>
+    <div id="q4b-e5" class="k-t" style="left:104px;top:256px;width:480px;font-size:28px;font-weight:800;color:#1F4E8C;line-height:1.45">ssm:StartSession を<br>Condition<br>ssm:resourceTag/Env = dev</div>
+    <div id="q4b-e6" class="k-card" style="left:80px;top:490px;width:520px;height:130px;display:flex;align-items:center;padding:0 90px 0 100px;font-size:28px;font-weight:700;line-height:1.3">SG で人を区別</div>
+    <div id="q4b-e7" class="k-box" style="left:100px;top:525px;width:60px;height:60px;background:#232F3E;font-size:32px">A</div>
+    <div id="q4b-e8" class="k-x" style="left:524px;top:527px">✕</div>
+    <div id="q4b-e9" class="k-card" style="left:80px;top:640px;width:520px;height:130px;display:flex;align-items:center;padding:0 90px 0 100px;font-size:28px;font-weight:700;line-height:1.3">ARN を列挙</div>
+    <div id="q4b-e10" class="k-box" style="left:100px;top:675px;width:60px;height:60px;background:#232F3E;font-size:32px">C</div>
+    <div id="q4b-e11" class="k-x" style="left:524px;top:677px">✕</div>
+    <div id="q4b-e12" class="k-card" style="left:80px;top:790px;width:520px;height:130px;display:flex;align-items:center;padding:0 90px 0 100px;font-size:28px;font-weight:700;line-height:1.3">SCP で拒否</div>
+    <div id="q4b-e13" class="k-box" style="left:100px;top:825px;width:60px;height:60px;background:#232F3E;font-size:32px">D</div>
+    <div id="q4b-e14" class="k-x" style="left:524px;top:827px">✕</div>
+    <div id="q4b-e15" class="k-card" style="left:640px;top:160px;width:1200px;height:776px;"></div>
+    <div id="q4b-e16" class="k-box c-op" style="left:680px;top:200px;width:240px;height:110px;">開発チーム</div>
+    <div id="q4b-e17" class="v-code" style="left:980px;top:190px;width:840px;font-size:26px">"Action": <span class="y">"ssm:StartSession"</span><br>"Resource": "…:instance/*"<br>"Condition": <span class="g">{ "ssm:resourceTag/Env": "dev" }</span></div>
+    <div id="q4b-e18" class="v-vpc" style="left:680px;top:440px;width:1140px;height:470px"><span class="v-tag">VPC</span></div>
+    <div id="q4b-e19" class="v-sub" style="left:710px;top:490px;width:1080px;height:390px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q4b-e20" class="k-box c-ec2" style="left:720px;top:600px;width:280px;height:130px;">EC2<small>Env = dev</small></div>
+    <div id="q4b-e21" class="v-eni " style="left:818px;top:576px">ENI</div>
+    <div id="q4b-e22" class="k-box c-ec2" style="left:1380px;top:600px;width:300px;height:130px;">EC2<small>Env = prod</small></div>
+    <div id="q4b-e23" class="v-eni " style="left:1488px;top:576px">ENI</div>
+    <div id="q4b-e26" class="k-x" style="left:1180px;top:372px">✕</div>
+    <div id="q4b-e27" class="k-chip ok" style="left:720px;top:780px;font-size:26px;">セッション開始 OK</div>
+    <div id="q4b-e28" class="k-chip ng" style="left:1380px;top:780px;font-size:26px;">拒否</div>
+    <div id="q4b-e29" class="k-chip warn" style="left:1020px;top:820px;font-size:26px;">ID が変わっても タグで一致 → 書き換え不要</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q4b-e1", 0.1);
+    fi("#q4b-e2", 0.15);
+    fi("#q4b-e3", {{q4b-01}});
+    pop("#q4b-e4", {{q4b-01}}+0.1);
+    fi("#q4b-e5", {{q4b-01}}+0.4);
+    fi("#q4b-e6", {{q4b-01}}+0.5);
+    fi("#q4b-e7", {{q4b-01}}+0.5);
+    pop("#q4b-e8", {{q4b-01}}+0.9);
+    fi("#q4b-e9", {{q4b-01}}+0.5);
+    fi("#q4b-e10", {{q4b-01}}+0.5);
+    pop("#q4b-e11", {{q4b-01}}+1.02);
+    fi("#q4b-e12", {{q4b-01}}+0.5);
+    fi("#q4b-e13", {{q4b-01}}+0.5);
+    pop("#q4b-e14", {{q4b-01}}+1.1400000000000001);
+    fi("#q4b-e15", {{q4b-01}});
+    fi("#q4b-e16", {{q4b-02}});
+    fi("#q4b-e17", {{q4b-02}}+1.5);
+    fi("#q4b-e18", {{q4b-03}});
+    fi("#q4b-e19", {{q4b-03}});
+    fi("#q4b-e20", {{q4b-03}});
+    fi("#q4b-e21", {{q4b-03}});
+    fi("#q4b-e22", {{q4b-03}});
+    fi("#q4b-e23", {{q4b-03}});
+    draw("#q4b-e24", {{q4b-04}}, 0.5);
+    fa("#q4b-e25", {{q4b-04}}+0.6);
+    pop("#q4b-e26", {{q4b-04}}+1.2);
+    pop("#q4b-e27", {{q4b-04}}+0.8);
+    pop("#q4b-e28", {{q4b-04}}+1.4);
+    pop("#q4b-e29", {{q4b-05}}+2.0);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q4b"] = tl;
+  </script>
+</template>

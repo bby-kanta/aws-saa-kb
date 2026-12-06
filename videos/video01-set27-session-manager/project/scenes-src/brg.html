@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="brg" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="brg-e1" class="k-t " style="left:0px;top:330px;font-size:80px;color:#232F3E;font-weight:900;text-align:center;width:1920px;">セット27　Q1 〜 Q5</div>
+    <div id="brg-e2" class="k-chip warn" style="left:560px;top:540px;font-size:40px;">Q1</div>
+    <div id="brg-e3" class="k-chip dark" style="left:730px;top:540px;font-size:40px;">Q2</div>
+    <div id="brg-e4" class="k-chip dark" style="left:900px;top:540px;font-size:40px;">Q3</div>
+    <div id="brg-e5" class="k-chip dark" style="left:1070px;top:540px;font-size:40px;">Q4</div>
+    <div id="brg-e6" class="k-chip dark" style="left:1240px;top:540px;font-size:40px;">Q5</div>
+    <div id="brg-e7" class="k-t " style="left:0px;top:680px;font-size:32px;color:#3B4B5F;font-weight:700;text-align:center;width:1920px;">問題 → 5秒考える → 正解 → 陥りやすいポイント → 深掘り</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#brg-e1", 0.2);
+    pop("#brg-e2", 0.6);
+    pop("#brg-e3", 0.72);
+    pop("#brg-e4", 0.84);
+    pop("#brg-e5", 0.96);
+    pop("#brg-e6", 1.08);
+    fi("#brg-e7", 1.4);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["brg"] = tl;
+  </script>
+</template>

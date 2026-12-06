@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="l04" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="l04-e12" class="ln" pathLength="1" d="M320 770 L812 790" marker-end="url(#l04-ak)" style="opacity:0;"/>
+<path id="l04-e13" class="ln g" pathLength="1" d="M600 340 L690 395 L772 395" marker-end="url(#l04-ag)" style="opacity:0;"/>
+<path id="l04-e15" class="ln dash" pathLength="1" d="M980 732 L980 470"/>
+<path id="l04-e17" class="ln b" pathLength="1" d="M1160 790 L1290 790 L1290 280 L1332 280" marker-end="url(#l04-ab)" style="opacity:0;"/>
+<path id="l04-e22" class="ln g" pathLength="1" d="M1140 395 L1250 395 L1250 605 L1332 605" marker-end="url(#l04-ag)" style="opacity:0;"/>
+    </svg>
+    <div id="l04-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
+    <div id="l04-e2" class="v-title" style="left:270px;top:98px">4. 誰が入れるか・何を記録するか</div>
+    <div id="l04-e3" class="k-card" style="left:80px;top:190px;width:520px;height:300px;"><div class="v-ct" style="color:#232F3E">IAM ポリシー</div></div>
+    <div id="l04-e4" class="v-code" style="left:110px;top:260px;width:460px;font-size:28px"><span class="y">ssm:StartSession</span><br><span class="c">セッションを開始する権限</span></div>
+    <div id="l04-e5" class="k-chip warn" style="left:110px;top:400px;font-size:26px;">Condition で対象を絞れる</div>
+    <div id="l04-e6" class="k-box c-op" style="left:120px;top:720px;width:200px;height:100px;">運用者</div>
+    <div id="l04-e7" class="v-vpc" style="left:660px;top:190px;width:600px;height:460px"><span class="v-tag">VPC</span></div>
+    <div id="l04-e8" class="v-sub" style="left:690px;top:240px;width:540px;height:380px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="l04-e9" data-x="_eni" class="k-box c-ec2" style="left:820px;top:330px;width:320px;padding-left:56px;height:130px;">EC2<small>SSM エージェント</small></div>
+    <div id="l04-e10" class="v-eni " style="left:778px;top:371px">ENI</div>
+    <div id="l04-e11" class="k-box c-ssm" style="left:820px;top:740px;width:340px;height:110px;">Session Manager<small>サービス</small></div>
+    <div id="l04-e14" class="k-t " style="left:610px;top:300px;font-size:26px;color:#1F6B41;font-weight:800;text-align:left;white-space:nowrap;">入れるか</div>
+    <div id="l04-e16" class="k-box c-ct" style="left:1340px;top:200px;width:500px;height:150px;">CloudTrail<small>StartSession /<br>TerminateSession</small></div>
+    <div id="l04-e18" class="k-chip ok" style="left:1340px;top:370px;font-size:26px;">開始と終了（API）</div>
+    <div id="l04-e19" class="k-t " style="left:1340px;top:500px;font-size:28px;color:#1F6B41;font-weight:800;text-align:left;white-space:nowrap;">入力と出力（セッションログ）</div>
+    <div id="l04-e20" class="k-box c-s3" style="left:1340px;top:550px;width:220px;height:110px;">S3</div>
+    <div id="l04-e21" class="k-box c-cwl" style="left:1590px;top:550px;width:250px;height:110px;">CloudWatch Logs</div>
+    <div id="l04-e23" class="k-chip dark" style="left:1340px;top:690px;font-size:26px;">SSM-SessionManagerRunShell</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#l04-e1", 0.1);
+    fi("#l04-e2", 0.15);
+    fi("#l04-e3", {{l04-02}});
+    fi("#l04-e4", {{l04-02}}+1.0);
+    pop("#l04-e5", {{l04-03}}+0.4);
+    fi("#l04-e6", {{l04-01}}+0.3);
+    fi("#l04-e7", {{l04-01}}+0.3);
+    fi("#l04-e8", {{l04-01}}+0.3);
+    fi("#l04-e9", {{l04-01}}+0.3);
+    fi("#l04-e10", {{l04-01}}+0.3);
+    fi("#l04-e11", {{l04-01}}+0.3);
+    draw("#l04-e12", {{l04-01}}+0.8, 0.5);
+    draw("#l04-e13", {{l04-02}}+2.0, 0.5);
+    fi("#l04-e14", {{l04-02}}+2.4);
+    fa("#l04-e15", {{l04-01}}+1.2);
+    fi("#l04-e16", {{l04-04}});
+    draw("#l04-e17", {{l04-04}}+0.6, 0.5);
+    pop("#l04-e18", {{l04-04}}+2.5);
+    fi("#l04-e19", {{l04-05}});
+    fi("#l04-e20", {{l04-05}}+4.5);
+    fi("#l04-e21", {{l04-05}}+5.5);
+    draw("#l04-e22", {{l04-05}}+1.0, 0.5);
+    pop("#l04-e23", {{l04-05}}+2.0);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["l04"] = tl;
+  </script>
+</template>

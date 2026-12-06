@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q2d" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="q2d-e9" class="ln g" pathLength="1" d="M422 500 L460 500 L460 325 L508 325" marker-end="url(#q2d-ag)" style="opacity:0;"/>
+<path id="q2d-e12" class="ln g" pathLength="1" d="M422 500 L460 500 L460 485 L508 485" marker-end="url(#q2d-ag)" style="opacity:0;"/>
+<path id="q2d-e15" class="ln g" pathLength="1" d="M422 500 L460 500 L460 645 L508 645" marker-end="url(#q2d-ag)" style="opacity:0;"/>
+    </svg>
+    <div id="q2d-e1" class="k-chip dark" style="left:80px;top:96px">Q2</div>
+    <div id="q2d-e2" class="v-title" style="left:210px;top:98px">深掘り：3つのエンドポイント</div>
+    <div id="q2d-e3" class="v-vpc" style="left:80px;top:170px;width:1080px;height:760px"><span class="v-tag">VPC</span></div>
+    <div id="q2d-e4" class="v-sub" style="left:110px;top:220px;width:1020px;height:680px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q2d-e5" data-x="_eni" class="k-box c-ec2" style="left:130px;top:440px;width:250px;padding-right:56px;height:120px;">EC2<small>エージェント</small></div>
+    <div id="q2d-e6" class="v-eni " style="left:338px;top:476px">ENI</div>
+    <div id="q2d-e7" data-x="_eni" class="k-box c-ep" style="left:560px;top:260px;width:520px;padding-left:56px;height:130px;font-size:30px;">ssm<small>Systems Manager 本体の窓口</small></div>
+    <div id="q2d-e8" class="v-eni " style="left:514px;top:301px">ENI</div>
+    <div id="q2d-e10" data-x="_eni" class="k-box c-ep" style="left:560px;top:420px;width:520px;padding-left:56px;height:130px;font-size:30px;">ssmmessages<small>セッションのデータのやり取り</small></div>
+    <div id="q2d-e11" class="v-eni " style="left:514px;top:461px">ENI</div>
+    <div id="q2d-e13" data-x="_eni" class="k-box c-ep" style="left:560px;top:580px;width:520px;padding-left:56px;height:130px;font-size:30px;">ec2messages<small>エージェント → SSM の呼び出し</small></div>
+    <div id="q2d-e14" class="v-eni " style="left:514px;top:621px">ENI</div>
+    <div id="q2d-e16" class="k-card" style="left:560px;top:760px;width:540px;height:120px;padding:12px 20px;font-size:24px;font-weight:700;line-height:1.5;border-color:#E8772E">新しいエージェントは ssmmessages を優先<br>公式手順では <b>3つとも作る</b></div>
+    <div id="q2d-e17" class="k-chip warn" style="left:130px;top:760px;font-size:26px;">3つともインターフェイス型</div>
+    <div id="q2d-e18" class="k-t " style="left:140px;top:830px;font-size:26px;color:#4B5B70;font-weight:700;text-align:left;white-space:nowrap;">サブネットごとに ENI</div>
+    <div id="q2d-e19" class="k-card" style="left:1200px;top:170px;width:640px;height:300px;"><div class="v-ct" style="color:#232F3E">プライベートDNS</div></div>
+    <div id="q2d-e20" class="v-code" style="left:1220px;top:240px;width:600px;font-size:26px">ssm.<リージョン>.amazonaws.com<br><span class="g">→ エンドポイントの ENI</span></div>
+    <div id="q2d-e21" class="k-card" style="left:1200px;top:500px;width:640px;height:140px;"><div class="v-ct" style="color:#232F3E">エンドポイントの SG</div></div>
+    <div id="q2d-e22" class="k-t " style="left:1230px;top:570px;font-size:28px;color:#1F6B41;font-weight:800;text-align:left;white-space:nowrap;">受信 443 ← インスタンス</div>
+    <div id="q2d-e23" class="k-card" style="left:1200px;top:670px;width:640px;height:260px;border-color:#E8772E;border-width:4px;"><div class="v-ct" style="color:#232F3E">実際の会社では</div></div>
+    <div id="q2d-e24" class="k-t" style="left:1230px;top:730px;width:590px;font-size:26px;font-weight:700;line-height:1.5">NAT なしの本番 VPC に<br>3つ＋ログ用 S3・CloudWatch Logs<br>→ Terraform モジュールで dev・本番に一式</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q2d-e1", 0.1);
+    fi("#q2d-e2", 0.15);
+    fi("#q2d-e3", {{q2d-01}});
+    fi("#q2d-e4", {{q2d-01}});
+    fi("#q2d-e5", {{q2d-01}});
+    fi("#q2d-e6", {{q2d-01}});
+    fi("#q2d-e7", {{q2d-02}}+0.3);
+    fi("#q2d-e8", {{q2d-06}}+0.5);
+    draw("#q2d-e9", {{q2d-02}}+0.6, 0.5);
+    fi("#q2d-e10", {{q2d-03}}+0.3);
+    fi("#q2d-e11", {{q2d-06}}+0.8);
+    draw("#q2d-e12", {{q2d-03}}+0.6, 0.5);
+    fi("#q2d-e13", {{q2d-04}}+0.3);
+    fi("#q2d-e14", {{q2d-06}}+1.1);
+    draw("#q2d-e15", {{q2d-04}}+0.6, 0.5);
+    fi("#q2d-e16", {{q2d-05}}+0.3);
+    pop("#q2d-e17", {{q2d-06}}+0.2);
+    fi("#q2d-e18", {{q2d-06}}+1.5);
+    fi("#q2d-e19", {{q2d-07}});
+    fi("#q2d-e20", {{q2d-07}}+0.8);
+    fi("#q2d-e21", {{q2d-08}});
+    fi("#q2d-e22", {{q2d-08}}+0.6);
+    fi("#q2d-e23", {{q2d-09}});
+    fi("#q2d-e24", {{q2d-09}}+1.0);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q2d"] = tl;
+  </script>
+</template>

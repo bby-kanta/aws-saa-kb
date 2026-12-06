@@ -43,6 +43,12 @@ domain: ネットワークセキュリティ
 
 VPC 単位・サブネット単位・ENI 単位の範囲と、S3 → Athena の流れ図は、まだありません。
 
+## 解説動画
+
+Q3。フローログに残るのはメタデータだけで、コマンドの中身は残りません。
+
+- [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
+
 ## 関連トピック
 
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：SG / NACL で拒否された通信は REJECT として記録される

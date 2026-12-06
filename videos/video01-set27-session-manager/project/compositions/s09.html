@@ -1,0 +1,128 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    /* ---- 共通デザイン（S05以降）: 試作と同じ色・角丸・文字サイズ ---- */
+    .k-card { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; box-shadow: 0 6px 18px rgba(35,47,62,0.06); }
+    .k-box { position: absolute; border-radius: 16px; color: #fff; font-weight: 800; font-size: 28px; line-height: 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px 10px; }
+    .k-box small { font-size: 26px; font-weight: 700; opacity: 0.92; }
+    .c-op { background: #5A6B7F; } .c-ssm { background: #E7157B; } .c-ec2 { background: #ED7100; } .c-s3 { background: #3F8624; }
+    .c-cwl { background: #B0255E; } .c-ct { background: #2F6FB5; } .c-flow { background: #7A4FD8; } .c-tm { background: #5B3FA0; }
+    .c-alb { background: #8C4FFF; } .c-rds { background: #3B48CC; } .c-web { background: #5A6B7F; } .c-ep { background: #6B7C93; }
+    .c-ghost { background: #fff; color: #232F3E; border: 3px solid #232F3E; }
+    .k-chip { position: absolute; border-radius: 999px; padding: 6px 22px; font-size: 28px; font-weight: 800; white-space: nowrap; }
+    .ok { background: #E3F4EA; color: #1F6B41; border: 2px solid #2E8B57; }
+    .ng { background: #FBE7E5; color: #A93226; border: 2px solid #C0392B; }
+    .warn { background: #FDEBDC; color: #A4501A; border: 2px solid #E8772E; }
+    .dark { background: #232F3E; color: #fff; }
+    .k-band { position: absolute; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #fff; transform-origin: 0 50%; }
+    .b-tls { background: #E8772E; } .b-plain { background: #2E8B57; }
+    .k-h { position: absolute; font-size: 40px; font-weight: 800; color: #232F3E; }
+    .k-t { position: absolute; font-size: 30px; font-weight: 600; color: #3B4B5F; line-height: 1.45; }
+    .k-mono { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; }
+    .k-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+    .k-svg .ln { fill: none; stroke: #232F3E; stroke-width: 5; stroke-linecap: round; }
+    .k-svg .ln.g { stroke: #2E8B57; } .k-svg .ln.o { stroke: #E8772E; } .k-svg .ln.r { stroke: #C0392B; } .k-svg .ln.dash { stroke-dasharray: 14 12; }
+    .k-x { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #C0392B; color: #fff; font-size: 38px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-v { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #2E8B57; color: #fff; font-size: 34px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-mark { background-image: linear-gradient(transparent 58%, #FFE27A 58%); background-repeat: no-repeat; background-size: 0% 100%; }
+    .k-principle { position: absolute; left: 80px; right: 80px; height: 104px; border-radius: 20px; background: #232F3E; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; }
+    .k-principle .o { color: #F5A15F; }
+    /* 図ビューア（draw.io の SVG をズーム／パン） */
+    .k-dv { position: absolute; left: 0; top: 72px; width: 1920px; height: 888px; background: #F5F7FA; overflow: hidden; }
+    .k-dv .frame { position: absolute; left: 40px; top: 14px; right: 40px; bottom: 14px; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; overflow: hidden; }
+    .k-dv .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .k-dv .cam img { display: block; }
+    .k-dv .src { position: absolute; right: 60px; top: 24px; z-index: 2; font-size: 28px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 12px; padding: 4px 16px; }
+    /* ---- v2 追加（新規シーン用。既存シーンには影響しない v- 接頭辞） ---- */
+    .v-title { position: absolute; font-size: 38px; font-weight: 800; color: #232F3E; white-space: nowrap; line-height: 52px; }
+    .v-ct { position: absolute; left: 24px; top: 14px; font-size: 30px; font-weight: 800; white-space: nowrap; }
+    .v-code { position: absolute; background: #1E2733; color: #E6EDF3; border-radius: 14px; padding: 18px 24px; font-family: "DejaVu Sans Mono", monospace; font-weight: 700; line-height: 1.55; white-space: pre; }
+    .v-code .y { color: #FFE27A; } .v-code .g { color: #9FE3B4; } .v-code .c { color: #8FA3B8; }
+    .v-vpc { position: absolute; border: 4px solid #8C4FFF; border-radius: 16px; background: rgba(140,79,255,0.035); }
+    .v-sub { position: absolute; border: 3px dashed #147EBA; border-radius: 12px; background: rgba(20,126,186,0.05); }
+    .v-sub.pub { border-color: #6A9A0E; background: rgba(122,161,22,0.06); }
+    .v-tag { position: absolute; left: 14px; top: -17px; background: #fff; padding: 0 10px; font-size: 24px; font-weight: 800; line-height: 30px; color: #6A3CC9; border-radius: 8px; white-space: nowrap; }
+    .v-sub .v-tag { color: #0F5E8C; }
+    .v-sub.pub .v-tag { color: #4D7209; }
+    .v-eni { position: absolute; width: 84px; height: 48px; border-radius: 10px; background: #232F3E; color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 0 0 2px #232F3E; }
+    .v-eni.ep { background: #4B5B70; box-shadow: 0 0 0 2px #4B5B70; }
+    .c-gw { background: #fff; color: #3F8624; border: 4px dashed #3F8624; }
+    .c-gw small { color: #3F8624; }
+    .c-ep small { font-size: 22px; }
+    .v-rt { position: absolute; background: #fff; border: 2px solid #8C99AA; border-radius: 12px; overflow: hidden; font-size: 24px; font-weight: 700; color: #3B4B5F; }
+    .v-rt .h { background: #EEF1F5; padding: 4px 14px; font-weight: 800; color: #232F3E; }
+    .v-rt .r { padding: 4px 14px; border-top: 1px solid #E4E7EC; font-family: "DejaVu Sans Mono", "Noto Sans JP", monospace; white-space: nowrap; }
+    .v-rt .r.hl { background: #E3F4EA; color: #1F6B41; }
+    .v-rt .r.ng { background: #FBE7E5; color: #A93226; }
+    .v-cloud { border-radius: 60px; }
+    .v-panel { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; overflow: hidden; }
+    .v-panel .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .v-panel .cam img { display: block; }
+    .v-panel .src { position: absolute; right: 12px; top: 10px; z-index: 2; font-size: 22px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 10px; padding: 2px 12px; }
+    .k-svg .ln.p { stroke: #5B3FA0; } .k-svg .ln.b { stroke: #2F6FB5; }
+    #root > .k-card, #root > .v-vpc, #root > .v-sub, #root > .v-panel { z-index: 1; }
+    #root > .k-box, #root > .k-chip, #root > .v-eni, #root > .k-x, #root > .k-v, #root > .k-t, #root > .v-rt, #root > .v-code, #root > .v-title { z-index: 4; }
+    .v-ec2f { position: absolute; border: 4px solid #ED7100; border-radius: 18px; background: #FFF6EE; }
+    .v-ec2f > span { position: absolute; left: 16px; top: 6px; font-size: 28px; font-weight: 800; color: #B85400; }
+    #root > .v-ec2f { z-index: 1; }
+
+    #s09-tag { left: 80px; top: 104px; }
+    #s09-h { position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 120px; font-weight: 900; color: #E8772E; letter-spacing: 0.04em; line-height: 1.1; }
+    #s09-def { position: absolute; left: 0; right: 0; top: 240px; text-align: center; font-size: 38px; font-weight: 800; }
+    #s09-def b { color: #E8772E; }
+    #s09-https { left: 1440px; top: 100px; width: 400px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #s09-https .u { font-size: 44px; font-weight: 800; font-family: "DejaVu Sans Mono", monospace; }
+    #s09-https .u i { font-style: normal; color: #fff; background: #E8772E; border-radius: 8px; padding: 0 6px; }
+    #s09-https .n { font-size: 28px; font-weight: 700; color: #A4501A; }
+    .s09-c { top: 320px; width: 540px; height: 330px; text-align: center; padding-top: 24px; }
+    #s09-c1 { left: 80px; } #s09-c2 { left: 690px; } #s09-c3 { left: 1300px; }
+    .s09-c .ic { width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; color: #fff; }
+    .s09-c .lb { font-size: 40px; font-weight: 800; }
+    .s09-c .sb { font-size: 28px; font-weight: 600; color: #3B4B5F; margin-top: 8px; }
+    #s09-acm { display: inline-block; margin-top: 10px; font-size: 28px; font-weight: 800; color: #1F4E8C; background: #E8F0FB; border-radius: 10px; padding: 2px 14px; }
+    #s09-agent { left: 96px; top: 732px; width: 280px; height: 96px; }
+    #s09-vpc { left: 60px; top: 668px; width: 460px; height: 200px; }
+    #s09-sub { left: 78px; top: 702px; width: 424px; height: 152px; }
+    #s09-eni { left: 374px; top: 756px; }
+    #s09-aws { left: 1460px; top: 696px; width: 380px; height: 140px; }
+    #s09-band { left: 500px; top: 742px; width: 950px; height: 76px; }
+    #s09-cp { left: 760px; top: 860px; }
+    #s09-cipher { position: absolute; left: 1150px; top: 860px; font-family: "DejaVu Sans Mono", monospace; font-size: 30px; font-weight: 700; color: #A4501A; background: #FDEBDC; border-radius: 10px; padding: 4px 14px; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+    <div class="k-chip dark" id="s09-tag">深掘り 1</div>
+    <div id="s09-h">TLS</div>
+    <div id="s09-def">通信の中身を、<b>送り手と受け手以外には読めなく</b>する仕組み</div>
+    <div class="k-card" id="s09-https"><div class="u">http<i>s</i>://</div><div class="n">この「s」が TLS</div></div>
+    <div class="k-card s09-c" id="s09-c1"><div class="ic" style="background:#E8772E">鍵</div><div class="lb">暗号化</div><div class="sb">途中で見ても読めない</div></div>
+    <div class="k-card s09-c" id="s09-c2"><div class="ic" style="background:#2F6FB5">証</div><div class="lb">相手の確認</div><div class="sb">証明書で本物か確かめる</div><div id="s09-acm">AWS では ACM が証明書を発行</div></div>
+    <div class="k-card s09-c" id="s09-c3"><div class="ic" style="background:#2E8B57">盾</div><div class="lb">改ざんの検知</div><div class="sb">途中で書き換えたら分かる</div></div>
+    <div class="k-band b-tls" id="s09-band">TLS（途中はずっと暗号文）</div>
+    <div class="v-vpc" id="s09-vpc"><span class="v-tag">VPC</span></div>
+    <div class="v-sub" id="s09-sub"><span class="v-tag">プライベートサブネット</span></div>
+    <div class="v-eni" id="s09-eni">ENI</div>
+    <div class="k-box c-ec2" id="s09-agent">SSM エージェント<small>EC2 の中</small></div>
+    <div class="k-box c-ssm" id="s09-aws">AWS<small>Session Manager</small></div>
+    <div class="k-chip warn" id="s09-cp">途中でコピーすると…</div>
+    <div id="s09-cipher">x9#fQ2…T7@kd</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    fi("#s09-tag", 0.8); 
+    tl.fromTo("#s09-h", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.8 + 0.3);
+    fi("#s09-def", 3.493 + 0.3);
+    fi("#s09-https", 8.906 + 0.2);
+    tl.fromTo("#s09-https .u i", { scale: 1 }, { scale: 1.25, duration: 0.25, yoyo: true, repeat: 1 }, 8.906 + 1.6);
+    fi("#s09-c1", 14.01 + 1.1); fi("#s09-c2", 14.01 + 1.8); fi("#s09-c3", 14.01 + 2.6);
+    tl.fromTo("#s09-acm", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3 }, 18.933 + 0.4);
+    tl.fromTo("#s09-c2", { borderColor: "#D0D5DD" }, { borderColor: "#2F6FB5", duration: 0.3 }, 18.933 + 0.4);
+    tl.to("#s09-c2", { borderColor: "#D0D5DD", duration: 0.3 }, 23.664);
+    fi(["#s09-vpc", "#s09-sub", "#s09-agent", "#s09-eni", "#s09-aws"], 23.664 + 0.3);
+    tl.fromTo("#s09-band", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, 23.664 + 2.0);
+    fi("#s09-cp", 31.477 + 0.3); fi("#s09-cipher", 31.477 + 1.3);
+    tl.to({}, { duration: 36.767 }, 0);
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

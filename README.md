@@ -5,6 +5,6 @@
 - 現状のサマリーと目次: [index.md](index.md)
 - AI 向けの読み方・書き方: [AGENTS.md](AGENTS.md)
 - サービス・論点ごとの知識ページ: [topics/](topics/)
-- 出題セットの記録: [sets/](sets/)、学習ログ: [log/](log/)、図: [diagrams/](diagrams/)
+- 出題セットの記録: [sets/](sets/)、学習ログ: [log/](log/)、図: [diagrams/](diagrams/)、解説動画: [videos/](videos/README.md)
 
 `sets/`・`log/`・`data/due.json`・`data/stats.json`・`index.md` の集計部分は、学習用 DB から `export_kb.py` で自動生成しています。

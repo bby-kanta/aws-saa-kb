@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+    #s09-tag { left: 80px; top: 104px; }
+    #s09-h { position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 120px; font-weight: 900; color: #E8772E; letter-spacing: 0.04em; line-height: 1.1; }
+    #s09-def { position: absolute; left: 0; right: 0; top: 240px; text-align: center; font-size: 38px; font-weight: 800; }
+    #s09-def b { color: #E8772E; }
+    #s09-https { left: 1440px; top: 100px; width: 400px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #s09-https .u { font-size: 44px; font-weight: 800; font-family: "DejaVu Sans Mono", monospace; }
+    #s09-https .u i { font-style: normal; color: #fff; background: #E8772E; border-radius: 8px; padding: 0 6px; }
+    #s09-https .n { font-size: 28px; font-weight: 700; color: #A4501A; }
+    .s09-c { top: 320px; width: 540px; height: 330px; text-align: center; padding-top: 24px; }
+    #s09-c1 { left: 80px; } #s09-c2 { left: 690px; } #s09-c3 { left: 1300px; }
+    .s09-c .ic { width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; color: #fff; }
+    .s09-c .lb { font-size: 40px; font-weight: 800; }
+    .s09-c .sb { font-size: 28px; font-weight: 600; color: #3B4B5F; margin-top: 8px; }
+    #s09-acm { display: inline-block; margin-top: 10px; font-size: 28px; font-weight: 800; color: #1F4E8C; background: #E8F0FB; border-radius: 10px; padding: 2px 14px; }
+    #s09-agent { left: 96px; top: 732px; width: 280px; height: 96px; }
+    #s09-vpc { left: 60px; top: 668px; width: 460px; height: 200px; }
+    #s09-sub { left: 78px; top: 702px; width: 424px; height: 152px; }
+    #s09-eni { left: 374px; top: 756px; }
+    #s09-aws { left: 1460px; top: 696px; width: 380px; height: 140px; }
+    #s09-band { left: 500px; top: 742px; width: 950px; height: 76px; }
+    #s09-cp { left: 760px; top: 860px; }
+    #s09-cipher { position: absolute; left: 1150px; top: 860px; font-family: "DejaVu Sans Mono", monospace; font-size: 30px; font-weight: 700; color: #A4501A; background: #FDEBDC; border-radius: 10px; padding: 4px 14px; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+    <div class="k-chip dark" id="s09-tag">深掘り 1</div>
+    <div id="s09-h">TLS</div>
+    <div id="s09-def">通信の中身を、<b>送り手と受け手以外には読めなく</b>する仕組み</div>
+    <div class="k-card" id="s09-https"><div class="u">http<i>s</i>://</div><div class="n">この「s」が TLS</div></div>
+    <div class="k-card s09-c" id="s09-c1"><div class="ic" style="background:#E8772E">鍵</div><div class="lb">暗号化</div><div class="sb">途中で見ても読めない</div></div>
+    <div class="k-card s09-c" id="s09-c2"><div class="ic" style="background:#2F6FB5">証</div><div class="lb">相手の確認</div><div class="sb">証明書で本物か確かめる</div><div id="s09-acm">AWS では ACM が証明書を発行</div></div>
+    <div class="k-card s09-c" id="s09-c3"><div class="ic" style="background:#2E8B57">盾</div><div class="lb">改ざんの検知</div><div class="sb">途中で書き換えたら分かる</div></div>
+    <div class="k-band b-tls" id="s09-band">TLS（途中はずっと暗号文）</div>
+    <div class="v-vpc" id="s09-vpc"><span class="v-tag">VPC</span></div>
+    <div class="v-sub" id="s09-sub"><span class="v-tag">プライベートサブネット</span></div>
+    <div class="v-eni" id="s09-eni">ENI</div>
+    <div class="k-box c-ec2" id="s09-agent">SSM エージェント<small>EC2 の中</small></div>
+    <div class="k-box c-ssm" id="s09-aws">AWS<small>Session Manager</small></div>
+    <div class="k-chip warn" id="s09-cp">途中でコピーすると…</div>
+    <div id="s09-cipher">x9#fQ2…T7@kd</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    fi("#s09-tag", {{s09-01}}); 
+    tl.fromTo("#s09-h", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, {{s09-01}} + 0.3);
+    fi("#s09-def", {{s09-02}} + 0.3);
+    fi("#s09-https", {{s09-03}} + 0.2);
+    tl.fromTo("#s09-https .u i", { scale: 1 }, { scale: 1.25, duration: 0.25, yoyo: true, repeat: 1 }, {{s09-03}} + 1.6);
+    fi("#s09-c1", {{s09-04}} + 1.1); fi("#s09-c2", {{s09-04}} + 1.8); fi("#s09-c3", {{s09-04}} + 2.6);
+    tl.fromTo("#s09-acm", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3 }, {{s09-05}} + 0.4);
+    tl.fromTo("#s09-c2", { borderColor: "#D0D5DD" }, { borderColor: "#2F6FB5", duration: 0.3 }, {{s09-05}} + 0.4);
+    tl.to("#s09-c2", { borderColor: "#D0D5DD", duration: 0.3 }, {{s09-06}});
+    fi(["#s09-vpc", "#s09-sub", "#s09-agent", "#s09-eni", "#s09-aws"], {{s09-06}} + 0.3);
+    tl.fromTo("#s09-band", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, {{s09-06}} + 2.0);
+    fi("#s09-cp", {{s09-07}} + 0.3); fi("#s09-cipher", {{s09-07}} + 1.3);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

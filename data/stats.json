@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06 23:02 JST",
+ "generated_at": "2026-12-07 02:06 JST",
  "overall": {
   "answered": 99,
   "correct": 70,
@@ -231,7 +231,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 4
+   "priority": 3
   },
   "cloudtrail": {
    "title": "AWS CloudTrail（API の操作履歴）",
@@ -937,7 +937,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 4
+   "priority": 3
   }
  },
  "unmapped_questions": []

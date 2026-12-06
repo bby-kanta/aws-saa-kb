@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="s16-e1" class="k-chip warn" style="left:80px;top:96px">まとめ</div>
+    <div id="s16-e2" class="v-title" style="left:240px;top:98px">セット27のまとめ</div>
+    <div id="s16-e3" class="k-card" style="left:80px;top:180px;width:336px;height:300px;padding:70px 20px 16px;font-size:28px;font-weight:800;line-height:1.45;color:#1F4E8C">受信ルール・鍵なし<br>→ Session Manager</div>
+    <div id="s16-e4" class="k-chip dark" style="left:100px;top:196px;font-size:26px;">Q1</div>
+    <div id="s16-e5" class="k-card" style="left:436px;top:180px;width:336px;height:300px;padding:70px 20px 16px;font-size:28px;font-weight:800;line-height:1.45;color:#1F4E8C">NAT なし<br>→ ssm / ssmmessages /<br>ec2messages</div>
+    <div id="s16-e6" class="k-chip dark" style="left:456px;top:196px;font-size:26px;">Q2</div>
+    <div id="s16-e7" class="k-card" style="left:792px;top:180px;width:336px;height:300px;padding:70px 20px 16px;font-size:28px;font-weight:800;line-height:1.45;color:#1F4E8C">コマンドを残す<br>→ セッションログ</div>
+    <div id="s16-e8" class="k-chip dark" style="left:812px;top:196px;font-size:26px;">Q3</div>
+    <div id="s16-e9" class="k-card" style="left:1148px;top:180px;width:336px;height:300px;padding:70px 20px 16px;font-size:28px;font-weight:800;line-height:1.45;color:#1F4E8C">誰がどこへ<br>→ StartSession<br>＋リソースタグ</div>
+    <div id="s16-e10" class="k-chip dark" style="left:1168px;top:196px;font-size:26px;">Q4</div>
+    <div id="s16-e11" class="k-card" style="left:1504px;top:180px;width:336px;height:300px;padding:70px 20px 16px;font-size:28px;font-weight:800;line-height:1.45;color:#1F4E8C">S3 へ追加課金なし<br>→ ゲートウェイ型</div>
+    <div id="s16-e12" class="k-chip dark" style="left:1524px;top:196px;font-size:26px;">Q5</div>
+    <div id="s16-e13" class="k-t " style="left:80px;top:520px;font-size:30px;color:#C0392B;font-weight:800;text-align:left;white-space:nowrap;">注意</div>
+    <div id="s16-e14" class="k-chip ng" style="left:200px;top:516px;font-size:26px;">CloudTrail：開始・終了のみ。中のコマンドは残らない</div>
+    <div id="s16-e15" class="k-chip ng" style="left:200px;top:596px;font-size:26px;">Traffic Mirroring：ENI のパケットコピー。TLS なら読めない</div>
+    <div id="s16-e16" class="k-chip ng" style="left:200px;top:676px;font-size:26px;">ゲートウェイ型：S3 と DynamoDB 専用</div>
+    <div id="s16-e17" class="k-card" style="left:80px;top:790px;width:1760px;height:120px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#B8520F;border-color:#E8772E">中身を見たいなら、TLS の終端（暗号を解く場所）で取る</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#s16-e1", 0.1);
+    fi("#s16-e2", 0.15);
+    fi("#s16-e3", {{sum-02}}+0.2);
+    pop("#s16-e4", {{sum-02}}+0.2);
+    fi("#s16-e5", {{sum-03}}+0.2);
+    pop("#s16-e6", {{sum-03}}+0.2);
+    fi("#s16-e7", {{sum-04}}+0.2);
+    pop("#s16-e8", {{sum-04}}+0.2);
+    fi("#s16-e9", {{sum-05}}+0.2);
+    pop("#s16-e10", {{sum-05}}+0.2);
+    fi("#s16-e11", {{sum-06}}+0.2);
+    pop("#s16-e12", {{sum-06}}+0.2);
+    fi("#s16-e13", {{s16-07}});
+    pop("#s16-e14", {{s16-07}}+0.3);
+    pop("#s16-e15", {{s16-08}}+0.3);
+    pop("#s16-e16", {{sum-07}}+0.3);
+    fi("#s16-e17", {{s16-09}}+0.3);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["s16"] = tl;
+  </script>
+</template>

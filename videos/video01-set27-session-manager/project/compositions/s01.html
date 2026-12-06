@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #F5F7FA; font-family: "Noto Sans JP", sans-serif; }
+    #s01-wrap { position: absolute; left: 160px; right: 160px; top: 300px; text-align: center; }
+    #s01-main { font-size: 92px; font-weight: 800; color: #232F3E; line-height: 1.25; letter-spacing: 0.01em; }
+    #s01-main .accent { color: #E8772E; }
+    #s01-rule { width: 0px; height: 6px; background: #E8772E; margin: 44px auto 40px; border-radius: 3px; }
+    #s01-sub { font-size: 46px; font-weight: 600; color: #3B4B5F; line-height: 1.4; }
+    #s01-tag { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font-size: 30px; font-weight: 700; color: #6B7A8C; letter-spacing: 0.2em; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div id="s01-tag">AWS 解説</div>
+    <div id="s01-wrap">
+      <div id="s01-main">中身を見たいなら、<br><span class="accent">TLSの終端</span>で取る</div>
+      <div id="s01-rule"></div>
+      <div id="s01-sub">踏み台なしでEC2に入る Session Manager のコマンド記録</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s01-tag", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.1);
+    tl.fromTo("#s01-main", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.2);
+    tl.fromTo("#s01-rule", { width: 0 }, { width: 520, duration: 0.6, ease: "power2.out" }, 0.6);
+    tl.fromTo("#s01-sub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.8);
+    tl.to({}, { duration: 10.2 }, 0);
+    window.__timelines["s01"] = tl;
+  </script>
+</template>

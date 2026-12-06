@@ -44,6 +44,12 @@ domain: IAM・アクセス管理
 
 Okta で認証し、アクセスポータルで権限セットを選んで入口アカウントの `AWSReservedSSO_*` ロールを引き受け、必要ならスイッチロールで dev / 本番へ移る流れです。ポータルの「アクセスキー」は CLI 用の一時認証情報です。
 
+## 解説動画
+
+Q4。許可セットごとに `ssm:StartSession` の範囲を分ける例を扱っています。
+
+- [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
+
 ## 関連トピック
 
 - [IAM ロールとインスタンスプロファイル](iam-roles.md)：Okta などの IdP からロールで AWS に入る。入口ロールからのスイッチロールも含む

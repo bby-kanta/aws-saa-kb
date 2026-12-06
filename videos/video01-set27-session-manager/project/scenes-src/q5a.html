@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    #q5a-label { position: absolute; left: 80px; top: 96px; height: 52px; padding: 0 22px; border-radius: 26px; background: #232F3E; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+    #q5a-src { position: absolute; left: 230px; top: 102px; font-size: 28px; font-weight: 600; color: #6B7A8C; }
+    #q5a-ask { position: absolute; right: 80px; top: 96px; height: 52px; padding: 0 24px; border-radius: 26px; background: #B8520F; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+    #q5a-col { position: absolute; left: 80px; right: 80px; top: 164px; bottom: 136px; display: flex; flex-direction: column; gap: 18px; }
+    #q5a-q { background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; padding: 18px 28px; font-size: 29px; line-height: 1.5; font-weight: 500; flex: none; }
+    #q5a-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; min-height: 0; }
+    .q5a-qo { background: #fff; border: 3px solid #D0D5DD; border-radius: 18px; padding: 14px 22px 14px 86px; position: relative; font-size: 27px; line-height: 1.42; font-weight: 500; overflow: hidden; }
+    .q5a-qo .k { position: absolute; left: 20px; top: 16px; width: 50px; height: 50px; border-radius: 12px; background: #232F3E; color: #fff; font-size: 30px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  </style>
+  <div id="root" data-composition-id="q5a" data-width="1920" data-height="1080">
+    <div id="q5a-label">Q5</div>
+    <div id="q5a-src">AWS SAA 勉強セット27 Q5（復習）</div>
+    <div id="q5a-ask">最も適切な構成はどれか</div>
+    <div id="q5a-col">
+      <div id="q5a-q">プライベートサブネットにある aws_instance（EC2）上のバッチ処理が、aws_s3_bucket（S3 バケット）から大量のファイルを読み書きします。インターネットゲートウェイ（aws_internet_gateway）やパブリック IP は使わず、Amazon のネットワーク内だけで S3 に届くようにしたいです。あわせて、通信の経路に時間単位で課金される機器は増やしたくありません。最も適切な構成はどれですか？</div>
+      <div id="q5a-grid"><div class="q5a-qo" id="q5a-oa"><span class="k">A</span>S3 用のゲートウェイ型 VPC エンドポイント（aws_vpc_endpoint、vpc_endpoint_type = Gateway）を作り、ルートテーブル（aws_route_table）へ関連付ける</div><div class="q5a-qo" id="q5a-ob"><span class="k">B</span>パブリックサブネットに aws_nat_gateway（NAT ゲートウェイ）を配置し、プライベートサブネットのルートテーブル（aws_route_table）で 0.0.0.0/0 の行き先を NAT ゲートウェイに変更する</div><div class="q5a-qo" id="q5a-oc"><span class="k">C</span>S3 用のインターフェイス型 VPC エンドポイント（aws_vpc_endpoint、vpc_endpoint_type = Interface）を各 AZ に作成し、プライベート DNS を有効にして名前解決で接続する</div><div class="q5a-qo" id="q5a-od"><span class="k">D</span>各 EC2 に Elastic IP（aws_eip）を割り当て、インターネットゲートウェイ（aws_internet_gateway）経由で S3 の公開エンドポイントへ接続する</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(["#q5a-label", "#q5a-src"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
+    tl.fromTo("#q5a-q", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.3);
+    tl.fromTo(".q5a-qo", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: "power2.out" }, 0.8);
+    tl.fromTo("#q5a-ask", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q5a-06}} - 0.8);
+    const opts = ["#q5a-oa", "#q5a-ob", "#q5a-oc", "#q5a-od"];
+    const cues = [{{q5a-06}}, {{q5a-07}}, {{q5a-08}}, {{q5a-09}}];
+    opts.forEach((sel, i) => {
+      tl.to(opts.filter((s) => s !== sel), { opacity: 0.4, duration: 0.2 }, cues[i]);
+      tl.to(sel, { opacity: 1, borderColor: "#232F3E", backgroundColor: "#FFF7F0", duration: 0.2 }, cues[i]);
+      if (i < 3) tl.to(sel, { borderColor: "#D0D5DD", backgroundColor: "#FFFFFF", duration: 0.2 }, cues[i + 1]);
+    });
+    tl.to(opts, { opacity: 1, borderColor: "#D0D5DD", backgroundColor: "#FFFFFF", duration: 0.25 }, {{q5a-10}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q5a"] = tl;
+  </script>
+</template>

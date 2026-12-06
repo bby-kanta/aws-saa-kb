@@ -1,0 +1,221 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    /* ---- 共通デザイン（S05以降）: 試作と同じ色・角丸・文字サイズ ---- */
+    .k-card { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; box-shadow: 0 6px 18px rgba(35,47,62,0.06); }
+    .k-box { position: absolute; border-radius: 16px; color: #fff; font-weight: 800; font-size: 28px; line-height: 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px 10px; }
+    .k-box small { font-size: 26px; font-weight: 700; opacity: 0.92; }
+    .c-op { background: #5A6B7F; } .c-ssm { background: #E7157B; } .c-ec2 { background: #ED7100; } .c-s3 { background: #3F8624; }
+    .c-cwl { background: #B0255E; } .c-ct { background: #2F6FB5; } .c-flow { background: #7A4FD8; } .c-tm { background: #5B3FA0; }
+    .c-alb { background: #8C4FFF; } .c-rds { background: #3B48CC; } .c-web { background: #5A6B7F; } .c-ep { background: #6B7C93; }
+    .c-ghost { background: #fff; color: #232F3E; border: 3px solid #232F3E; }
+    .k-chip { position: absolute; border-radius: 999px; padding: 6px 22px; font-size: 28px; font-weight: 800; white-space: nowrap; }
+    .ok { background: #E3F4EA; color: #1F6B41; border: 2px solid #2E8B57; }
+    .ng { background: #FBE7E5; color: #A93226; border: 2px solid #C0392B; }
+    .warn { background: #FDEBDC; color: #A4501A; border: 2px solid #E8772E; }
+    .dark { background: #232F3E; color: #fff; }
+    .k-band { position: absolute; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #fff; transform-origin: 0 50%; }
+    .b-tls { background: #E8772E; } .b-plain { background: #2E8B57; }
+    .k-h { position: absolute; font-size: 40px; font-weight: 800; color: #232F3E; }
+    .k-t { position: absolute; font-size: 30px; font-weight: 600; color: #3B4B5F; line-height: 1.45; }
+    .k-mono { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; }
+    .k-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+    .k-svg .ln { fill: none; stroke: #232F3E; stroke-width: 5; stroke-linecap: round; }
+    .k-svg .ln.g { stroke: #2E8B57; } .k-svg .ln.o { stroke: #E8772E; } .k-svg .ln.r { stroke: #C0392B; } .k-svg .ln.dash { stroke-dasharray: 14 12; }
+    .k-x { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #C0392B; color: #fff; font-size: 38px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-v { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #2E8B57; color: #fff; font-size: 34px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-mark { background-image: linear-gradient(transparent 58%, #FFE27A 58%); background-repeat: no-repeat; background-size: 0% 100%; }
+    .k-principle { position: absolute; left: 80px; right: 80px; height: 104px; border-radius: 20px; background: #232F3E; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; }
+    .k-principle .o { color: #F5A15F; }
+    /* 図ビューア（draw.io の SVG をズーム／パン） */
+    .k-dv { position: absolute; left: 0; top: 72px; width: 1920px; height: 888px; background: #F5F7FA; overflow: hidden; }
+    .k-dv .frame { position: absolute; left: 40px; top: 14px; right: 40px; bottom: 14px; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; overflow: hidden; }
+    .k-dv .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .k-dv .cam img { display: block; }
+    .k-dv .src { position: absolute; right: 60px; top: 24px; z-index: 2; font-size: 28px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 12px; padding: 4px 16px; }
+    /* ---- v2 追加（新規シーン用。既存シーンには影響しない v- 接頭辞） ---- */
+    .v-title { position: absolute; font-size: 38px; font-weight: 800; color: #232F3E; white-space: nowrap; line-height: 52px; }
+    .v-ct { position: absolute; left: 24px; top: 14px; font-size: 30px; font-weight: 800; white-space: nowrap; }
+    .v-code { position: absolute; background: #1E2733; color: #E6EDF3; border-radius: 14px; padding: 18px 24px; font-family: "DejaVu Sans Mono", monospace; font-weight: 700; line-height: 1.55; white-space: pre; }
+    .v-code .y { color: #FFE27A; } .v-code .g { color: #9FE3B4; } .v-code .c { color: #8FA3B8; }
+    .v-vpc { position: absolute; border: 4px solid #8C4FFF; border-radius: 16px; background: rgba(140,79,255,0.035); }
+    .v-sub { position: absolute; border: 3px dashed #147EBA; border-radius: 12px; background: rgba(20,126,186,0.05); }
+    .v-sub.pub { border-color: #6A9A0E; background: rgba(122,161,22,0.06); }
+    .v-tag { position: absolute; left: 14px; top: -17px; background: #fff; padding: 0 10px; font-size: 24px; font-weight: 800; line-height: 30px; color: #6A3CC9; border-radius: 8px; white-space: nowrap; }
+    .v-sub .v-tag { color: #0F5E8C; }
+    .v-sub.pub .v-tag { color: #4D7209; }
+    .v-eni { position: absolute; width: 84px; height: 48px; border-radius: 10px; background: #232F3E; color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 0 0 2px #232F3E; }
+    .v-eni.ep { background: #4B5B70; box-shadow: 0 0 0 2px #4B5B70; }
+    .c-gw { background: #fff; color: #3F8624; border: 4px dashed #3F8624; }
+    .c-gw small { color: #3F8624; }
+    .c-ep small { font-size: 22px; }
+    .v-rt { position: absolute; background: #fff; border: 2px solid #8C99AA; border-radius: 12px; overflow: hidden; font-size: 24px; font-weight: 700; color: #3B4B5F; }
+    .v-rt .h { background: #EEF1F5; padding: 4px 14px; font-weight: 800; color: #232F3E; }
+    .v-rt .r { padding: 4px 14px; border-top: 1px solid #E4E7EC; font-family: "DejaVu Sans Mono", "Noto Sans JP", monospace; white-space: nowrap; }
+    .v-rt .r.hl { background: #E3F4EA; color: #1F6B41; }
+    .v-rt .r.ng { background: #FBE7E5; color: #A93226; }
+    .v-cloud { border-radius: 60px; }
+    .v-panel { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; overflow: hidden; }
+    .v-panel .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .v-panel .cam img { display: block; }
+    .v-panel .src { position: absolute; right: 12px; top: 10px; z-index: 2; font-size: 22px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 10px; padding: 2px 12px; }
+    .k-svg .ln.p { stroke: #5B3FA0; } .k-svg .ln.b { stroke: #2F6FB5; }
+    #root > .k-card, #root > .v-vpc, #root > .v-sub, #root > .v-panel { z-index: 1; }
+    #root > .k-box, #root > .k-chip, #root > .v-eni, #root > .k-x, #root > .k-v, #root > .k-t, #root > .v-rt, #root > .v-code, #root > .v-title { z-index: 4; }
+    .v-ec2f { position: absolute; border: 4px solid #ED7100; border-radius: 18px; background: #FFF6EE; }
+    .v-ec2f > span { position: absolute; left: 16px; top: 6px; font-size: 28px; font-weight: 800; color: #B85400; }
+    #root > .v-ec2f { z-index: 1; }
+
+    #s10-tag { left: 80px; top: 100px; }
+    #s10-wrong { left: 80px; top: 170px; width: 800px; height: 740px; }
+    #s10-right { left: 920px; top: 170px; width: 920px; height: 740px; }
+    .s10-hd { position: absolute; left: 30px; top: 22px; font-size: 34px; font-weight: 800; }
+    #s10-q { left: 120px; top: 260px; width: 720px; font-size: 32px; font-weight: 700; color: #232F3E; }
+    #s10-wec2 { left: 140px; top: 470px; width: 240px; height: 140px; }
+    #s10-wtm { left: 600px; top: 470px; width: 240px; height: 140px; }
+    #s10-wsend { left: 430px; top: 470px; font-size: 28px; font-weight: 800; color: #C0392B; }
+    #s10-bigx { position: absolute; left: 260px; top: 400px; width: 460px; height: 280px; }
+    #s10-bigx::before, #s10-bigx::after { content: ""; position: absolute; left: 50%; top: 50%; width: 520px; height: 18px; margin: -9px 0 0 -260px; background: #C0392B; border-radius: 9px; transform: rotate(28deg); }
+    #s10-bigx::after { transform: rotate(-28deg); }
+    #s10-wno { left: 210px; top: 760px; }
+    #s10-ec2 { position: absolute; left: 980px; top: 320px; width: 420px; height: 330px; border: 4px solid #ED7100; border-radius: 18px; background: #FFF6EE; }
+    #s10-ec2 .nm { position: absolute; left: 16px; top: 8px; font-size: 28px; font-weight: 800; color: #B85400; }
+    #s10-os { left: 1010px; top: 400px; width: 260px; height: 130px; }
+    #s10-vpc { left: 940px; top: 250px; width: 580px; height: 450px; }
+    #s10-sub { left: 956px; top: 282px; width: 548px; height: 402px; }
+    #s11-vpc { left: 40px; top: 150px; width: 1340px; height: 640px; }
+    #s11-sub { left: 56px; top: 184px; width: 1308px; height: 594px; }
+    #s10-eni { left: 1350px; top: 410px; width: 110px; height: 100px; background: #232F3E; }
+    #s10-net { left: 1560px; top: 400px; font-size: 28px; font-weight: 700; color: #3B4B5F; }
+    #s10-enil { left: 1540px; top: 250px; font-size: 28px; font-weight: 800; color: #232F3E; line-height: 1.35; }
+    #s10-mir { left: 1540px; top: 680px; width: 280px; height: 130px; }
+    #s10-cpl { left: 1540px; top: 600px; font-size: 28px; font-weight: 800; color: #5B3FA0; }
+    #s10-vx { left: 1000px; top: 716px; background: #EEE8FB; color: #4A2F8A; border: 2px solid #5B3FA0; }
+    #s10-osno { left: 1000px; top: 560px; }
+    /* S11 */
+    #s11-ec2 { position: absolute; left: 80px; top: 214px; width: 1180px; height: 520px; border: 4px solid #ED7100; border-radius: 20px; background: #FFF6EE; }
+    #s11-ec2 .nm { position: absolute; left: 20px; top: 10px; font-size: 30px; font-weight: 800; color: #B85400; }
+    #s11-sh { left: 130px; top: 330px; width: 260px; height: 140px; }
+    #s11-ag { left: 620px; top: 330px; width: 320px; height: 140px; }
+    #s11-eni { left: 1200px; top: 350px; width: 120px; height: 100px; background: #232F3E; }
+    #s11-pl { left: 390px; top: 372px; width: 230px; height: 56px; }
+    #s11-en { left: 940px; top: 372px; width: 260px; height: 56px; }
+    #s11-out { left: 1320px; top: 372px; width: 320px; height: 56px; }
+    #s11-aws { left: 1640px; top: 330px; width: 200px; height: 140px; }
+    #s11-mir { left: 1520px; top: 580px; width: 320px; height: 120px; }
+    #s11-c1 { left: 1010px; top: 252px; }
+    #s11-c2 { left: 600px; top: 252px; }
+    #s11-c3 { left: 1460px; top: 726px; }
+    #s11-c4 { left: 140px; top: 520px; }
+    #s11-c5 { left: 0; right: 0; top: 800px; text-align: center; position: absolute; }
+    #s11-c5 span { display: inline-block; background: #232F3E; color: #fff; font-size: 38px; font-weight: 800; border-radius: 999px; padding: 10px 40px; }
+    .s11-pk { position: absolute; left: 1330px; top: 314px; width: 44px; height: 40px; border-radius: 8px; background: #fff; border: 3px solid #A4501A; font-size: 22px; display: flex; align-items: center; justify-content: center; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1920" data-height="1080">
+    <div class="k-chip dark" id="s10-tag">深掘り 2</div>
+    <div id="s10-a">
+      <div class="k-card" id="s10-wrong"><div class="s10-hd" style="color:#C0392B">よくある誤解</div></div>
+      <div class="k-t" id="s10-q">「EC2 から Traffic Mirroring に<br>送ればいいのでは？」</div>
+      <div class="k-box c-ec2" id="s10-wec2">EC2</div>
+      <div class="k-box c-tm" id="s10-wtm">Traffic<br>Mirroring</div>
+      <div class="k-t" id="s10-wsend">送信 →</div>
+      <div id="s10-bigx"></div>
+      <div class="k-chip ng" id="s10-wno">送り先ではない（そういうサービスではない）</div>
+      <div class="k-card" id="s10-right"><div class="s10-hd" style="color:#1F6B41">実際は</div></div>
+      <svg class="k-svg" viewBox="0 0 1920 1080">
+      <defs>
+        <marker id="s10-ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker>
+        <marker id="s10-ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker>
+        <marker id="s10-ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8772E"/></marker>
+        <marker id="s10-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
+        <marker id="s10-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B3FA0"/></marker>
+        <marker id="s10-ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FB5"/></marker>
+      </defs>
+
+        <path id="s10-l1" class="ln" pathLength="1" d="M1290 466 L1350 466"/>
+        <path id="s10-l2" class="ln" pathLength="1" d="M1482 466 L1810 466" marker-end="url(#s10-ak)"/>
+        <path id="s10-l3" class="ln" pathLength="1" d="M1405 524 L1405 745 L1532 745" marker-end="url(#s10-ak)" style="stroke:#5B3FA0; stroke-dasharray: none"/>
+        <path id="s10-wl" class="ln r" pathLength="1" d="M380 540 L594 540" marker-end="url(#s10-ar)"/>
+      </svg>
+      <div class="v-vpc" id="s10-vpc"><span class="v-tag">VPC</span></div>
+      <div class="v-sub" id="s10-sub"><span class="v-tag">プライベートサブネット</span></div>
+      <div id="s10-ec2"><div class="nm">EC2</div></div>
+      <div class="k-box c-ghost" id="s10-os">OS / アプリ</div>
+      <div class="k-box" id="s10-eni">ENI</div>
+      <div class="k-t" id="s10-net">ネットワークへ</div>
+      <div class="k-t" id="s10-enil">ENI＝ネットワーク<br>の出入り口</div>
+      <div class="k-t" id="s10-cpl">横からコピー</div>
+      <div class="k-box c-tm" id="s10-mir">ミラー先<small>ENI / NLB / GWLB</small></div>
+      <div class="k-chip" id="s10-vx">VXLAN で包んで届ける</div>
+      <div class="k-chip ng" id="s10-osno">OS・アプリからは見えない</div>
+    </div>
+    <div id="s11">
+      <div class="v-vpc" id="s11-vpc"><span class="v-tag">VPC</span></div>
+      <div class="v-sub" id="s11-sub"><span class="v-tag">プライベートサブネット</span></div>
+      <div id="s11-ec2"><div class="nm">EC2 の中</div></div>
+      <div class="k-band b-plain" id="s11-pl">平文</div>
+      <div class="k-band b-tls" id="s11-en">暗号文</div>
+      <div class="k-band b-tls" id="s11-out">暗号文（TLS）</div>
+      <div class="k-box c-ghost" id="s11-sh">シェル<small style="color:#3B4B5F">ls / cat</small></div>
+      <div class="k-box c-ec2" id="s11-ag">SSM エージェント</div>
+      <div class="k-box" id="s11-eni">ENI</div>
+      <div class="k-box c-ssm" id="s11-aws">AWS<small>Session Manager</small></div>
+      <svg class="k-svg" viewBox="0 0 1920 1080">
+        <path id="s11-cp" class="ln" pathLength="1" d="M1450 428 L1450 640 L1512 640" marker-end="url(#s10-ak)" style="stroke:#5B3FA0"/>
+      </svg>
+      <div class="k-box c-tm" id="s11-mir">ミラー先</div>
+      <div class="s11-pk" id="s11-p1">🔒</div><div class="s11-pk" id="s11-p2">🔒</div><div class="s11-pk" id="s11-p3">🔒</div>
+      <div class="k-chip warn" id="s11-c1">ENI を通る時点で、もう暗号化</div>
+      <div class="k-chip warn" id="s11-c2">ここで TLS 化</div>
+      <div class="k-chip warn" id="s11-c3">コピーも暗号文だけ</div>
+      <div class="k-chip ok" id="s11-c4">平文のコマンドは、ここだけ</div>
+      <div id="s11-c5"><span>ネットワークには、一度も平文で出てこない</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t);
+    tl.set("#s11", { opacity: 0 }, 0);
+    tl.set(["#s10-right", "#s10-vpc", "#s10-sub", "#s10-ec2", "#s10-os", "#s10-eni", "#s10-net", "#s10-enil", "#s10-cpl", "#s10-mir", "#s10-vx", "#s10-osno", "#s10-bigx", "#s10-wno"], { opacity: 0 }, 0);
+    fi("#s10-tag", 0.1);
+    fi(["#s10-wrong", "#s10-q"], 0.8 + 0.2);
+    fi(["#s10-wec2", "#s10-wtm"], 3.867 + 0.3); draw("#s10-wl", 3.867 + 1.4); fi("#s10-wsend", 3.867 + 1.6);
+    tl.fromTo("#s10-bigx", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 8.555 + 0.4);
+    pop("#s10-wno", 11.398 + 0.3);
+    tl.to(["#s10-wrong", "#s10-q", "#s10-wec2", "#s10-wtm", "#s10-wsend", "#s10-wl", "#s10-bigx", "#s10-wno"], { opacity: 0.35, duration: 0.4 }, 15.179);
+    fi("#s10-right", 15.179); fi(["#s10-vpc", "#s10-sub", "#s10-ec2", "#s10-os"], 15.179 + 0.2);
+    fi("#s10-eni", 15.179 + 0.6); fi("#s10-enil", 15.179 + 1.0);
+    draw("#s10-l1", 15.179 + 1.2, 0.3); draw("#s10-l2", 15.179 + 1.5); fi("#s10-net", 15.179 + 1.8);
+    draw("#s10-l3", 15.179 + 3.0, 0.7); fi("#s10-cpl", 15.179 + 3.2); fi("#s10-mir", 15.179 + 3.6);
+    pop("#s10-osno", 21.83 + 0.5);
+    pop("#s10-vx", 26.955 + 1.6);
+    // S11
+    tl.to("#s10-a", { opacity: 0, duration: 0.4 }, 34.051 - 0.6);
+    tl.to("#s11", { opacity: 1, duration: 0.01 }, 34.051 - 0.2);
+    tl.to("#s10-tag", { opacity: 0, duration: 0.3 }, 34.051 - 0.6);
+    tl.set(["#s11-c1", "#s11-c2", "#s11-c3", "#s11-c4", "#s11-c5", "#s11-mir", ".s11-pk"], { opacity: 0 }, 0);
+    fi(["#s11-vpc", "#s11-sub", "#s11-ec2", "#s11-sh", "#s11-ag", "#s11-eni", "#s11-aws"], 34.051 - 0.2);
+    tl.fromTo("#s11-pl", { scaleX: 0 }, { scaleX: 1, duration: 0.4 }, 34.051 + 0.2);
+    tl.fromTo("#s11-en", { scaleX: 0 }, { scaleX: 1, duration: 0.4 }, 34.051 + 0.5);
+    tl.fromTo("#s11-out", { scaleX: 0 }, { scaleX: 1, duration: 0.5 }, 34.051 + 0.8);
+    pop("#s11-c1", 34.051 + 1.5);
+    tl.fromTo("#s11-eni", { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 1 }, 34.051 + 1.5);
+    pop("#s11-c2", 40.328 + 1.4);
+    tl.fromTo("#s11-ag", { boxShadow: "0 0 0 0 rgba(232,119,46,0)" }, { boxShadow: "0 0 0 10px rgba(232,119,46,0.35)", duration: 0.4 }, 40.328 + 1.4);
+    // 暗号文パケットが ENI の外を流れる（3個をずらしてループ）
+    ["#s11-p1", "#s11-p2", "#s11-p3"].forEach((p, i) => {
+      const st = 40.328 + 2.2 + i * 0.55;
+      tl.fromTo(p, { x: 0, opacity: 1 }, { x: 260, duration: 1.6, ease: "none", repeat: 4 }, st);
+      tl.to(p, { opacity: 0, duration: 0.15 }, st + 1.6 * 5 - 0.15);
+    });
+    draw("#s11-cp", 48.035 + 0.4, 0.6); fi("#s11-mir", 48.035 + 0.8); pop("#s11-c3", 48.035 + 1.6);
+    pop("#s11-c4", 53.448 + 0.5);
+    tl.fromTo("#s11-pl", { boxShadow: "0 0 0 0 rgba(46,139,87,0)" }, { boxShadow: "0 0 0 10px rgba(46,139,87,0.35)", duration: 0.35, yoyo: true, repeat: 3 }, 57.624);
+    fi("#s11-c5", 60.755 + 0.3);
+    tl.to({}, { duration: 65.5 }, 0);
+    window.__timelines["s10"] = tl;
+  </script>
+</template>

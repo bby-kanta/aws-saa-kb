@@ -1,0 +1,71 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    .s02-cards { position: absolute; left: 80px; top: 150px; width: 1000px; display: flex; gap: 28px; }
+    .s02-card { flex: 1; height: 230px; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; padding: 30px 24px; text-align: center; box-shadow: 0 6px 18px rgba(35,47,62,0.06); }
+    .s02-card .ic { width: 84px; height: 84px; margin: 0 auto 18px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 800; color: #fff; position: relative; }
+    .s02-card .ic .x { position: absolute; inset: -6px; border: 6px solid #C0392B; border-radius: 50%; }
+    .s02-card .ic .x::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 6px; margin-left: -3px; background: #C0392B; transform: rotate(45deg); }
+    .s02-card .lb { font-size: 34px; font-weight: 800; line-height: 1.3; }
+    .s02-card .lb small { display: block; font-size: 30px; font-weight: 700; color: #C0392B; margin-top: 6px; }
+    #s02-sm { position: absolute; left: 80px; top: 430px; width: 1000px; height: 260px; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; display: flex; align-items: center; gap: 40px; padding: 0 50px; }
+    #s02-sm .big { width: 150px; height: 150px; border-radius: 28px; background: #E7157B; color: #fff; font-size: 34px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.15; }
+    #s02-sm .t1 { font-size: 46px; font-weight: 800; }
+    #s02-sm .t2 { font-size: 32px; font-weight: 600; color: #3B4B5F; margin-top: 10px; }
+    #s02-diag { position: absolute; left: 1140px; top: 150px; width: 700px; height: 540px; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; }
+    .nd { position: absolute; width: 190px; height: 110px; border-radius: 16px; color: #fff; font-weight: 800; font-size: 26px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; }
+    #s02-op { left: 40px; top: 60px; background: #5A6B7F; }
+    #s02-ssm { left: 255px; top: 215px; background: #E7157B; }
+    #s02-ec2 { left: 470px; top: 370px; background: #ED7100; }
+    .ar { position: absolute; height: 6px; background: #232F3E; transform-origin: 0 50%; }
+    .ar::after { content: ""; position: absolute; right: -4px; top: -9px; border-left: 18px solid #232F3E; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+    #s02-a1 { left: 150px; top: 180px; width: 150px; transform: rotate(38deg); }
+    #s02-a2 { left: 365px; top: 335px; width: 150px; transform: rotate(38deg); }
+    .arl { position: absolute; font-size: 28px; font-weight: 700; color: #2E8B57; background: #fff; padding: 2px 8px; }
+    #s02-l1 { left: 245px; top: 140px; }
+    #s02-l2 { left: 470px; top: 290px; }
+    #s02-port { position: absolute; left: 40px; top: 400px; width: 330px; height: 100px; border: 3px dashed #C0392B; border-radius: 14px; font-size: 26px; font-weight: 800; color: #C0392B; display: flex; align-items: center; justify-content: center; }
+    #s02-port::after { content: ""; position: absolute; left: -10px; right: -10px; top: 50%; height: 5px; background: #C0392B; transform: rotate(-14deg); }
+    #s02-q { position: absolute; left: 80px; right: 80px; top: 730px; height: 120px; border-radius: 20px; background: #232F3E; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: 800; }
+    #s02-q .o { color: #F5A15F; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <div class="s02-cards">
+      <div class="s02-card" id="s02-c1"><div class="ic" style="background:#7D8B9C">踏<span class="x"></span></div><div class="lb">踏み台サーバー<small>不要</small></div></div>
+      <div class="s02-card" id="s02-c2"><div class="ic" style="background:#7D8B9C">22<span class="x"></span></div><div class="lb">受信ポート<small>不要</small></div></div>
+      <div class="s02-card" id="s02-c3"><div class="ic" style="background:#7D8B9C">鍵<span class="x"></span></div><div class="lb">SSH鍵<small>配らない</small></div></div>
+    </div>
+    <div id="s02-sm">
+      <div class="big">Session<br>Manager</div>
+      <div><div class="t1">EC2 のシェルへ接続</div><div class="t2">AWS Systems Manager の機能</div></div>
+    </div>
+    <div id="s02-diag">
+      <div class="nd" id="s02-op">運用者</div>
+      <div class="ar" id="s02-a1"></div><div class="arl" id="s02-l1">鍵なし</div>
+      <div class="nd" id="s02-ssm">Session<br>Manager</div>
+      <div class="ar" id="s02-a2"></div><div class="arl" id="s02-l2">TLS</div>
+      <div class="nd" id="s02-ec2">EC2</div>
+      <div id="s02-port">22番ポート（受信）</div>
+    </div>
+    <div id="s02-q">そのコマンドを、<span class="o">どう残すか</span>？</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    tl.fromTo("#s02-c1", { opacity: 0, y: 8 }, IN, {{s02-01}} + 0.6);
+    tl.fromTo("#s02-c2", { opacity: 0, y: 8 }, IN, {{s02-01}} + 2.8);
+    tl.fromTo("#s02-c3", { opacity: 0, y: 8 }, IN, {{s02-02}} + 2.2);
+    tl.fromTo("#s02-sm", { opacity: 0, y: 8 }, IN, {{s02-02}});
+    tl.fromTo("#s02-diag", { opacity: 0 }, { opacity: 1, duration: 0.35 }, {{s02-02}} + 0.6);
+    tl.fromTo("#s02-a1", { scaleX: 0 }, { scaleX: 1, duration: 0.5 }, {{s02-02}} + 1.0);
+    tl.fromTo("#s02-l1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{s02-02}} + 1.3);
+    tl.fromTo("#s02-a2", { scaleX: 0 }, { scaleX: 1, duration: 0.5 }, {{s02-02}} + 1.6);
+    tl.fromTo("#s02-l2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{s02-02}} + 1.9);
+    tl.fromTo("#s02-port", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{s02-01}} + 2.8);
+    tl.fromTo("#s02-q", { opacity: 0, y: 10 }, IN, {{s02-03}} + 0.3);
+    tl.fromTo(".s02-card", { borderColor: "#D0D5DD" }, { borderColor: "#E8772E", duration: 0.3, stagger: 0.15 }, {{s02-04}});
+    tl.to("#s02-q", { scale: 1.03, duration: 0.25, yoyo: true, repeat: 1 }, {{s02-05}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["s02"] = tl;
+  </script>
+</template>

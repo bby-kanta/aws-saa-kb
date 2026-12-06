@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q5d" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="q5d-e12" class="ln g" pathLength="1" d="M432 615 L892 630" marker-end="url(#q5d-ag)" style="opacity:0;"/>
+<path id="q5d-e13" class="ln g" pathLength="1" d="M1100 690 L1200 752" marker-end="url(#q5d-ag)" style="opacity:0;"/>
+    </svg>
+    <div id="q5d-e1" class="k-chip dark" style="left:80px;top:96px">Q5</div>
+    <div id="q5d-e2" class="v-title" style="left:210px;top:98px">深掘り：課金と経路</div>
+    <div id="q5d-e3" class="k-card" style="left:80px;top:170px;width:1760px;height:230px;"></div>
+    <div id="q5d-e4" class="v-rt" style="left:110px;top:190px;width:1700px"><div class="h">方式　｜　追加料金　｜　経路</div><div class="r" id="q5d-r1">ゲートウェイ型　｜　なし　｜　ルートテーブル → S3（ENI なし）</div><div class="r ng">インターフェイス型 ／ NAT　｜　時間課金＋データ処理料金　｜　ENI ／ NAT 経由</div></div>
+    <div id="q5d-e5" class="v-vpc" style="left:80px;top:460px;width:1000px;height:470px"><span class="v-tag">VPC</span></div>
+    <div id="q5d-e6" class="v-sub" style="left:110px;top:510px;width:780px;height:390px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q5d-e7" data-x="_eni" class="k-box c-ec2" style="left:150px;top:560px;width:240px;padding-right:56px;height:110px;">EC2<small>ログ・バッチ</small></div>
+    <div id="q5d-e8" class="v-eni " style="left:348px;top:591px">ENI</div>
+    <div id="q5d-e9" class="v-rt" style="left:150px;top:720px;width:540px"><div class="h">ルートテーブル</div><div class="r hl">pl-xxxx（S3） → vpce-xxxx</div></div>
+    <div id="q5d-e10" class="k-box c-gw" style="left:900px;top:590px;width:310px;height:100px;">S3 ゲートウェイ型<small>ENI なし</small></div>
+    <div id="q5d-e11" class="k-box c-s3" style="left:1170px;top:760px;width:140px;height:90px;font-size:28px;">S3</div>
+    <div id="q5d-e14" class="k-chip warn" style="left:150px;top:830px;font-size:26px;">Q3 のセッションログも同じ道</div>
+    <div class="v-panel" id="q5d-e15" style="left:1330px;top:460px;width:510px;height:470px"><div class="cam" id="q5d-e15c"><img src="assets/diagrams/s3-gateway-endpoint-l3-l4-vs-policy.png" width="4285" height="2563" alt=""></div><div class="src">図：ゲートウェイ型＋エンドポイントポリシー</div></div>
+    <div id="q5d-e16" class="k-chip ok" style="left:560px;top:830px;font-size:26px;">自社の特定バケットだけ許可</div>
+    <div id="q5d-e17" class="k-chip dark" style="left:1000px;top:404px;font-size:26px;">バッチ・ETL → データレイクの S3</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q5d-e1", 0.1);
+    fi("#q5d-e2", 0.15);
+    fi("#q5d-e3", {{q5d-02}});
+    fi("#q5d-e4", {{q5d-02}}+0.3);
+    fi("#q5d-e5", {{q5d-03}});
+    fi("#q5d-e6", {{q5d-03}});
+    fi("#q5d-e7", {{q5d-03}});
+    fi("#q5d-e8", {{q5d-03}});
+    fi("#q5d-e9", {{q5d-03}});
+    fi("#q5d-e10", {{q5d-03}}+0.6);
+    fi("#q5d-e11", {{q5d-03}}+0.8);
+    draw("#q5d-e12", {{q5d-03}}+1.2, 0.5);
+    draw("#q5d-e13", {{q5d-03}}+1.6, 0.5);
+    pop("#q5d-e14", {{q5d-04}}+0.3);
+    tl.set("#q5d-e15c", camP([2050, 481, 1004, 858], 510, 470, 4285), 0);
+    fi("#q5d-e15", {{q5d-06}});
+    pop("#q5d-e16", {{q5d-06}}+2.5);
+    pop("#q5d-e17", {{q5d-07}}+0.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q5d"] = tl;
+  </script>
+</template>

@@ -10,7 +10,7 @@
   sets/*.md（全体）, log/YYYY-MM.md（全体）, data/due.json, data/stats.json,
   index.md の <!-- AUTO:xxx:start/end --> の中, topics/*.md の <!-- AUTO:history:start/end --> の中
 上書きしないもの:
-  topics/*.md の手書き部分, rules/, AGENTS.md, README.md, diagrams/, data/question_topics.json, data/weak_notes.json, log/manual/
+  topics/*.md の手書き部分, rules/, AGENTS.md, README.md, diagrams/, videos/, data/question_topics.json, data/weak_notes.json, data/videos.json, log/manual/
 DB は読み取り専用で開き、変更しない。
 """
 import sqlite3, json, re, os, sys, glob, argparse, datetime as dt
@@ -64,6 +64,8 @@ def load(args):
     c.close()
     D["qt"] = {int(k): v for k, v in json.loads(rd(os.path.join(args.kb, "data/question_topics.json"), "{}")).items() if not k.startswith("_")}
     D["weak_notes"] = json.loads(rd(os.path.join(args.kb, "data/weak_notes.json"), "{}"))
+    raw_videos = json.loads(rd(os.path.join(args.kb, "data/videos.json"), "{\"videos\":[]}"))
+    D["videos"] = raw_videos if isinstance(raw_videos, list) else (raw_videos.get("videos") or [])
     D["topics"] = OrderedDict()
     for p in sorted(glob.glob(os.path.join(args.kb, "topics/*.md"))):
         slug = os.path.basename(p)[:-3]
@@ -113,6 +115,23 @@ def gen_sets(D, args):
         if ans: L.append(f"| 結果 | {n_ok}/{len(items)} 正解（回答日 {min(a['answered_at'] for a in ans.values())[:10]}） |")
         L.append("")
         if s["status"] == "open": L += ["> **このセットは未回答です。** 回答が来るまで、定期セッションでは新しいセットを作らず、通知だけを送ります。", ""]
+        vids = [v for v in D.get("videos", []) if v.get("set_id") == s["id"]]
+        if vids:
+            L += ["## 解説動画", ""]
+            for v in vids:
+                path = v.get("path") or ""
+                rel = path if path.startswith("../") else "../" + path
+                title = v.get("title") or path
+                extras = "、".join(x for x in [
+                    f"[YouTube]({v['youtube_url']})" if v.get("youtube_url") else "",
+                    v.get("visibility_note") or "",
+                    v.get("duration") or "",
+                ] if x)
+                line = f"- [{title}]({rel})"
+                if extras:
+                    line += f"（{extras}）"
+                L.append(line)
+            L.append("")
         for it in items:
             q = D["questions"][it["question_id"]]
             L += [f"## Q{it['no']}", "", f"- 問題 ID: {q['id']} / 種別: {it['kind'] or '-'} / 論点: {q['topic'] or '-'}",

@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    #q4a-label { position: absolute; left: 80px; top: 96px; height: 52px; padding: 0 22px; border-radius: 26px; background: #232F3E; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+    #q4a-src { position: absolute; left: 230px; top: 102px; font-size: 28px; font-weight: 600; color: #6B7A8C; }
+    #q4a-ask { position: absolute; right: 80px; top: 96px; height: 52px; padding: 0 24px; border-radius: 26px; background: #B8520F; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+    #q4a-col { position: absolute; left: 80px; right: 80px; top: 164px; bottom: 136px; display: flex; flex-direction: column; gap: 18px; }
+    #q4a-q { background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; padding: 18px 28px; font-size: 29px; line-height: 1.5; font-weight: 500; flex: none; }
+    #q4a-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; min-height: 0; }
+    .q4a-qo { background: #fff; border: 3px solid #D0D5DD; border-radius: 18px; padding: 14px 22px 14px 86px; position: relative; font-size: 27px; line-height: 1.42; font-weight: 500; overflow: hidden; }
+    .q4a-qo .k { position: absolute; left: 20px; top: 16px; width: 50px; height: 50px; border-radius: 12px; background: #232F3E; color: #fff; font-size: 30px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  </style>
+  <div id="root" data-composition-id="q4a" data-width="1920" data-height="1080">
+    <div id="q4a-label">Q4</div>
+    <div id="q4a-src">AWS SAA 勉強セット27 Q4</div>
+    <div id="q4a-ask">最も運用の手間が少ない方法はどれか</div>
+    <div id="q4a-col">
+      <div id="q4a-q">同じ本番アカウントの中で、開発チームと運用チームが Session Manager を使っています。インスタンスは Auto Scaling で頻繁に入れ替わり、インスタンス ID は毎日変わります。インスタンスは起動テンプレートで、Env というキーに dev か prod の値を付けて起動されます。開発チームは Env が dev のインスタンスにだけ接続でき、運用チームは両方に接続できるようにしたいです。最も運用の手間が少ない方法はどれですか？</div>
+      <div id="q4a-grid"><div class="q4a-qo" id="q4a-oa"><span class="k">A</span>Env ごとに aws_security_group（セキュリティグループ）を分け、dev 側だけで開発チームの送信元 IP からの 443 番の受信を許可して、prod 側では受信を一切許可しない</div><div class="q4a-qo" id="q4a-ob"><span class="k">B</span>開発チームの許可セットのポリシーで、ssm:StartSession を許可する文に Condition を付け、ssm:resourceTag/Env が dev のインスタンスのときだけ許可する</div><div class="q4a-qo" id="q4a-oc"><span class="k">C</span>開発チームの許可セットのポリシーで、ssm:StartSession の Resource に dev のインスタンス ID の ARN を並べ、起動のたびに Terraform で書き換える</div><div class="q4a-qo" id="q4a-od"><span class="k">D</span>aws_organizations_policy（SCP）で prod のインスタンスへの ssm:StartSession を拒否し、その SCP を本番アカウントの OU に適用して開発チームを止める</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(["#q4a-label", "#q4a-src"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
+    tl.fromTo("#q4a-q", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.3);
+    tl.fromTo(".q4a-qo", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: "power2.out" }, 0.8);
+    tl.fromTo("#q4a-ask", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 34.459 - 0.8);
+    const opts = ["#q4a-oa", "#q4a-ob", "#q4a-oc", "#q4a-od"];
+    const cues = [34.459, 39.812, 47.203, 54.444];
+    opts.forEach((sel, i) => {
+      tl.to(opts.filter((s) => s !== sel), { opacity: 0.4, duration: 0.2 }, cues[i]);
+      tl.to(sel, { opacity: 1, borderColor: "#232F3E", backgroundColor: "#FFF7F0", duration: 0.2 }, cues[i]);
+      if (i < 3) tl.to(sel, { borderColor: "#D0D5DD", backgroundColor: "#FFFFFF", duration: 0.2 }, cues[i + 1]);
+    });
+    tl.to(opts, { opacity: 1, borderColor: "#D0D5DD", backgroundColor: "#FFFFFF", duration: 0.25 }, 60.633);
+    tl.to({}, { duration: 68.334 }, 0);
+    window.__timelines["q4a"] = tl;
+  </script>
+</template>

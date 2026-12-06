@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q5b" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="q5b-e24" class="ln g" pathLength="1" d="M1032 400 L1412 410" marker-end="url(#q5b-ag)" style="opacity:0;"/>
+<path id="q5b-e25" class="ln g" pathLength="1" d="M1640 470 L1700 552" marker-end="url(#q5b-ag)" style="opacity:0;"/>
+    </svg>
+    <div id="q5b-e1" class="k-chip ok" style="left:80px;top:96px">Q5</div>
+    <div id="q5b-e2" class="v-title" style="left:210px;top:98px">正解と理由</div>
+    <div id="q5b-e3" class="k-card" style="left:80px;top:160px;width:520px;height:300px;border-color:#2E8B57;border-width:4px;"></div>
+    <div id="q5b-e4" class="k-chip ok" style="left:104px;top:180px;font-size:34px;">正解 A</div>
+    <div id="q5b-e5" class="k-t" style="left:104px;top:256px;width:480px;font-size:28px;font-weight:800;color:#1F4E8C;line-height:1.45">S3 ゲートウェイ型の<br>VPC エンドポイント<br>＋ルートテーブル</div>
+    <div id="q5b-e6" class="k-card" style="left:80px;top:490px;width:520px;height:130px;display:flex;align-items:center;padding:0 90px 0 100px;font-size:28px;font-weight:700;line-height:1.3">NAT ゲートウェイ</div>
+    <div id="q5b-e7" class="k-box" style="left:100px;top:525px;width:60px;height:60px;background:#232F3E;font-size:32px">B</div>
+    <div id="q5b-e8" class="k-x" style="left:524px;top:527px">✕</div>
+    <div id="q5b-e9" class="k-card" style="left:80px;top:640px;width:520px;height:130px;display:flex;align-items:center;padding:0 90px 0 100px;font-size:28px;font-weight:700;line-height:1.3">S3 インターフェイス型</div>
+    <div id="q5b-e10" class="k-box" style="left:100px;top:675px;width:60px;height:60px;background:#232F3E;font-size:32px">C</div>
+    <div id="q5b-e11" class="k-x" style="left:524px;top:677px">✕</div>
+    <div id="q5b-e12" class="k-card" style="left:80px;top:790px;width:520px;height:130px;display:flex;align-items:center;padding:0 90px 0 100px;font-size:28px;font-weight:700;line-height:1.3">EIP＋IGW</div>
+    <div id="q5b-e13" class="k-box" style="left:100px;top:825px;width:60px;height:60px;background:#232F3E;font-size:32px">D</div>
+    <div id="q5b-e14" class="k-x" style="left:524px;top:827px">✕</div>
+    <div id="q5b-e15" class="k-card" style="left:640px;top:160px;width:1200px;height:776px;"></div>
+    <div id="q5b-e16" class="v-vpc" style="left:670px;top:190px;width:900px;height:720px"><span class="v-tag">VPC</span></div>
+    <div id="q5b-e17" class="v-sub" style="left:700px;top:240px;width:760px;height:640px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q5b-e18" data-x="_eni" class="k-box c-ec2" style="left:750px;top:320px;width:240px;padding-right:56px;height:120px;">EC2</div>
+    <div id="q5b-e19" class="v-eni " style="left:948px;top:356px">ENI</div>
+    <div id="q5b-e20" class="k-box c-gw" style="left:1420px;top:360px;width:310px;height:110px;">S3 ゲートウェイ型<small>ENI なし</small></div>
+    <div id="q5b-e21" class="k-box c-s3" style="left:1620px;top:560px;width:200px;height:100px;">S3</div>
+    <div id="q5b-e22" class="k-chip warn" style="left:1060px;top:250px;font-size:26px;">S3・DynamoDB 向け</div>
+    <div id="q5b-e23" class="v-rt" style="left:750px;top:500px;width:640px"><div class="h">ルートテーブル</div><div class="r">10.0.0.0/16 → local</div><div class="r hl">pl-xxxx（S3） → vpce-xxxx</div></div>
+    <div id="q5b-e26" class="k-chip ok" style="left:750px;top:700px;font-size:26px;">IGW・NAT・パブリックIP なし</div>
+    <div id="q5b-e27" class="k-chip ok" style="left:750px;top:780px;font-size:30px;">追加料金なし</div>
+    <div id="q5b-e28" class="k-t " style="left:1060px;top:790px;font-size:26px;color:#3F8624;font-weight:700;text-align:left;white-space:nowrap;">ENI なし（ルートで届く）</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q5b-e1", 0.1);
+    fi("#q5b-e2", 0.15);
+    fi("#q5b-e3", {{q5b-01}});
+    pop("#q5b-e4", {{q5b-01}}+0.1);
+    fi("#q5b-e5", {{q5b-01}}+0.4);
+    fi("#q5b-e6", {{q5b-01}}+0.5);
+    fi("#q5b-e7", {{q5b-01}}+0.5);
+    pop("#q5b-e8", {{q5b-01}}+0.9);
+    fi("#q5b-e9", {{q5b-01}}+0.5);
+    fi("#q5b-e10", {{q5b-01}}+0.5);
+    pop("#q5b-e11", {{q5b-01}}+1.02);
+    fi("#q5b-e12", {{q5b-01}}+0.5);
+    fi("#q5b-e13", {{q5b-01}}+0.5);
+    pop("#q5b-e14", {{q5b-01}}+1.1400000000000001);
+    fi("#q5b-e15", {{q5b-01}});
+    fi("#q5b-e16", {{q5b-02}});
+    fi("#q5b-e17", {{q5b-02}});
+    fi("#q5b-e18", {{q5b-02}});
+    fi("#q5b-e19", {{q5b-02}});
+    fi("#q5b-e20", {{q5b-02}}+0.8);
+    fi("#q5b-e21", {{q5b-02}}+0.8);
+    pop("#q5b-e22", {{q5b-02}}+1.5);
+    fi("#q5b-e23", {{q5b-03}});
+    draw("#q5b-e24", {{q5b-03}}+2.0, 0.5);
+    draw("#q5b-e25", {{q5b-03}}+2.5, 0.5);
+    pop("#q5b-e26", {{q5b-04}}+0.5);
+    pop("#q5b-e27", {{q5b-05}}+0.5);
+    fi("#q5b-e28", {{q5b-05}}+1.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q5b"] = tl;
+  </script>
+</template>

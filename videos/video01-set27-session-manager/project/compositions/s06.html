@@ -1,0 +1,241 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    /* ---- 共通デザイン（S05以降）: 試作と同じ色・角丸・文字サイズ ---- */
+    .k-card { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; box-shadow: 0 6px 18px rgba(35,47,62,0.06); }
+    .k-box { position: absolute; border-radius: 16px; color: #fff; font-weight: 800; font-size: 28px; line-height: 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px 10px; }
+    .k-box small { font-size: 26px; font-weight: 700; opacity: 0.92; }
+    .c-op { background: #5A6B7F; } .c-ssm { background: #E7157B; } .c-ec2 { background: #ED7100; } .c-s3 { background: #3F8624; }
+    .c-cwl { background: #B0255E; } .c-ct { background: #2F6FB5; } .c-flow { background: #7A4FD8; } .c-tm { background: #5B3FA0; }
+    .c-alb { background: #8C4FFF; } .c-rds { background: #3B48CC; } .c-web { background: #5A6B7F; } .c-ep { background: #6B7C93; }
+    .c-ghost { background: #fff; color: #232F3E; border: 3px solid #232F3E; }
+    .k-chip { position: absolute; border-radius: 999px; padding: 6px 22px; font-size: 28px; font-weight: 800; white-space: nowrap; }
+    .ok { background: #E3F4EA; color: #1F6B41; border: 2px solid #2E8B57; }
+    .ng { background: #FBE7E5; color: #A93226; border: 2px solid #C0392B; }
+    .warn { background: #FDEBDC; color: #A4501A; border: 2px solid #E8772E; }
+    .dark { background: #232F3E; color: #fff; }
+    .k-band { position: absolute; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #fff; transform-origin: 0 50%; }
+    .b-tls { background: #E8772E; } .b-plain { background: #2E8B57; }
+    .k-h { position: absolute; font-size: 40px; font-weight: 800; color: #232F3E; }
+    .k-t { position: absolute; font-size: 30px; font-weight: 600; color: #3B4B5F; line-height: 1.45; }
+    .k-mono { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; }
+    .k-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+    .k-svg .ln { fill: none; stroke: #232F3E; stroke-width: 5; stroke-linecap: round; }
+    .k-svg .ln.g { stroke: #2E8B57; } .k-svg .ln.o { stroke: #E8772E; } .k-svg .ln.r { stroke: #C0392B; } .k-svg .ln.dash { stroke-dasharray: 14 12; }
+    .k-x { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #C0392B; color: #fff; font-size: 38px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-v { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #2E8B57; color: #fff; font-size: 34px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-mark { background-image: linear-gradient(transparent 58%, #FFE27A 58%); background-repeat: no-repeat; background-size: 0% 100%; }
+    .k-principle { position: absolute; left: 80px; right: 80px; height: 104px; border-radius: 20px; background: #232F3E; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; }
+    .k-principle .o { color: #F5A15F; }
+    /* 図ビューア（draw.io の SVG をズーム／パン） */
+    .k-dv { position: absolute; left: 0; top: 72px; width: 1920px; height: 888px; background: #F5F7FA; overflow: hidden; }
+    .k-dv .frame { position: absolute; left: 40px; top: 14px; right: 40px; bottom: 14px; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; overflow: hidden; }
+    .k-dv .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .k-dv .cam img { display: block; }
+    .k-dv .src { position: absolute; right: 60px; top: 24px; z-index: 2; font-size: 28px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 12px; padding: 4px 16px; }
+    /* ---- v2 追加（新規シーン用。既存シーンには影響しない v- 接頭辞） ---- */
+    .v-title { position: absolute; font-size: 38px; font-weight: 800; color: #232F3E; white-space: nowrap; line-height: 52px; }
+    .v-ct { position: absolute; left: 24px; top: 14px; font-size: 30px; font-weight: 800; white-space: nowrap; }
+    .v-code { position: absolute; background: #1E2733; color: #E6EDF3; border-radius: 14px; padding: 18px 24px; font-family: "DejaVu Sans Mono", monospace; font-weight: 700; line-height: 1.55; white-space: pre; }
+    .v-code .y { color: #FFE27A; } .v-code .g { color: #9FE3B4; } .v-code .c { color: #8FA3B8; }
+    .v-vpc { position: absolute; border: 4px solid #8C4FFF; border-radius: 16px; background: rgba(140,79,255,0.035); }
+    .v-sub { position: absolute; border: 3px dashed #147EBA; border-radius: 12px; background: rgba(20,126,186,0.05); }
+    .v-sub.pub { border-color: #6A9A0E; background: rgba(122,161,22,0.06); }
+    .v-tag { position: absolute; left: 14px; top: -17px; background: #fff; padding: 0 10px; font-size: 24px; font-weight: 800; line-height: 30px; color: #6A3CC9; border-radius: 8px; white-space: nowrap; }
+    .v-sub .v-tag { color: #0F5E8C; }
+    .v-sub.pub .v-tag { color: #4D7209; }
+    .v-eni { position: absolute; width: 84px; height: 48px; border-radius: 10px; background: #232F3E; color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 0 0 2px #232F3E; }
+    .v-eni.ep { background: #4B5B70; box-shadow: 0 0 0 2px #4B5B70; }
+    .c-gw { background: #fff; color: #3F8624; border: 4px dashed #3F8624; }
+    .c-gw small { color: #3F8624; }
+    .c-ep small { font-size: 22px; }
+    .v-rt { position: absolute; background: #fff; border: 2px solid #8C99AA; border-radius: 12px; overflow: hidden; font-size: 24px; font-weight: 700; color: #3B4B5F; }
+    .v-rt .h { background: #EEF1F5; padding: 4px 14px; font-weight: 800; color: #232F3E; }
+    .v-rt .r { padding: 4px 14px; border-top: 1px solid #E4E7EC; font-family: "DejaVu Sans Mono", "Noto Sans JP", monospace; white-space: nowrap; }
+    .v-rt .r.hl { background: #E3F4EA; color: #1F6B41; }
+    .v-rt .r.ng { background: #FBE7E5; color: #A93226; }
+    .v-cloud { border-radius: 60px; }
+    .v-panel { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; overflow: hidden; }
+    .v-panel .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .v-panel .cam img { display: block; }
+    .v-panel .src { position: absolute; right: 12px; top: 10px; z-index: 2; font-size: 22px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 10px; padding: 2px 12px; }
+    .k-svg .ln.p { stroke: #5B3FA0; } .k-svg .ln.b { stroke: #2F6FB5; }
+    #root > .k-card, #root > .v-vpc, #root > .v-sub, #root > .v-panel { z-index: 1; }
+    #root > .k-box, #root > .k-chip, #root > .v-eni, #root > .k-x, #root > .k-v, #root > .k-t, #root > .v-rt, #root > .v-code, #root > .v-title { z-index: 4; }
+    .v-ec2f { position: absolute; border: 4px solid #ED7100; border-radius: 18px; background: #FFF6EE; }
+    .v-ec2f > span { position: absolute; left: 16px; top: 6px; font-size: 28px; font-weight: 800; color: #B85400; }
+    #root > .v-ec2f { z-index: 1; }
+
+    #s06-tbl { left: 80px; top: 100px; width: 1760px; height: 420px; overflow: hidden; }
+    .s06-c { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px 16px; font-size: 28px; line-height: 1.4; border-left: 2px solid #E4E7EC; }
+    .s06-rl { left: 0; width: 220px; font-weight: 800; background: #F0F2F5; border-left: none; }
+    .s06-hd { top: 0; height: 100px; font-weight: 800; font-size: 30px; background: #F7F8FA; border-bottom: 2px solid #D0D5DD; }
+    .s06-vis { top: 100px; height: 220px; font-weight: 600; color: #3B4B5F; border-bottom: 2px solid #D0D5DD; }
+    .s06-keep { top: 320px; height: 100px; }
+    .col1 { left: 220px; width: 385px; } .col2 { left: 605px; width: 385px; } .col3 { left: 990px; width: 385px; } .col4 { left: 1375px; width: 385px; }
+    .s06-ph { color: #66717F; background: repeating-linear-gradient(135deg, #F5F6F8 0 14px, #ECEEF2 14px 28px); }
+    .s06-keep .k-chip { position: static; }
+    .s06-lock { display: inline-block; margin-top: 10px; }
+    .s06-low { position: absolute; left: 80px; top: 550px; width: 1760px; height: 380px; }
+    /* S06 下段 */
+    #s06-api { left: 0; top: 0; width: 820px; height: 380px; }
+    #s06-os { left: 880px; top: 0; width: 880px; height: 380px; }
+    .s06-sub { position: absolute; left: 28px; top: 18px; font-size: 30px; font-weight: 800; }
+    #s06-get { left: 40px; top: 120px; width: 300px; height: 120px; }
+    #s06-ctb { left: 480px; top: 120px; width: 300px; height: 120px; }
+    #s06-apiok { left: 270px; top: 290px; }
+    #s06-term { position: absolute; left: 40px; top: 90px; width: 420px; height: 200px; background: #1E2733; border-radius: 14px; padding: 22px 26px; color: #9FE3B4; font-size: 32px; line-height: 1.6; }
+    #s06-term .p { color: #F5A15F; }
+    #s06-osl { left: 500px; top: 96px; width: 360px; font-size: 28px; }
+    #s06-osng { left: 340px; top: 304px; }
+    /* S07 下段 */
+    #s07-pk { left: 0; top: 0; width: 1760px; height: 380px; }
+    #s07-hdr { left: 40px; top: 110px; width: 400px; height: 130px; background: #7A4FD8; font-size: 28px; }
+    #s07-pay { left: 460px; top: 110px; width: 520px; height: 130px; background: #C9CED6; color: #5A6573; }
+    #s07-slash { position: absolute; left: 464px; top: 232px; width: 560px; height: 8px; background: #C0392B; transform-origin: 0 50%; transform: rotate(-13deg); }
+    #s07-ok { left: 140px; top: 280px; } #s07-ng { left: 620px; top: 280px; }
+    .s06-mv { left: 1060px; top: 64px; width: 660px; height: 296px; }
+    .s06-ms { left: 1078px; top: 98px; width: 624px; height: 246px; }
+    .s06-me { left: 1460px; top: 160px; width: 220px; height: 110px; }
+    .s06-mi { left: 1418px; top: 191px; }
+    #s07-fl { left: 1100px; top: 158px; width: 230px; height: 120px; }
+    #s08-mt { left: 1100px; top: 210px; width: 240px; height: 110px; }
+    /* S08 下段 */
+    #s08-pk { left: 0; top: 0; width: 1760px; height: 380px; }
+    #s08-p1 { left: 40px; top: 100px; width: 360px; height: 140px; }
+    #s08-p2 { left: 620px; top: 100px; width: 360px; height: 140px; }
+    #s08-cp { left: 428px; top: 150px; font-size: 26px; font-weight: 800; color: #5B3FA0; }
+    #s08-ng { left: 620px; top: 280px; }
+    #s08-tls { left: 40px; top: 280px; font-size: 26px; }
+    .s08-ct { font-family: "DejaVu Sans Mono", monospace; font-size: 26px; letter-spacing: 1px; opacity: 0.95; }
+    /* draw.io 図（まとめ） */
+    #s06-dv { z-index: 5; left: 80px; top: 550px; width: 1760px; height: 380px; background: transparent; }
+    #s06-dv .frame { left: 0; top: 0; right: 0; bottom: 0; }
+    #s06-dv .src { right: 20px; top: 12px; }
+    #s07-me, #s08-me { padding-left: 56px; width: 164px; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
+    <div class="k-card" id="s06-tbl">
+      <div class="s06-c s06-rl s06-hd"></div>
+      <div class="s06-c s06-rl s06-vis">見えるもの</div>
+      <div class="s06-c s06-rl s06-keep">コマンドは<br>残る？</div>
+      <div class="s06-c s06-hd col1" id="s06-h1">CloudTrail<span>（<span class="k-mark" id="s06-mk">データイベント</span>）</span></div>
+      <div class="s06-c s06-hd col2 s06-ph" id="s06-h2"><span id="s06-h2t" style="opacity:0">VPC フローログ</span></div>
+      <div class="s06-c s06-hd col3 s06-ph" id="s06-h3"><span id="s06-h3t" style="opacity:0">Traffic Mirroring</span></div>
+      <div class="s06-c s06-hd col4 s06-ph" id="s06-h4">セッションログ</div>
+      <div class="s06-c s06-vis col1" id="s06-v1"><span>S3 の GetObject など、<br><b>AWS の API</b></span></div>
+      <div class="s06-c s06-vis col2 s06-ph" id="s06-v2"><span id="s06-v2t" style="opacity:0">送信元・宛先 IP、ポート、<br>バイト数、<br>ACCEPT / REJECT</span></div>
+      <div class="s06-c s06-vis col3 s06-ph" id="s06-v3"><span id="s06-v3t" style="opacity:0">ENI を通る<br>パケットのコピー<br><span class="k-chip warn s06-lock" style="position:static" id="s06-lock">🔒 ただし TLS</span></span></div>
+      <div class="s06-c s06-vis col4 s06-ph" id="s06-v4">（あとで）</div>
+      <div class="s06-c s06-keep col1"><span class="k-chip ng" id="s06-k1">✕ 残らない</span></div>
+      <div class="s06-c s06-keep col2 s06-ph" id="s06-kc2"><span class="k-chip ng" id="s06-k2">✕ 残らない</span></div>
+      <div class="s06-c s06-keep col3 s06-ph" id="s06-kc3"><span class="k-chip ng" id="s06-k3">✕ 残らない</span></div>
+      <div class="s06-c s06-keep col4 s06-ph">？</div>
+    </div>
+    <div class="s06-low" id="s06-low">
+      <div class="k-card" id="s06-api"><div class="s06-sub">AWS の API（CloudTrail に残る）</div>
+        <div class="k-box c-s3" id="s06-get">S3<small>GetObject</small></div>
+        <div class="k-box c-ct" id="s06-ctb">CloudTrail<small>データイベント</small></div>
+        <div class="k-chip ok" id="s06-apiok">✓ API の記録</div>
+      </div>
+      <div class="k-card" id="s06-os"><div class="s06-sub">EC2 の OS の中（Session Manager で打つ）</div>
+        <div id="s06-term"><span class="p">$</span> ls<br><span class="p">$</span> cat app.log</div>
+        <div class="k-t" id="s06-osl">OS の上で動くコマンド。<br>AWS の API ではない</div>
+        <div class="k-chip ng" id="s06-osng">✕ CloudTrail から見えない</div>
+      </div>
+    </div>
+    <div class="s06-low" id="s07-low">
+      <div class="k-card" id="s07-pk"><div class="s06-sub">フローログが見るのは、パケットの「外側」だけ</div>
+        <div class="k-box" id="s07-hdr">メタデータ<small>IP・ポート・プロトコル・バイト数・許可/拒否</small></div>
+        <div class="k-box" id="s07-pay">通信の中身（コマンドなど）</div>
+        <div id="s07-slash"></div>
+        <div class="k-chip ok" id="s07-ok">✓ 記録される</div>
+        <div class="k-chip ng" id="s07-ng">✕ 記録しない</div>
+        <div class="v-vpc s06-mv" id="s07-mv"><span class="v-tag">VPC</span></div>
+        <div class="v-sub s06-ms" id="s07-ms"><span class="v-tag">プライベートサブネット</span></div>
+        <div class="k-box c-ec2 s06-me" id="s07-me">EC2</div>
+        <div class="k-box c-flow" id="s07-fl">フローログ<small>ENI に付く</small></div>
+        <svg class="k-svg" viewBox="0 0 1760 380" style="width:1760px;height:380px"><path class="ln p" d="M1338 216 L1412 216" style="stroke-dasharray:8 6"/></svg>
+        <div class="v-eni s06-mi" id="s07-mi">ENI</div>
+      </div>
+    </div>
+    <div class="s06-low" id="s08-low">
+      <div class="k-card" id="s08-pk"><div class="s06-sub">Traffic Mirroring は中身ごとコピーできる。でも…</div>
+        <div class="k-box b-tls" id="s08-p1">🔒 元のパケット<span class="s08-ct">x9#fQ2…T7@kd</span></div>
+        <div class="k-t" id="s08-cp">── コピー ──▶</div>
+        <div class="k-box b-tls" id="s08-p2">🔒 コピー<span class="s08-ct">x9#fQ2…T7@kd</span></div>
+        <div class="k-chip warn" id="s08-tls">Session Manager の通信は TLS で暗号化</div>
+        <div class="k-chip ng" id="s08-ng">✕ コマンドは読めない</div>
+        <div class="v-vpc s06-mv" id="s08-mv"><span class="v-tag">VPC</span></div>
+        <div class="v-sub s06-ms" id="s08-ms"><span class="v-tag">プライベートサブネット</span></div>
+        <div class="k-box c-ec2 s06-me" id="s08-me">EC2</div>
+        <div class="k-box c-tm" id="s08-mt">ミラー先<small>コピーを受け取る</small></div>
+        <svg class="k-svg" viewBox="0 0 1760 380" style="width:1760px;height:380px"><path id="s08-ml" class="ln p" pathLength="1" d="M1440 242 L1440 266 L1350 266"/></svg>
+        <div class="v-eni s06-mi" id="s08-mi">ENI</div>
+      </div>
+    </div>
+    <div class="k-dv" id="s06-dv">
+      <div class="frame"><div class="cam" id="s06-cam"><img src="assets/diagrams/audit-logging-what-each-records.drawio.svg" width="4712" height="2512" alt=""></div></div>
+      <div class="src">図：監査ログ ─ それぞれ何が記録されるか</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fo = (s, t) => tl.to(s, { opacity: 0, duration: 0.3 }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const unph = (s, t) => tl.to(s, { backgroundImage: "none", backgroundColor: "#FFFFFF", color: "#232F3E", duration: 0.01 }, t);
+    // camera for the draw.io diagram (svg units: 2356 x 1256; img drawn at 2x)
+    const cam = (r) => { const VW = 1756, VH = 376; const s = Math.min(VW / r[2], VH / r[3]); return { x: (VW - r[2] * s) / 2 - r[0] * s, y: (VH - r[3] * s) / 2 - r[1] * s, scale: s / 2 }; };
+    // S06 CloudTrail
+    fi("#s06-tbl", 0.1);
+    tl.set(["#s06-k1", "#s06-k2", "#s06-k3"], { opacity: 0 }, 0);
+    tl.set(["#s06-low", "#s07-low", "#s08-low", "#s06-dv"], { opacity: 0 }, 0);
+    tl.fromTo("#s06-h1", { backgroundColor: "#F7F8FA" }, { backgroundColor: "#FFF3D6", duration: 0.3 }, 0.8 + 0.3);
+    tl.fromTo("#s06-mk", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.6 }, 3.184 + 0.3);
+    fi("#s06-v1", 8.437 + 0.2);
+    pop("#s06-k1", 8.437 + 2.2);
+    tl.to("#s06-low", { opacity: 1, duration: 0.3 }, 14.405);
+    tl.set(["#s06-os"], { opacity: 0 }, 0);
+    fi("#s06-api", 14.405); fi("#s06-apiok", 14.405 + 1.2);
+    fi("#s06-os", 18.538); fi("#s06-osl", 18.538 + 1.4);
+    pop("#s06-osng", 24.378 + 1.2);
+    // S07 VPC flow logs
+    fo("#s06-low", 29.717 - 0.5);
+    tl.to("#s06-h1", { backgroundColor: "#F7F8FA", duration: 0.3 }, 29.717 - 0.5);
+    unph(["#s06-h2", "#s06-v2", "#s06-kc2"], 29.717);
+    tl.to("#s06-h2t", { opacity: 1, duration: 0.3 }, 29.717);
+    tl.to("#s06-h2", { backgroundColor: "#FFF3D6", duration: 0.3 }, 29.717 + 0.05);
+    pop("#s06-k2", 29.717 + 1.6);
+    tl.to("#s06-v2t", { opacity: 1, duration: 0.3 }, 33.37 + 0.4);
+    tl.to("#s07-low", { opacity: 1, duration: 0.3 }, 33.37);
+    tl.set(["#s07-ok", "#s07-ng", "#s07-slash"], { opacity: 0 }, 0);
+    fi("#s07-pk", 33.37); pop("#s07-ok", 33.37 + 2.5);
+    tl.fromTo("#s07-slash", { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 0.4 }, 42.207 + 0.3);
+    pop("#s07-ng", 42.207 + 0.7);
+    // S08 Traffic Mirroring
+    fo("#s07-low", 45.69 - 0.5);
+    tl.to("#s06-h2", { backgroundColor: "#FFFFFF", duration: 0.3 }, 45.69 - 0.5);
+    unph(["#s06-h3", "#s06-v3", "#s06-kc3"], 45.69);
+    tl.to("#s06-h3t", { opacity: 1, duration: 0.3 }, 45.69);
+    tl.to("#s06-h3", { backgroundColor: "#FFF3D6", duration: 0.3 }, 45.69 + 0.05);
+    tl.set("#s06-lock", { opacity: 0 }, 0);
+    tl.to("#s06-v3t", { opacity: 1, duration: 0.3 }, 49.45);
+    tl.to("#s08-low", { opacity: 1, duration: 0.3 }, 49.45);
+    tl.set(["#s08-p2", "#s08-cp", "#s08-ng", "#s08-tls"], { opacity: 0 }, 0);
+    fi("#s08-p1", 49.45); fi("#s08-cp", 49.45 + 1.0); fi("#s08-p2", 49.45 + 1.5);
+    pop("#s06-lock", 52.666 + 0.6); fi("#s08-tls", 52.666 + 0.6);
+    pop("#s06-k3", 57.727 + 0.8); pop("#s08-ng", 57.727 + 0.8);
+    // まとめ: 図bot の draw.io 図（全体 → 4つの仕組みの行 → Traffic Mirroring）
+    const T0 = 60.703 + 0.6;
+    tl.set("#s06-cam", cam([0, 0, 2356, 1256]), 0);
+    fo("#s08-low", T0);
+    tl.to("#s06-dv", { opacity: 1, duration: 0.5 }, T0);
+    tl.to("#s06-cam", { ...cam([205, 505, 1415, 700]), duration: 1.1, ease: "power2.inOut" }, T0 + 1.8);
+    tl.to("#s06-cam", { ...cam([905, 515, 370, 690]), duration: 1.0, ease: "power2.inOut" }, 65.703);
+    tl.to("#s06-cam", { ...cam([912, 830, 356, 360]), duration: 1.4, ease: "power1.inOut" }, 65.703 + 1.8);
+    tl.to({}, { duration: 70.4 }, 0);
+    window.__timelines["s06"] = tl;
+  </script>
+</template>

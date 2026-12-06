@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q1d" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="q1d-e9" class="ln r" pathLength="1" d="M370 390 L852 390" marker-end="url(#q1d-ar)" style="opacity:0;"/>
+<path id="q1d-e17" class="ln g" pathLength="1" d="M582 785 L1092 785" marker-end="url(#q1d-ag)" style="opacity:0;"/>
+    </svg>
+    <div id="q1d-e1" class="k-chip dark" style="left:80px;top:96px">Q1</div>
+    <div id="q1d-e2" class="v-title" style="left:210px;top:98px">深掘り：内向きと外向き</div>
+    <div id="q1d-e3" class="k-card" style="left:80px;top:170px;width:1760px;height:360px;border-color:#C0392B;border-width:4px;"><div class="v-ct" style="color:#C0392B">入ってくる接続（踏み台・EIC エンドポイント）</div></div>
+    <div id="q1d-e4" class="k-box c-op" style="left:130px;top:335px;width:240px;height:110px;">踏み台 / EIC</div>
+    <div id="q1d-e5" class="v-vpc" style="left:520px;top:250px;width:760px;height:260px"><span class="v-tag">VPC</span></div>
+    <div id="q1d-e6" class="v-sub" style="left:550px;top:290px;width:700px;height:200px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q1d-e7" data-x="_eni" class="k-box c-ec2" style="left:900px;top:335px;width:260px;padding-left:56px;height:110px;">EC2</div>
+    <div id="q1d-e8" class="v-eni " style="left:858px;top:366px">ENI</div>
+    <div id="q1d-e10" class="k-chip ng" style="left:1330px;top:330px;">SG：受信 22番が必要</div>
+    <div id="q1d-e11" class="k-card" style="left:80px;top:560px;width:1760px;height:370px;border-color:#2E8B57;border-width:4px;"><div class="v-ct" style="color:#1F6B41">Session Manager（外へつなぎに出る）</div></div>
+    <div id="q1d-e12" class="v-vpc" style="left:130px;top:640px;width:760px;height:270px"><span class="v-tag">VPC</span></div>
+    <div id="q1d-e13" class="v-sub" style="left:160px;top:680px;width:700px;height:210px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q1d-e14" data-x="_eni" class="k-box c-ec2" style="left:240px;top:730px;width:300px;padding-right:56px;height:110px;">EC2<small>SSM エージェント</small></div>
+    <div id="q1d-e15" class="v-eni " style="left:498px;top:761px">ENI</div>
+    <div id="q1d-e16" class="k-box c-ssm v-cloud" style="left:1100px;top:710px;width:400px;height:150px;">AWS（Systems Manager）</div>
+    <div id="q1d-e18" class="k-t " style="left:910px;top:725px;font-size:28px;color:#1F6B41;font-weight:800;text-align:left;white-space:nowrap;">外向き 443</div>
+    <div id="q1d-e19" class="k-chip ok" style="left:1540px;top:740px;">SG：受信 0件</div>
+    <div id="q1d-e20" class="k-chip warn" style="left:1330px;top:420px;font-size:26px;">踏み台廃止 → 22番の穴と鍵配布をなくす</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q1d-e1", 0.1);
+    fi("#q1d-e2", 0.15);
+    fi("#q1d-e3", {{q1d-02}});
+    fi("#q1d-e4", {{q1d-02}});
+    fi("#q1d-e5", {{q1d-02}});
+    fi("#q1d-e6", {{q1d-02}});
+    fi("#q1d-e7", {{q1d-02}});
+    fi("#q1d-e8", {{q1d-02}});
+    draw("#q1d-e9", {{q1d-02}}+1.0, 0.5);
+    pop("#q1d-e10", {{q1d-03}}+0.4);
+    fi("#q1d-e11", {{q1d-04}});
+    fi("#q1d-e12", {{q1d-04}});
+    fi("#q1d-e13", {{q1d-04}});
+    fi("#q1d-e14", {{q1d-04}});
+    fi("#q1d-e15", {{q1d-04}});
+    fi("#q1d-e16", {{q1d-04}});
+    draw("#q1d-e17", {{q1d-04}}+1.6, 0.5);
+    fi("#q1d-e18", {{q1d-04}}+2.0);
+    pop("#q1d-e19", {{q1d-05}}+0.5);
+    pop("#q1d-e20", {{q1d-06}}+0.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q1d"] = tl;
+  </script>
+</template>

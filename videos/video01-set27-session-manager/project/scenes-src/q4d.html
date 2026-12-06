@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q4d" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="q4d-e19" class="ln g" pathLength="1" d="M1160 380 L1160 610" marker-end="url(#q4d-ag)" style="opacity:0;"/>
+<path id="q4d-e20" class="ln b" pathLength="1" d="M1650 290 L1650 610" marker-end="url(#q4d-ab)" style="opacity:0;"/>
+    </svg>
+    <div id="q4d-e1" class="k-chip dark" style="left:80px;top:96px">Q4</div>
+    <div id="q4d-e2" class="v-title" style="left:210px;top:98px">深掘り：誰が・どこへ</div>
+    <div id="q4d-e3" class="k-card" style="left:80px;top:170px;width:800px;height:120px;"></div>
+    <div id="q4d-e4" class="k-t " style="left:110px;top:200px;font-size:32px;color:#1F4E8C;font-weight:800;text-align:left;white-space:nowrap;">誰が入れるか → IAM</div>
+    <div id="q4d-e5" class="k-card" style="left:80px;top:310px;width:800px;height:120px;"></div>
+    <div id="q4d-e6" class="k-t " style="left:110px;top:340px;font-size:32px;color:#1F6B41;font-weight:800;text-align:left;white-space:nowrap;">どのインスタンスか → タグ</div>
+    <div id="q4d-e7" class="k-card" style="left:80px;top:450px;width:800px;height:120px;"></div>
+    <div id="q4d-e8" class="k-t " style="left:110px;top:480px;font-size:30px;color:#C0392B;font-weight:800;text-align:left;white-space:nowrap;">受信ルール：0件 → 人の区別には使えない</div>
+    <div class="v-panel" id="q4d-e9" style="left:80px;top:600px;width:800px;height:330px"><div class="cam" id="q4d-e9c"><img src="assets/diagrams/iam-identity-center-access-portal.png" width="4724" height="1985" alt=""></div><div class="src">図：Okta → Identity Center → 許可セット</div></div>
+    <div id="q4d-e10" class="k-box c-s3" style="left:960px;top:190px;width:360px;height:100px;font-size:28px;">dev-developer<small>開発者の許可セット</small></div>
+    <div id="q4d-e11" class="k-box c-ssm" style="left:1460px;top:190px;width:380px;height:100px;font-size:28px;">prod-operator<small>運用担当の許可セット</small></div>
+    <div id="q4d-e12" class="k-chip warn" style="left:960px;top:320px;font-size:26px;">Env=dev 条件付き StartSession のみ</div>
+    <div id="q4d-e13" class="v-vpc" style="left:940px;top:440px;width:900px;height:480px"><span class="v-tag">VPC</span></div>
+    <div id="q4d-e14" class="v-sub" style="left:970px;top:490px;width:840px;height:400px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q4d-e15" class="k-box c-ec2" style="left:1020px;top:640px;width:280px;height:130px;">EC2<small>Env = dev</small></div>
+    <div id="q4d-e16" class="v-eni " style="left:1118px;top:616px">ENI</div>
+    <div id="q4d-e17" class="k-box c-ec2" style="left:1500px;top:640px;width:280px;height:130px;">EC2<small>Env = prod</small></div>
+    <div id="q4d-e18" class="v-eni " style="left:1598px;top:616px">ENI</div>
+    <div id="q4d-e21" class="k-chip dark" style="left:1500px;top:800px;font-size:26px;">運用担当のグループだけ</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q4d-e1", 0.1);
+    fi("#q4d-e2", 0.15);
+    fi("#q4d-e3", {{q4d-02}});
+    fi("#q4d-e4", {{q4d-02}}+0.2);
+    fi("#q4d-e5", {{q4d-02}}+2.5);
+    fi("#q4d-e6", {{q4d-02}}+2.7);
+    fi("#q4d-e7", {{q4d-03}});
+    fi("#q4d-e8", {{q4d-03}}+0.2);
+    tl.set("#q4d-e9c", camP([250, 850, 2300, 1100], 800, 330, 4724), 0);
+    fi("#q4d-e9", {{q4d-04}});
+    fi("#q4d-e10", {{q4d-04}}+2.5);
+    fi("#q4d-e11", {{q4d-04}}+3.5);
+    pop("#q4d-e12", {{q4d-05}}+2.5);
+    fi("#q4d-e13", {{q4d-04}});
+    fi("#q4d-e14", {{q4d-04}});
+    fi("#q4d-e15", {{q4d-04}});
+    fi("#q4d-e16", {{q4d-04}});
+    fi("#q4d-e17", {{q4d-04}});
+    fi("#q4d-e18", {{q4d-04}});
+    draw("#q4d-e19", {{q4d-05}}+3.5, 0.5);
+    draw("#q4d-e20", {{q4d-06}}+0.5, 0.5);
+    pop("#q4d-e21", {{q4d-06}}+1.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q4d"] = tl;
+  </script>
+</template>

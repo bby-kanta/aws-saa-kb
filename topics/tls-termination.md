@@ -58,6 +58,12 @@ domain: ネットワークセキュリティ
 
 ![TLS：どこで中身が取れるか（Session Manager と、ALB で終端するよくある Web 構成の比較）](../diagrams/tls-where-content-is-visible.drawio.svg)
 
+## 解説動画
+
+Q3 深掘りの原則「中身を見たいなら、TLS の終端で取る」を、Session Manager とよくある Web 構成で比較しています。
+
+- [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
+
 ## 関連トピック
 
 - [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：端から端まで TLS。コマンドはセッションログと OS の記録で残す

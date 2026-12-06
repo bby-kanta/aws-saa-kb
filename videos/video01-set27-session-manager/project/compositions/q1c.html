@@ -1,0 +1,166 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    /* ---- 共通デザイン（S05以降）: 試作と同じ色・角丸・文字サイズ ---- */
+    .k-card { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; box-shadow: 0 6px 18px rgba(35,47,62,0.06); }
+    .k-box { position: absolute; border-radius: 16px; color: #fff; font-weight: 800; font-size: 28px; line-height: 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px 10px; }
+    .k-box small { font-size: 26px; font-weight: 700; opacity: 0.92; }
+    .c-op { background: #5A6B7F; } .c-ssm { background: #E7157B; } .c-ec2 { background: #ED7100; } .c-s3 { background: #3F8624; }
+    .c-cwl { background: #B0255E; } .c-ct { background: #2F6FB5; } .c-flow { background: #7A4FD8; } .c-tm { background: #5B3FA0; }
+    .c-alb { background: #8C4FFF; } .c-rds { background: #3B48CC; } .c-web { background: #5A6B7F; } .c-ep { background: #6B7C93; }
+    .c-ghost { background: #fff; color: #232F3E; border: 3px solid #232F3E; }
+    .k-chip { position: absolute; border-radius: 999px; padding: 6px 22px; font-size: 28px; font-weight: 800; white-space: nowrap; }
+    .ok { background: #E3F4EA; color: #1F6B41; border: 2px solid #2E8B57; }
+    .ng { background: #FBE7E5; color: #A93226; border: 2px solid #C0392B; }
+    .warn { background: #FDEBDC; color: #A4501A; border: 2px solid #E8772E; }
+    .dark { background: #232F3E; color: #fff; }
+    .k-band { position: absolute; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #fff; transform-origin: 0 50%; }
+    .b-tls { background: #E8772E; } .b-plain { background: #2E8B57; }
+    .k-h { position: absolute; font-size: 40px; font-weight: 800; color: #232F3E; }
+    .k-t { position: absolute; font-size: 30px; font-weight: 600; color: #3B4B5F; line-height: 1.45; }
+    .k-mono { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; }
+    .k-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+    .k-svg .ln { fill: none; stroke: #232F3E; stroke-width: 5; stroke-linecap: round; }
+    .k-svg .ln.g { stroke: #2E8B57; } .k-svg .ln.o { stroke: #E8772E; } .k-svg .ln.r { stroke: #C0392B; } .k-svg .ln.dash { stroke-dasharray: 14 12; }
+    .k-x { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #C0392B; color: #fff; font-size: 38px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-v { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #2E8B57; color: #fff; font-size: 34px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-mark { background-image: linear-gradient(transparent 58%, #FFE27A 58%); background-repeat: no-repeat; background-size: 0% 100%; }
+    .k-principle { position: absolute; left: 80px; right: 80px; height: 104px; border-radius: 20px; background: #232F3E; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; }
+    .k-principle .o { color: #F5A15F; }
+    /* 図ビューア（draw.io の SVG をズーム／パン） */
+    .k-dv { position: absolute; left: 0; top: 72px; width: 1920px; height: 888px; background: #F5F7FA; overflow: hidden; }
+    .k-dv .frame { position: absolute; left: 40px; top: 14px; right: 40px; bottom: 14px; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; overflow: hidden; }
+    .k-dv .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .k-dv .cam img { display: block; }
+    .k-dv .src { position: absolute; right: 60px; top: 24px; z-index: 2; font-size: 28px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 12px; padding: 4px 16px; }
+    /* ---- v2 追加（新規シーン用。既存シーンには影響しない v- 接頭辞） ---- */
+    .v-title { position: absolute; font-size: 38px; font-weight: 800; color: #232F3E; white-space: nowrap; line-height: 52px; }
+    .v-ct { position: absolute; left: 24px; top: 14px; font-size: 30px; font-weight: 800; white-space: nowrap; }
+    .v-code { position: absolute; background: #1E2733; color: #E6EDF3; border-radius: 14px; padding: 18px 24px; font-family: "DejaVu Sans Mono", monospace; font-weight: 700; line-height: 1.55; white-space: pre; }
+    .v-code .y { color: #FFE27A; } .v-code .g { color: #9FE3B4; } .v-code .c { color: #8FA3B8; }
+    .v-vpc { position: absolute; border: 4px solid #8C4FFF; border-radius: 16px; background: rgba(140,79,255,0.035); }
+    .v-sub { position: absolute; border: 3px dashed #147EBA; border-radius: 12px; background: rgba(20,126,186,0.05); }
+    .v-sub.pub { border-color: #6A9A0E; background: rgba(122,161,22,0.06); }
+    .v-tag { position: absolute; left: 14px; top: -17px; background: #fff; padding: 0 10px; font-size: 24px; font-weight: 800; line-height: 30px; color: #6A3CC9; border-radius: 8px; white-space: nowrap; }
+    .v-sub .v-tag { color: #0F5E8C; }
+    .v-sub.pub .v-tag { color: #4D7209; }
+    .v-eni { position: absolute; width: 84px; height: 48px; border-radius: 10px; background: #232F3E; color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 0 0 2px #232F3E; }
+    .v-eni.ep { background: #4B5B70; box-shadow: 0 0 0 2px #4B5B70; }
+    .c-gw { background: #fff; color: #3F8624; border: 4px dashed #3F8624; }
+    .c-gw small { color: #3F8624; }
+    .c-ep small { font-size: 22px; }
+    .v-rt { position: absolute; background: #fff; border: 2px solid #8C99AA; border-radius: 12px; overflow: hidden; font-size: 24px; font-weight: 700; color: #3B4B5F; }
+    .v-rt .h { background: #EEF1F5; padding: 4px 14px; font-weight: 800; color: #232F3E; }
+    .v-rt .r { padding: 4px 14px; border-top: 1px solid #E4E7EC; font-family: "DejaVu Sans Mono", "Noto Sans JP", monospace; white-space: nowrap; }
+    .v-rt .r.hl { background: #E3F4EA; color: #1F6B41; }
+    .v-rt .r.ng { background: #FBE7E5; color: #A93226; }
+    .v-cloud { border-radius: 60px; }
+    .v-panel { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; overflow: hidden; }
+    .v-panel .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .v-panel .cam img { display: block; }
+    .v-panel .src { position: absolute; right: 12px; top: 10px; z-index: 2; font-size: 22px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 10px; padding: 2px 12px; }
+    .k-svg .ln.p { stroke: #5B3FA0; } .k-svg .ln.b { stroke: #2F6FB5; }
+    #root > .k-card, #root > .v-vpc, #root > .v-sub, #root > .v-panel { z-index: 1; }
+    #root > .k-box, #root > .k-chip, #root > .v-eni, #root > .k-x, #root > .k-v, #root > .k-t, #root > .v-rt, #root > .v-code, #root > .v-title { z-index: 4; }
+    .v-ec2f { position: absolute; border: 4px solid #ED7100; border-radius: 18px; background: #FFF6EE; }
+    .v-ec2f > span { position: absolute; left: 16px; top: 6px; font-size: 28px; font-weight: 800; color: #B85400; }
+    #root > .v-ec2f { z-index: 1; }
+
+
+  </style>
+  <div id="root" data-composition-id="q1c" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+      <defs>
+        <marker id="q1c-ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker>
+        <marker id="q1c-ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker>
+        <marker id="q1c-ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8772E"/></marker>
+        <marker id="q1c-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
+        <marker id="q1c-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B3FA0"/></marker>
+        <marker id="q1c-ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FB5"/></marker>
+      </defs>
+
+<path id="q1c-e13" class="ln r" pathLength="1" d="M330 450 L366 450" marker-end="url(#q1c-ar)" style="opacity:0;"/>
+<path id="q1c-e23" class="ln r" pathLength="1" d="M960 460 L1004 460" marker-end="url(#q1c-ar)" style="opacity:0;"/>
+<path id="q1c-e31" class="ln r" pathLength="1" d="M1340 460 L1472 460" marker-end="url(#q1c-ar)" style="opacity:0;"/>
+    </svg>
+    <div id="q1c-e1" class="k-chip ng" style="left:80px;top:96px">Q1</div>
+    <div id="q1c-e2" class="v-title" style="left:210px;top:98px">陥りやすいポイント</div>
+    <div id="q1c-e3" class="k-card" style="left:80px;top:160px;width:560px;height:776px;"><div class="v-ct" style="color:#232F3E">A　踏み台</div></div>
+    <div id="q1c-e4" class="k-card" style="left:680px;top:160px;width:560px;height:776px;border-color:#E8772E;border-width:4px;"><div class="v-ct" style="color:#232F3E">B　EIC エンドポイント</div></div>
+    <div id="q1c-e5" class="k-card" style="left:1280px;top:160px;width:560px;height:776px;"><div class="v-ct" style="color:#232F3E">D　EIP＋NACL</div></div>
+    <div id="q1c-e6" class="v-vpc" style="left:100px;top:230px;width:520px;height:420px"><span class="v-tag">VPC</span></div>
+    <div id="q1c-e7" class="v-sub pub" style="left:120px;top:270px;width:230px;height:360px"><span class="v-tag">パブリック</span></div>
+    <div id="q1c-e8" class="v-sub" style="left:370px;top:270px;width:230px;height:360px"><span class="v-tag">プライベート</span></div>
+    <div id="q1c-e9" data-x="_eni" class="k-box c-ec2" style="left:170px;top:400px;width:160px;padding-left:56px;height:100px;">踏み台</div>
+    <div id="q1c-e10" class="v-eni " style="left:110px;top:426px">ENI</div>
+    <div id="q1c-e11" data-x="_eni" class="k-box c-ec2" style="left:430px;top:400px;width:150px;padding-left:56px;height:100px;">EC2</div>
+    <div id="q1c-e12" class="v-eni " style="left:372px;top:426px">ENI</div>
+    <div id="q1c-e14" class="k-chip ng" style="left:100px;top:680px;font-size:26px;">受信 22番が必要</div>
+    <div id="q1c-e15" class="k-chip ng" style="left:100px;top:750px;font-size:26px;">🔑 鍵の管理が残る</div>
+    <div id="q1c-e16" class="k-chip ng" style="left:100px;top:820px;font-size:26px;">踏み台のパッチ当て</div>
+    <div id="q1c-e17" class="v-vpc" style="left:700px;top:230px;width:520px;height:420px"><span class="v-tag">VPC</span></div>
+    <div id="q1c-e18" class="v-sub" style="left:720px;top:270px;width:480px;height:360px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q1c-e19" data-x="_eni" class="k-box c-ep" style="left:740px;top:410px;width:160px;padding-right:56px;height:100px;">EIC</div>
+    <div id="q1c-e20" class="v-eni " style="left:876px;top:436px">ENI</div>
+    <div id="q1c-e21" class="k-box c-ec2" style="left:1070px;top:410px;width:120px;height:100px;">EC2</div>
+    <div id="q1c-e22" class="v-eni " style="left:1010px;top:436px">ENI</div>
+    <div id="q1c-e24" class="k-chip ok" style="left:700px;top:680px;font-size:26px;">✓ パブリックIPなし・鍵配布なし</div>
+    <div id="q1c-e25" class="k-chip ng" style="left:700px;top:760px;font-size:26px;">SG：受信 22番 ← エンドポイント</div>
+    <div id="q1c-e26" class="k-chip ng" style="left:700px;top:840px;font-size:26px;">「受信ルール追加なし」を満たさない</div>
+    <div id="q1c-e27" class="v-vpc" style="left:1300px;top:230px;width:520px;height:420px"><span class="v-tag">VPC</span></div>
+    <div id="q1c-e28" class="v-sub pub" style="left:1320px;top:270px;width:480px;height:360px"><span class="v-tag">パブリックサブネット</span></div>
+    <div id="q1c-e29" data-x="_eni" class="k-box c-ec2" style="left:1520px;top:410px;width:200px;padding-left:56px;height:100px;">EC2<small>Elastic IP</small></div>
+    <div id="q1c-e30" class="v-eni " style="left:1478px;top:436px">ENI</div>
+    <div id="q1c-e32" class="k-t " style="left:1330px;top:300px;font-size:26px;color:#C0392B;font-weight:800;text-align:left;white-space:nowrap;">IGW 経由で外から 22番</div>
+    <div id="q1c-e33" class="k-chip ng" style="left:1300px;top:680px;font-size:26px;">インスタンスを外に出す</div>
+    <div id="q1c-e34" class="k-chip dark" style="left:1300px;top:760px;font-size:26px;">CloudTrail ＝ API 呼び出しの記録</div>
+    <div id="q1c-e35" class="k-chip ng" style="left:1300px;top:840px;font-size:26px;">SSH 内のコマンドは残らない</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q1c-e1", 0.1);
+    fi("#q1c-e2", 0.15);
+    fi("#q1c-e3", 0.8);
+    fi("#q1c-e4", 9.269);
+    fi("#q1c-e5", 30.911);
+    fi("#q1c-e6", 0.8);
+    fi("#q1c-e7", 0.8);
+    fi("#q1c-e8", 0.8);
+    fi("#q1c-e9", 0.8);
+    fi("#q1c-e10", 0.8);
+    fi("#q1c-e11", 0.8);
+    fi("#q1c-e12", 0.8);
+    draw("#q1c-e13", 0.8+0.6, 0.5);
+    pop("#q1c-e14", 0.8+1.0);
+    pop("#q1c-e15", 0.8+2.5);
+    pop("#q1c-e16", 6.149+0.4);
+    fi("#q1c-e17", 9.269);
+    fi("#q1c-e18", 9.269);
+    fi("#q1c-e19", 9.269);
+    fi("#q1c-e20", 9.269);
+    fi("#q1c-e21", 9.269);
+    fi("#q1c-e22", 9.269);
+    draw("#q1c-e23", 19.519+0.8, 0.5);
+    pop("#q1c-e24", 11.674+1.0);
+    pop("#q1c-e25", 19.519+1.0);
+    pop("#q1c-e26", 26.447+0.3);
+    fi("#q1c-e27", 30.911);
+    fi("#q1c-e28", 30.911);
+    fi("#q1c-e29", 30.911);
+    fi("#q1c-e30", 30.911);
+    draw("#q1c-e31", 30.911+1.5, 0.5);
+    fi("#q1c-e32", 30.911+1.8);
+    pop("#q1c-e33", 30.911+1.0);
+    pop("#q1c-e34", 36.943+0.3);
+    pop("#q1c-e35", 36.943+3.0);
+    tl.to({}, { duration: 44.833 }, 0);
+    window.__timelines["q1c"] = tl;
+  </script>
+</template>

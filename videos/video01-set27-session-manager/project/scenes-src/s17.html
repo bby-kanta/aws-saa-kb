@@ -1,0 +1,21 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; background: #FFFFFF; }
+    #s17-w { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+    #s17-v { font-size: 60px; font-weight: 800; }
+    #s17-b { font-size: 36px; font-weight: 600; color: #3B4B5F; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1920" data-height="1080">
+    <div id="s17-w">
+      <div id="s17-v">VOICEVOX:ずんだもん</div>
+      <div id="s17-b">BGM：鷹尾まさき『ちょっと忘れ物をしちゃった的なBGM』（OpenTracks）</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s17-w", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+    tl.to("#s17-w", { opacity: 0, duration: 0.8 }, {{@dur}} - 1.2);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["s17"] = tl;
+  </script>
+</template>

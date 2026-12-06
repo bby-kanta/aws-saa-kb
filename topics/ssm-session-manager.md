@@ -93,6 +93,12 @@ resource "aws_ssm_document" "session_manager_prefs" {
 
 ![TLS：どこで中身が取れるか（Session Manager と、ALB で終端するよくある Web 構成の比較）](../diagrams/tls-where-content-is-visible.drawio.svg)
 
+## 解説動画
+
+セット27の本編。つなぎ方、セッションログ、権限まで通して扱っています。
+
+- [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
+
 ## 関連トピック
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](vpc-endpoints.md)：NAT なしのサブネットでは ssm / ssmmessages / ec2messages のインターフェイス型エンドポイントが必要
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：Session Manager はインスタンスの受信ルールが不要。エンドポイント側の SG で 443 を許可

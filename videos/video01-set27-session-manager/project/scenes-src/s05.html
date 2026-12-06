@@ -1,0 +1,110 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+    #s05-ans { left: 80px; top: 100px; width: 520px; height: 300px; border: 4px solid #2E8B57; padding: 26px 28px; }
+    #s05-badge { position: static; display: inline-block; background: #2E8B57; color: #fff; border: none; font-size: 34px; padding: 6px 26px; }
+    #s05-ans .l1 { font-size: 30px; font-weight: 800; margin-top: 18px; color: #1F4E8C; }
+    #s05-ans .l2 { font-size: 28px; margin-top: 4px; color: #1F4E8C; }
+    #s05-ans .l3 { font-size: 28px; font-weight: 700; margin-top: 12px; color: #1F6B41; }
+    .s05-row { left: 80px; width: 520px; height: 140px; display: flex; align-items: center; padding: 0 22px; gap: 18px; }
+    .s05-row .lt { width: 60px; height: 60px; border-radius: 14px; background: #232F3E; color: #fff; font-size: 34px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; }
+    .s05-row .tx { font-size: 30px; font-weight: 700; line-height: 1.3; flex: 1; }
+    .s05-row .k-x { position: static; flex: none; }
+    #s05-r1 { top: 430px; } #s05-r2 { top: 590px; } #s05-r3 { top: 750px; }
+    #s05-sum { left: 80px; top: 430px; width: 520px; height: 460px; border: 4px solid #232F3E; padding: 30px 28px; }
+    #s05-sum .hd { font-size: 34px; font-weight: 800; margin-bottom: 26px; }
+    #s05-sum .it { display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
+    #s05-sum .q { font-size: 32px; font-weight: 800; }
+    #s05-sum .a { align-self: flex-start; position: static; }
+    #s05-diag { left: 640px; top: 100px; width: 1200px; height: 830px; }
+    #s05-op { left: 680px; top: 150px; width: 200px; height: 110px; }
+    #s05-ssm { left: 990px; top: 150px; width: 260px; height: 110px; }
+    #s05-ec2 { position: absolute; z-index: 2; left: 1370px; top: 200px; width: 440px; height: 270px; border: 4px solid #ED7100; border-radius: 18px; background: #FFF6EE; }
+    #s05-ec2 .nm { position: absolute; left: 16px; top: 8px; font-size: 28px; font-weight: 800; color: #B85400; }
+    #s05-agent { left: 1420px; top: 250px; width: 350px; height: 90px; }
+    #s05-shell { left: 1420px; top: 360px; width: 350px; height: 90px; }
+    #s05-doc { left: 860px; top: 540px; width: 490px; height: 120px; border-style: dashed; }
+    #s05-doc .nm { font-size: 30px; color: #1F4E8C; }
+    #s05-s3 { left: 760px; top: 780px; width: 280px; height: 110px; }
+    #s05-cwl { left: 1180px; top: 780px; width: 340px; height: 110px; }
+    #s05-set { left: 1560px; top: 700px; width: 270px; font-size: 28px; }
+    #s05-ct { left: 680px; top: 360px; width: 200px; height: 110px; }
+    #s05-ctl { left: 668px; top: 482px; font-size: 28px; font-weight: 700; color: #2F6FB5; }
+    #s05-io { left: 1610px; top: 520px; font-size: 28px; font-weight: 800; color: #1F6B41; }
+    #s05-ctok { left: 852px; top: 336px; }
+    #s05-vpc { left: 1300px; top: 116px; width: 530px; height: 384px; }
+    #s05-sub { left: 1318px; top: 150px; width: 494px; height: 336px; }
+    #s05-eni { left: 1328px; top: 271px; }
+    #s05-note { left: 1550px; top: 866px; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+    <div class="k-card" id="s05-ans">
+      <div class="k-chip" id="s05-badge">正解 D</div>
+      <div class="l1 k-mono">aws_ssm_document</div>
+      <div class="l2 k-mono">SSM-SessionManagerRunShell</div>
+      <div class="l3">→ S3 / CloudWatch Logs に入出力を保存</div>
+    </div>
+    <div class="k-card s05-row" id="s05-r1"><div class="lt">A</div><div class="tx">VPC フローログ</div><div class="k-x">✕</div></div>
+    <div class="k-card s05-row" id="s05-r2"><div class="lt">B</div><div class="tx">Traffic Mirroring</div><div class="k-x">✕</div></div>
+    <div class="k-card s05-row" id="s05-r3"><div class="lt">C</div><div class="tx">CloudTrail<br>データイベント</div><div class="k-x">✕</div></div>
+    <div class="k-card" id="s05-sum">
+      <div class="hd">組み合わせると、そろう</div>
+      <div class="it"><div class="q">誰が・いつ</div><div class="k-chip ok a">CloudTrail（開始・終了）</div></div>
+      <div class="it"><div class="q">何をしたか</div><div class="k-chip ok a">セッションログ（入出力）</div></div>
+    </div>
+    <div class="k-card" id="s05-diag"></div>
+    <svg class="k-svg" viewBox="0 0 1920 1080">
+{{>defs}}
+      <path id="s05-a1" class="ln" pathLength="1" d="M880 205 L984 205" marker-end="url(#s05-ak)"/>
+      <path id="s05-a2" class="ln" pathLength="1" d="M1250 205 L1290 205 L1290 295 L1322 295" marker-end="url(#s05-ak)"/>
+      <path id="s05-a3" class="ln g" pathLength="1" d="M1595 450 L1595 600 L1358 600" marker-end="url(#s05-ag)"/>
+      <path id="s05-a4" class="ln g" pathLength="1" d="M1040 660 L920 774" marker-end="url(#s05-ag)"/>
+      <path id="s05-a5" class="ln g" pathLength="1" d="M1180 660 L1320 774" marker-end="url(#s05-ag)"/>
+      <path id="s05-a6" class="ln" pathLength="1" d="M1060 260 L1060 415 L886 415" marker-end="url(#s05-ak)" style="stroke:#2F6FB5"/>
+    </svg>
+    <div class="k-box c-op" id="s05-op">運用者</div>
+    <div class="k-box c-ssm" id="s05-ssm">Session Manager<small>サービス</small></div>
+    <div class="v-vpc" id="s05-vpc"><span class="v-tag">VPC</span></div>
+    <div class="v-sub" id="s05-sub"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="s05-ec2"><div class="nm">EC2</div></div>
+    <div class="k-box c-ec2" id="s05-agent">SSM エージェント</div>
+    <div class="k-box c-ghost" id="s05-shell">シェル <span class="k-mono">ls / cat …</span></div>
+    <div class="k-box c-ghost" id="s05-doc"><small style="opacity:1;color:#3B4B5F">SSM ドキュメント</small><span class="nm k-mono"><span class="k-mark" id="s05-mk">SSM-SessionManagerRunShell</span></span></div>
+    <div class="v-eni" id="s05-eni">ENI</div>
+    <div class="k-box c-s3" id="s05-s3">S3</div>
+    <div class="k-box c-cwl" id="s05-cwl">CloudWatch Logs</div>
+    <div class="k-t" id="s05-set">設定するのは<br><b>S3 バケット名</b> か<br><b>ロググループ名</b></div>
+    <div class="k-t" id="s05-io">入力と出力</div>
+    <div class="k-box c-ct" id="s05-ct">CloudTrail</div>
+    <div class="k-t k-mono" id="s05-ctl">StartSession / TerminateSession</div>
+    <div class="k-v" id="s05-ctok">✓</div>
+    <div class="k-chip dark" id="s05-note">※ シェル接続の話</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const draw = (s, t, d = 0.5) => tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t);
+    fi("#s05-ans", {{s05-01}});
+    tl.fromTo("#s05-badge", { scale: 0.6 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, {{s05-01}} + 0.1);
+    fi(["#s05-r1", "#s05-r2", "#s05-r3"], {{s05-01}} + 0.4);
+    tl.fromTo([".s05-row .k-x"], { scale: 0 }, { scale: 1, duration: 0.25, stagger: 0.12, ease: "back.out(2)" }, {{s05-01}} + 0.8);
+    fi("#s05-diag", {{s05-01}} + 0.6);
+    fi(["#s05-op", "#s05-ssm", "#s05-vpc", "#s05-sub", "#s05-ec2", "#s05-agent", "#s05-shell", "#s05-eni"], {{s05-01}} + 0.8);
+    draw("#s05-a1", {{s05-01}} + 1.1); draw("#s05-a2", {{s05-01}} + 1.4);
+    fi("#s05-doc", {{s05-02}} + 0.3);
+    tl.fromTo("#s05-mk", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.7 }, {{s05-03}} + 0.5);
+    fi(["#s05-s3", "#s05-cwl"], {{s05-04}} + 0.4);
+    fi("#s05-set", {{s05-04}} + 1.2);
+    draw("#s05-a3", {{s05-05}} + 0.2, 0.7); fi("#s05-io", {{s05-05}} + 0.5);
+    draw("#s05-a4", {{s05-05}} + 0.9); draw("#s05-a5", {{s05-05}} + 0.9);
+    fi("#s05-ct", {{s05-06}} + 0.2); draw("#s05-a6", {{s05-06}} + 0.4, 0.6); fi("#s05-ctl", {{s05-06}} + 0.8);
+    tl.fromTo("#s05-ctok", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, {{s05-07}} + 0.5);
+    tl.to(["#s05-r1", "#s05-r2", "#s05-r3"], { opacity: 0, duration: 0.3 }, {{s05-08}});
+    fi("#s05-sum", {{s05-08}} + 0.25);
+    fi("#s05-note", {{s05-09}} + 0.3);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["s05"] = tl;
+  </script>
+</template>

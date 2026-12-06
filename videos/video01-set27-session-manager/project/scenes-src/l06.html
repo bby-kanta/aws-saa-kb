@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="l06" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="l06-e10" class="ln g" pathLength="1" d="M1420 230 L1420 330 L1180 330 L1180 472" marker-end="url(#l06-ag)" style="opacity:0;"/>
+    </svg>
+    <div id="l06-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
+    <div id="l06-e2" class="v-title" style="left:270px;top:98px">実際の会社だと</div>
+    <div class="v-panel" id="l06-e3" style="left:80px;top:170px;width:860px;height:520px"><div class="cam" id="l06-e3c"><img src="assets/diagrams/iam-identity-center-access-portal.png" width="4724" height="1985" alt=""></div><div class="src">図：IAM Identity Center とアクセスポータル</div></div>
+    <div id="l06-e4" class="v-code" style="left:1000px;top:170px;width:840px;font-size:26px"><span class="g">$</span> aws ssm start-session --target i-xxxx</div>
+    <div id="l06-e5" class="k-chip dark" style="left:1000px;top:260px;font-size:26px;">またはコンソールの「接続」</div>
+    <div id="l06-e6" class="v-vpc" style="left:1000px;top:350px;width:840px;height:400px"><span class="v-tag">VPC（本番アカウント）</span></div>
+    <div id="l06-e7" class="v-sub" style="left:1030px;top:400px;width:780px;height:310px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="l06-e8" data-x="_eni" class="k-box c-ec2" style="left:1070px;top:480px;width:230px;padding-right:56px;height:110px;">EC2</div>
+    <div id="l06-e9" class="v-eni " style="left:1258px;top:511px">ENI</div>
+    <div id="l06-e11" class="k-box c-op" style="left:80px;top:720px;width:260px;height:100px;">踏み台サーバー</div>
+    <div id="l06-e12" class="k-x" style="left:300px;top:700px">✕</div>
+    <div id="l06-e13" class="k-chip ok" style="left:380px;top:745px;font-size:26px;">22番の穴・鍵の配布をなくす</div>
+    <div id="l06-e14" class="k-box c-s3" style="left:80px;top:840px;width:860px;height:90px;font-size:28px;">セッションログ → ログ集約アカウントの S3</div>
+    <div id="l06-e15" data-x="_eni" class="k-box c-ep" style="left:1520px;top:420px;width:270px;padding-left:56px;height:80px;font-size:26px;">ssm</div>
+    <div id="l06-e16" class="v-eni " style="left:1474px;top:436px">ENI</div>
+    <div id="l06-e17" data-x="_eni" class="k-box c-ep" style="left:1520px;top:512px;width:270px;padding-left:56px;height:80px;font-size:26px;">ssmmessages</div>
+    <div id="l06-e18" class="v-eni " style="left:1474px;top:528px">ENI</div>
+    <div id="l06-e19" data-x="_eni" class="k-box c-ep" style="left:1520px;top:604px;width:270px;padding-left:56px;height:80px;font-size:26px;">ec2messages</div>
+    <div id="l06-e20" class="v-eni " style="left:1474px;top:620px">ENI</div>
+    <div id="l06-e21" class="k-box c-gw" style="left:1070px;top:700px;width:300px;height:84px;">S3 ゲートウェイ型<small>ENI なし</small></div>
+    <div id="l06-e22" class="k-chip warn" style="left:1000px;top:810px;font-size:26px;">Terraform モジュール：dev・本番の両方</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#l06-e1", 0.1);
+    fi("#l06-e2", 0.15);
+    tl.set("#l06-e3c", camP([0, 300, 2100, 1150], 860, 520, 4724), 0);
+    fi("#l06-e3", {{l06-01}});
+    tl.to("#l06-e3c", { ...camP([250, 850, 2300, 1100], 860, 520, 4724), duration: 1.6, ease: "power2.inOut" }, {{l06-01}}+4.0);
+    fi("#l06-e4", {{l06-02}}+0.3);
+    pop("#l06-e5", {{l06-02}}+2.5);
+    fi("#l06-e6", {{l06-02}});
+    fi("#l06-e7", {{l06-02}});
+    fi("#l06-e8", {{l06-02}});
+    fi("#l06-e9", {{l06-02}});
+    draw("#l06-e10", {{l06-02}}+1.2, 0.5);
+    fi("#l06-e11", {{l06-03}});
+    pop("#l06-e12", {{l06-03}}+1.0);
+    pop("#l06-e13", {{l06-03}}+1.6);
+    fi("#l06-e14", {{l06-04}}+0.3);
+    fi("#l06-e15", {{l06-05}}+1.5);
+    fi("#l06-e16", {{l06-05}}+1.5);
+    fi("#l06-e17", {{l06-05}}+1.9);
+    fi("#l06-e18", {{l06-05}}+1.9);
+    fi("#l06-e19", {{l06-05}}+2.3);
+    fi("#l06-e20", {{l06-05}}+2.3);
+    fi("#l06-e21", {{l06-05}}+3.0);
+    pop("#l06-e22", {{l06-05}}+4.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["l06"] = tl;
+  </script>
+</template>

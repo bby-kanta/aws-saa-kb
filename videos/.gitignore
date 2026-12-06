@@ -1,0 +1,12 @@
+# 再生成できるもの、および OpenTracks 規約で再配布できない音源
+**/.hyperframes/
+**/.media/
+**/node_modules/
+**/__pycache__/
+**/*.mp4
+**/*.wav
+**/*.mp3
+**/project/assets/voice/
+**/project/assets/bgm/*.wav
+**/project/assets/bgm/opentracks/*.mp3
+**/project/assets/bgm/opentracks/_one.wav

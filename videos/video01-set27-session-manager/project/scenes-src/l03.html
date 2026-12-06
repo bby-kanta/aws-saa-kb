@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="l03" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="l03-e10" class="ln r dash" pathLength="1" d="M482 380 L1320 380" marker-end="url(#l03-ar)"/>
+<path id="l03-e14" class="ln g" pathLength="1" d="M482 380 L600 380 L600 345 L690 345" marker-end="url(#l03-ag)" style="opacity:0;"/>
+<path id="l03-e15" class="ln g" pathLength="1" d="M1070 345 L1180 345 L1180 400 L1320 400" marker-end="url(#l03-ag)" style="opacity:0;"/>
+<path id="l03-e18" class="ln g" pathLength="1" d="M482 380 L600 380 L600 495 L690 495" marker-end="url(#l03-ag)" style="opacity:0;"/>
+<path id="l03-e19" class="ln g" pathLength="1" d="M1070 495 L1180 495 L1180 400 L1320 400" marker-end="url(#l03-ag)" style="opacity:0;"/>
+<path id="l03-e22" class="ln g" pathLength="1" d="M482 380 L600 380 L600 645 L690 645" marker-end="url(#l03-ag)" style="opacity:0;"/>
+<path id="l03-e23" class="ln g" pathLength="1" d="M1070 645 L1180 645 L1180 400 L1320 400" marker-end="url(#l03-ag)" style="opacity:0;"/>
+<path id="l03-e31" class="ln g" pathLength="1" d="M620 600 L720 600 L720 792" marker-end="url(#l03-ag)" style="opacity:0;"/>
+<path id="l03-e32" class="ln g" pathLength="1" d="M1020 848 L1592 848" marker-end="url(#l03-ag)" style="opacity:0;"/>
+    </svg>
+    <div id="l03-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
+    <div id="l03-e2" class="v-title" style="left:270px;top:98px">3. NAT のないサブネット</div>
+    <div id="l03-e3" class="v-vpc" style="left:80px;top:190px;width:1180px;height:720px"><span class="v-tag">VPC</span></div>
+    <div id="l03-e4" class="v-sub" style="left:110px;top:240px;width:1120px;height:610px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="l03-e5" data-x="_eni" class="k-box c-ec2" style="left:150px;top:320px;width:290px;padding-right:56px;height:120px;">EC2<small>SSM エージェント</small></div>
+    <div id="l03-e6" class="v-eni " style="left:398px;top:356px">ENI</div>
+    <div id="l03-e7" class="k-box c-ssm v-cloud" style="left:1330px;top:300px;width:510px;height:200px;">AWS Systems Manager<small>ssm / ssmmessages / ec2messages</small></div>
+    <div id="l03-e8" class="v-rt" style="left:150px;top:520px;width:400px"><div class="h">ルートテーブル</div><div class="r">10.0.0.0/16 → local</div><div class="r">0.0.0.0/0 → なし</div></div>
+    <div id="l03-e9" class="k-chip ng" style="left:150px;top:690px;font-size:26px;">NAT・IGW なし</div>
+    <div id="l03-e11" class="k-x" style="left:860px;top:352px">✕</div>
+    <div id="l03-e12" data-x="_eni" class="k-box c-ep" style="left:740px;top:290px;width:330px;padding-left:56px;height:110px;">ssm<small>インターフェイス型</small></div>
+    <div id="l03-e13" class="v-eni " style="left:694px;top:321px">ENI</div>
+    <div id="l03-e16" data-x="_eni" class="k-box c-ep" style="left:740px;top:440px;width:330px;padding-left:56px;height:110px;">ssmmessages<small>インターフェイス型</small></div>
+    <div id="l03-e17" class="v-eni " style="left:694px;top:471px">ENI</div>
+    <div id="l03-e20" data-x="_eni" class="k-box c-ep" style="left:740px;top:590px;width:330px;padding-left:56px;height:110px;">ec2messages<small>インターフェイス型</small></div>
+    <div id="l03-e21" class="v-eni " style="left:694px;top:621px">ENI</div>
+    <div id="l03-e24" class="k-t " style="left:700px;top:720px;font-size:26px;color:#4B5B70;font-weight:700;text-align:left;white-space:nowrap;">インターフェイス型は ENI ができる</div>
+    <div id="l03-e25" class="k-chip warn" style="left:1330px;top:540px;">プライベートDNS 有効</div>
+    <div id="l03-e26" class="k-t " style="left:1330px;top:610px;font-size:28px;color:#A4501A;font-weight:700;text-align:left;white-space:nowrap;">いつもの名前のまま届く</div>
+    <div id="l03-e27" class="k-box c-ghost" style="left:1330px;top:680px;width:510px;height:110px;">エンドポイントの SG<small>受信 443 ← インスタンス</small></div>
+    <div id="l03-e28" class="v-rt" style="left:150px;top:520px;width:470px"><div class="h">ルートテーブル</div><div class="r">10.0.0.0/16 → local</div><div class="r hl">S3 プレフィックスリスト → GW</div></div>
+    <div id="l03-e29" class="k-box c-gw" style="left:640px;top:800px;width:380px;height:96px;">S3 ゲートウェイ型<small>ENI なし（ルートで届く）</small></div>
+    <div id="l03-e30" class="k-box c-s3" style="left:1600px;top:810px;width:220px;height:90px;">S3</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#l03-e1", 0.1);
+    fi("#l03-e2", 0.15);
+    fi("#l03-e3", {{l03-01}}+0.3);
+    fi("#l03-e4", {{l03-01}}+0.3);
+    fi("#l03-e5", {{l03-01}}+0.3);
+    fi("#l03-e6", {{l03-01}}+0.3);
+    fi("#l03-e7", {{l03-01}}+0.3);
+    fi("#l03-e8", {{l03-03}});
+    fo("#l03-e8", {{l03-07}});
+    pop("#l03-e9", {{l03-03}}+0.8);
+    fo("#l03-e9", {{l03-07}});
+    fa("#l03-e10", {{l03-02}}+0.5);
+    fo("#l03-e10", {{l03-04}});
+    pop("#l03-e11", {{l03-03}}+1.5);
+    fo("#l03-e11", {{l03-04}});
+    fi("#l03-e12", {{l03-04}}+1.0);
+    fi("#l03-e13", {{l03-04}}+1.0);
+    draw("#l03-e14", {{l03-04}}+1.4, 0.5);
+    draw("#l03-e15", {{l03-04}}+1.6, 0.5);
+    fi("#l03-e16", {{l03-04}}+1.8);
+    fi("#l03-e17", {{l03-04}}+1.8);
+    draw("#l03-e18", {{l03-04}}+2.2, 0.5);
+    draw("#l03-e19", {{l03-04}}+2.4000000000000004, 0.5);
+    fi("#l03-e20", {{l03-04}}+2.6);
+    fi("#l03-e21", {{l03-04}}+2.6);
+    draw("#l03-e22", {{l03-04}}+3.0, 0.5);
+    draw("#l03-e23", {{l03-04}}+3.2, 0.5);
+    fi("#l03-e24", {{l03-04}}+4.5);
+    pop("#l03-e25", {{l03-05}}+0.3);
+    fi("#l03-e26", {{l03-05}}+2.5);
+    fi("#l03-e27", {{l03-06}}+0.3);
+    fi("#l03-e28", {{l03-07}});
+    fi("#l03-e29", {{l03-07}}+0.8);
+    fi("#l03-e30", {{l03-07}}+1.0);
+    draw("#l03-e31", {{l03-07}}+1.2, 0.5);
+    draw("#l03-e32", {{l03-07}}+1.6, 0.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["l03"] = tl;
+  </script>
+</template>
