@@ -1,5 +1,4 @@
 {
-  "_note": "問題 ID → topics/ のスラッグ。新しい問題を作ったら必ず追記する。",
   "1": [
     "iam-roles"
   ],
@@ -370,5 +369,17 @@
   "116": [
     "ssm-session-manager",
     "identity-federation"
-  ]
+  ],
+  "117": [
+    "tls-termination",
+    "cloudfront"
+  ],
+  "118": [
+    "tls-termination",
+    "elb-nlb"
+  ],
+  "119": [
+    "tls-termination"
+  ],
+  "_note": "問題 ID → topics/ のスラッグ。新しい問題を作ったら必ず追記する。"
 }

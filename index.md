@@ -5,11 +5,11 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-06 17:50 JST（`export_kb.py`）_
+_自動生成: 2026-12-06 23:02 JST（`export_kb.py`）_
 
 - 全体の正答率: **70.7%**（70/99 問）
-- 問題数 116、レッスン 24 回、セット 27 個
-- 未回答のセット: なし
+- 問題数 119、レッスン 25 回、セット 28 個
+- 未回答のセット: [Set 28](sets/2026-12-06-set28.md)
 
 ### 分野ごとの正答率
 
@@ -71,7 +71,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 | 期日 | 状態 | トピック | 論点 | 出題元 |
 |---|---|---|---|---|
 | 2026-12-06 | 予定 | [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md)、[S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md)、[セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | [Set 26 Q5](sets/2026-12-03-set26.md) |
-| 2026-12-06 | 予定 | [Route 53 Resolver（ハイブリッド DNS）](topics/route53-resolver.md)、[AWS Direct Connect](topics/direct-connect.md) | 本社からプライベートホストゾーンを引く（インバウンド Resolver エンドポイント） | [Set 26 Q1](sets/2026-12-03-set26.md) |
+| 2026-12-06 | 予定 | [Route 53 Resolver（ハイブリッド DNS）](topics/route53-resolver.md)、[AWS Direct Connect](topics/direct-connect.md) | 本社からプライベートホストゾーンを引く（インバウンド Resolver エンドポイント） | [Set 28 Q4](sets/2026-12-06-set28.md) |
 | 2026-12-06 | 予定 | [Route 53 Resolver（ハイブリッド DNS）](topics/route53-resolver.md)、[Site-to-Site VPN](topics/site-to-site-vpn.md) | VPC から社内ドメインを引く（アウトバウンドエンドポイントと転送ルール） | [Set 26 Q2](sets/2026-12-03-set26.md) |
 | 2026-12-06 | 予定 | [Route 53 Resolver（ハイブリッド DNS）](topics/route53-resolver.md) | DHCP オプションセットを本社 DNS に変えたときの影響 | [Set 26 Q3](sets/2026-12-03-set26.md) |
 | 2026-12-06 | 予定 | [Route 53 Resolver（ハイブリッド DNS）](topics/route53-resolver.md) | 転送ルールの VPC への関連付け | [Set 26 Q4](sets/2026-12-03-set26.md) |

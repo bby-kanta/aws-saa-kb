@@ -27,6 +27,7 @@ Terraform では us-east-1 用の provider（alias = "virginia"）を別に定�
 |---|---|---|---|
 | 2026-11-21 | [Set 18 Q2](../sets/2026-11-21-set18.md) | CloudFront オリジングループ（オリジンフェイルオーバー） | ⭕ |
 | 2026-11-26 | [Set 21 Q5](../sets/2026-11-26-set21.md) | CloudFront と WAF のスコープ | ❌（不明→A） |
+| 2026-12-06 | [Set 28 Q1](../sets/2026-12-06-set28.md) | CloudFront で使う ACM 証明書のリージョン（us-east-1） | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図

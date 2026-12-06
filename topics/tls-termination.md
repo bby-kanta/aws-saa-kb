@@ -25,6 +25,13 @@ domain: ネットワークセキュリティ
 | Session Manager（端から端まで TLS） | 操作者の PC、Session Manager サービス、EC2 上の SSM Agent | ✓ セッションログ（S3 / CloudWatch Logs）、✓ OS の記録（シェル履歴 / auditd） | ✗ フローログ、✗ Traffic Mirroring（暗号化されたコピー）、✗ SG / NACL、✗ CloudTrail（StartSession などの API だけ） |
 | よくある Web 構成（ALB で終端） | ALB（ACM 証明書）。規制が厳しければターゲットへ再暗号化。RDS は `rds.force_ssl=1` で必須にできる | ✓ WAF と ALB のアクセスログ（URL / ヘッダ）。VPC 内が平文なら Traffic Mirroring でも読める | ✗ フローログは平文でもメタデータだけ。✗ NLB の TLS パススルーや、TLS 検査なしの Network Firewall では IP / ポート / SNI まで |
 
+### ACM 証明書の置き場所と更新（2026-12-06 レッスン）
+
+- ACM はリージョンごとのサービスです。aws_lb（ALB / NLB）に付ける証明書はロードバランサーと同じリージョンで発行します。aws_cloudfront_distribution の viewer_certificate に指定できるのは us-east-1 で発行した証明書だけです（Terraform では provider の alias で us-east-1 を指定）。
+- 入口ごとの終端：ALB の HTTPS リスナー（ALB で復号、再暗号化も可）、NLB の TLS リスナー（NLB で復号）、NLB の TCP リスナーで 443 を転送（ロードバランサーは復号せず、インスタンスで終端）、CloudFront（エッジで終端）。
+- 1つの HTTPS リスナーで複数ドメインを扱うときは aws_lb_listener_certificate（追加の証明書）を足し、SNI で選び分けます。port 80 は default_action の type = "redirect" で HTTPS へ転送します。
+- validation_method = "DNS" で発行し、検証用 CNAME（aws_route53_record）を残すと自動更新されます。メール検証は更新ごとに承認が必要で、インポートした証明書は自動更新されません。
+
 ## よく混同する点・勘太さんの誤答傾向
 
 - 2026-12-06：Set 27 Q3 のセッションログの深掘りのあと、「どこで取れば中身が取れるのか、どこで取ろうとすれば取れないのか」と質問がありました。Traffic Mirroring はパケットをコピーできますが、Session Manager の通信は TLS のため読めません。フローログは、VPC 内が平文の HTTP でも中身は記録せず、メタデータ（IP / ポートなど）だけです。
@@ -40,7 +47,11 @@ domain: ネットワークセキュリティ
 ## 出題履歴
 
 <!-- AUTO:history:start -->
-（まだ出題されていません）
+| 日付 | 問題 | 論点 | 結果 |
+|---|---|---|---|
+| 2026-12-06 | [Set 28 Q1](../sets/2026-12-06-set28.md) | CloudFront で使う ACM 証明書のリージョン（us-east-1） | 未回答 |
+| 2026-12-06 | [Set 28 Q2](../sets/2026-12-06-set28.md) | ロードバランサーで復号しない構成（NLB の TCP リスナーで 443 を転送） | 未回答 |
+| 2026-12-06 | [Set 28 Q3](../sets/2026-12-06-set28.md) | ACM 証明書の自動更新（DNS 検証と検証用 CNAME） | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
