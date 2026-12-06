@@ -1,15 +1,13 @@
 {
- "generated_at": "2026-12-05 09:28 JST",
+ "generated_at": "2026-12-06 16:28 JST",
  "overall": {
-  "answered": 94,
-  "correct": 66,
-  "accuracy": 70.2,
+  "answered": 99,
+  "correct": 70,
+  "accuracy": 70.7,
   "questions": 116,
   "lessons": 24,
   "sets": 27,
-  "open_sets": [
-   27
-  ]
+  "open_sets": []
  },
  "domains": [
   {
@@ -29,10 +27,10 @@
    "weight": 10.0,
    "confidence": 1,
    "cleared_at": null,
-   "answered": 41,
-   "correct": 25,
-   "accuracy": 61.0,
-   "last_wrong": "2026-12-05"
+   "answered": 46,
+   "correct": 29,
+   "accuracy": 63.0,
+   "last_wrong": "2026-12-06"
   },
   {
    "id": 3,
@@ -236,17 +234,20 @@
   "cloudtrail": {
    "title": "AWS CloudTrail（API の操作履歴）",
    "domain": "ネットワークセキュリティ",
-   "answered": 2,
+   "answered": 3,
    "correct": 2,
-   "accuracy": 100.0,
+   "accuracy": 66.7,
    "unknown_answers": 0,
-   "last_wrong": null,
+   "last_wrong": "2026-12-06",
    "self_reported": [
     "ログ・調査系"
    ],
-   "weak": false,
-   "weak_reasons": [],
-   "priority": 0
+   "weak": true,
+   "weak_reasons": [
+    "正答率 66.7%",
+    "直近の回答が誤答"
+   ],
+   "priority": 4
   },
   "cognito": {
    "title": "Amazon Cognito",
@@ -494,8 +495,8 @@
   "identity-federation": {
    "title": "フェデレーションと IAM Identity Center",
    "domain": "IAM・アクセス管理",
-   "answered": 1,
-   "correct": 1,
+   "answered": 2,
+   "correct": 2,
    "accuracy": 100.0,
    "unknown_answers": 0,
    "last_wrong": null,
@@ -800,12 +801,14 @@
   "ssm-session-manager": {
    "title": "踏み台なしのインスタンス接続（Session Manager）",
    "domain": "ネットワークセキュリティ",
-   "answered": 0,
-   "correct": 0,
-   "accuracy": null,
+   "answered": 4,
+   "correct": 3,
+   "accuracy": 75.0,
    "unknown_answers": 0,
-   "last_wrong": null,
-   "self_reported": [],
+   "last_wrong": "2026-12-06",
+   "self_reported": [
+    "踏み台なしのインスタンス接続（Session Manager）"
+   ],
    "weak": false,
    "weak_reasons": [],
    "priority": 0
@@ -877,19 +880,15 @@
   "vpc-endpoints": {
    "title": "VPC エンドポイント（ゲートウェイ型・インターフェイス型）",
    "domain": "ネットワークセキュリティ",
-   "answered": 8,
-   "correct": 5,
-   "accuracy": 62.5,
+   "answered": 10,
+   "correct": 7,
+   "accuracy": 70.0,
    "unknown_answers": 1,
    "last_wrong": "2026-12-05",
    "self_reported": [],
-   "weak": true,
-   "weak_reasons": [
-    "正答率 62.5%",
-    "直近の回答が誤答",
-    "「不明」で回答"
-   ],
-   "priority": 6
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
   },
   "vpc-flow-logs": {
    "title": "VPC フローログ",

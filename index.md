@@ -5,18 +5,18 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-05 09:28 JST（`export_kb.py`）_
+_自動生成: 2026-12-06 16:28 JST（`export_kb.py`）_
 
-- 全体の正答率: **70.2%**（66/94 問）
+- 全体の正答率: **70.7%**（70/99 問）
 - 問題数 116、レッスン 24 回、セット 27 個
-- 未回答のセット: [Set 27](sets/2026-12-05-set27.md)
+- 未回答のセット: なし
 
 ### 分野ごとの正答率
 
 | 分野 | 重み | 自信度 | 正答率 | 回答数 | 直近の誤答 | 卒業 |
 |---|---|---|---|---|---|---|
 | IAM・アクセス管理 | 13.5 | 2 | 70.0% | 20 | 2026-11-16 | 2026-11-15 |
-| ネットワークセキュリティ | 10.0 | 1 | 61.0% | 41 | 2026-12-05 | - |
+| ネットワークセキュリティ | 10.0 | 1 | 63.0% | 46 | 2026-12-06 | - |
 | データ保護・暗号化 | 8.0 | 1 | 100.0% | 1 | - | - |
 | 疎結合・サーバーレス | 13.0 | 2 | 100.0% | 9 | - | 2026-11-17 |
 | 高可用性・災害対策 | 13.0 | 2 | 76.2% | 21 | 2026-11-24 | 2026-11-24 |
@@ -43,10 +43,10 @@ _判定ルール: [rules/weak-topic-detection.md](rules/weak-topic-detection.md)
 | 8 | [VPC Traffic Mirroring](topics/traffic-mirroring.md) | 33.3%（1/3） | 2026-11-30 | 正答率 33.3%；直近の回答が誤答；混同2回以上で確定: Traffic Mirroring とフローログ（ペイロードか／送り先は S3 ではなく ENI・NLB） | ログ・調査系 |
 | 7 | [VPC フローログ](topics/vpc-flow-logs.md) | 75.0%（3/4） | 2026-11-30 | 混同2回以上で確定: フローログと Traffic Mirroring（メタデータを S3 に出せるのはフローログ） | ログ・調査系 |
 | 7 | [ポリシーの評価と条件キー](topics/iam-policy-evaluation.md) | 60.0%（3/5） | 2026-11-15 | 正答率 60.0%；混同2回以上で確定: リソースベースポリシーの Principal と Action（2026-11-12・11-15） | - |
-| 6 | [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md) | 62.5%（5/8） | 2026-12-05 | 正答率 62.5%；直近の回答が誤答；「不明」で回答 | - |
 | 6 | [Transit Gateway](topics/transit-gateway.md) | 50.0%（1/2） | 2026-12-01 | 正答率 50.0%；直近の回答が誤答；「不明」で回答 | オンプレとの接続 |
 | 5 | [S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md) | 50.0%（2/4） | 2026-12-05 | 正答率 50.0%；直近の回答が誤答；「不明」で回答 | - |
 | 5 | [セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) | 71.4%（5/7） | 2026-12-05 | 直近の回答が誤答；「不明」で回答 | - |
+| 4 | [AWS CloudTrail（API の操作履歴）](topics/cloudtrail.md) | 66.7%（2/3） | 2026-12-06 | 正答率 66.7%；直近の回答が誤答 | ログ・調査系 |
 | 4 | [Amazon CloudFront](topics/cloudfront.md) | 50.0%（1/2） | 2026-11-29 | 正答率 50.0%；直近の回答が誤答；「不明」で回答 | - |
 | 4 | [AWS WAF](topics/waf.md) | 66.7%（2/3） | 2026-11-29 | 正答率 66.7%；直近の回答が誤答；「不明」で回答 | - |
 | 3 | [AWS PrivateLink（エンドポイントサービス）](topics/privatelink.md) | 33.3%（1/3） | 2026-12-03 | 正答率 33.3% | - |
@@ -60,7 +60,7 @@ _判定ルール: [rules/weak-topic-detection.md](rules/weak-topic-detection.md)
 | 1 | [RDS Multi-AZ とリードレプリカ](topics/rds-multi-az-read-replica.md) | 50.0%（1/2） | 2026-11-19 | 正答率 50.0%；直近の回答が誤答 | - |
 | 1 | [iam:PassRole（サービスにロールを渡す権限）](topics/iam-passrole.md) | 50.0%（1/2） | 2026-11-16 | 正答率 50.0% | - |
 
-自己申告の苦手: ログ・調査系（2026-11-30）、オンプレとの接続（2026-12-01）、ハイブリッド DNS（Route 53 Resolver）（2026-12-05）
+自己申告の苦手: ログ・調査系（2026-11-30）、オンプレとの接続（2026-12-01）、ハイブリッド DNS（Route 53 Resolver）（2026-12-05）、踏み台なしのインスタンス接続（Session Manager）（2026-12-06）
 <!-- AUTO:weak:end -->
 
 ## 次の復習予定
@@ -70,20 +70,20 @@ _期日順。全件は [data/due.json](data/due.json)。_
 
 | 期日 | 状態 | トピック | 論点 | 出題元 |
 |---|---|---|---|---|
-| 2026-12-05 | 予定 | [リージョン間の複製](topics/cross-region-replication.md) | S3 バッチレプリケーション | [Set 15 Q2](sets/2026-11-19-set15.md) |
-| 2026-12-05 | 予定 | [リージョン間の複製](topics/cross-region-replication.md) | Aurora Global Database | [Set 15 Q3](sets/2026-11-19-set15.md) |
-| 2026-12-05 | 予定 | [リージョン間の複製](topics/cross-region-replication.md) | DynamoDB グローバルテーブル | [Set 15 Q4](sets/2026-11-19-set15.md) |
-| 2026-12-05 | 予定 | [ELB の運用設定（NLB とターゲットグループ）](topics/elb-nlb.md) | NLB のクロスゾーン負荷分散 | [Set 16 Q1](sets/2026-11-21-set16.md) |
-| 2026-12-05 | 予定 | [ELB の運用設定（NLB とターゲットグループ）](topics/elb-nlb.md) | ターゲットグループの登録解除の遅延 | [Set 16 Q2](sets/2026-11-21-set16.md) |
-| 2026-12-05 | 予定 | [Auto Scaling のヘルスチェックとスケーリング](topics/auto-scaling.md) | キュー滞留数に応じた Auto Scaling | [Set 16 Q3](sets/2026-11-21-set16.md) |
-| 2026-12-05 | 予定 | [Auto Scaling のヘルスチェックとスケーリング](topics/auto-scaling.md) | ASG のヘルスチェック猶予期間 | [Set 16 Q4](sets/2026-11-21-set16.md) |
-| 2026-12-05 | 予定 | [ELB の運用設定（NLB とターゲットグループ）](topics/elb-nlb.md) | NLB の AZ ごとの固定 IP | [Set 16 Q5](sets/2026-11-21-set16.md) |
-| 2026-12-05 | 予定 | [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md) | S3 向けゲートウェイ型 VPC エンドポイント | [Set 27 Q5](sets/2026-12-05-set27.md) |
-| 2026-12-05 | 予定 | [AWS Secrets Manager](topics/secrets-manager.md) | Secrets Manager による RDS パスワードの自動ローテーション | [Set 17 Q4](sets/2026-11-21-set17.md) |
-| 2026-12-05 | 予定 | [スポットインスタンス](topics/spot-instances.md) | 中断可能なバッチ向けのスポットインスタンス | [Set 17 Q5](sets/2026-11-21-set17.md) |
 | 2026-12-06 | 予定 | [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md)、[S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md)、[セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | [Set 26 Q5](sets/2026-12-03-set26.md) |
+| 2026-12-06 | 予定 | [Route 53 Resolver（ハイブリッド DNS）](topics/route53-resolver.md)、[AWS Direct Connect](topics/direct-connect.md) | 本社からプライベートホストゾーンを引く（インバウンド Resolver エンドポイント） | [Set 26 Q1](sets/2026-12-03-set26.md) |
+| 2026-12-06 | 予定 | [Route 53 Resolver（ハイブリッド DNS）](topics/route53-resolver.md)、[Site-to-Site VPN](topics/site-to-site-vpn.md) | VPC から社内ドメインを引く（アウトバウンドエンドポイントと転送ルール） | [Set 26 Q2](sets/2026-12-03-set26.md) |
+| 2026-12-06 | 予定 | [Route 53 Resolver（ハイブリッド DNS）](topics/route53-resolver.md) | DHCP オプションセットを本社 DNS に変えたときの影響 | [Set 26 Q3](sets/2026-12-03-set26.md) |
+| 2026-12-06 | 予定 | [Route 53 Resolver（ハイブリッド DNS）](topics/route53-resolver.md) | 転送ルールの VPC への関連付け | [Set 26 Q4](sets/2026-12-03-set26.md) |
+| 2026-12-07 | 予定 | [踏み台なしのインスタンス接続（Session Manager）](topics/ssm-session-manager.md)、[AWS CloudTrail（API の操作履歴）](topics/cloudtrail.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | [Set 27 Q3](sets/2026-12-05-set27.md) |
+| 2026-12-08 | 予定 | [AWS Global Accelerator](topics/global-accelerator.md) | Global Accelerator（固定 IP とリージョン間の高速切り替え） | [Set 18 Q1](sets/2026-11-21-set18.md) |
+| 2026-12-08 | 予定 | [Amazon CloudFront](topics/cloudfront.md) | CloudFront オリジングループ（オリジンフェイルオーバー） | [Set 18 Q2](sets/2026-11-21-set18.md) |
+| 2026-12-08 | 予定 | [EC2 の自動復旧](topics/ec2-auto-recovery.md) | EC2 の自動復旧（CloudWatch アラームの recover アクション） | [Set 18 Q4](sets/2026-11-21-set18.md) |
+| 2026-12-08 | 予定 | [Route 53 のルーティングポリシー](topics/route53-routing.md) | Route 53 加重ルーティング（段階的な切り替え） | [Set 18 Q5](sets/2026-11-21-set18.md) |
+| 2026-12-09 | 予定 | [セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) | セキュリティグループのステートフル（戻り通信） | [Set 19 Q1](sets/2026-11-24-set19.md) |
+| 2026-12-09 | 予定 | [セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) | ネットワーク ACL による特定 IP の拒否 | [Set 19 Q2](sets/2026-11-24-set19.md) |
 
-期日を過ぎた復習: 42 問（古い順の内訳は data/due.json）
+期日を過ぎた復習: 52 問（古い順の内訳は data/due.json）
 <!-- AUTO:due:end -->
 
 ## 分野ごとのトピック一覧
@@ -99,7 +99,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 - [ポリシーの評価と条件キー](topics/iam-policy-evaluation.md) — 60.0%（3/5） ⚠️苦手
 - [IAM ロールとインスタンスプロファイル](topics/iam-roles.md) — 100.0%（2/2）
 - [IAM ユーザーとグループ](topics/iam-users-groups.md) — 回答なし
-- [フェデレーションと IAM Identity Center](topics/identity-federation.md) — 100.0%（1/1）
+- [フェデレーションと IAM Identity Center](topics/identity-federation.md) — 100.0%（2/2）
 - [Organizations と SCP](topics/organizations-scp.md) — 50.0%（1/2） ⚠️苦手
 - [権限境界（Permissions Boundary）](topics/permissions-boundary.md) — 100.0%（2/2）
 - [ルートユーザーの保護と MFA](topics/root-user-mfa.md) — 100.0%（1/1）
@@ -107,7 +107,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 ### ネットワークセキュリティ
 
 - [AWS Config（設定履歴）](topics/aws-config.md) — 100.0%（2/2）
-- [AWS CloudTrail（API の操作履歴）](topics/cloudtrail.md) — 100.0%（2/2）
+- [AWS CloudTrail（API の操作履歴）](topics/cloudtrail.md) — 66.7%（2/3） ⚠️苦手
 - [AWS Direct Connect](topics/direct-connect.md) — 33.3%（1/3） ⚠️苦手
 - [送信専用インターネットゲートウェイ（IPv6）](topics/egress-only-igw.md) — 0.0%（0/1） ⚠️苦手
 - [NAT ゲートウェイ](topics/nat-gateway.md) — 100.0%（2/2）
@@ -119,11 +119,11 @@ _期日順。全件は [data/due.json](data/due.json)。_
 - [セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) — 71.4%（5/7） ⚠️苦手
 - [AWS Shield](topics/shield.md) — 100.0%（1/1）
 - [Site-to-Site VPN](topics/site-to-site-vpn.md) — 50.0%（2/4） ⚠️苦手
-- [踏み台なしのインスタンス接続（Session Manager）](topics/ssm-session-manager.md) — 回答なし
+- [踏み台なしのインスタンス接続（Session Manager）](topics/ssm-session-manager.md) — 75.0%（3/4）
 - [VPC Traffic Mirroring](topics/traffic-mirroring.md) — 33.3%（1/3） ⚠️苦手
 - [Transit Gateway](topics/transit-gateway.md) — 50.0%（1/2） ⚠️苦手
 - [DHCP オプションセット](topics/vpc-dhcp-options.md) — 回答なし
-- [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md) — 62.5%（5/8） ⚠️苦手
+- [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md) — 70.0%（7/10）
 - [VPC フローログ](topics/vpc-flow-logs.md) — 75.0%（3/4） ⚠️苦手
 - [AWS WAF](topics/waf.md) — 66.7%（2/3） ⚠️苦手
 

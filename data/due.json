@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-05 09:28 JST",
- "today": "2026-12-05",
+ "generated_at": "2026-12-06 16:28 JST",
+ "today": "2026-12-06",
  "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
  "items": [
   {
@@ -641,7 +641,7 @@
   },
   {
    "due": "2026-12-05",
-   "overdue": false,
+   "overdue": true,
    "question_id": 56,
    "set_id": 15,
    "no": 2,
@@ -656,7 +656,7 @@
   },
   {
    "due": "2026-12-05",
-   "overdue": false,
+   "overdue": true,
    "question_id": 57,
    "set_id": 15,
    "no": 3,
@@ -671,7 +671,7 @@
   },
   {
    "due": "2026-12-05",
-   "overdue": false,
+   "overdue": true,
    "question_id": 58,
    "set_id": 15,
    "no": 4,
@@ -686,7 +686,7 @@
   },
   {
    "due": "2026-12-05",
-   "overdue": false,
+   "overdue": true,
    "question_id": 60,
    "set_id": 16,
    "no": 1,
@@ -701,7 +701,7 @@
   },
   {
    "due": "2026-12-05",
-   "overdue": false,
+   "overdue": true,
    "question_id": 61,
    "set_id": 16,
    "no": 2,
@@ -716,7 +716,7 @@
   },
   {
    "due": "2026-12-05",
-   "overdue": false,
+   "overdue": true,
    "question_id": 62,
    "set_id": 16,
    "no": 3,
@@ -731,7 +731,7 @@
   },
   {
    "due": "2026-12-05",
-   "overdue": false,
+   "overdue": true,
    "question_id": 63,
    "set_id": 16,
    "no": 4,
@@ -746,7 +746,7 @@
   },
   {
    "due": "2026-12-05",
-   "overdue": false,
+   "overdue": true,
    "question_id": 64,
    "set_id": 16,
    "no": 5,
@@ -761,22 +761,7 @@
   },
   {
    "due": "2026-12-05",
-   "overdue": false,
-   "question_id": 65,
-   "set_id": 27,
-   "no": 5,
-   "set_file": "sets/2026-12-05-set27.md",
-   "topics": [
-    "vpc-endpoints"
-   ],
-   "domain": "ネットワークセキュリティ",
-   "point": "S3 向けゲートウェイ型 VPC エンドポイント",
-   "interval_days": 14,
-   "streak": 1
-  },
-  {
-   "due": "2026-12-05",
-   "overdue": false,
+   "overdue": true,
    "question_id": 67,
    "set_id": 17,
    "no": 4,
@@ -791,7 +776,7 @@
   },
   {
    "due": "2026-12-05",
-   "overdue": false,
+   "overdue": true,
    "question_id": 68,
    "set_id": 17,
    "no": 5,
@@ -880,6 +865,22 @@
    ],
    "domain": "ネットワークセキュリティ",
    "point": "転送ルールの VPC への関連付け",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-07",
+   "overdue": false,
+   "question_id": 115,
+   "set_id": 27,
+   "no": 3,
+   "set_file": "sets/2026-12-05-set27.md",
+   "topics": [
+    "ssm-session-manager",
+    "cloudtrail"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント）",
    "interval_days": 1,
    "streak": 0
   },
@@ -1062,6 +1063,21 @@
    "point": "Transit Gateway によるハブ＆スポーク",
    "interval_days": 14,
    "streak": 1
+  },
+  {
+   "due": "2026-12-13",
+   "overdue": false,
+   "question_id": 65,
+   "set_id": 27,
+   "no": 5,
+   "set_file": "sets/2026-12-05-set27.md",
+   "topics": [
+    "vpc-endpoints"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "S3 向けゲートウェイ型 VPC エンドポイント",
+   "interval_days": 7,
+   "streak": 2
   },
   {
    "due": "2026-12-13",
@@ -1306,6 +1322,53 @@
    ],
    "domain": "ネットワークセキュリティ",
    "point": "オンプレミスからの S3 プライベート接続（インターフェイス型エンドポイント）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-20",
+   "overdue": false,
+   "question_id": 113,
+   "set_id": 27,
+   "no": 1,
+   "set_file": "sets/2026-12-05-set27.md",
+   "topics": [
+    "ssm-session-manager"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-20",
+   "overdue": false,
+   "question_id": 114,
+   "set_id": 27,
+   "no": 2,
+   "set_file": "sets/2026-12-05-set27.md",
+   "topics": [
+    "ssm-session-manager",
+    "vpc-endpoints"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-20",
+   "overdue": false,
+   "question_id": 116,
+   "set_id": 27,
+   "no": 4,
+   "set_file": "sets/2026-12-05-set27.md",
+   "topics": [
+    "ssm-session-manager",
+    "identity-federation"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント）",
    "interval_days": 14,
    "streak": 1
   }

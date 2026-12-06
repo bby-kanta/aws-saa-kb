@@ -27,6 +27,13 @@
    "topics": [
     "route53-resolver"
    ]
+  },
+  {
+   "label": "踏み台なしのインスタンス接続（Session Manager）",
+   "date": "2026-12-06",
+   "topics": [
+    "ssm-session-manager"
+   ]
   }
  ],
  "confirmed": [

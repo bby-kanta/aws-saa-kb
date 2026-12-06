@@ -15,8 +15,9 @@ domain: ネットワークセキュリティ
 - 似た選択肢：aws_ec2_instance_connect_endpoint（EC2 Instance Connect エンドポイント）は、パブリック IP なし・鍵の配布なしで SSH / RDP できますが、インスタンスの SG にエンドポイントからの 22 番（または 3389 番）の受信ルールが必要です。踏み台の aws_instance（EC2）は 22 番の受信ルール・鍵の管理・パッチ当てが残ります。
 
 ## よく混同する点・勘太さんの誤答傾向
-- まだ誤答はありません。誤答や混同が出たら、日付と選んだ選択肢を書き足します。
+- 2026-12-06 の Set 27 Q3 で、セッション中のコマンドの保存先として C（aws_cloudtrail（CloudTrail の証跡）のデータイベント）を選びました（正解は D）。CloudTrail が記録するのは StartSession / TerminateSession などの API 呼び出しです。データイベントの対象は S3 のオブジェクト操作や Lambda の実行などで、インスタンスの中で打ったコマンドは含まれません。コマンドの入出力は、aws_ssm_document（SSM ドキュメント）の SSM-SessionManagerRunShell で s3BucketName / cloudWatchLogGroupName を指定して保存します。
 - 先回りの注意：通信はエージェントからの外向きなので、「SG で 443 の受信を開ける」は不要です。22 番も使いません。
+- 2026-12-06 に Session Manager 一式を「苦手部門」と自己申告しています（Set 27 は 4/5、誤答は Q3 のみ）。
 
 ## 実際の会社だと
 Okta → IAM Identity Center で本番アカウントの運用用の許可セットに入り、`aws ssm start-session --target i-xxxx` やコンソールの「接続」でインスタンスに入ります。踏み台サーバーを廃止して 22 番の穴と鍵の配布をなくし、セッションログはログ集約アカウントの S3 に送って監査に使います。開発者の許可セットには Env=dev の条件付き ssm:StartSession だけを入れ、本番への接続は運用担当のグループに限ります。
@@ -25,10 +26,10 @@ Okta → IAM Identity Center で本番アカウントの運用用の許可セッ
 <!-- AUTO:history:start -->
 | 日付 | 問題 | 論点 | 結果 |
 |---|---|---|---|
-| 2026-12-05 | [Set 27 Q1](../sets/2026-12-05-set27.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | 未回答 |
-| 2026-12-05 | [Set 27 Q2](../sets/2026-12-05-set27.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | 未回答 |
-| 2026-12-05 | [Set 27 Q3](../sets/2026-12-05-set27.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | 未回答 |
-| 2026-12-05 | [Set 27 Q4](../sets/2026-12-05-set27.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | 未回答 |
+| 2026-12-05 | [Set 27 Q1](../sets/2026-12-05-set27.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | ⭕ |
+| 2026-12-05 | [Set 27 Q2](../sets/2026-12-05-set27.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | ⭕ |
+| 2026-12-05 | [Set 27 Q3](../sets/2026-12-05-set27.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | ❌（C→D） |
+| 2026-12-05 | [Set 27 Q4](../sets/2026-12-05-set27.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | ⭕ |
 <!-- AUTO:history:end -->
 
 ## 図

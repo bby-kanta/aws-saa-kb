@@ -26,7 +26,7 @@ Organizations の組織の証跡でログ集約アカウントの S3 に全ア�
 |---|---|---|---|
 | 2026-11-30 | [Set 23 Q1](../sets/2026-11-30-set23.md) | Config と CloudTrail・フローログ・詳細モニタリングの違い（設定変更の履歴） | ⭕ |
 | 2026-11-30 | [Set 23 Q5](../sets/2026-11-30-set23.md) | 疎通できないときの調査の順番（フローログ REJECT → Reachability Analyzer → Config → CloudTrail） | ⭕ |
-| 2026-12-05 | [Set 27 Q3](../sets/2026-12-05-set27.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | 未回答 |
+| 2026-12-05 | [Set 27 Q3](../sets/2026-12-05-set27.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | ❌（C→D） |
 <!-- AUTO:history:end -->
 
 ## 図

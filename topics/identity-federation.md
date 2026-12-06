@@ -35,7 +35,7 @@ domain: IAM・アクセス管理
 | 2026-11-12 | [Set 2 Q3](../sets/2026-11-12-set2.md) | フェデレーション（SAML/IAM Identity Center） | ⭕ |
 | 2026-11-13 | [Set 5 Q4](../sets/2026-11-13-set5.md) | Cognito と IAM Identity Center の使い分け | 期限切れ |
 | 2026-11-13 | [Set 6 Q4](../sets/2026-11-13-set6.md) | Identity Center の ID ソースに AD を使う | 期限切れ |
-| 2026-12-05 | [Set 27 Q4](../sets/2026-12-05-set27.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | 未回答 |
+| 2026-12-05 | [Set 27 Q4](../sets/2026-12-05-set27.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | ⭕ |
 <!-- AUTO:history:end -->
 
 ## 図
