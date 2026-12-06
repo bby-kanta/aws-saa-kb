@@ -24,9 +24,27 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 
 音源は OpenTracks（旧 DOVA-SYNDROME）から公式ダウンロードする。試聴用の YouTube からは取らない。音源ファイル自体はこのリポジトリに置かない（再配布は規約でできないため、入手先だけを記す）。
 
-今後の動画では、制作に入る前に候補からランダムに 1 曲を選び、その動画フォルダの `bgm_choice.json` に記録する（同じ動画の再ビルドは同じ曲になる）。説明欄のクレジットはその記録を使う。加工は 3 秒のクロスフェードで全尺までループし、発話中は約 −18 dB にダッキングする。ループ素材でない曲も同じ手順でつなぐ。
+今後の動画では、1 曲をループしない。制作前に候補をランダム順に並べ、各曲を最後まで流して 2.5 秒のクロスフェードで次の曲へつなぐ（プールを使い切るまで繰り返しなし。尺が足りなければ同じ曲が連続しないよう再シャッフル）。並びと開始時刻は各動画の `bgm_playlist.json` に残し、説明欄のクレジットは実際に使った曲をすべて載せる。発話中は約 −18 dB にダッキングする。
 
 | 曲 | 作曲 | OpenTracks | 備考 |
 |---|---|---|---|
-| ちょっと忘れ物をしちゃった的なBGM | 鷹尾まさき | [2591](https://opentracks.com/bgm/detail/2591) | 非ループ。セット27（video01）で使用 |
-| たんさくにっき | Tenkichi | [5705](https://opentracks.com/bgm/detail/5705) | 非ループ、5:57。2017-01-11 公開。公式 YouTube（参考）: [youtu.be/Ts6UPHClqYM](https://youtu.be/Ts6UPHClqYM) |
+| ちょっと忘れ物をしちゃった的なBGM | 鷹尾まさき | [2591](https://opentracks.com/bgm/detail/2591) | 非ループ。セット27（video01）で 1 曲ループとして使用。この動画は変えない |
+| たんさくにっき | Tenkichi | [5705](https://opentracks.com/bgm/detail/5705) | 非ループ、5:57。2017-01-11 公開 |
+| かんがえごと | ゆうり（Yuli Audio Craft） | [8794](https://opentracks.com/bgm/detail/8794) | 非ループ |
+| サーカスがやってきた！街のBGM | シンシンワダ | [2138](https://opentracks.com/bgm/detail/2138) | ループ素材だが、プレイリストでは 1 回だけ最後まで流す |
+| ちゅーとりある！ | Make a field Music | [5560](https://opentracks.com/bgm/detail/5560) | 非ループ |
+| 一緒に遊ぼう | ハヤシユウ | [1731](https://opentracks.com/bgm/detail/1731) | 非ループのトラック1 |
+| やる気がでまへん | いまたく | [9386](https://opentracks.com/bgm/detail/9386) | 声と重なりにくいトラック2（非ループ） |
+| 探偵は喫茶にいる的なBGM | 鷹尾まさき | [2513](https://opentracks.com/bgm/detail/2513) | 2021 ReMIX の非ループ |
+| 森の小さな楽団的なBGM01 | 鷹尾まさき | [4925](https://opentracks.com/bgm/detail/4925) | 非ループ |
+| WILD BOYS | 稿屋 隆 | [351](https://opentracks.com/bgm/detail/351) | 2016年再ミックス。ループ素材だが 1 回だけ流す |
+
+入れてない曲: Rainy Day Games / The Green Orbs（参考 https://youtu.be/ZcoMqIQfbPA）。公式入手先は [YouTube Audio Library](https://www.youtube.com/audiolibrary) で、Studio へのログインが必要なため未収録。
+
+## 正解発表のジングル
+
+各問で、問題文とカウントダウンから正解発表へ切り替わった瞬間に 1 回だけ鳴らす。
+
+| 曲 | 作曲 | OpenTracks | 備考 |
+|---|---|---|---|
+| START!! | Regu | [2355](https://opentracks.com/bgm/detail/2355) | 16 秒のジングル。ミックスでは冒頭のヒットだけ使い約 2.2 秒でフェードし、最初のナレーションはシーン先頭から 1.6 秒後に始める。参考動画: [youtu.be/yPbs__l4aZM](https://youtu.be/yPbs__l4aZM) |

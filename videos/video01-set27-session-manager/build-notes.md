@@ -1,6 +1,6 @@
 # video01 制作ノート（試作 S01–S04 → 本番 S05–S17 へ）
 
-最終更新: 2026-12-06 20:30 JST（本制作 S01–S17 完了時点） ／ 2026-12-07: BGM 候補プールとランダム選択のルールを追記（video01 の映像は変更していない）
+最終更新: 2026-12-06 20:30 JST（本制作 S01–S17 完了時点） ／ 2026-12-07: BGM 候補プールとランダム選択のルールを追記（video01 の映像は変更していない） ／ 同日午後: 候補追加・プレイリスト再生・正解発表ジングルのルールを追記（video01 の映像は変更していない）
 
 ## 構成（どこに何があるか）
 | パス | 役割 |
@@ -123,22 +123,40 @@
 - サムネイル: `thumbnail-src/thumb_v2.html` → renders/thumbnail_v2.png。
 - 説明文: youtube.md の「## 説明文」〜「---」を youtube_description.txt に書き出し（チャプターは timeline.built.json の実測）。
 
-## BGM 候補プール（2026-12-07 以降のルール）
+## BGM 候補プールとプレイリスト（2026-12-07 以降のルール）
 
-今後の動画では、曲を 1 本に固定せず、共通プール `/workspace/hyperframes-aws/bgm/` からランダムに選ぶ。
+今後の動画では、1 曲をループせず、共通プール `/workspace/hyperframes-aws/bgm/` からプレイリストを組む。
 
 - 候補と入手記録: `bgm/candidates.json`、`bgm/SOURCE.md`
-- 選ぶ: `python3 /workspace/hyperframes-aws/tools/pick_bgm.py --video <動画フォルダ>`（`--seed` で再現、`--id` で指定。既存の `bgm_choice.json` があればそれを使う）
-- 全尺ベッド: `python3 /workspace/hyperframes-aws/tools/make_bgm.py --video <動画フォルダ>`（video 配下の `project/tools/make_bgm.py` ではなく共有ツール。クロスフェード 3 秒、最後 5 秒フェードアウト、−16 LUFS）
-- YouTube 説明欄の BGM クレジットは `bgm_choice.json` の `credit` を使う
-- ダッキングは従来どおり発話中 0.125（約 −18 dB）、無音区間 0.2（約 −14 dB）
+- 選ぶ: `python3 /workspace/hyperframes-aws/tools/pick_bgm.py --video <動画フォルダ>`（`--seed` で再現。既存の `bgm_playlist.json` があればそれを使う）
+- 再生: 各曲を最後まで流し、2.5 秒クロスフェードで次へ。プールを使い切るまで同じ曲を繰り返さない。尺が足りなければ同じ曲が連続しないよう再シャッフルする
+- ベッド: `python3 /workspace/hyperframes-aws/tools/make_bgm.py --video <動画フォルダ>`（無音除去、クロスフェード、先頭 1.5 秒フェードイン、末尾 2.5 秒フェードアウト、−16 LUFS）
+- YouTube 説明欄の BGM クレジットは `bgm_playlist.json` の `credits_text`（実際に使った曲をすべて）
+- ダッキングは従来どおり発話中 0.125（約 −18 dB）、無音区間 0.2
 - 音源は OpenTracks から公式ダウンロードする（YouTube からは取らない）。公開リポジトリには音源を置かない
 
-いまの候補:
+候補（2026-12-07 時点）:
 
-1. 鷹尾まさき『ちょっと忘れ物をしちゃった的なBGM』（[OpenTracks 2591](https://opentracks.com/bgm/detail/2591)、非ループ、55.88 秒）
-2. Tenkichi『たんさくにっき』（[OpenTracks 5705](https://opentracks.com/bgm/detail/5705)、非ループ、5:57）。公式 YouTube は https://youtu.be/Ts6UPHClqYM（参考。入手先ではない）
+1. 鷹尾まさき『ちょっと忘れ物をしちゃった的なBGM』（[2591](https://opentracks.com/bgm/detail/2591)）
+2. Tenkichi『たんさくにっき』（[5705](https://opentracks.com/bgm/detail/5705)）
+3. ゆうり『かんがえごと』（[8794](https://opentracks.com/bgm/detail/8794)）
+4. シンシンワダ『サーカスがやってきた！街のBGM』（[2138](https://opentracks.com/bgm/detail/2138)）
+5. Make a field Music『ちゅーとりある！』（[5560](https://opentracks.com/bgm/detail/5560)）
+6. ハヤシユウ『一緒に遊ぼう』（[1731](https://opentracks.com/bgm/detail/1731)）
+7. いまたく『やる気がでまへん』（[9386](https://opentracks.com/bgm/detail/9386)、声と重なりにくいトラック2）
+8. 鷹尾まさき『探偵は喫茶にいる的なBGM』（[2513](https://opentracks.com/bgm/detail/2513)、2021 ReMIX の非ループ）
+9. 鷹尾まさき『森の小さな楽団的なBGM01』（[4925](https://opentracks.com/bgm/detail/4925)）
+10. 稿屋 隆『WILD BOYS』（[351](https://opentracks.com/bgm/detail/351)、再ミックス。ループ素材だが 1 回だけ流す）
 
-たんさくにっきはループ素材ではないが、同じクロスフェード＋ダッキングでつながることを 30 秒の試験ミックスで確認した。結果は `bgm/samples/mix_5705_30s.wav` と `bgm/samples/levels.txt`（bed −16.2 LUFS、発話中のミックス −15.8 LUFS、無音区間約 −31 LUFS、クリップなし）。
+スキップ: Rainy Day Games / The Green Orbs（https://youtu.be/ZcoMqIQfbPA）。公式は YouTube Audio Library でログインが必要なため未収録。
 
-**video01 はこのルールの対象外（再レンダーしない）。** アップ済みの曲は 2591 のまま。選択は `video01/bgm_choice.json` に記録してある。本動画のベッド作成は従来どおり `project/tools/make_bgm.py`（入力は `project/assets/bgm/opentracks/track2.mp3`）で再現できる。
+### 正解発表のジングル
+
+- Regu『START!!』（[OpenTracks 2355](https://opentracks.com/bgm/detail/2355)、参考動画 https://youtu.be/yPbs__l4aZM）
+- 問題文＋カウントダウンから正解発表へ切った瞬間に、各問 1 回だけ鳴らす（`tools/place_stings.py` → `sting_plan.json`）
+- 公式は 16 秒・約 −8.8 LUFS なので、ミックスでは冒頭のヒット（0.70 秒付近）だけ使い 1.3–2.2 秒でフェード、−16 LUFS にする。最初のナレーションはシーン先頭から 1.6 秒後。その間 BGM は 0.05 まで追加ダックする
+- 対象シーン: `answer_reveal: true`、または最初の字幕が「正解は」で始まるもの
+
+60 秒の試験ミックス（曲間クロスフェード＋ジングル＋既存ナレーション）は `bgm/samples/mix_playlist_60s.wav` と `bgm/samples/levels_playlist_60s.txt`。
+
+**video01 はこのルールの対象外（再レンダーしない）。** アップ済みの曲は 2591 の 1 曲ループのまま。選択は `video01/bgm_choice.json` に記録してある。本動画のベッド作成は従来どおり `project/tools/make_bgm.py`。

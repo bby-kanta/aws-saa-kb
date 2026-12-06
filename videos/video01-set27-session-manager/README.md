@@ -65,7 +65,7 @@
 
 音源ファイルは OpenTracks の規約で再配布できないため、このリポジトリには置いていません。再ビルドするときは公式ページからトラック2を入手し、`project/assets/bgm/opentracks/track2.mp3` に置いてください。記録は [project/assets/bgm/opentracks/SOURCE.md](project/assets/bgm/opentracks/SOURCE.md) にあります。
 
-以降の動画の BGM は [候補一覧](../README.md#bgm-候補) からランダムに選びますが、この動画（セット27）の曲は 2591 のまま変えません。
+以降の動画の BGM は [候補一覧](../README.md#bgm-候補) からプレイリスト再生しますが、この動画（セット27）の曲は 2591 の 1 曲ループのまま変えません。
 
 ## 関連トピック・セット
 
