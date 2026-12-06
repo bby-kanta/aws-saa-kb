@@ -29,6 +29,7 @@ domain: ネットワークセキュリティ
 
 - 2026-12-06：Set 27 Q3 のセッションログの深掘りのあと、「どこで取れば中身が取れるのか、どこで取ろうとすれば取れないのか」と質問がありました。Traffic Mirroring はパケットをコピーできますが、Session Manager の通信は TLS のため読めません。フローログは、VPC 内が平文の HTTP でも中身は記録せず、メタデータ（IP / ポートなど）だけです。
 - 「データイベント」や「ミラー」という名前から中身まで取れると感じやすい点は、[踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md) の比較と同じです。見えるかどうかは、その仕組みが暗号を解く端点にいるかどうかで決まります。
+- 2026-12-06：「EC2 から Traffic Mirroring に送ればいいのでは？」という質問もありました。Traffic Mirroring は送り先ではなく、ENI を通るパケットのコピーです。SSM Agent は OS の中で TLS 化してから ENI へ出すので、ミラーされるのは暗号文だけです。詳しくは [VPC Traffic Mirroring](traffic-mirroring.md) の Q&A を参照してください。
 
 ## 実際の会社だと
 
@@ -52,7 +53,7 @@ domain: ネットワークセキュリティ
 - [マルチ AZ 構成（ALB ＋ Auto Scaling グループ）](multi-az-alb-asg.md)：よくある Web 構成の ALB。ここで TLS を終端する
 - [ELB の運用設定（NLB とターゲットグループ）](elb-nlb.md)：NLB の TLS パススルーでは中身は見えず、IP / ポートまで
 - [AWS WAF](waf.md)：ALB が復号したあとの L7（URL / ヘッダ）を検査する
-- [VPC Traffic Mirroring](traffic-mirroring.md)：TLS 区間では暗号化されたコピーしか取れない。VPC 内が平文なら中身が読める
+- [VPC Traffic Mirroring](traffic-mirroring.md)：送り先ではなく ENI のパケットをコピーする。TLS 区間では暗号文だけ。VPC 内が平文なら中身が読める（Q&A あり）
 - [VPC フローログ](vpc-flow-logs.md)：平文でもメタデータ（IP / ポート）だけ。中身は記録しない
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：見えるのは IP とポート（L3/L4）だけ。URL やコマンドは見えない
 - [RDS Multi-AZ とリードレプリカ](rds-multi-az-read-replica.md)：アプリからの接続は `rds.force_ssl=1`（PostgreSQL）で TLS を必須にできる

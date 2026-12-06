@@ -29,7 +29,7 @@ domain: ネットワークセキュリティ
 コマンドが残るのはセッションログだけです。理由は次の2点です。
 
 - `ls` や `cat` など、インスタンスの OS 上で動くコマンドは AWS の API ではありません。aws_cloudtrail（証跡）は管理イベントでもデータイベントでも、API の記録です。「データイベント」という名前から中身まで取れると感じやすいですが、対象は S3 の GetObject のような API です。
-- Session Manager の通信は TLS で暗号化されています。aws_flow_log（VPC フローログ）はメタデータしか見ません。aws_ec2_traffic_mirror_session（トラフィックミラーセッション）はパケットをコピーできますが、暗号化されているのでコマンドは読めません。全文を残せるのは、Session Manager 自身が書き出すセッションログです。
+- Session Manager の通信は TLS で暗号化されています。aws_flow_log（VPC フローログ）はメタデータしか見ません。aws_ec2_traffic_mirror_session（トラフィックミラーセッション）はパケットをコピーできますが、暗号化されているのでコマンドは読めません。全文を残せるのは、Session Manager 自身が書き出すセッションログです。Traffic Mirroring は「EC2 から送り先へログを投げる」サービスではなく、ENI を通るパケットのコピーです。SSM Agent は OS の中で先に TLS 化するため、ミラーされるのは暗号文だけです。平文のコマンドを残すならセッションログ（または CloudWatch エージェントでシェル履歴 / auditd）を使います。詳しくは [VPC Traffic Mirroring](traffic-mirroring.md) の Q&A を参照してください。
 
 ### セッションログの設定（SSM-SessionManagerRunShell）
 
@@ -68,6 +68,7 @@ resource "aws_ssm_document" "session_manager_prefs" {
 - 2026-12-06 の Set 27 Q3 で、セッション中のコマンドの保存先として C（aws_cloudtrail（CloudTrail の証跡）のデータイベント）を選びました（正解は D）。引っかかりやすいのは、「データイベント」という名前から「中のデータまで取れる」と感じる点です。データイベントでも記録するのは AWS の API（S3 の GetObject など）で、インスタンスの中で打ったコマンドは含まれません。コマンドの入出力は、aws_ssm_document（SSM ドキュメント）の SSM-SessionManagerRunShell で s3BucketName / cloudWatchLogGroupName を指定して保存します。
 - 先回りの注意：通信はエージェントからの外向きなので、「SG で 443 の受信を開ける」は不要です。22 番も使いません。
 - 2026-12-06 に Session Manager 一式を「苦手部門」と自己申告しています（Set 27 は 4/5、誤答は Q3 のみ）。
+- 2026-12-06：「EC2 から Traffic Mirroring に送ればいいのでは？」という質問がありました。ミラーは ENI を通るパケットのコピーで、OS の中の平文コマンドは取れません。
 
 ## 実際の会社だと
 社員は Okta で認証し、入口の aws_iam_role（入口ロール）からスイッチロールして dev / 本番アカウントに入ります。本番アカウントの運用用の許可セットでは、`aws ssm start-session --target i-xxxx` やコンソールの「接続」でインスタンスに入ります。踏み台サーバーを廃止して 22 番の穴と鍵の配布をなくします。
@@ -99,6 +100,6 @@ resource "aws_ssm_document" "session_manager_prefs" {
 - [NAT ゲートウェイ](nat-gateway.md)：NAT 経由でも SSM に届くが、閉じた VPC ではエンドポイントで代える
 - [AWS CloudTrail（API の操作履歴）](cloudtrail.md)：StartSession は記録されるが、セッション中のコマンドは記録されない。データイベントでも残るのは API だけ
 - [VPC フローログ](vpc-flow-logs.md)：ENI の通信メタデータは残るが、コマンドの中身は残らない
-- [VPC Traffic Mirroring](traffic-mirroring.md)：パケットはコピーできるが、Session Manager の通信は TLS のため読めない
+- [VPC Traffic Mirroring](traffic-mirroring.md)：送り先ではなく ENI のパケットをコピーする。Session Manager では OS 内で TLS 化したあとなので、ミラーではコマンドは読めない（Q&A あり）
 - [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：端から端まで TLS。中身は復号する端点（セッションログ / OS の記録）で取る
 - [フェデレーションと IAM Identity Center](identity-federation.md)：許可セットごとに ssm:StartSession の範囲を分ける

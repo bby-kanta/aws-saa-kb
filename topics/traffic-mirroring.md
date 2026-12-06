@@ -15,11 +15,27 @@ domain: ネットワークセキュリティ
 - 本来の通信には手を加えません。複製はミラー元のインスタンスの帯域を使い、帯域が足りないと複製のほうが捨てられます。ターゲット側のセキュリティグループで UDP 4789 を許可する必要があります。
 - 中身までコピーできても、TLS で暗号化された通信は読めません。Session Manager のセッションは TLS のため、ミラーしてもインスタンスの中で打ったコマンドは分かりません。コマンドの全文は [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md) のセッションログで保存します。一方、ALB で終端したあとの VPC 内が平文 HTTP なら、ミラーで中身が読めます。対比は [TLS と終端する場所（中身を取れる場所）](tls-termination.md) を参照してください。
 
+
+## Q&A：EC2 から Traffic Mirroring に送ればいいのでは？
+
+Traffic Mirroring は、アプリや OS がログを「送り先」として指定するサービスではありません。ミラー元の ENI を通るパケットを、AWS 側でコピーする仕組みです。OS からは見えず、アプリの変更も不要です。
+
+- ミラー元（ソース）は ENI です。コピーは aws_ec2_traffic_mirror_filter（ミラーフィルター）でポートや方向を絞り、VXLAN（UDP 4789 番）でカプセル化してターゲットへ送ります。ターゲットは ENI、NLB（aws_lb）、または Gateway Load Balancer エンドポイントです。
+- SSM Agent は、OS の中で先に TLS で暗号化してから ENI へ出します。ENI を通る時点ですでに暗号文なので、ミラーしてもコマンドの平文は読めません。平文のコマンドがあるのは、EC2 の中（SSM Agent とシェルのあいだ）だけです。
+- EC2 からコマンドの平文を残したいときは、Session Manager のセッションログ（SSM-SessionManagerRunShell）か、CloudWatch エージェントでシェル履歴や auditd を送る方法を使います。詳しくは [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md) と [TLS と終端する場所（中身を取れる場所）](tls-termination.md) を参照してください。
+- Traffic Mirroring（や Gateway Load Balancer）が向いているのは、IDS でのパケット検査、フォレンジック、平文の通信のトラブルシュートです。
+
+試験では、次のように使い分けると迷いにくいです。
+
+- 「パケットの中身を IDS で検査」→ Traffic Mirroring または Gateway Load Balancer
+- 「コマンドの記録」→ Session Manager のセッションログ
+
 ## よく混同する点・勘太さんの誤答傾向
 
 - 2026-11-30 に、ペイロード分析の要件で「フローログを ALL にする」を選びました（フローログはペイロードを残しません）。
 - 2026-11-30 に、Traffic Mirroring の送り先を S3 だと思い込み、メタデータの長期保管問題で選びました。送り先は ENI か NLB だけです。
 - 通信の流れ（どの ENI から複製が飛ぶか）が分かりにくいと感じています。複製はミラー元 ENI から VXLAN で出ます。
+- 2026-12-06：「EC2 から Traffic Mirroring に送ればいいのでは？」という質問がありました。送り先にデータを投げるサービスではなく、ENI を通るパケットをコピーする仕組みです。Session Manager では OS の中で TLS 化したあとで ENI に出るため、ミラーでは平文のコマンドは取れません。上の Q&A を参照してください。
 
 ## 実際の会社だと
 
