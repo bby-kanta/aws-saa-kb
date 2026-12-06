@@ -100,6 +100,7 @@ domain: ネットワークセキュリティ
 - `sets/` は `export_kb.py` が再生成するので手で書かず、`data/videos.json` に `set_id` とパスを追記します。
 - `videos/README.md` の一覧と、`index.md` の案内も更新します。
 - レンダー済みの mp4、生成した音声 wav、OpenTracks の音源ファイルは置きません（音源の再配布は規約でできないため、入手先だけを記します）。公開リポジトリなので、トークンやアカウント ID も書きません。
+- BGM は OpenTracks の候補プールから、制作前にランダムに 1 曲を選ぶ（動画フォルダの `bgm_choice.json` に記録し、説明欄のクレジットもそれに合わせる）。候補の一覧と入手先は `videos/README.md` の「BGM 候補」。音源は公式の詳細ページからダウンロードし、YouTube からは取らない。ループ素材でない曲も、3 秒のクロスフェードで全尺までつないで使う。
 
 ### 苦手の判定
 `rules/weak-topic-detection.md` に従います。数字の判定は export_kb.py が行い、混同の確定と自己申告は AI が `data/weak_notes.json` に書きます。

@@ -19,3 +19,14 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 5. `index.md` の案内と、この一覧表を更新する。
 
 レンダー済みの mp4、生成した音声 wav、OpenTracks の音源ファイルは置きません（音源の再配布は規約でできないため、入手先だけを記します）。
+
+## BGM 候補
+
+音源は OpenTracks（旧 DOVA-SYNDROME）から公式ダウンロードする。試聴用の YouTube からは取らない。音源ファイル自体はこのリポジトリに置かない（再配布は規約でできないため、入手先だけを記す）。
+
+今後の動画では、制作に入る前に候補からランダムに 1 曲を選び、その動画フォルダの `bgm_choice.json` に記録する（同じ動画の再ビルドは同じ曲になる）。説明欄のクレジットはその記録を使う。加工は 3 秒のクロスフェードで全尺までループし、発話中は約 −18 dB にダッキングする。ループ素材でない曲も同じ手順でつなぐ。
+
+| 曲 | 作曲 | OpenTracks | 備考 |
+|---|---|---|---|
+| ちょっと忘れ物をしちゃった的なBGM | 鷹尾まさき | [2591](https://opentracks.com/bgm/detail/2591) | 非ループ。セット27（video01）で使用 |
+| たんさくにっき | Tenkichi | [5705](https://opentracks.com/bgm/detail/5705) | 非ループ、5:57。2017-01-11 公開。公式 YouTube（参考）: [youtu.be/Ts6UPHClqYM](https://youtu.be/Ts6UPHClqYM) |

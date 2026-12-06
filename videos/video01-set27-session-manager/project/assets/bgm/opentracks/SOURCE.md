@@ -9,3 +9,5 @@
   - 営利・非営利問わず「背景音楽」として無償利用可。著作権・クレジット表示は原則不要（本動画では任意でS17とYouTube説明欄に表記）。
   - 禁止: Content ID 等フィンガープリントへの登録、音源単体・ループ版等としての配信 など。
 3b27f13886a527d2d951eaed6597fc5ebb8092fd62191d8a78b9253660ac0fe7  track2.mp3
+
+以後の候補と入手記録の正本は `/workspace/hyperframes-aws/bgm/`（`candidates.json` と `SOURCE.md`）。この動画の曲は 2591 のまま変えない。

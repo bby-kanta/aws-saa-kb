@@ -1,0 +1,16 @@
+{
+  "picked_at": "2026-12-06T20:00:00+09:00",
+  "seed": null,
+  "method": "already-used",
+  "id": "2591",
+  "title": "ちょっと忘れ物をしちゃった的なBGM",
+  "composer": "鷹尾まさき（タカオマサキ）",
+  "opentracks_url": "https://opentracks.com/bgm/detail/2591",
+  "duration_s": 55.875925,
+  "loop_ready": false,
+  "track": 2,
+  "credit": "BGM：鷹尾まさき『ちょっと忘れ物をしちゃった的なBGM』（OpenTracks） https://opentracks.com/bgm/detail/2591",
+  "local_path": "/workspace/hyperframes-aws/bgm/opentracks/2591/track2.mp3",
+  "pool_relative": "opentracks/2591/track2.mp3",
+  "note": "この動画はアップロード済み。再レンダーしない。再ビルドする場合もこの選択を維持する（pick_bgm.py --force を使わない）。"
+}

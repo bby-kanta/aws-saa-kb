@@ -1,6 +1,6 @@
 # video01 制作ノート（試作 S01–S04 → 本番 S05–S17 へ）
 
-最終更新: 2026-12-06 20:30 JST（本制作 S01–S17 完了時点）
+最終更新: 2026-12-06 20:30 JST（本制作 S01–S17 完了時点） ／ 2026-12-07: BGM 候補プールとランダム選択のルールを追記（video01 の映像は変更していない）
 
 ## 構成（どこに何があるか）
 | パス | 役割 |
@@ -122,3 +122,23 @@
 - 手順: scenes_v2.py → make_audio_request → audio.mjs --only tts → build → make_bgm → build → check → snapshot → render -o ../renders/video01_v2_full.mp4。
 - サムネイル: `thumbnail-src/thumb_v2.html` → renders/thumbnail_v2.png。
 - 説明文: youtube.md の「## 説明文」〜「---」を youtube_description.txt に書き出し（チャプターは timeline.built.json の実測）。
+
+## BGM 候補プール（2026-12-07 以降のルール）
+
+今後の動画では、曲を 1 本に固定せず、共通プール `/workspace/hyperframes-aws/bgm/` からランダムに選ぶ。
+
+- 候補と入手記録: `bgm/candidates.json`、`bgm/SOURCE.md`
+- 選ぶ: `python3 /workspace/hyperframes-aws/tools/pick_bgm.py --video <動画フォルダ>`（`--seed` で再現、`--id` で指定。既存の `bgm_choice.json` があればそれを使う）
+- 全尺ベッド: `python3 /workspace/hyperframes-aws/tools/make_bgm.py --video <動画フォルダ>`（video 配下の `project/tools/make_bgm.py` ではなく共有ツール。クロスフェード 3 秒、最後 5 秒フェードアウト、−16 LUFS）
+- YouTube 説明欄の BGM クレジットは `bgm_choice.json` の `credit` を使う
+- ダッキングは従来どおり発話中 0.125（約 −18 dB）、無音区間 0.2（約 −14 dB）
+- 音源は OpenTracks から公式ダウンロードする（YouTube からは取らない）。公開リポジトリには音源を置かない
+
+いまの候補:
+
+1. 鷹尾まさき『ちょっと忘れ物をしちゃった的なBGM』（[OpenTracks 2591](https://opentracks.com/bgm/detail/2591)、非ループ、55.88 秒）
+2. Tenkichi『たんさくにっき』（[OpenTracks 5705](https://opentracks.com/bgm/detail/5705)、非ループ、5:57）。公式 YouTube は https://youtu.be/Ts6UPHClqYM（参考。入手先ではない）
+
+たんさくにっきはループ素材ではないが、同じクロスフェード＋ダッキングでつながることを 30 秒の試験ミックスで確認した。結果は `bgm/samples/mix_5705_30s.wav` と `bgm/samples/levels.txt`（bed −16.2 LUFS、発話中のミックス −15.8 LUFS、無音区間約 −31 LUFS、クリップなし）。
+
+**video01 はこのルールの対象外（再レンダーしない）。** アップ済みの曲は 2591 のまま。選択は `video01/bgm_choice.json` に記録してある。本動画のベッド作成は従来どおり `project/tools/make_bgm.py`（入力は `project/assets/bgm/opentracks/track2.mp3`）で再現できる。
