@@ -41,10 +41,10 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 
 入れてない曲: Rainy Day Games / The Green Orbs（参考 https://youtu.be/ZcoMqIQfbPA）。公式入手先は [YouTube Audio Library](https://www.youtube.com/audiolibrary) で、Studio へのログインが必要なため未収録。
 
-## 正解発表のジングル
+## 正解パートの BGM（START!!）
 
-各問で、問題文とカウントダウンから正解発表へ切り替わった瞬間に 1 回だけ鳴らす。
+各問で、問題文とカウントダウンから正解発表へ切り替わった瞬間に、正解パートの BGM として START!! を最後まで流す（途中で切らない）。通常のプレイリスト BGM はその間フェードアウトして一時停止し、START!! が終わったら停止位置から再開する。START!! も −16 LUFS で、発話中は通常 BGM と同じく約 −18 dB にダッキングする。ナレーションの追加遅延はしない。正解パートが 16 秒より短くても次のシーンにはみ出してよい。次の問題の START!! と重なるときだけ切り詰める。
 
 | 曲 | 作曲 | OpenTracks | 備考 |
 |---|---|---|---|
-| START!! | Regu | [2355](https://opentracks.com/bgm/detail/2355) | 16 秒のジングル。ミックスでは冒頭のヒットだけ使い約 2.2 秒でフェードし、最初のナレーションはシーン先頭から 1.6 秒後に始める。参考動画: [youtu.be/yPbs__l4aZM](https://youtu.be/yPbs__l4aZM) |
+| START!! | Regu | [2355](https://opentracks.com/bgm/detail/2355) | 約 16.12 秒のジングルをフル再生。参考動画: [youtu.be/yPbs__l4aZM](https://youtu.be/yPbs__l4aZM) |

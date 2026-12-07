@@ -130,7 +130,8 @@
 - 候補と入手記録: `bgm/candidates.json`、`bgm/SOURCE.md`
 - 選ぶ: `python3 /workspace/hyperframes-aws/tools/pick_bgm.py --video <動画フォルダ>`（`--seed` で再現。既存の `bgm_playlist.json` があればそれを使う）
 - 再生: 各曲を最後まで流し、2.5 秒クロスフェードで次へ。プールを使い切るまで同じ曲を繰り返さない。尺が足りなければ同じ曲が連続しないよう再シャッフルする
-- ベッド: `python3 /workspace/hyperframes-aws/tools/make_bgm.py --video <動画フォルダ>`（無音除去、クロスフェード、先頭 1.5 秒フェードイン、末尾 2.5 秒フェードアウト、−16 LUFS）
+- 正解パート: `python3 /workspace/hyperframes-aws/tools/place_stings.py --video <動画フォルダ>`（`timeline.built.json` のあと）
+- ベッド: `python3 /workspace/hyperframes-aws/tools/make_bgm.py --video <動画フォルダ>`（無音除去、クロスフェード、START!! の挿し込みとプレイリストの一時停止、−16 LUFS）
 - YouTube 説明欄の BGM クレジットは `bgm_playlist.json` の `credits_text`（実際に使った曲をすべて）
 - ダッキングは従来どおり発話中 0.125（約 −18 dB）、無音区間 0.2
 - 音源は OpenTracks から公式ダウンロードする（YouTube からは取らない）。公開リポジトリには音源を置かない
@@ -150,13 +151,16 @@
 
 スキップ: Rainy Day Games / The Green Orbs（https://youtu.be/ZcoMqIQfbPA）。公式は YouTube Audio Library でログインが必要なため未収録。
 
-### 正解発表のジングル
+### 正解パートの BGM（START!!）
 
 - Regu『START!!』（[OpenTracks 2355](https://opentracks.com/bgm/detail/2355)、参考動画 https://youtu.be/yPbs__l4aZM）
-- 問題文＋カウントダウンから正解発表へ切った瞬間に、各問 1 回だけ鳴らす（`tools/place_stings.py` → `sting_plan.json`）
-- 公式は 16 秒・約 −8.8 LUFS なので、ミックスでは冒頭のヒット（0.70 秒付近）だけ使い 1.3–2.2 秒でフェード、−16 LUFS にする。最初のナレーションはシーン先頭から 1.6 秒後。その間 BGM は 0.05 まで追加ダックする
+- 問題文＋カウントダウンから正解発表へ切った瞬間に、正解パートの BGM として **約 16.12 秒を全部** 流す（途中で切らない）。`tools/place_stings.py` → `sting_plan.json`、`make_bgm.py` がベッドに挿む
+- 通常のプレイリストはその瞬間に 0.4 秒でフェードアウトして一時停止し、START!! の自然な終わりのあと、停止位置から 0.4 秒のフェードインで再開する（曲の再生位置は進まない）
+- START!! も −16 LUFS。ダッキングは通常 BGM と同じ（発話中 0.125、無音 0.2）
+- ナレーションの追加遅延はしない。測定では既存 lead（0.8 秒、ヒット 0.70 秒の直後）のまま「正解は、Cです。」の発話区間は −15.2 LUFS（声単体 −15.0）
+- 正解パートが 16 秒より短くても次のシーンにはみ出してよい。次の問題の START!! と重なるときだけ切り詰める
 - 対象シーン: `answer_reveal: true`、または最初の字幕が「正解は」で始まるもの
 
-60 秒の試験ミックス（曲間クロスフェード＋ジングル＋既存ナレーション）は `bgm/samples/mix_playlist_60s.wav` と `bgm/samples/levels_playlist_60s.txt`。
+60 秒の試験ミックス（曲間クロスフェード＋START!! フル尺＋再開＋既存ナレーション）は `bgm/samples/mix_playlist_60s.wav` と `bgm/samples/levels_playlist_60s.txt`。
 
 **video01 はこのルールの対象外（再レンダーしない）。** アップ済みの曲は 2591 の 1 曲ループのまま。選択は `video01/bgm_choice.json` に記録してある。本動画のベッド作成は従来どおり `project/tools/make_bgm.py`。
