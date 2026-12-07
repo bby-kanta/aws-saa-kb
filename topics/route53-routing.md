@@ -43,4 +43,4 @@ domain: 高可用性・災害対策
 - [AWS Global Accelerator](global-accelerator.md)：DNS の切り替えと固定 IP での切り替えの違い
 - [Amazon CloudFront](cloudfront.md)：CloudFront のオリジンフェイルオーバーとの使い分け
 - [Amazon SES](ses.md)：送信ドメインの Easy DKIM 用 CNAME をホストゾーンへ登録する
-- [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：公開側のルーティングと、ハイブリッド環境の名前解決は別の機能
+- [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：公開側のルーティングと、ハイブリッド環境の名前解決は別の機能。プライベートホストゾーン（関連付けた VPC の中からだけ引ける）の説明もある
