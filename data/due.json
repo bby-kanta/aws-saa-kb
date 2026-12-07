@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07 21:56 JST",
+ "generated_at": "2026-12-07 23:02 JST",
  "today": "2026-12-07",
  "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
  "items": [
@@ -52,9 +52,9 @@
    "due": "2026-11-20",
    "overdue": true,
    "question_id": 44,
-   "set_id": 14,
-   "no": 3,
-   "set_file": "sets/2026-11-19-set14.md",
+   "set_id": 29,
+   "no": 6,
+   "set_file": "sets/2026-12-07-set29.md",
    "topics": [
     "rds-multi-az-read-replica"
    ],
@@ -67,9 +67,9 @@
    "due": "2026-11-20",
    "overdue": true,
    "question_id": 45,
-   "set_id": 14,
-   "no": 4,
-   "set_file": "sets/2026-11-19-set14.md",
+   "set_id": 29,
+   "no": 7,
+   "set_file": "sets/2026-12-07-set29.md",
    "topics": [
     "auto-scaling"
    ],
@@ -82,9 +82,9 @@
    "due": "2026-11-22",
    "overdue": true,
    "question_id": 59,
-   "set_id": 15,
-   "no": 5,
-   "set_file": "sets/2026-11-19-set15.md",
+   "set_id": 29,
+   "no": 8,
+   "set_file": "sets/2026-12-07-set29.md",
    "topics": [
     "aws-backup"
    ],

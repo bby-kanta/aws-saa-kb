@@ -29,6 +29,7 @@ API サーバーの ASG は health_check_type を ELB にし、アプリが固�
 | 2026-11-19 | [Set 14 Q4](../sets/2026-11-19-set14.md) | Auto Scaling グループのヘルスチェック種類 | ❌（A→C） |
 | 2026-11-21 | [Set 16 Q3](../sets/2026-11-21-set16.md) | キュー滞留数に応じた Auto Scaling | ⭕ |
 | 2026-11-21 | [Set 16 Q4](../sets/2026-11-21-set16.md) | ASG のヘルスチェック猶予期間 | ⭕ |
+| 2026-12-07 | [Set 29 Q7](../sets/2026-12-07-set29.md) | Auto Scaling グループのヘルスチェック種類 | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図

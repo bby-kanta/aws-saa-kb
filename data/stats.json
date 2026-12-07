@@ -1,13 +1,15 @@
 {
- "generated_at": "2026-12-07 21:56 JST",
+ "generated_at": "2026-12-07 23:02 JST",
  "overall": {
   "answered": 104,
   "correct": 73,
   "accuracy": 70.2,
-  "questions": 119,
-  "lessons": 25,
-  "sets": 28,
-  "open_sets": []
+  "questions": 124,
+  "lessons": 26,
+  "sets": 29,
+  "open_sets": [
+   29
+  ]
  },
  "domains": [
   {
@@ -210,6 +212,19 @@
    "self_reported": [
     "ログ・調査系"
    ],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "cloudfront-origin-protection": {
+   "title": "CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）",
+   "domain": "ネットワークセキュリティ",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
    "weak": false,
    "weak_reasons": [],
    "priority": 0

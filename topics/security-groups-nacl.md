@@ -37,6 +37,7 @@ Web 層のセキュリティグループを DB 層のセキュリティグルー
 | 2026-11-24 | [Set 19 Q5](../sets/2026-11-24-set19.md) | 同一サブネット内の通信とネットワーク ACL | ⭕ |
 | 2026-12-01 | [Set 25 Q4](../sets/2026-12-01-set25.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | ❌（D→C） |
 | 2026-12-03 | [Set 26 Q5](../sets/2026-12-03-set26.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | ❌（未回答→C） |
+| 2026-12-07 | [Set 29 Q2](../sets/2026-12-07-set29.md) | CloudFront を迂回した ALB への直接アクセスを防ぐ（マネージドプレフィックスリストとカスタムヘッダー） | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -60,3 +61,4 @@ S3 のバケット名は HTTPS の中身にあり、セキュリティグルー�
 - [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：インバウンドエンドポイントの SG で本社 CIDR からの UDP/TCP 53 を許可する
 - [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：エージェントからの外向き 443 なので、インスタンスの受信ルールは不要
 - [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：SG / NACL は IP とポートだけを見る。中身は暗号を解く端点で取る
+- [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](cloudfront-origin-protection.md)：ALB のセキュリティグループの送信元に CloudFront 用のマネージドプレフィックスリストを使う

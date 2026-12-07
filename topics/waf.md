@@ -40,3 +40,4 @@ EC サイトの CloudFront に AWS マネージドルールとレートベース
 - [AWS Shield](shield.md)：L7 の防御（WAF）と DDoS 対策（Shield）
 - [AWS Network Firewall](network-firewall.md)：HTTP の検査（WAF）と VPC の経路上の検査（Network Firewall）
 - [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：ALB が復号したあとの L7 を WAF が見る。途中の TLS 区間では中身は見えない
+- [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](cloudfront-origin-protection.md)：オリジンへの直接アクセスは WAF を通らないので、オリジン側でも止める

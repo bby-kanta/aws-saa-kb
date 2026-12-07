@@ -33,6 +33,8 @@ domain: ネットワークセキュリティ
 | 2026-12-01 | [Set 25 Q2](../sets/2026-12-01-set25.md) | S3 バケットポリシーの aws:SourceVpce 条件 | ⭕ |
 | 2026-12-01 | [Set 25 Q4](../sets/2026-12-01-set25.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | ❌（D→C） |
 | 2026-12-03 | [Set 26 Q5](../sets/2026-12-03-set26.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | ❌（未回答→C） |
+| 2026-12-07 | [Set 29 Q1](../sets/2026-12-07-set29.md) | CloudFront 経由だけで S3 を読ませる（オリジンアクセスコントロールとバケットポリシー） | 未回答 |
+| 2026-12-07 | [Set 29 Q5](../sets/2026-12-07-set29.md) | SSE-KMS で暗号化したバケットを CloudFront から読む（OAI から OAC への移行と KMS キーポリシー） | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -52,3 +54,4 @@ aws_s3_bucket_policy（バケットポリシー）はリソースベースポリ
 - [IAM の監査ツール](iam-audit-tools.md)：Access Analyzer で外部公開されたバケットを検出
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](vpc-endpoints.md)：aws:SourceVpce でバケット側から経路を限定
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：ネットワーク ACL で拒否されるとタイムアウトになり、AccessDenied は返らない
+- [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](cloudfront-origin-protection.md)：OAC 用のバケットポリシー（cloudfront.amazonaws.com と AWS:SourceArn）

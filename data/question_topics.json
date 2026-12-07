@@ -381,5 +381,23 @@
   "119": [
     "tls-termination"
   ],
+  "120": [
+    "cloudfront-origin-protection",
+    "s3-bucket-policy"
+  ],
+  "121": [
+    "cloudfront-origin-protection",
+    "security-groups-nacl"
+  ],
+  "122": [
+    "cloudfront-origin-protection"
+  ],
+  "123": [
+    "cloudfront-origin-protection"
+  ],
+  "124": [
+    "cloudfront-origin-protection",
+    "s3-bucket-policy"
+  ],
   "_note": "問題 ID → topics/ のスラッグ。新しい問題を作ったら必ず追記する。"
 }

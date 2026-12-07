@@ -5,11 +5,11 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-07 21:56 JST（`export_kb.py`）_
+_自動生成: 2026-12-07 23:02 JST（`export_kb.py`）_
 
 - 全体の正答率: **70.2%**（73/104 問）
-- 問題数 119、レッスン 25 回、セット 28 個
-- 未回答のセット: なし
+- 問題数 124、レッスン 26 回、セット 29 個
+- 未回答のセット: [Set 29](sets/2026-12-07-set29.md)
 
 ### 分野ごとの正答率
 
@@ -107,6 +107,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 ### ネットワークセキュリティ
 
 - [AWS Config（設定履歴）](topics/aws-config.md) — 100.0%（2/2）
+- [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](topics/cloudfront-origin-protection.md) — 回答なし
 - [AWS CloudTrail（API の操作履歴）](topics/cloudtrail.md) — 66.7%（2/3） ⚠️苦手
 - [AWS Direct Connect](topics/direct-connect.md) — 25.0%（1/4） ⚠️苦手
 - [送信専用インターネットゲートウェイ（IPv6）](topics/egress-only-igw.md) — 0.0%（0/1） ⚠️苦手

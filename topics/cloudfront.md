@@ -62,3 +62,4 @@ provider の alias で us-east-1 を指定し、aws_acm_certificate をそちら
 - [AWS WAF](waf.md)：CloudFront 用 WAF は CLOUDFRONT スコープで us-east-1
 - [AWS Shield](shield.md)：エッジでの DDoS 対策
 - [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：エッジで TLS を終端し、証明書は us-east-1 の ACM。ALB・NLB との終端の違いを比較した図がある
+- [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](cloudfront-origin-protection.md)：オリジンへの直接アクセスを止める方法と、利用者を絞る方法

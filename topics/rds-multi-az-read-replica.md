@@ -32,6 +32,7 @@ domain: 高可用性・災害対策
 | 2026-11-18 | [Set 13 Q5](../sets/2026-11-18-set13.md) | RDS Multi-AZ 配置 | 期限切れ |
 | 2026-11-19 | [Set 14 Q2](../sets/2026-11-19-set14.md) | RDS Multi-AZ 配置 | ⭕ |
 | 2026-11-19 | [Set 14 Q3](../sets/2026-11-19-set14.md) | RDS リードレプリカと Multi-AZ の違い | ❌（B→A） |
+| 2026-12-07 | [Set 29 Q6](../sets/2026-12-07-set29.md) | RDS リードレプリカと Multi-AZ の違い | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図

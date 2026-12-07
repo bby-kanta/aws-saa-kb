@@ -1,0 +1,48 @@
+---
+slug: cloudfront-origin-protection
+title: CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）
+domain: ネットワークセキュリティ
+---
+
+# CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）
+
+## 仕組みの要点
+
+- S3 オリジン：AWS::CloudFront::OriginAccessControl / aws_cloudfront_origin_access_control（オリジンアクセスコントロール、OAC）をオリジンに指定し、AWS::S3::BucketPolicy / aws_s3_bucket_policy（バケットポリシー）で Principal "Service": "cloudfront.amazonaws.com" と Condition の AWS:SourceArn（ディストリビューションの ARN）を指定して s3:GetObject を許可します。aws_s3_bucket_public_access_block（パブリックアクセスのブロック）は全部有効のままで動きます。
+- SSE-KMS（aws_kms_key、カスタマー管理キー）のバケットは、キーポリシーでも同じ Principal と条件で kms:Decrypt を許可します。古い aws_cloudfront_origin_access_identity（OAI）は SSE-KMS 非対応です。
+- S3 の静的ウェブサイトのエンドポイント（aws_s3_bucket_website_configuration）は公開前提で、OAC では守れません。
+- ALB オリジン：OAC は使えません。aws_security_group（セキュリティグループ）の送信元を AWS マネージドプレフィックスリスト com.amazonaws.global.cloudfront.origin-facing にし、origin の custom_header（カスタムヘッダー）を aws_lb_listener_rule（リスナールール）で確認します。
+- 利用者を絞る：AWS::CloudFront::KeyGroup / aws_cloudfront_key_group（キーグループ）をキャッシュ動作の trusted_key_groups に指定し、署名付き URL（1ファイル、URL が変わる）か署名付き Cookie（多数のファイル、URL は変わらない）を使います。
+- 国単位の制限は restrictions の geo_restriction（地理的制限、whitelist / blacklist）で 403 を返します。price_class（価格クラス）は配信に使うエッジの範囲と費用の設定で、アクセス制限ではありません。
+- CloudFront に付けた WAF や地理的制限は、CloudFront を通るリクエストにしか効きません。
+
+## よく混同する点・勘太さんの誤答傾向
+
+（まだ回答がありません。set 29 の採点後に追記します）
+
+## 実際の会社だと
+
+本番アカウントの 1 つの aws_cloudfront_distribution に、静的ファイル用の S3 オリジン（OAC 付き）と、/api/* 用の ALB オリジン（プレフィックスリストとカスタムヘッダー）を並べる構成がよくあります。カスタムヘッダーの値は Secrets Manager に置いて定期的に入れ替えます。有料コンテンツのパスだけに trusted_key_groups を付けます。変更は Okta → IAM Identity Center の踏み台ロールで本番を確認し、適用は CI の terraform apply で行います。
+
+## 出題履歴
+
+<!-- AUTO:history:start -->
+| 日付 | 問題 | 論点 | 結果 |
+|---|---|---|---|
+| 2026-12-07 | [Set 29 Q1](../sets/2026-12-07-set29.md) | CloudFront 経由だけで S3 を読ませる（オリジンアクセスコントロールとバケットポリシー） | 未回答 |
+| 2026-12-07 | [Set 29 Q2](../sets/2026-12-07-set29.md) | CloudFront を迂回した ALB への直接アクセスを防ぐ（マネージドプレフィックスリストとカスタムヘッダー） | 未回答 |
+| 2026-12-07 | [Set 29 Q3](../sets/2026-12-07-set29.md) | 有料会員だけに配信する（署名付き Cookie と信頼されたキーグループ） | 未回答 |
+| 2026-12-07 | [Set 29 Q4](../sets/2026-12-07-set29.md) | 国単位で配信を止める（CloudFront の地理的制限と price_class の違い） | 未回答 |
+| 2026-12-07 | [Set 29 Q5](../sets/2026-12-07-set29.md) | SSE-KMS で暗号化したバケットを CloudFront から読む（OAI から OAC への移行と KMS キーポリシー） | 未回答 |
+<!-- AUTO:history:end -->
+
+## 図
+
+- 作るなら：利用者 → CloudFront（WAF・geo_restriction・署名の確認）→ S3（OAC とバケットポリシー）／ALB（プレフィックスリストとカスタムヘッダー）、攻撃者の直接アクセスが止まる経路を点線で示す図（1画像に1図。S3 と ALB は別の図に分ける）
+
+## 関連トピック
+
+- [Amazon CloudFront](cloudfront.md)：ディストリビューションの基本とエッジロケーション
+- [S3 バケットポリシーと経路の制限](s3-bucket-policy.md)：OAC では Principal に cloudfront.amazonaws.com、AWS:SourceArn で自分のディストリビューションに限定
+- [AWS WAF](waf.md)：CloudFront に付けた WAF は、ALB への直接アクセスには効かない
+- [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：ALB のセキュリティグループの送信元を CloudFront 用のマネージドプレフィックスリストにする
