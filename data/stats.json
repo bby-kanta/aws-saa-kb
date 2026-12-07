@@ -1,15 +1,13 @@
 {
- "generated_at": "2026-12-07 18:51 JST",
+ "generated_at": "2026-12-07 19:48 JST",
  "overall": {
-  "answered": 99,
-  "correct": 70,
-  "accuracy": 70.7,
+  "answered": 104,
+  "correct": 73,
+  "accuracy": 70.2,
   "questions": 119,
   "lessons": 25,
   "sets": 28,
-  "open_sets": [
-   28
-  ]
+  "open_sets": []
  },
  "domains": [
   {
@@ -18,10 +16,10 @@
    "weight": 13.5,
    "confidence": 2,
    "cleared_at": "2026-11-15 23:19:04",
-   "answered": 20,
+   "answered": 21,
    "correct": 14,
-   "accuracy": 70.0,
-   "last_wrong": "2026-11-16"
+   "accuracy": 66.7,
+   "last_wrong": "2026-12-07"
   },
   {
    "id": 2,
@@ -29,10 +27,10 @@
    "weight": 10.0,
    "confidence": 1,
    "cleared_at": null,
-   "answered": 46,
-   "correct": 29,
-   "accuracy": 63.0,
-   "last_wrong": "2026-12-06"
+   "answered": 50,
+   "correct": 32,
+   "accuracy": 64.0,
+   "last_wrong": "2026-12-07"
   },
   {
    "id": 3,
@@ -219,17 +217,15 @@
   "cloudfront": {
    "title": "Amazon CloudFront",
    "domain": "高可用性・災害対策",
-   "answered": 2,
-   "correct": 1,
-   "accuracy": 50.0,
+   "answered": 3,
+   "correct": 2,
+   "accuracy": 66.7,
    "unknown_answers": 1,
    "last_wrong": "2026-11-29",
    "self_reported": [],
    "weak": true,
    "weak_reasons": [
-    "正答率 50.0%",
-    "直近の回答が誤答",
-    "「不明」で回答"
+    "正答率 66.7%"
    ],
    "priority": 3
   },
@@ -293,21 +289,21 @@
   "direct-connect": {
    "title": "AWS Direct Connect",
    "domain": "ネットワークセキュリティ",
-   "answered": 3,
+   "answered": 4,
    "correct": 1,
-   "accuracy": 33.3,
+   "accuracy": 25.0,
    "unknown_answers": 2,
-   "last_wrong": "2026-12-05",
+   "last_wrong": "2026-12-07",
    "self_reported": [
     "オンプレとの接続"
    ],
    "weak": true,
    "weak_reasons": [
-    "正答率 33.3%",
+    "正答率 25.0%",
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 9
+   "priority": 10
   },
   "directory-service": {
    "title": "AWS Directory Service",
@@ -388,8 +384,8 @@
   "elb-nlb": {
    "title": "ELB の運用設定（NLB とターゲットグループ）",
    "domain": "高可用性・災害対策",
-   "answered": 3,
-   "correct": 3,
+   "answered": 4,
+   "correct": 4,
    "accuracy": 100.0,
    "unknown_answers": 0,
    "last_wrong": null,
@@ -440,17 +436,18 @@
   "iam-passrole": {
    "title": "iam:PassRole（サービスにロールを渡す権限）",
    "domain": "IAM・アクセス管理",
-   "answered": 2,
+   "answered": 3,
    "correct": 1,
-   "accuracy": 50.0,
+   "accuracy": 33.3,
    "unknown_answers": 0,
-   "last_wrong": "2026-11-16",
+   "last_wrong": "2026-12-07",
    "self_reported": [],
    "weak": true,
    "weak_reasons": [
-    "正答率 50.0%"
+    "正答率 33.3%",
+    "直近の回答が誤答"
    ],
-   "priority": 1
+   "priority": 3
   },
   "iam-policy-evaluation": {
    "title": "ポリシーの評価と条件キー",
@@ -639,11 +636,11 @@
   "route53-resolver": {
    "title": "Route 53 Resolver（ハイブリッド DNS）",
    "domain": "ネットワークセキュリティ",
-   "answered": 4,
+   "answered": 5,
    "correct": 0,
    "accuracy": 0.0,
    "unknown_answers": 4,
-   "last_wrong": "2026-12-05",
+   "last_wrong": "2026-12-07",
    "self_reported": [
     "ハイブリッド DNS（Route 53 Resolver）"
    ],
@@ -653,7 +650,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 15
+   "priority": 16
   },
   "route53-routing": {
    "title": "Route 53 のルーティングポリシー",
@@ -831,9 +828,9 @@
   "tls-termination": {
    "title": "TLS と終端する場所（中身を取れる場所）",
    "domain": "ネットワークセキュリティ",
-   "answered": 0,
-   "correct": 0,
-   "accuracy": null,
+   "answered": 3,
+   "correct": 3,
+   "accuracy": 100.0,
    "unknown_answers": 0,
    "last_wrong": null,
    "self_reported": [],

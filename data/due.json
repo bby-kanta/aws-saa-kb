@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07 18:51 JST",
+ "generated_at": "2026-12-07 19:48 JST",
  "today": "2026-12-07",
  "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
  "items": [
@@ -30,21 +30,6 @@
    ],
    "domain": "IAM・アクセス管理",
    "point": "リソースベースポリシー（Principal要素）",
-   "interval_days": 3,
-   "streak": 1
-  },
-  {
-   "due": "2026-11-20",
-   "overdue": true,
-   "question_id": 29,
-   "set_id": 28,
-   "no": 5,
-   "set_file": "sets/2026-12-06-set28.md",
-   "topics": [
-    "iam-passrole"
-   ],
-   "domain": "IAM・アクセス管理",
-   "point": "iam:PassRole（サービスにロールを渡す権限）",
    "interval_days": 3,
    "streak": 1
   },
@@ -809,22 +794,6 @@
   {
    "due": "2026-12-06",
    "overdue": true,
-   "question_id": 109,
-   "set_id": 28,
-   "no": 4,
-   "set_file": "sets/2026-12-06-set28.md",
-   "topics": [
-    "route53-resolver",
-    "direct-connect"
-   ],
-   "domain": "ネットワークセキュリティ",
-   "point": "本社からプライベートホストゾーンを引く（インバウンド Resolver エンドポイント）",
-   "interval_days": 1,
-   "streak": 0
-  },
-  {
-   "due": "2026-12-06",
-   "overdue": true,
    "question_id": 110,
    "set_id": 26,
    "no": 2,
@@ -887,6 +856,21 @@
   {
    "due": "2026-12-08",
    "overdue": false,
+   "question_id": 29,
+   "set_id": 28,
+   "no": 5,
+   "set_file": "sets/2026-12-06-set28.md",
+   "topics": [
+    "iam-passrole"
+   ],
+   "domain": "IAM・アクセス管理",
+   "point": "iam:PassRole（サービスにロールを渡す権限）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-08",
+   "overdue": false,
    "question_id": 69,
    "set_id": 18,
    "no": 1,
@@ -943,6 +927,22 @@
    "point": "Route 53 加重ルーティング（段階的な切り替え）",
    "interval_days": 14,
    "streak": 1
+  },
+  {
+   "due": "2026-12-08",
+   "overdue": false,
+   "question_id": 109,
+   "set_id": 28,
+   "no": 4,
+   "set_file": "sets/2026-12-06-set28.md",
+   "topics": [
+    "route53-resolver",
+    "direct-connect"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "本社からプライベートホストゾーンを引く（インバウンド Resolver エンドポイント）",
+   "interval_days": 1,
+   "streak": 0
   },
   {
    "due": "2026-12-09",
@@ -1369,6 +1369,53 @@
    ],
    "domain": "ネットワークセキュリティ",
    "point": "踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-21",
+   "overdue": false,
+   "question_id": 117,
+   "set_id": 28,
+   "no": 1,
+   "set_file": "sets/2026-12-06-set28.md",
+   "topics": [
+    "tls-termination",
+    "cloudfront"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "CloudFront で使う ACM 証明書のリージョン（us-east-1）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-21",
+   "overdue": false,
+   "question_id": 118,
+   "set_id": 28,
+   "no": 2,
+   "set_file": "sets/2026-12-06-set28.md",
+   "topics": [
+    "tls-termination",
+    "elb-nlb"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "ロードバランサーで復号しない構成（NLB の TCP リスナーで 443 を転送）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-21",
+   "overdue": false,
+   "question_id": 119,
+   "set_id": 28,
+   "no": 3,
+   "set_file": "sets/2026-12-06-set28.md",
+   "topics": [
+    "tls-termination"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "ACM 証明書の自動更新（DNS 検証と検証用 CNAME）",
    "interval_days": 14,
    "streak": 1
   }
