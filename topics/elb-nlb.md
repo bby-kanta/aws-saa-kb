@@ -36,6 +36,10 @@ domain: 高可用性・災害対策
 
 ![TLS：どこで中身が取れるか（Session Manager と、ALB で終端するよくある Web 構成の比較）](../diagrams/tls-where-content-is-visible.drawio.svg)
 
+![TLS を終端する 4 つの構成の比較（ALB / NLB の TLS / NLB の TCP 443 / CloudFront）](../diagrams/lesson-tls-termination.drawio.svg)
+
+NLB の TLS リスナーは NLB で復号（ACM は東京）、TCP リスナーで 443 を転送するとインスタンスで復号します。後者は送信元 IP がそのまま届きます。
+
 ## 関連トピック
 
 - [マルチ AZ 構成（ALB ＋ Auto Scaling グループ）](multi-az-alb-asg.md)：ロードバランサーの運用設定

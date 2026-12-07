@@ -136,6 +136,10 @@ Terraform や設定ファイルでマジックナンバー（意味の分かり�
 
 本社から app.internal を引く流れ（青、1〜4）と、VPC から corp.example.com を引く流れ（橙、5〜7）、DHCP オプションセットを本社 DNS にしたときの失敗の比較を、1 枚にまとめています。
 
+![Q4：オンプレから app.internal を引く（インバウンドエンドポイント）](../diagrams/q4-resolver-inbound.drawio.svg)
+
+Set 28 Q4（正解 D）の流れだけを抜き出した図です。本社 DNS の条件付きフォワーダーが app.internal を Direct Connect 経由でインバウンドエンドポイントへ転送し、VPC に関連付けたプライベートホストゾーンで答えます。
+
 ## 関連トピック
 
 - [DHCP オプションセット](vpc-dhcp-options.md)：VPC 全体の名前サーバーを決める設定。本社 DNS にするとすべての問い合わせが本社へ行くので、社内ドメインだけ送りたいときは転送ルールを使う

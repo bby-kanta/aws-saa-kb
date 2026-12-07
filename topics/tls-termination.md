@@ -58,6 +58,18 @@ domain: ネットワークセキュリティ
 
 ![TLS：どこで中身が取れるか（Session Manager と、ALB で終端するよくある Web 構成の比較）](../diagrams/tls-where-content-is-visible.drawio.svg)
 
+![TLS を終端する 4 つの構成の比較（ALB / NLB の TLS / NLB の TCP 443 / CloudFront）](../diagrams/lesson-tls-termination.drawio.svg)
+
+どこで復号するか（緑の枠）と、証明書がどこにあるか（右端の枠：東京の ACM、us-east-1 の ACM、インスタンス上）を同じ並びで比べています。NLB の TCP 443 だけは、ロードバランサーが復号せず、インスタンスが証明書と秘密鍵を持ちます。
+
+![ACM の証明書はリージョンごと（東京は ALB・NLB、us-east-1 は CloudFront）](../diagrams/lesson-acm-regions.drawio.svg)
+
+CloudFront 用の証明書は us-east-1 だけです。Terraform では、alias 付きの provider を作り、aws_acm_certificate に provider = aws.us_east_1 を指定します。
+
+![ACM 証明書の更新（DNS 検証・メール検証・インポート）](../diagrams/lesson-acm-dns-renewal.drawio.svg)
+
+DNS 検証は、検証用 CNAME（aws_route53_record）を消さなければ自動で更新されます。メール検証は更新ごとに承認が必要で、インポートした証明書は自分で再インポートします。
+
 ## 解説動画
 
 Q3 深掘りの原則「中身を見たいなら、TLS の終端で取る」を、Session Manager とよくある Web 構成で比較しています。
@@ -75,3 +87,4 @@ Q3 深掘りの原則「中身を見たいなら、TLS の終端で取る」を�
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：見えるのは IP とポート（L3/L4）だけ。URL やコマンドは見えない
 - [RDS Multi-AZ とリードレプリカ](rds-multi-az-read-replica.md)：アプリからの接続は `rds.force_ssl=1`（PostgreSQL）で TLS を必須にできる
 - [AWS Network Firewall](network-firewall.md)：TLS 検査なしでは SNI まで。中身を見るには検査（終端に近い処理）が必要
+- [Amazon CloudFront](cloudfront.md)：エッジで TLS を終端する。viewer_certificate の ACM 証明書は us-east-1 だけ

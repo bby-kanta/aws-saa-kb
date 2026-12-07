@@ -30,8 +30,9 @@ dev アカウントでは、開発者のロールに「app- で始まるロー�
 <!-- AUTO:history:end -->
 
 ## 図
+![Q5：EC2 にロールを渡して起動する（iam:PassRole）](../diagrams/q5-passrole.drawio.svg)
 
-- まだありません。
+Set 28 Q5（正解 B）：開発者に ec2:RunInstances と、AppRole の ARN だけに限定した iam:PassRole を付けます。EC2 は、インスタンスプロファイルを通じて AppRole を使います。
 
 ## 関連トピック
 

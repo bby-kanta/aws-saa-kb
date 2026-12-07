@@ -36,7 +36,11 @@ domain: IAM・アクセス管理
 ## 図
 
 - [フェデレーションと IAM Identity Center](identity-federation.md) に、Okta → アクセスポータル → 入口アカウントの `AWSReservedSSO_*` ロール → スイッチロールで dev / 本番へ、の図があります。
-- 作るなら：EC2 インスタンスプロファイルでロールを受け取る流れの図
+- EC2 にロールを渡して起動する流れは、[iam:PassRole](iam-passrole.md) の図（Set 28 Q5）にあります。
+
+![Q5：EC2 にロールを渡して起動する（iam:PassRole）](../diagrams/q5-passrole.drawio.svg)
+
+開発者が iam:PassRole で AppRole を渡し、EC2 がインスタンスプロファイル経由で AppRole を使います。信頼ポリシーの Principal は ec2.amazonaws.com です。
 
 ## 解説動画
 

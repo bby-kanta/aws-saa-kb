@@ -31,8 +31,10 @@ Terraform では us-east-1 用の provider（alias = "virginia"）を別に定�
 <!-- AUTO:history:end -->
 
 ## 図
+![ACM の証明書はリージョンごと（東京は ALB・NLB、us-east-1 は CloudFront）](../diagrams/lesson-acm-regions.drawio.svg)
 
-- まだありません。
+CloudFront に付けられる証明書は us-east-1 の ACM だけです（東京の証明書は付けられません）。4 つの終端パターン全体の比較は [TLS と終端する場所](tls-termination.md) の図を参照してください。
+
 - 作るなら：CloudFront ＋ WAF（us-east-1）＋ 東京のオリジンの構成図
 
 ## 関連トピック
@@ -40,3 +42,4 @@ Terraform では us-east-1 用の provider（alias = "virginia"）を別に定�
 - [Route 53 のルーティングポリシー](route53-routing.md)：CloudFront のオリジンフェイルオーバーとの使い分け
 - [AWS WAF](waf.md)：CloudFront 用 WAF は CLOUDFRONT スコープで us-east-1
 - [AWS Shield](shield.md)：エッジでの DDoS 対策
+- [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：エッジで TLS を終端し、証明書は us-east-1 の ACM。ALB・NLB との終端の違いを比較した図がある

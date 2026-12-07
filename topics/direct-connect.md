@@ -36,7 +36,10 @@ domain: ネットワークセキュリティ
 
 ## 図
 
-- まだありません。
+![Q4：オンプレから app.internal を引く（インバウンドエンドポイント）](../diagrams/q4-resolver-inbound.drawio.svg)
+
+専用線は DNS の問い合わせ（UDP/TCP 53）も運ぶ通り道です。疎通できても、プライベートホストゾーンを引くにはインバウンドエンドポイントへの転送が必要です（[Route 53 Resolver](route53-resolver.md)）。
+
 - 作るなら：本社 → DX ロケーション → Direct Connect ゲートウェイ → 東京・大阪の複数 VPC（Private VIF）と、Transit VIF → TGW の比較図
 
 ## 関連トピック
