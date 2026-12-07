@@ -38,7 +38,45 @@ domain: ネットワークセキュリティ
 
 ## 図
 
-- 作るなら：利用者 → CloudFront（WAF・geo_restriction・署名の確認）→ S3（OAC とバケットポリシー）／ALB（プレフィックスリストとカスタムヘッダー）、攻撃者の直接アクセスが止まる経路を点線で示す図（1画像に1図。S3 と ALB は別の図に分ける）
+![S3 オリジンで OAC を使う仕組み](../diagrams/set29-pre-s3-oac.drawio.svg)
+
+aws_cloudfront_distribution が aws_cloudfront_origin_access_control（OAC）で SigV4 署名して S3 へ取りに行きます。aws_s3_bucket_policy（バケットポリシー）の Principal は cloudfront.amazonaws.com、Condition は AWS:SourceArn（このディストリビューションの ARN）です。aws_s3_bucket_public_access_block は有効のままで、S3 の URL へ直接アクセスすると 403 になります。
+
+![OAI では SSE-KMS（カスタマー管理キー）のバケットを読めない](../diagrams/set29-explain-oai-sse-kms-ng.drawio.svg)
+
+OAI（aws_cloudfront_origin_access_identity）は、バケットポリシーでは許可できても、KMS のキーポリシーに Principal として書けません。kms:Decrypt を許可できないので、SSE-KMS のバケットは読めず失敗します。
+
+![OAC に切り替え、バケットポリシーとキーポリシーの両方で許可する](../diagrams/set29-explain-oac-sse-kms-ok.drawio.svg)
+
+OAC に切り替え、aws_s3_bucket_policy で s3:GetObject、aws_kms_key のキーポリシーで kms:Decrypt を、どちらも Principal cloudfront.amazonaws.com と AWS:SourceArn の条件で許可します。
+
+![ALB オリジンを CloudFront 経由だけに絞る仕組み](../diagrams/set29-pre-alb-origin-protect.drawio.svg)
+
+ALB には OAC を使えません。VPC のパブリックサブネットにある ALB の aws_security_group で、送信元を AWS マネージドプレフィックスリスト com.amazonaws.global.cloudfront.origin-facing にし、origin の custom_header（X-Origin-Verify）を aws_lb_listener_rule で確認します。WAF（aws_wafv2_web_acl）と geo_restriction は CloudFront にだけ効き、直接アクセスは SG とヘッダーの確認で止めます。
+
+![署名付き URL の仕組み](../diagrams/set29-pre-signed-url.drawio.svg)
+
+aws_cloudfront_public_key をまとめた aws_cloudfront_key_group を trusted_key_groups に指定します。ログイン後にアプリが、1 つのファイルの URL に署名と有効期限を付けて渡します。URL はファイルごとに変わります。
+
+![署名付き Cookie の仕組み](../diagrams/set29-pre-signed-cookie.drawio.svg)
+
+キーグループは署名付き URL と同じです。アプリが署名と有効期限を Cookie に入れて渡すので、HLS（.m3u8 と .ts）のような多数のファイルを、URL を変えずにまとめて許可できます。
+
+![S3 の署名付き URL は CloudFront を通らない](../diagrams/set29-explain-s3-presigned-bypass.drawio.svg)
+
+S3 の署名付き URL（presigned URL）は S3 に直接届くので、CloudFront のキャッシュも WAF も使われません。
+
+![署名付き Cookie なら通信は CloudFront を通る](../diagrams/set29-explain-cloudfront-signed-cookie-path.drawio.svg)
+
+CloudFront の署名付き Cookie は CloudFront にアクセスさせるので、キャッシュも WAF も使えます。
+
+![地理的制限（geo_restriction）の仕組み](../diagrams/set29-pre-geo-restriction.drawio.svg)
+
+利用者の IP アドレスから国を判定し、whitelist に無い国には 403 を返します（配信権のある国だけに配信する場合など）。
+
+![price_class は「使うエッジの範囲」と費用の設定](../diagrams/set29-pre-price-class.drawio.svg)
+
+PriceClass_100 は北米・欧州、200 はそこにアジア・中東・アフリカを加えた範囲、All はすべてのエッジです。範囲外の地域の利用者も、選んだ範囲の遠いエッジから配信されます。アクセス制限ではありません。
 
 ## 関連トピック
 
