@@ -58,17 +58,47 @@ domain: ネットワークセキュリティ
 
 ![TLS：どこで中身が取れるか（Session Manager と、ALB で終端するよくある Web 構成の比較）](../diagrams/tls-where-content-is-visible.drawio.svg)
 
-![TLS を終端する 4 つの構成の比較（ALB / NLB の TLS / NLB の TCP 443 / CloudFront）](../diagrams/lesson-tls-termination.drawio.svg)
+4 つの終端パターンと、ACM のリージョン・更新は、1 枚ずつに分けています（同じ図に複数パターンを載せると文字が小さくなります）。4 つを並べた比較は [lesson-tls-termination.drawio.svg](../diagrams/lesson-tls-termination.drawio.svg) にも残してあります。
 
-どこで復号するか（緑の枠）と、証明書がどこにあるか（右端の枠：東京の ACM、us-east-1 の ACM、インスタンス上）を同じ並びで比べています。NLB の TCP 443 だけは、ロードバランサーが復号せず、インスタンスが証明書と秘密鍵を持ちます。
+![ALB の HTTPS リスナーで TLS を終端する](../diagrams/lesson-tls-alb-https.drawio.svg)
 
-![ACM の証明書はリージョンごと（東京は ALB・NLB、us-east-1 は CloudFront）](../diagrams/lesson-acm-regions.drawio.svg)
+aws_lb_listener（リスナー）protocol = HTTPS。ALB で復号するので L7（URL・ヘッダ）が見え、WAF が使えます。証明書は東京（ap-northeast-1）の aws_acm_certificate（ACM 証明書）です。
 
-CloudFront 用の証明書は us-east-1 だけです。Terraform では、alias 付きの provider を作り、aws_acm_certificate に provider = aws.us_east_1 を指定します。
+![NLB の TLS リスナーで TLS を終端する](../diagrams/lesson-tls-nlb-tls.drawio.svg)
 
-![ACM 証明書の更新（DNS 検証・メール検証・インポート）](../diagrams/lesson-acm-dns-renewal.drawio.svg)
+aws_lb_listener（リスナー）protocol = TLS。NLB で復号します。証明書は東京の ACM です。L4 のままなので、URL やヘッダは見えません。
 
-DNS 検証は、検証用 CNAME（aws_route53_record）を消さなければ自動で更新されます。メール検証は更新ごとに承認が必要で、インポートした証明書は自分で再インポートします。
+![NLB の TCP 443 は復号せず、インスタンスで終端する](../diagrams/lesson-tls-nlb-tcp.drawio.svg)
+
+aws_lb_listener（リスナー）protocol = TCP。NLB は中身を見ず、証明書と復号はインスタンス側です。送信元 IP はそのまま届きます。
+
+![CloudFront のエッジで TLS を終端する](../diagrams/lesson-tls-cloudfront.drawio.svg)
+
+aws_cloudfront_distribution（ディストリビューション）。エッジで復号し、証明書は us-east-1 の ACM だけが使えます。
+
+![ALB・NLB 用の ACM 証明書は東京で作る](../diagrams/lesson-acm-tokyo.drawio.svg)
+
+ALB / NLB に付ける証明書は、ロードバランサーと同じリージョン（東京）で発行します。
+
+![CloudFront 用の ACM 証明書は us-east-1 で作る](../diagrams/lesson-acm-us-east-1.drawio.svg)
+
+viewer_certificate に指定できるのは us-east-1 の証明書だけです。東京の証明書は付けられません。
+
+![Terraform で us-east-1 の ACM 証明書を作る](../diagrams/lesson-acm-terraform-alias.drawio.svg)
+
+provider の alias（us_east_1）を使い、aws_acm_certificate に provider = aws.us_east_1 を指定します。
+
+![DNS 検証なら、ACM 証明書は自動で更新される](../diagrams/lesson-acm-renewal-dns.drawio.svg)
+
+validation_method = "DNS"。検証用 CNAME（aws_route53_record）を残せば、ACM が自動で更新します。
+
+![メール検証は、更新のたびに手動の承認が必要](../diagrams/lesson-acm-renewal-email.drawio.svg)
+
+validation_method = "EMAIL"。更新のときも承認メールが届き、承認しないと期限切れになります。
+
+![インポートした証明書は、ACM が自動更新しない](../diagrams/lesson-acm-renewal-imported.drawio.svg)
+
+certificate_body / private_key で取り込んだ証明書は、自分で再インポートします。同じ ARN に上書きできます。
 
 ## 解説動画
 

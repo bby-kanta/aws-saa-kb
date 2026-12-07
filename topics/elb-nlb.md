@@ -36,9 +36,21 @@ domain: 高可用性・災害対策
 
 ![TLS：どこで中身が取れるか（Session Manager と、ALB で終端するよくある Web 構成の比較）](../diagrams/tls-where-content-is-visible.drawio.svg)
 
-![TLS を終端する 4 つの構成の比較（ALB / NLB の TLS / NLB の TCP 443 / CloudFront）](../diagrams/lesson-tls-termination.drawio.svg)
+![NLB の TLS リスナーで TLS を終端する](../diagrams/lesson-tls-nlb-tls.drawio.svg)
 
-NLB の TLS リスナーは NLB で復号（ACM は東京）、TCP リスナーで 443 を転送するとインスタンスで復号します。後者は送信元 IP がそのまま届きます。
+aws_lb_listener（リスナー）protocol = TLS。NLB で復号し、証明書は東京の ACM です。L4 のままなので URL やヘッダは見えません。
+
+![NLB の TCP 443 は復号せず、インスタンスで終端する](../diagrams/lesson-tls-nlb-tcp.drawio.svg)
+
+aws_lb_listener（リスナー）protocol = TCP。NLB は中身を見ず、証明書と復号はインスタンス側です。送信元 IP はそのまま届きます。
+
+![ALB の HTTPS リスナーで TLS を終端する](../diagrams/lesson-tls-alb-https.drawio.svg)
+
+比較用：ALB の HTTPS リスナーは ALB で復号し、L7 が見えます。証明書は同じく東京の ACM です。
+
+![ALB・NLB 用の ACM 証明書は東京で作る](../diagrams/lesson-acm-tokyo.drawio.svg)
+
+ALB / NLB に付ける証明書は、ロードバランサーと同じリージョン（東京）で発行します。
 
 ## 関連トピック
 

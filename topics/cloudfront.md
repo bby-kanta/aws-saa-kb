@@ -31,9 +31,18 @@ Terraform では us-east-1 用の provider（alias = "virginia"）を別に定�
 <!-- AUTO:history:end -->
 
 ## 図
-![ACM の証明書はリージョンごと（東京は ALB・NLB、us-east-1 は CloudFront）](../diagrams/lesson-acm-regions.drawio.svg)
 
-CloudFront に付けられる証明書は us-east-1 の ACM だけです（東京の証明書は付けられません）。4 つの終端パターン全体の比較は [TLS と終端する場所](tls-termination.md) の図を参照してください。
+![CloudFront 用の ACM 証明書は us-east-1 で作る](../diagrams/lesson-acm-us-east-1.drawio.svg)
+
+CloudFront に付けられる証明書は us-east-1 の ACM だけです。東京の証明書は付けられません。
+
+![CloudFront のエッジで TLS を終端する](../diagrams/lesson-tls-cloudfront.drawio.svg)
+
+エッジで復号するので、WAF やキャッシュが使えます。終端パターン全体は [TLS と終端する場所](tls-termination.md) の図を参照してください。
+
+![Terraform で us-east-1 の ACM 証明書を作る](../diagrams/lesson-acm-terraform-alias.drawio.svg)
+
+provider の alias で us-east-1 を指定し、aws_acm_certificate をそちらで作ります。
 
 - 作るなら：CloudFront ＋ WAF（us-east-1）＋ 東京のオリジンの構成図
 
