@@ -34,3 +34,4 @@
 | [DNS 検証なら、ACM 証明書は自動で更新される](lesson-acm-renewal-dns.drawio.svg) | [TLS と終端する場所（中身を取れる場所）](../topics/tls-termination.md) | Set 28 Q3。validation_method = "DNS"。検証用 CNAME（aws_route53_record）を残せば自動更新 | 2026-12-07 |
 | [メール検証は、更新のたびに手動の承認が必要](lesson-acm-renewal-email.drawio.svg) | [TLS と終端する場所（中身を取れる場所）](../topics/tls-termination.md) | Set 28 Q3。validation_method = "EMAIL"。承認しないと期限切れになる | 2026-12-07 |
 | [インポートした証明書は、ACM が自動更新しない](lesson-acm-renewal-imported.drawio.svg) | [TLS と終端する場所（中身を取れる場所）](../topics/tls-termination.md) | Set 28 Q3。certificate_body / private_key で取り込んだ証明書は、自分で再インポートする。同じ ARN に上書きできる | 2026-12-07 |
+| [エッジロケーションとは](edge-location-basics.drawio.svg) | [Amazon CloudFront](../topics/cloudfront.md)、[TLS と終端する場所（中身を取れる場所）](../topics/tls-termination.md) | Set 28 の用語。「エッジロケーションってなに？」。東京と大阪の利用者はそれぞれ一番近いエッジへ行き、キャッシュと TLS の復号はエッジで行う。キャッシュが無いときだけ、東京リージョンのオリジン（S3 または ALB）へ行く。リージョンは自分でリソースを作る場所、エッジロケーションは CloudFront などが自動で使う拠点で、自分では置けない | 2026-12-07 |

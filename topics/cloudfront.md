@@ -12,6 +12,12 @@ domain: 高可用性・災害対策
 - origin_group（オリジングループ）を作ると、プライマリのオリジンがエラーを返したときにセカンダリへ自動で切り替えます。
 - CloudFront に付ける AWS WAF の Web ACL は、Scope（適用範囲）を CLOUDFRONT にして、us-east-1（バージニア北部）で作ります。
 
+## エッジロケーションとは
+
+- エッジロケーションは、AWS が世界中に置いている拠点です。数百あります。aws_cloudfront_distribution（ディストリビューション）へのリクエストは、利用者から見て一番近いエッジロケーションへ届きます。
+- エッジロケーションはキャッシュを持ち、TLS をここで復号します。キャッシュにあればオリジンへは行きません。キャッシュに無いときだけ、オリジン（例：東京リージョンの S3 や ALB）へ取りに行きます。TLS をどこで終端するかは、[TLS と終端する場所](tls-termination.md) を参照してください。
+- リージョンは、自分で EC2 や ACM などのリソースを作る場所です。エッジロケーションには、自分でリソースを置くことはできません。CloudFront、Route 53、WAF、Lambda@Edge が自動で使います。
+
 ## よく混同する点・勘太さんの誤答傾向
 
 - 2026-11-29 に、CloudFront 用の WAF のリージョン設定を「不明」と回答しました。CloudFront はグローバルなサービスなので、WAF も us-east-1 で作ります。
@@ -31,6 +37,10 @@ Terraform では us-east-1 用の provider（alias = "virginia"）を別に定�
 <!-- AUTO:history:end -->
 
 ## 図
+
+![エッジロケーションとは](../diagrams/edge-location-basics.drawio.svg)
+
+東京と大阪の利用者は、それぞれ一番近いエッジロケーションへ接続します。キャッシュがあればそこで返し、TLS もここで復号します。キャッシュに無いときだけ、東京リージョン（ap-northeast-1）のオリジン（S3 または ALB）へ取りに行きます。
 
 ![CloudFront 用の ACM 証明書は us-east-1 で作る](../diagrams/lesson-acm-us-east-1.drawio.svg)
 
