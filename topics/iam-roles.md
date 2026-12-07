@@ -16,6 +16,7 @@ domain: IAM・アクセス管理
 ## よく混同する点・勘太さんの誤答傾向
 
 - 信頼ポリシー（誰が引き受けるか）と、ロールを渡す権限 iam:PassRole（開発者側に必要）を取り違えやすいです（→ [iam:PassRole](iam-passrole.md) の誤答）。
+- 2026-12-07：Set 28 Q5 で、「EC2 には元から IAM ロールが紐づく」と思い、sts:AssumeRole を選んだ（正解は iam:PassRole）。ロールは、起動する人がインスタンスプロファイル経由で渡します。詳しくは [iam:PassRole](iam-passrole.md) を参照してください。
 
 ## 実際の会社だと
 
