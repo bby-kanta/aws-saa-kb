@@ -14,10 +14,17 @@ domain: IAM・アクセス管理
 - PassRole がある理由は、権限の昇格を防ぐためです。この権限が無いと、自分より強いロールを EC2 に付けて起動し、そのインスタンス経由で強い権限を使えてしまいます。
 - ロールの信頼ポリシーには、ロールを引き受けるサービス（ec2.amazonaws.com など）を書きます。開発者を書く場所ではありません。
 
+## 起動後のロールと Terraform での PassRole（2026-12-07）
+
+- 起動時に渡したロールは、そのあとずっとそのリソースが使い続けます。EC2 では、一時的な認証情報を IMDS（インスタンスメタデータサービス）から取得し、認証情報は自動で更新されます。インスタンスプロファイルを付け替えるときも、付け替える人に iam:PassRole が必要です。
+- これは EC2 だけの話ではありません。ロールの ARN を指定してサービスに渡す操作では、どれも呼び出し側に iam:PassRole が必要です。例：Lambda の実行ロール（aws_lambda_function の role）、ECS のタスクロール / タスク実行ロール、Step Functions（aws_sfn_state_machine）、EventBridge Pipes / ルールのターゲット、CodeBuild、Glue。サービスリンクロールや、S3 のバケットポリシーのようなリソースベースポリシーでは、PassRole は不要です。
+- Terraform では、terraform apply を実行するプリンシパル（開発者や CI のロール）に、設定するロールの ARN ごとに iam:PassRole が必要です。管理者向けの許可セットは iam:* を含むので通ります。PowerUserAccess には IAM の操作が無いので、AccessDenied になります。範囲を狭めるときは、Resource に渡してよいロールの ARN を書き、条件キー iam:PassedToService（例：lambda.amazonaws.com）を付けます。
+
 ## よく混同する点・勘太さんの誤答傾向
 
 - 2026-11-16 に「信頼ポリシーに開発者を追加する」と答えました。信頼ポリシー（誰が引き受けるか）と PassRole（誰が渡せるか）を混同しています。
 - 2026-12-07：Set 28 Q5 で C（sts:AssumeRole）を選んだ（正解は B：iam:PassRole）。「EC2 には元から IAM ロールが紐づく」と思い、起動する側がロールを渡すことに気づかなかった、とのことでした。AssumeRole は自分がロールになる操作、PassRole はサービスにロールを渡す操作です。流れは下の図を参照してください。
+- 2026-12-07：Set 28 Q5 のあと、「IAM はリソースを作るときから紐づいていると思っていた」「Terraform を実行する開発者に PassRole が付いているのか」と質問がありました。ロールは呼び出し側が ARN を渡して初めて付き、apply するプリンシパルに iam:PassRole が必要です。上の節と図を参照してください。
 
 ## 実際の会社だと
 
@@ -39,7 +46,13 @@ dev アカウントでは、開発者のロールに「app- で始まるロー�
 
 Set 28 Q5（正解 B）：開発者に ec2:RunInstances と、AppRole の ARN だけに限定した iam:PassRole を付けます。起動する人がインスタンスプロファイル経由でロールを渡し、EC2 がそのロールを使います。ロールは EC2 に最初から付いているわけではありません。
 
+![Terraform でリソースを作るとき、iam:PassRole が確認される](../diagrams/passrole-terraform-flow.drawio.svg)
+
+terraform apply は、lambda:CreateFunction のように role にロールの ARN を付ける API 呼び出しになります。IAM は、呼び出し側にその ARN への iam:PassRole があるかを確認します。権限があれば作成に成功し、aws_lambda_function（Lambda 関数）は一時的な認証情報で、動いているあいだそのロールを使い続けます。権限が無いと AccessDenied になります。
+
 ## 関連トピック
 
 - [IAM ロールとインスタンスプロファイル](iam-roles.md)：ロールを EC2 や Lambda に渡すときの権限
 - [権限境界（Permissions Boundary）](permissions-boundary.md)：PassRole と権限境界で権限の昇格を防ぐ
+
+
