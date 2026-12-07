@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q4c" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q4c-e1" class="k-chip warn" style="left:80px;top:96px">Q4</div>
+    <div id="q4c-e2" class="v-title" style="left:210px;top:98px">陥りやすいポイント</div>
+    <div id="q4c-e3" class="k-card" style="left:60px;top:170px;width:580px;height:640px;border-color:#C0392B;border-width:4px;"></div>
+    <div id="q4c-e4" class="k-box" style="left:84px;top:192px;width:64px;height:64px;background:#232F3E;font-size:34px">D</div>
+    <div id="q4c-e5" class="k-t" style="left:164px;top:196px;width:450px;font-size:30px;font-weight:800;color:#232F3E">権限境界</div>
+    <div id="q4c-e6" class="k-t" style="left:90px;top:290px;width:520px;font-size:27px;font-weight:600;line-height:1.45">できることの<b>上限</b>を決める</div>
+    <div id="q4c-e7" class="k-t" style="left:90px;top:440px;width:520px;font-size:27px;font-weight:600;line-height:1.45">「誰の依頼か」は確認できない<br>→ 別の顧客でも読める</div>
+    <div id="q4c-e8" class="k-x" style="left:560px;top:194px">✕</div>
+    <div id="q4c-e9" class="k-card" style="left:670px;top:170px;width:580px;height:640px;border-color:#C0392B;border-width:4px;"></div>
+    <div id="q4c-e10" class="k-box" style="left:694px;top:192px;width:64px;height:64px;background:#232F3E;font-size:34px">B</div>
+    <div id="q4c-e11" class="k-t" style="left:774px;top:196px;width:450px;font-size:30px;font-weight:800;color:#232F3E">アクセスキー</div>
+    <div id="q4c-e12" class="k-t" style="left:700px;top:290px;width:520px;font-size:27px;font-weight:600;line-height:1.45">長期の認証情報。漏れたときの影響が大きい</div>
+    <div id="q4c-e13" class="k-t" style="left:700px;top:440px;width:520px;font-size:27px;font-weight:600;line-height:1.45">ローテーションの手間。<br>顧客の取り違えも防げない</div>
+    <div id="q4c-e14" class="k-x" style="left:1170px;top:194px">✕</div>
+    <div id="q4c-e15" class="k-card" style="left:1280px;top:170px;width:580px;height:640px;border-color:#C0392B;border-width:4px;"></div>
+    <div id="q4c-e16" class="k-box" style="left:1304px;top:192px;width:64px;height:64px;background:#232F3E;font-size:34px">C</div>
+    <div id="q4c-e17" class="k-t" style="left:1384px;top:196px;width:450px;font-size:30px;font-weight:800;color:#232F3E">Principal "*" ＋ IP</div>
+    <div id="q4c-e18" class="k-t" style="left:1310px;top:290px;width:520px;font-size:27px;font-weight:600;line-height:1.45">誰でも引き受けられる設定</div>
+    <div id="q4c-e19" class="k-t" style="left:1310px;top:440px;width:520px;font-size:27px;font-weight:600;line-height:1.45">事業者の同じ IP から来る<br>別の顧客の依頼は区別できない</div>
+    <div id="q4c-e20" class="k-x" style="left:1780px;top:194px">✕</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q4c-e1", 0.1);
+    fi("#q4c-e2", 0.15);
+    fi("#q4c-e3", {{q4c-02}});
+    fi("#q4c-e4", {{q4c-02}});
+    fi("#q4c-e5", {{q4c-02}});
+    fi("#q4c-e6", {{q4c-02}});
+    fi("#q4c-e7", {{q4c-03}});
+    pop("#q4c-e8", {{q4c-03}});
+    fi("#q4c-e9", {{q4c-04}});
+    fi("#q4c-e10", {{q4c-04}});
+    fi("#q4c-e11", {{q4c-04}});
+    fi("#q4c-e12", {{q4c-04}});
+    fi("#q4c-e13", {{q4c-04}}+5.0);
+    pop("#q4c-e14", {{q4c-04}}+5.0);
+    fi("#q4c-e15", {{q4c-05}});
+    fi("#q4c-e16", {{q4c-05}});
+    fi("#q4c-e17", {{q4c-05}});
+    fi("#q4c-e18", {{q4c-05}});
+    fi("#q4c-e19", {{q4c-05}}+4.0);
+    pop("#q4c-e20", {{q4c-05}}+4.0);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q4c"] = tl;
+  </script>
+</template>

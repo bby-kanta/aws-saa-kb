@@ -1,0 +1,106 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q2d5" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="q2d5-e9" class="ln g" pathLength="1" d="M610 385 L780 385" marker-end="url(#q2d5-ag)" style="opacity:0;"/>
+<path id="q2d5-e10" class="ln g" pathLength="1" d="M1310 300 L1160 300 L1160 320" marker-end="url(#q2d5-ag)" style="opacity:0;"/>
+<path id="q2d5-e18" class="ln r" pathLength="1" d="M290 380 L550 380" marker-end="url(#q2d5-ar)" style="opacity:0;"/>
+    </svg>
+    <div id="q2d5-e1" class="k-chip dark" style="left:80px;top:96px">Q2 深掘り⑤</div>
+    <div id="q2d5-e2" class="v-title" style="left:360px;top:98px">信頼ポリシーに開発者は不要</div>
+    <div id="q2d5-e3" class="k-card" style="left:60px;top:180px;width:540px;height:400px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#2E8B57;border-width:4px;"><div><span style='color:#6B7A8C;display:block'>① 渡す側</span>開発者ロールのポリシー<br><span class='k-mono' style='color:#1F6B41'>iam:PassRole</span></div></div>
+    <div id="q2d5-e4" class="k-card" style="left:1320px;top:180px;width:540px;height:400px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:28px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#2E8B57;border-width:4px;"><div><span style='color:#6B7A8C;display:block'>② 渡される側</span>AppRole の信頼ポリシー<br>Principal:<br><span class='k-mono' style='font-size:26px'>ec2.amazonaws.com</span><b style='color:#1F6B41'>（Service だけ）</b></div></div>
+    <div id="q2d5-e5" class="v-vpc" style="left:650px;top:180px;width:620px;height:400px"><span class="v-tag">VPC</span></div>
+    <div id="q2d5-e6" class="v-sub" style="left:675px;top:230px;width:570px;height:320px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q2d5-e7" data-x="_eni" class="k-box c-ec2" style="left:790px;top:320px;width:300px;padding-right:56px;height:130px;">EC2<small>AppRole</small></div>
+    <div id="q2d5-e8" class="v-eni " style="left:1048px;top:361px">ENI</div>
+    <div id="q2d5-e11" class="k-chip ok" style="left:800px;top:470px;">起動に成功</div>
+    <div id="q2d5-e12" class="k-card" style="left:60px;top:620px;width:1800px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#E8772E;border-width:4px;"><div>疑問：信頼ポリシーに開発者のロールを書く許可は要らない？　Service だけでよい？</div></div>
+    <div id="q2d5-e13" class="k-chip ok" style="left:60px;top:770px;font-size:40px;">Service だけでよい</div>
+    <div id="q2d5-e14" class="k-card" style="left:560px;top:750px;width:1300px;height:160px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:28px;font-weight:700;line-height:1.4;color:#232F3E;"><div>信頼ポリシー ＝ 誰がロールそのものとして動けるか → EC2 だけ<br>開発者は渡すだけ（ロールにはならない）</div></div>
+    <div id="q2d5-e15" class="k-chip ng" style="left:60px;top:170px;font-size:30px;">もし開発者を信頼ポリシーに入れると…</div>
+    <div id="q2d5-e16" class="k-box c-op" style="left:80px;top:330px;width:200px;height:100px;">開発者</div>
+    <div id="q2d5-e17" class="k-box c-ghost" style="left:560px;top:300px;width:380px;height:160px;">AppRole<small>開発者がロールそのものに</small></div>
+    <div id="q2d5-e19" class="k-t " style="left:300px;top:320px;font-size:24px;color:#A93226;font-weight:800;text-align:left;white-space:nowrap;"><span class="k-mono">sts:AssumeRole</span></div>
+    <div id="q2d5-e20" class="v-code" style="left:1020px;top:260px;width:840px;font-size:26px"><span class="c"># 信頼ポリシー（悪い例）</span><br><span class="y">Principal</span>:<br>  ec2.amazonaws.com<br>  <span style="color:#FF9C8F">開発者のロール  ← 選択肢 A</span></div>
+    <div id="q2d5-e21" class="v-vpc" style="left:560px;top:520px;width:620px;height:330px"><span class="v-tag">VPC</span></div>
+    <div id="q2d5-e22" class="v-sub" style="left:585px;top:570px;width:570px;height:250px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q2d5-e23" data-x="_eni" class="k-box c-ec2" style="left:700px;top:630px;width:300px;padding-right:56px;height:120px;font-size:26px;">EC2<small>使わせるはずだった権限</small></div>
+    <div id="q2d5-e24" class="v-eni " style="left:958px;top:666px">ENI</div>
+    <div id="q2d5-e25" class="k-chip ng" style="left:60px;top:870px;font-size:28px;">選択肢 A：不正解・セキュリティ上も良くない</div>
+    <div id="q2d5-e26" class="k-card" style="left:1220px;top:520px;width:640px;height:300px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:26px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#E8772E;border-width:4px;"><div>開発者を入れるのは<br>切り替え用・調査用のロールなど、<br>本人がロールになって操作するときだけ<br>（開発者に sts:AssumeRole も必要）</div></div>
+    <div id="q2d5-e27" class="k-principle" style="top:300px;height:140px;font-size:50px">信頼ポリシー ＝ 誰がそのロールに<span class="o">なれるか</span></div>
+    <div id="q2d5-e28" class="k-principle" style="top:500px;height:140px;font-size:50px;background:#1F6B41">PassRole ＝ 誰がそのロールを<span class="o">渡せるか</span></div>
+    <div id="q2d5-e29" class="k-t " style="left:0px;top:720px;font-size:40px;color:#232F3E;font-weight:800;text-align:center;width:1920px;">決めていることが違う</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q2d5-e1", 0.1);
+    fi("#q2d5-e2", 0.15);
+    fi("#q2d5-e3", {{q2d5-02}});
+    fo("#q2d5-e3", {{q2d5-10}});
+    fi("#q2d5-e4", {{q2d5-02}}+2.5);
+    fo("#q2d5-e4", {{q2d5-10}});
+    fi("#q2d5-e5", {{q2d5-01}}+0.5);
+    fo("#q2d5-e5", {{q2d5-10}});
+    fi("#q2d5-e6", {{q2d5-01}}+0.5);
+    fo("#q2d5-e6", {{q2d5-10}});
+    fi("#q2d5-e7", {{q2d5-01}}+0.5);
+    fo("#q2d5-e7", {{q2d5-10}});
+    fi("#q2d5-e8", {{q2d5-01}}+0.5);
+    fo("#q2d5-e8", {{q2d5-10}});
+    draw("#q2d5-e9", {{q2d5-03}}, 0.5);
+    fo("#q2d5-e9", {{q2d5-10}});
+    draw("#q2d5-e10", {{q2d5-03}}+0.3, 0.5);
+    fo("#q2d5-e10", {{q2d5-10}});
+    pop("#q2d5-e11", {{q2d5-03}}+1.0);
+    fo("#q2d5-e11", {{q2d5-10}});
+    fi("#q2d5-e12", {{q2d5-05}});
+    fo("#q2d5-e12", {{q2d5-10}});
+    pop("#q2d5-e13", {{q2d5-06}});
+    fo("#q2d5-e13", {{q2d5-10}});
+    fi("#q2d5-e14", {{q2d5-07}});
+    fo("#q2d5-e14", {{q2d5-10}});
+    pop("#q2d5-e15", {{q2d5-10}}+0.4);
+    fo("#q2d5-e15", {{q2d5-14}});
+    fi("#q2d5-e16", {{q2d5-10}}+0.4);
+    fo("#q2d5-e16", {{q2d5-14}});
+    fi("#q2d5-e17", {{q2d5-11}});
+    fo("#q2d5-e17", {{q2d5-14}});
+    draw("#q2d5-e18", {{q2d5-11}}+0.3, 0.5);
+    fo("#q2d5-e18", {{q2d5-14}});
+    fi("#q2d5-e19", {{q2d5-11}}+0.3);
+    fo("#q2d5-e19", {{q2d5-14}});
+    fi("#q2d5-e20", {{q2d5-10}}+0.4);
+    fo("#q2d5-e20", {{q2d5-14}});
+    fi("#q2d5-e21", {{q2d5-11}}+4.0);
+    fo("#q2d5-e21", {{q2d5-14}});
+    fi("#q2d5-e22", {{q2d5-11}}+4.0);
+    fo("#q2d5-e22", {{q2d5-14}});
+    fi("#q2d5-e23", {{q2d5-11}}+4.0);
+    fo("#q2d5-e23", {{q2d5-14}});
+    fi("#q2d5-e24", {{q2d5-11}}+4.0);
+    fo("#q2d5-e24", {{q2d5-14}});
+    pop("#q2d5-e25", {{q2d5-12}});
+    fo("#q2d5-e25", {{q2d5-14}});
+    fi("#q2d5-e26", {{q2d5-13}});
+    fo("#q2d5-e26", {{q2d5-14}});
+    fi("#q2d5-e27", {{q2d5-14}}+1.0);
+    fi("#q2d5-e28", {{q2d5-14}}+4.5);
+    fi("#q2d5-e29", {{q2d5-14}}+7.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q2d5"] = tl;
+  </script>
+</template>

@@ -50,6 +50,10 @@ Q4。許可セットごとに `ssm:StartSession` の範囲を分ける例を扱�
 
 - [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
 
+事前学習の Okta → IAM Identity Center の例、Q3 でフェデレーションでは MFA 条件キーが入らないこと、Q5 のグループからタグを出す例を扱っています。
+
+- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、非公開、27:21）
+
 ## 関連トピック
 
 - [IAM ロールとインスタンスプロファイル](iam-roles.md)：Okta などの IdP からロールで AWS に入る。入口ロールからのスイッチロールも含む

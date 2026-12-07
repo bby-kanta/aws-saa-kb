@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="l01" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="l01-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
+    <div id="l01-e2" class="v-title" style="left:270px;top:98px">1. はじめに</div>
+    <div id="l01-e3" class="k-t " style="left:0px;top:380px;font-size:110px;color:#E8772E;font-weight:800;text-align:center;width:1920px;"><span class="k-mono">iam:PassRole</span></div>
+    <div id="l01-e4" class="k-t " style="left:0px;top:540px;font-size:56px;color:#232F3E;font-weight:800;text-align:center;width:1920px;">ロールを渡す権限</div>
+    <div id="l01-e5" class="k-t " style="left:0px;top:700px;font-size:34px;color:#3B4B5F;font-weight:700;text-align:center;width:1920px;">この動画の5問は、どれもこのレッスンの用語を使います</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#l01-e1", 0.1);
+    fi("#l01-e2", 0.15);
+    fi("#l01-e3", {{l01-02}}+0.6);
+    fi("#l01-e4", {{l01-02}}+2.4);
+    fi("#l01-e5", {{l01-03}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["l01"] = tl;
+  </script>
+</template>

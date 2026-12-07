@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q2d1" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="q2d1-e14" class="ln o" pathLength="1" d="M1370 620 L1060 620 L1060 650 L970 650" marker-end="url(#q2d1-ao)" style="opacity:0;"/>
+<path id="q2d1-e16" class="ln" pathLength="1" d="M290 610 L590 610" marker-end="url(#q2d1-ak)" style="opacity:0;"/>
+    </svg>
+    <div id="q2d1-e1" class="k-chip dark" style="left:80px;top:96px">Q2 深掘り①</div>
+    <div id="q2d1-e2" class="v-title" style="left:360px;top:98px">EC2 に最初からロールは付いていない</div>
+    <div id="q2d1-e3" class="k-chip warn" style="left:80px;top:170px;font-size:28px;">疑問：EC2 には最初から IAM ロールが紐づいている？</div>
+    <div id="q2d1-e4" class="k-chip ng" style="left:1000px;top:170px;font-size:30px;">いいえ</div>
+    <div id="q2d1-e5" class="k-chip dark" style="left:80px;top:250px;font-size:26px;">① 起動前：ロールなし</div>
+    <div id="q2d1-e6" class="k-chip ok" style="left:500px;top:250px;font-size:26px;">② 起動する人が AppRole を指定 ＝ PassRole</div>
+    <div id="q2d1-e7" class="k-chip dark" style="left:1200px;top:250px;font-size:26px;">③ 起動後：EC2 が AppRole を使う</div>
+    <div id="q2d1-e8" class="k-box c-op" style="left:80px;top:560px;width:200px;height:100px;">開発者</div>
+    <div id="q2d1-e9" class="v-vpc" style="left:400px;top:340px;width:900px;height:560px"><span class="v-tag">VPC</span></div>
+    <div id="q2d1-e10" class="v-sub" style="left:430px;top:390px;width:840px;height:480px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q2d1-e11" data-x="_eni" class="k-box c-ec2" style="left:600px;top:550px;width:320px;padding-right:56px;height:140px;">EC2<small>最初はロールなし</small></div>
+    <div id="q2d1-e12" class="v-eni " style="left:878px;top:596px">ENI</div>
+    <div id="q2d1-e13" class="k-box c-ghost" style="left:1380px;top:550px;width:460px;height:140px;">インスタンスプロファイル<small>AppRole</small></div>
+    <div id="q2d1-e15" class="k-chip warn" style="left:620px;top:720px;">AppRole が付く</div>
+    <div id="q2d1-e17" class="k-t " style="left:300px;top:545px;font-size:24px;color:#232F3E;font-weight:800;text-align:left;white-space:nowrap;"><span class="k-mono">RunInstances</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q2d1-e1", 0.1);
+    fi("#q2d1-e2", 0.15);
+    pop("#q2d1-e3", {{q2d1-02}});
+    pop("#q2d1-e4", {{q2d1-03}});
+    pop("#q2d1-e5", {{q2d1-03}}+1.5);
+    pop("#q2d1-e6", {{q2d1-04}});
+    pop("#q2d1-e7", {{q2d1-06}});
+    fi("#q2d1-e8", {{q2d1-03}}+0.5);
+    fi("#q2d1-e9", {{q2d1-03}}+0.5);
+    fi("#q2d1-e10", {{q2d1-03}}+0.5);
+    fi("#q2d1-e11", {{q2d1-03}}+0.5);
+    fi("#q2d1-e12", {{q2d1-03}}+0.5);
+    fi("#q2d1-e13", {{q2d1-04}});
+    draw("#q2d1-e14", {{q2d1-05}}, 0.6);
+    pop("#q2d1-e15", {{q2d1-05}}+0.6);
+    draw("#q2d1-e16", {{q2d1-06}}+0.8, 0.5);
+    fi("#q2d1-e17", {{q2d1-06}}+0.8);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q2d1"] = tl;
+  </script>
+</template>

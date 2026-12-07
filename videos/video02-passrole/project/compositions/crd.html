@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; background: #FFFFFF; }
+    #crd-w { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+    #crd-v { font-size: 60px; font-weight: 800; }
+    #crd-h { font-size: 34px; font-weight: 800; color: #6B7A8C; margin-top: 20px; }
+    #crd-b { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 60px; font-size: 30px; font-weight: 600; color: #3B4B5F; }
+    #crd-o { font-size: 30px; font-weight: 700; color: #3B4B5F; }
+  </style>
+  <div id="root" data-composition-id="crd" data-width="1920" data-height="1080">
+    <div id="crd-w">
+      <div id="crd-v">VOICEVOX:ずんだもん</div>
+      <div id="crd-h">BGM（OpenTracks）</div>
+      <div id="crd-b"><div>ゆうり『かんがえごと』</div><div>稿屋 隆『WILD BOYS』</div><div>鷹尾まさき『森の小さな楽団的なBGM01』</div><div>いまたく『やる気がでまへん』</div><div>Make a field Music『ちゅーとりある！』</div><div>ハヤシユウ『一緒に遊ぼう』</div><div>鷹尾まさき『ちょっと忘れ物をしちゃった的なBGM』</div><div>Tenkichi『たんさくにっき』</div><div>シンシンワダ『サーカスがやってきた！街のBGM』</div><div>鷹尾まさき『探偵は喫茶にいる的なBGM』</div><div>Regu『START!!』</div></div>
+      <div id="crd-o">音源：OpenTracks（opentracks.com）</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#crd-w", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+    tl.to("#crd-w", { opacity: 0, duration: 0.8 }, 8.0 - 1.2);
+    tl.to({}, { duration: 8.0 }, 0);
+    window.__timelines["crd"] = tl;
+  </script>
+</template>

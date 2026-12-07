@@ -71,6 +71,12 @@ SaaS の Lambda が顧客 A のロールを引き受けるとき、信頼ポリ�
 
 SaaS が顧客 A 用に発行した ExternalId を信頼ポリシーの Condition で必須にすると、その ID を付けたときだけ顧客 A のロールを引き受けられます。
 
+## 解説動画
+
+Q4。sts:ExternalId を必須にして混乱した代理問題を防ぐ話を、外部 ID なし／ありの図で扱っています。
+
+- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、非公開、27:21）
+
 ## 関連トピック
 
 - [IAM ロールとインスタンスプロファイル](iam-roles.md)：AssumeRole で別アカウントのロールを使う

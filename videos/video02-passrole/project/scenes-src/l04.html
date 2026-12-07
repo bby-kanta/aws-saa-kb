@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="l04" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="l04-e10" class="ln g" pathLength="1" d="M630 360 L780 360" marker-end="url(#l04-ag)" style="opacity:0;"/>
+<path id="l04-e11" class="ln g" pathLength="1" d="M1290 300 L1150 300 L1150 330" marker-end="url(#l04-ag)" style="opacity:0;"/>
+    </svg>
+    <div id="l04-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
+    <div id="l04-e2" class="v-title" style="left:270px;top:98px">4. 2か所の許可がそろって初めて動く</div>
+    <div id="l04-e3" class="k-chip warn" style="left:1500px;top:98px;font-size:30px;">ここが一番大事</div>
+    <div id="l04-e4" class="k-card" style="left:60px;top:180px;width:560px;height:360px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#2E8B57;border-width:4px;"><div><span style='color:#6B7A8C;display:block'>① 渡す人の側</span>開発者の IAM ポリシーに<br><span class='k-mono' style='color:#1F6B41'>iam:PassRole</span></div></div>
+    <div id="l04-e5" class="k-card" style="left:1300px;top:180px;width:560px;height:360px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:28px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#2E8B57;border-width:4px;"><div><span style='color:#6B7A8C;display:block'>② ロールの側</span>AppRole の信頼ポリシー<br>Principal に<br><span class='k-mono' style='font-size:24px'>ec2.amazonaws.com<br>lambda.amazonaws.com</span></div></div>
+    <div id="l04-e6" class="v-vpc" style="left:680px;top:190px;width:560px;height:360px"><span class="v-tag">VPC</span></div>
+    <div id="l04-e7" class="v-sub" style="left:705px;top:240px;width:510px;height:280px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="l04-e8" data-x="_eni" class="k-box c-ec2" style="left:790px;top:320px;width:280px;padding-right:56px;height:120px;">EC2<small>AppRole</small></div>
+    <div id="l04-e9" class="v-eni " style="left:1028px;top:356px">ENI</div>
+    <div id="l04-e12" class="k-chip ok" style="left:1300px;top:560px;font-size:24px;">サービスがあとで AssumeRole するため</div>
+    <div id="l04-e13" class="k-chip ng" style="left:60px;top:620px;">✕ 信頼ポリシーに開発者を足す</div>
+    <div id="l04-e14" class="k-chip ng" style="left:700px;top:620px;">✕ 開発者に sts:AssumeRole を付ける</div>
+    <div id="l04-e15" class="k-t " style="left:60px;top:690px;font-size:28px;color:#6B7A8C;font-weight:700;text-align:left;white-space:nowrap;">どちらも「自分がロールになる」設定。「サービスに渡す」ことには使わない</div>
+    <div id="l04-e16" class="k-card" style="left:60px;top:750px;width:1800px;height:170px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#E8772E;border-width:4px;"><div>見分け方：<b>誰がそのロールの権限で動くか</b><br>自分が動く → <span class='k-mono'>AssumeRole</span>　／　サービスに動かさせる → 渡す人に <span class='k-mono' style='color:#1F6B41'>PassRole</span></div></div>
+    <div id="l04-e17" class="k-t " style="left:60px;top:620px;font-size:30px;color:#6B7A8C;font-weight:700;text-align:left;white-space:nowrap;">実際の会社だと</div>
+    <div id="l04-e18" class="v-code" style="left:60px;top:680px;width:900px;font-size:26px"><span class="c"># dev の開発者用 許可セット</span><br><span class="y">Action</span>:   iam:PassRole<br><span class="y">Resource</span>: arn:aws:iam::*:role/<span class="g">app-*</span></div>
+    <div id="l04-e19" class="k-card" style="left:1000px;top:680px;width:860px;height:180px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#2E8B57;border-width:4px;"><div>CI のロールにも、そのアプリの<br>実行ロールだけを渡せる PassRole</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#l04-e1", 0.1);
+    fi("#l04-e2", 0.15);
+    pop("#l04-e3", {{l04-01}});
+    fi("#l04-e4", {{l04-03}});
+    fi("#l04-e5", {{l04-04}});
+    fi("#l04-e6", {{l04-02}});
+    fi("#l04-e7", {{l04-02}});
+    fi("#l04-e8", {{l04-02}});
+    fi("#l04-e9", {{l04-02}});
+    draw("#l04-e10", {{l04-03}}+0.5, 0.5);
+    draw("#l04-e11", {{l04-04}}+0.5, 0.5);
+    pop("#l04-e12", {{l04-05}});
+    fo("#l04-e12", {{l04-06}});
+    pop("#l04-e13", {{l04-06}}+1.0);
+    fo("#l04-e13", {{l04-10}});
+    pop("#l04-e14", {{l04-06}}+3.5);
+    fo("#l04-e14", {{l04-10}});
+    fi("#l04-e15", {{l04-07}});
+    fo("#l04-e15", {{l04-10}});
+    fi("#l04-e16", {{l04-08}});
+    fo("#l04-e16", {{l04-10}});
+    fi("#l04-e17", {{l04-10}});
+    fi("#l04-e18", {{l04-10}}+0.5);
+    fi("#l04-e19", {{l04-11}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["l04"] = tl;
+  </script>
+</template>

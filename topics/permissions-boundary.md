@@ -34,6 +34,12 @@ domain: IAM・アクセス管理
 
 - まだありません。
 
+## 解説動画
+
+Q4 の選択肢です。権限境界はロールができることの上限を決めるもので、「誰の依頼か」は確認できない、というつまずきを扱っています。
+
+- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、非公開、27:21）
+
 ## 関連トピック
 
 - [ポリシーの評価と条件キー](iam-policy-evaluation.md)：権限境界も評価に入り、交わりだけが有効

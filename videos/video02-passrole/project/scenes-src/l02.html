@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="l02" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="l02-e6" class="ln" pathLength="1" d="M390 370 L810 370" marker-end="url(#l02-ak)" style="opacity:0;"/>
+<path id="l02-e8" class="ln g" pathLength="1" d="M810 430 L390 430" marker-end="url(#l02-ag)" style="opacity:0;"/>
+<path id="l02-e11" class="ln o" pathLength="1" d="M1270 380 L1210 380" marker-end="url(#l02-ao)" style="opacity:0;"/>
+<path id="l02-e17" class="ln" pathLength="1" d="M430 760 L550 760" marker-end="url(#l02-ak)" style="opacity:0;"/>
+<path id="l02-e18" class="ln" pathLength="1" d="M1090 760 L1210 760" marker-end="url(#l02-ak)" style="opacity:0;"/>
+    </svg>
+    <div id="l02-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
+    <div id="l02-e2" class="v-title" style="left:270px;top:98px">2. ロールに『なる』AssumeRole</div>
+    <div id="l02-e3" class="k-box c-op" style="left:120px;top:330px;width:260px;height:110px;">人・サービス</div>
+    <div id="l02-e4" class="k-box c-ghost" style="left:820px;top:300px;width:380px;height:170px;">IAM ロール<small>権限をまとめたもの</small></div>
+    <div id="l02-e5" class="k-chip dark" style="left:820px;top:500px;font-size:26px;">ログインするユーザーではない</div>
+    <div id="l02-e7" class="k-t " style="left:430px;top:310px;font-size:32px;color:#232F3E;font-weight:800;text-align:left;white-space:nowrap;"><span class="k-mono">sts:AssumeRole</span></div>
+    <div id="l02-e9" class="k-t " style="left:440px;top:450px;font-size:30px;color:#1F6B41;font-weight:800;text-align:left;white-space:nowrap;">一時的な認証情報</div>
+    <div id="l02-e10" class="v-code" style="left:1280px;top:290px;width:560px;font-size:28px"><span class="c">信頼ポリシー</span><br><span class="y">Principal</span>:<br>  引き受けてよい相手</div>
+    <div id="l02-e12" class="k-chip ok" style="left:1280px;top:500px;font-size:26px;">書かれた相手だけが引き受けられる</div>
+    <div id="l02-e13" class="k-t " style="left:120px;top:640px;font-size:30px;color:#6B7A8C;font-weight:700;text-align:left;white-space:nowrap;">実際の会社だと</div>
+    <div id="l02-e14" class="k-box c-op" style="left:120px;top:700px;width:300px;height:120px;">Okta<small>ログイン</small></div>
+    <div id="l02-e15" class="k-box c-ct" style="left:560px;top:700px;width:520px;height:120px;">IAM Identity Center<small>許可セットを選ぶ</small></div>
+    <div id="l02-e16" class="k-box c-ghost" style="left:1220px;top:700px;width:600px;height:120px;">本番アカウントのロール<small>裏で AssumeRole</small></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#l02-e1", 0.1);
+    fi("#l02-e2", 0.15);
+    fi("#l02-e3", {{l02-01}}+0.3);
+    fi("#l02-e4", {{l02-02}});
+    pop("#l02-e5", {{l02-02}}+1.6);
+    draw("#l02-e6", {{l02-03}}+0.5, 0.7);
+    fi("#l02-e7", {{l02-03}}+0.5);
+    draw("#l02-e8", {{l02-03}}+5.0, 0.7);
+    fi("#l02-e9", {{l02-03}}+5.0);
+    fi("#l02-e10", {{l02-04}});
+    draw("#l02-e11", {{l02-05}}, 0.5);
+    pop("#l02-e12", {{l02-05}}+1.5);
+    fi("#l02-e13", {{l02-06}});
+    fi("#l02-e14", {{l02-06}});
+    fi("#l02-e15", {{l02-06}}+2.0);
+    fi("#l02-e16", {{l02-06}}+5.0);
+    draw("#l02-e17", {{l02-06}}+1.8, 0.5);
+    draw("#l02-e18", {{l02-06}}+4.8, 0.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["l02"] = tl;
+  </script>
+</template>

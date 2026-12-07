@@ -49,6 +49,10 @@ Q4。タグ条件で入れる範囲を絞ることと、SCP がアカウント�
 
 - [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
 
+Q1。Principal はリソースベースポリシーにだけ書くことと、条件キー（iam:PassedToService、aws:MultiFactorAuthPresent など）を扱っています。
+
+- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、非公開、27:21）
+
 ## 関連トピック
 
 - [権限境界（Permissions Boundary）](permissions-boundary.md)：権限境界も評価に入り、交わりだけが有効

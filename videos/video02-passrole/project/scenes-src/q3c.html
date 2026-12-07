@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q3c" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q3c-e1" class="k-chip warn" style="left:80px;top:96px">Q3</div>
+    <div id="q3c-e2" class="v-title" style="left:210px;top:98px">陥りやすいポイント</div>
+    <div id="q3c-e3" class="k-card" style="left:60px;top:180px;width:1800px;height:140px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.4;color:#232F3E;"><div><span><span class='k-mono' style='color:#B8520F'>aws:SourceIp</span>　→　送信元の IP アドレス（どこから）</span></div></div>
+    <div id="q3c-e4" class="k-box" style="left:1700px;top:220px;width:60px;height:60px;background:#232F3E;font-size:32px">A</div>
+    <div id="q3c-e5" class="k-x" style="left:1780px;top:222px">✕</div>
+    <div id="q3c-e6" class="k-card" style="left:60px;top:345px;width:1800px;height:140px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.4;color:#232F3E;"><div><span><span class='k-mono' style='color:#B8520F'>aws:RequestedRegion</span>　→　リクエスト先のリージョン（どこへ）</span></div></div>
+    <div id="q3c-e7" class="k-box" style="left:1700px;top:385px;width:60px;height:60px;background:#232F3E;font-size:32px">B</div>
+    <div id="q3c-e8" class="k-x" style="left:1780px;top:387px">✕</div>
+    <div id="q3c-e9" class="k-card" style="left:60px;top:510px;width:1800px;height:140px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.4;color:#232F3E;"><div><span><span class='k-mono' style='color:#B8520F'>aws:PrincipalOrgID</span>　→　呼び出した人の組織（どの組織か）</span></div></div>
+    <div id="q3c-e10" class="k-box" style="left:1700px;top:550px;width:60px;height:60px;background:#232F3E;font-size:32px">C</div>
+    <div id="q3c-e11" class="k-x" style="left:1780px;top:552px">✕</div>
+    <div id="q3c-e12" class="k-card" style="left:60px;top:675px;width:1800px;height:140px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#2E8B57;border-width:4px;"><div><span><span class='k-mono' style='color:#B8520F'>aws:MultiFactorAuthPresent</span>　→　どうサインインしたか（MFA）</span></div></div>
+    <div id="q3c-e13" class="k-box" style="left:1700px;top:715px;width:60px;height:60px;background:#232F3E;font-size:32px">D</div>
+    <div id="q3c-e14" class="k-v" style="left:1780px;top:717px">✓</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q3c-e1", 0.1);
+    fi("#q3c-e2", 0.15);
+    fi("#q3c-e3", {{q3c-02}});
+    fi("#q3c-e4", {{q3c-02}});
+    pop("#q3c-e5", {{q3c-02}}+1.5);
+    fi("#q3c-e6", {{q3c-03}});
+    fi("#q3c-e7", {{q3c-03}});
+    pop("#q3c-e8", {{q3c-03}}+1.5);
+    fi("#q3c-e9", {{q3c-04}});
+    fi("#q3c-e10", {{q3c-04}});
+    pop("#q3c-e11", {{q3c-04}}+1.5);
+    fi("#q3c-e12", {{q3c-05}});
+    fi("#q3c-e13", {{q3c-05}});
+    pop("#q3c-e14", {{q3c-05}}+2.0);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q3c"] = tl;
+  </script>
+</template>

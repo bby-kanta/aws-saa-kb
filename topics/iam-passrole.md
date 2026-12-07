@@ -102,6 +102,12 @@ terraform apply は、lambda:CreateFunction のように role にロールの AR
 
 渡す側のアイデンティティポリシー（iam:PassRole、Resource、iam:PassedToService）と、渡されるロール app-worker の assume_role_policy（信頼ポリシー）の両方を満たしたときだけ、EC2 の起動が成功します。AdminRole は Resource の app-* に合わないので、開発者は渡せません。信頼ポリシーに書くのはサービスだけで、開発者は不要です。開発者を足すと本人が sts:AssumeRole でロールを直接引き受けられ、Q5 の選択肢 A になり、権限昇格のリスクがあります。
 
+## 解説動画
+
+主題です。AssumeRole との違い、起動する人がロールを渡すこと、Terraform の apply、権限の書き場所（渡す人のポリシーと信頼ポリシー）を、事前学習から全5問まで通して整理しています。
+
+- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、非公開、27:21）
+
 ## 関連トピック
 
 - [IAM ロールとインスタンスプロファイル](iam-roles.md)：ロールを EC2 や Lambda に渡すときの権限

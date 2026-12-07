@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q3b" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q3b-e1" class="k-chip ok" style="left:80px;top:96px">Q3</div>
+    <div id="q3b-e2" class="v-title" style="left:210px;top:98px">正解と理由</div>
+    <div id="q3b-e3" class="k-card" style="left:80px;top:160px;width:520px;height:300px;border-color:#2E8B57;border-width:4px;"></div>
+    <div id="q3b-e4" class="k-chip ok" style="left:104px;top:180px;font-size:34px;">正解 D</div>
+    <div id="q3b-e5" class="k-t" style="left:104px;top:256px;width:480px;font-size:28px;font-weight:800;color:#1F4E8C;line-height:1.45">aws:MultiFactor-<br>AuthPresent<br>＝ MFA のセッションか</div>
+    <div id="q3b-e6" class="k-card" style="left:80px;top:490px;width:520px;height:130px;display:flex;align-items:center;padding:0 90px 0 100px;font-size:26px;font-weight:700;line-height:1.3">aws:SourceIp</div>
+    <div id="q3b-e7" class="k-box" style="left:100px;top:525px;width:60px;height:60px;background:#232F3E;font-size:32px">A</div>
+    <div id="q3b-e8" class="k-x" style="left:524px;top:527px">✕</div>
+    <div id="q3b-e9" class="k-card" style="left:80px;top:640px;width:520px;height:130px;display:flex;align-items:center;padding:0 90px 0 100px;font-size:26px;font-weight:700;line-height:1.3">aws:RequestedRegion</div>
+    <div id="q3b-e10" class="k-box" style="left:100px;top:675px;width:60px;height:60px;background:#232F3E;font-size:32px">B</div>
+    <div id="q3b-e11" class="k-x" style="left:524px;top:677px">✕</div>
+    <div id="q3b-e12" class="k-card" style="left:80px;top:790px;width:520px;height:130px;display:flex;align-items:center;padding:0 90px 0 100px;font-size:26px;font-weight:700;line-height:1.3">aws:PrincipalOrgID</div>
+    <div id="q3b-e13" class="k-box" style="left:100px;top:825px;width:60px;height:60px;background:#232F3E;font-size:32px">C</div>
+    <div id="q3b-e14" class="k-x" style="left:524px;top:827px">✕</div>
+    <div id="q3b-e15" class="v-code" style="left:660px;top:200px;width:1200px;font-size:30px"><span class="y">Effect</span>:   Allow<br><span class="y">Action</span>:   ec2:TerminateInstances<br><span class="y">Condition</span>:<br>  Bool:<br>    <span class="g">aws:MultiFactorAuthPresent: "true"</span></div>
+    <div id="q3b-e16" class="k-chip dark" style="left:660px;top:560px;font-size:28px;">MFA でサインインしたセッションか、を表す</div>
+    <div id="q3b-e17" class="k-chip ok" style="left:660px;top:660px;font-size:30px;">MFA なし → EC2 を削除できない</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q3b-e1", 0.1);
+    fi("#q3b-e2", 0.15);
+    fi("#q3b-e3", {{q3b-01}});
+    pop("#q3b-e4", {{q3b-01}}+0.1);
+    fi("#q3b-e5", {{q3b-01}}+0.4);
+    fi("#q3b-e6", {{q3b-01}}+0.5);
+    fi("#q3b-e7", {{q3b-01}}+0.5);
+    pop("#q3b-e8", {{q3b-01}}+0.9);
+    fi("#q3b-e9", {{q3b-01}}+0.5);
+    fi("#q3b-e10", {{q3b-01}}+0.5);
+    pop("#q3b-e11", {{q3b-01}}+1.02);
+    fi("#q3b-e12", {{q3b-01}}+0.5);
+    fi("#q3b-e13", {{q3b-01}}+0.5);
+    pop("#q3b-e14", {{q3b-01}}+1.1400000000000001);
+    fi("#q3b-e15", {{q3b-03}});
+    pop("#q3b-e16", {{q3b-02}}+2.0);
+    pop("#q3b-e17", {{q3b-04}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q3b"] = tl;
+  </script>
+</template>

@@ -1,0 +1,80 @@
+{
+  "created_at": "2026-12-07T21:31:33+09:00",
+  "sfx_id": "2355",
+  "title": "START!!",
+  "composer": "Regu",
+  "credit": "BGM（正解パート）：Regu『START!!』（OpenTracks） https://opentracks.com/bgm/detail/2355",
+  "opentracks_url": "https://opentracks.com/bgm/detail/2355",
+  "mix": {
+    "play_s": 16.118,
+    "target_lufs": -16,
+    "narration_delay_s": 0,
+    "playlist_fade_s": 0.4,
+    "speech_volume": 0.125,
+    "idle_volume": 0.2,
+    "reason": "START!! は正解パートの BGM。約 16.12 秒を切らず、自然な終わりまでフル再生する。通常のプレイリストはその間 0.4 秒でフェードアウトして一時停止し、終了後に停止位置から 0.4 秒でフェードインして再開する。START!! 自体も −16 LUFS に正規化し、発話中 0.125・無音 0.2 で通常 BGM と同じダッキングをする。測定（2026-12-07）: 正規化後のヒット（0.70s）を volume 0.2 で鳴らすと約 −29.5 LUFS。『正解は、Cです。』を既存 lead（0.8s、ヒットの直後）で重ねると発話区間は −15.2 LUFS（声単体 −15.0）。追加の遅延は不要。正解パートが 16 秒より短くても次のシーンにはみ出してよい。次の START!! と重なるときだけ切り詰める。"
+  },
+  "placements": [
+    {
+      "scene_id": "q1b",
+      "start_s": 315.633,
+      "end_s": 331.751,
+      "play_s": 16.118,
+      "clipped_for_next": false,
+      "playlist_pause_at_s": 315.633,
+      "playlist_resume_at_s": 331.751,
+      "first_line": "q1b-01",
+      "first_caption": "正解は、Cです。",
+      "narration_delay_s": 0
+    },
+    {
+      "scene_id": "q2b",
+      "start_s": 475.7,
+      "end_s": 491.818,
+      "play_s": 16.118,
+      "clipped_for_next": false,
+      "playlist_pause_at_s": 475.7,
+      "playlist_resume_at_s": 491.818,
+      "first_line": "q2b-01",
+      "first_caption": "正解は、Bです。",
+      "narration_delay_s": 0
+    },
+    {
+      "scene_id": "q3b",
+      "start_s": 966.867,
+      "end_s": 982.985,
+      "play_s": 16.118,
+      "clipped_for_next": false,
+      "playlist_pause_at_s": 966.867,
+      "playlist_resume_at_s": 982.985,
+      "first_line": "q3b-01",
+      "first_caption": "正解は、Dです。",
+      "narration_delay_s": 0
+    },
+    {
+      "scene_id": "q4b",
+      "start_s": 1177.167,
+      "end_s": 1193.285,
+      "play_s": 16.118,
+      "clipped_for_next": false,
+      "playlist_pause_at_s": 1177.167,
+      "playlist_resume_at_s": 1193.285,
+      "first_line": "q4b-01",
+      "first_caption": "正解は、Aです。",
+      "narration_delay_s": 0
+    },
+    {
+      "scene_id": "q5b",
+      "start_s": 1460.6,
+      "end_s": 1476.718,
+      "play_s": 16.118,
+      "clipped_for_next": false,
+      "playlist_pause_at_s": 1460.6,
+      "playlist_resume_at_s": 1476.718,
+      "first_line": "q5b-01",
+      "first_caption": "正解は、Bです。",
+      "narration_delay_s": 0
+    }
+  ],
+  "note": "各正解パートの先頭で START!! をフル再生する（切らない）。プレイリスト BGM は 0.4 秒でフェードアウトして一時停止し、START!! 終了後に停止位置から再開する。ナレーションは追加遅延しない。"
+}

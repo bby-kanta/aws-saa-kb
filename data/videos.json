@@ -8,6 +8,24 @@
       "visibility_note": "公開前",
       "duration": "23:52",
       "path": "videos/video01-set27-session-manager/README.md"
+    },
+    {
+      "id": "video02-passrole",
+      "title": "サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所",
+      "youtube_url": "https://youtu.be/-Q-4HKSpflQ",
+      "visibility_note": "非公開",
+      "duration": "27:21",
+      "path": "videos/video02-passrole/README.md",
+      "set_id": 8
+    },
+    {
+      "id": "video02-passrole",
+      "title": "サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所",
+      "youtube_url": "https://youtu.be/-Q-4HKSpflQ",
+      "visibility_note": "非公開",
+      "duration": "27:21",
+      "path": "videos/video02-passrole/README.md",
+      "set_id": 28
     }
   ]
 }

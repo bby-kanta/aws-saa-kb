@@ -1,0 +1,692 @@
+{
+ "title": "サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所",
+ "total_est": 1527.195,
+ "scenes": [
+  {
+   "id": "ttl",
+   "title": "タイトル",
+   "chapter": "タイトル",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": false,
+   "est_start": 0.0,
+   "est_dur": 9.3,
+   "lines": [
+    "ttl-01"
+   ]
+  },
+  {
+   "id": "l01",
+   "title": "事前学習①：はじめに",
+   "chapter": "事前学習：PassRoleを中心にロールの使われ方",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 9.3,
+   "est_dur": 14.2,
+   "lines": [
+    "l01-01",
+    "l01-02",
+    "l01-03"
+   ]
+  },
+  {
+   "id": "l02",
+   "title": "事前学習②：ロールに「なる」AssumeRole",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 23.5,
+   "est_dur": 39.4,
+   "lines": [
+    "l02-01",
+    "l02-02",
+    "l02-03",
+    "l02-04",
+    "l02-05",
+    "l02-06"
+   ]
+  },
+  {
+   "id": "l03",
+   "title": "事前学習③：ロールを「渡す」PassRole",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 62.9,
+   "est_dur": 51.2,
+   "lines": [
+    "l03-01",
+    "l03-02",
+    "l03-03",
+    "l03-04",
+    "l03-05",
+    "l03-06",
+    "l03-07"
+   ]
+  },
+  {
+   "id": "l04",
+   "title": "事前学習④：2か所の許可がそろって初めて動く",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 114.2,
+   "est_dur": 74.4,
+   "lines": [
+    "l04-01",
+    "l04-02",
+    "l04-03",
+    "l04-04",
+    "l04-05",
+    "l04-06",
+    "l04-07",
+    "l04-08",
+    "l04-09",
+    "l04-10",
+    "l04-11"
+   ]
+  },
+  {
+   "id": "l05",
+   "title": "事前学習⑤：ほかの用語",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 188.6,
+   "est_dur": 51.4,
+   "lines": [
+    "l05-01",
+    "l05-02",
+    "l05-03",
+    "l05-04",
+    "l05-05",
+    "l05-06"
+   ]
+  },
+  {
+   "id": "l06",
+   "title": "事前学習⑥：3行まとめ",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 240.0,
+   "est_dur": 23.8,
+   "lines": [
+    "l06-01",
+    "l06-02",
+    "l06-03",
+    "l06-04"
+   ]
+  },
+  {
+   "id": "brg",
+   "title": "橋渡し",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 263.8,
+   "est_dur": 4.0,
+   "lines": [
+    "brg-01"
+   ]
+  },
+  {
+   "id": "q1a",
+   "title": "Q1 問題文",
+   "chapter": "Q1：リソース側のポリシーにだけ書く要素は？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 267.9,
+   "est_dur": 25.2,
+   "lines": [
+    "q1a-01",
+    "q1a-02",
+    "q1a-03",
+    "q1a-04"
+   ]
+  },
+  {
+   "id": "q1t",
+   "title": "Q1 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 293.0,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q1b",
+   "title": "Q1 正解 C",
+   "chapter": "Q1 正解：C Principal",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 298.0,
+   "est_dur": 21.1,
+   "lines": [
+    "q1b-01",
+    "q1b-02",
+    "q1b-03",
+    "q1b-04"
+   ]
+  },
+  {
+   "id": "q1c",
+   "title": "Q1 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 319.1,
+   "est_dur": 28.3,
+   "lines": [
+    "q1c-01",
+    "q1c-02",
+    "q1c-03",
+    "q1c-04",
+    "q1c-05"
+   ]
+  },
+  {
+   "id": "q1d",
+   "title": "Q1 深掘り：「誰が」を書く場所",
+   "chapter": "Q1 深掘り：Principalが要るポリシー・要らないポリシー",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 347.5,
+   "est_dur": 47.4,
+   "lines": [
+    "q1d-01",
+    "q1d-02",
+    "q1d-03",
+    "q1d-04",
+    "q1d-05",
+    "q1d-06"
+   ]
+  },
+  {
+   "id": "q2a",
+   "title": "Q2 問題文",
+   "chapter": "Q2：EC2を起動できない。足りない権限は？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 394.9,
+   "est_dur": 52.9,
+   "lines": [
+    "q2a-01",
+    "q2a-02",
+    "q2a-03",
+    "q2a-04",
+    "q2a-05",
+    "q2a-06",
+    "q2a-07",
+    "q2a-08",
+    "q2a-09"
+   ]
+  },
+  {
+   "id": "q2t",
+   "title": "Q2 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 447.8,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q2b",
+   "title": "Q2 正解 B",
+   "chapter": "Q2 正解：B iam:PassRole",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 452.8,
+   "est_dur": 25.3,
+   "lines": [
+    "q2b-01",
+    "q2b-02",
+    "q2b-03",
+    "q2b-04"
+   ]
+  },
+  {
+   "id": "q2c",
+   "title": "Q2 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 478.1,
+   "est_dur": 52.9,
+   "lines": [
+    "q2c-01",
+    "q2c-02",
+    "q2c-03",
+    "q2c-04",
+    "q2c-05",
+    "q2c-06",
+    "q2c-07"
+   ]
+  },
+  {
+   "id": "q2d1",
+   "title": "Q2 深掘り①：最初から付いているわけではない",
+   "chapter": "Q2 深掘り①：EC2に最初からロールは付いていない",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 531.0,
+   "est_dur": 35.7,
+   "lines": [
+    "q2d1-01",
+    "q2d1-02",
+    "q2d1-03",
+    "q2d1-04",
+    "q2d1-05",
+    "q2d1-06"
+   ]
+  },
+  {
+   "id": "q2d2",
+   "title": "Q2 深掘り②：起動後も使い続ける／EC2だけではない",
+   "chapter": "Q2 深掘り②：渡したロールは使い続ける・EC2だけではない",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 566.7,
+   "est_dur": 82.4,
+   "lines": [
+    "q2d2-01",
+    "q2d2-02",
+    "q2d2-03",
+    "q2d2-04",
+    "q2d2-05",
+    "q2d2-06",
+    "q2d2-07",
+    "q2d2-08",
+    "q2d2-09",
+    "q2d2-10"
+   ]
+  },
+  {
+   "id": "q2d3",
+   "title": "Q2 深掘り③：Terraformでは誰のPassRoleが使われる？",
+   "chapter": "Q2 深掘り③：Terraformのapplyで使われるPassRole",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 649.1,
+   "est_dur": 67.9,
+   "lines": [
+    "q2d3-01",
+    "q2d3-02",
+    "q2d3-03",
+    "q2d3-04",
+    "q2d3-05",
+    "q2d3-06",
+    "q2d3-07"
+   ]
+  },
+  {
+   "id": "q2d4",
+   "title": "Q2 深掘り④：PassRoleはどこに書く？",
+   "chapter": "Q2 深掘り④：PassRoleは渡す人のポリシーに書く",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 717.1,
+   "est_dur": 49.8,
+   "lines": [
+    "q2d4-01",
+    "q2d4-02",
+    "q2d4-03",
+    "q2d4-04",
+    "q2d4-05",
+    "q2d4-06"
+   ]
+  },
+  {
+   "id": "q2d5",
+   "title": "Q2 深掘り⑤：両側がそろう・信頼ポリシーに開発者は不要",
+   "chapter": "Q2 深掘り⑤：信頼ポリシーに開発者は不要（着地）",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 766.9,
+   "est_dur": 93.5,
+   "lines": [
+    "q2d5-01",
+    "q2d5-02",
+    "q2d5-03",
+    "q2d5-04",
+    "q2d5-05",
+    "q2d5-06",
+    "q2d5-07",
+    "q2d5-08",
+    "q2d5-09",
+    "q2d5-10",
+    "q2d5-11",
+    "q2d5-12",
+    "q2d5-13",
+    "q2d5-14"
+   ]
+  },
+  {
+   "id": "q3a",
+   "title": "Q3 問題文",
+   "chapter": "Q3：MFAでサインインした人だけに許可するには？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 860.4,
+   "est_dur": 36.6,
+   "lines": [
+    "q3a-01",
+    "q3a-02",
+    "q3a-03",
+    "q3a-04",
+    "q3a-05"
+   ]
+  },
+  {
+   "id": "q3t",
+   "title": "Q3 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 897.0,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q3b",
+   "title": "Q3 正解 D",
+   "chapter": "Q3 正解：D aws:MultiFactorAuthPresent",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 902.0,
+   "est_dur": 21.9,
+   "lines": [
+    "q3b-01",
+    "q3b-02",
+    "q3b-03",
+    "q3b-04"
+   ]
+  },
+  {
+   "id": "q3c",
+   "title": "Q3 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 923.9,
+   "est_dur": 43.7,
+   "lines": [
+    "q3c-01",
+    "q3c-02",
+    "q3c-03",
+    "q3c-04",
+    "q3c-05"
+   ]
+  },
+  {
+   "id": "q3d",
+   "title": "Q3 深掘り：MFAを条件にする2つの型",
+   "chapter": "Q3 深掘り：MFA条件の2つの型と注意点",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 967.6,
+   "est_dur": 67.6,
+   "lines": [
+    "q3d-01",
+    "q3d-02",
+    "q3d-03",
+    "q3d-04",
+    "q3d-05",
+    "q3d-06",
+    "q3d-07",
+    "q3d-08",
+    "q3d-09"
+   ]
+  },
+  {
+   "id": "q4a",
+   "title": "Q4 問題文",
+   "chapter": "Q4：他の顧客に自社のデータを読ませないには？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1035.2,
+   "est_dur": 65.2,
+   "lines": [
+    "q4a-01",
+    "q4a-02",
+    "q4a-03",
+    "q4a-04",
+    "q4a-05",
+    "q4a-06",
+    "q4a-07",
+    "q4a-08",
+    "q4a-09",
+    "q4a-10"
+   ]
+  },
+  {
+   "id": "q4t",
+   "title": "Q4 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 1100.4,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q4b",
+   "title": "Q4 正解 A",
+   "chapter": "Q4 正解：A sts:ExternalId を必須にする",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1105.4,
+   "est_dur": 21.8,
+   "lines": [
+    "q4b-01",
+    "q4b-02",
+    "q4b-03",
+    "q4b-04"
+   ]
+  },
+  {
+   "id": "q4c",
+   "title": "Q4 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1127.2,
+   "est_dur": 36.5,
+   "lines": [
+    "q4c-01",
+    "q4c-02",
+    "q4c-03",
+    "q4c-04",
+    "q4c-05"
+   ]
+  },
+  {
+   "id": "q4d1",
+   "title": "Q4 深掘り①：外部IDがない場合（混乱した代理問題）",
+   "chapter": "Q4 深掘り：外部IDなし（混乱した代理問題）と、あり",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1163.7,
+   "est_dur": 71.0,
+   "lines": [
+    "q4d1-01",
+    "q4d1-02",
+    "q4d1-03",
+    "q4d1-04",
+    "q4d1-05",
+    "q4d1-06",
+    "q4d1-07",
+    "q4d1-08",
+    "q4d1-09"
+   ]
+  },
+  {
+   "id": "q4d2",
+   "title": "Q4 深掘り②：外部IDがある場合",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1234.8,
+   "est_dur": 70.0,
+   "lines": [
+    "q4d2-01",
+    "q4d2-02",
+    "q4d2-03",
+    "q4d2-04",
+    "q4d2-05",
+    "q4d2-06",
+    "q4d2-07",
+    "q4d2-08"
+   ]
+  },
+  {
+   "id": "q5a",
+   "title": "Q5 問題文",
+   "chapter": "Q5：プロジェクトが増えてもポリシーを書き換えない方法は？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1304.8,
+   "est_dur": 52.5,
+   "lines": [
+    "q5a-01",
+    "q5a-02",
+    "q5a-03",
+    "q5a-04",
+    "q5a-05",
+    "q5a-06",
+    "q5a-07",
+    "q5a-08"
+   ]
+  },
+  {
+   "id": "q5t",
+   "title": "Q5 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 1357.3,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q5b",
+   "title": "Q5 正解 B",
+   "chapter": "Q5 正解：B タグの一致だけで許可する（ABAC）",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1362.3,
+   "est_dur": 17.6,
+   "lines": [
+    "q5b-01",
+    "q5b-02",
+    "q5b-03"
+   ]
+  },
+  {
+   "id": "q5c",
+   "title": "Q5 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1379.9,
+   "est_dur": 27.1,
+   "lines": [
+    "q5c-01",
+    "q5c-02",
+    "q5c-03",
+    "q5c-04"
+   ]
+  },
+  {
+   "id": "q5d",
+   "title": "Q5 深掘り：ABACのしくみとタグの出どころ",
+   "chapter": "Q5 深掘り：ABACのしくみ・タグの出どころ・注意点",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1407.1,
+   "est_dur": 67.9,
+   "lines": [
+    "q5d-01",
+    "q5d-02",
+    "q5d-03",
+    "q5d-04",
+    "q5d-05",
+    "q5d-06",
+    "q5d-07"
+   ]
+  },
+  {
+   "id": "sum",
+   "title": "まとめ",
+   "chapter": "まとめ",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1475.0,
+   "est_dur": 44.2,
+   "lines": [
+    "sum-01",
+    "sum-02",
+    "sum-03",
+    "sum-04",
+    "sum-05",
+    "sum-06",
+    "sum-07",
+    "sum-08",
+    "sum-09",
+    "sum-10"
+   ]
+  },
+  {
+   "id": "crd",
+   "title": "クレジット",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 8.0,
+   "chrome": false,
+   "est_start": 1519.2,
+   "est_dur": 8.0,
+   "lines": []
+  }
+ ]
+}

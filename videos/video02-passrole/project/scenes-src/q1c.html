@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q1c" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q1c-e1" class="k-chip warn" style="left:80px;top:96px">Q1</div>
+    <div id="q1c-e2" class="v-title" style="left:210px;top:98px">陥りやすいポイント</div>
+    <div id="q1c-e3" class="k-card" style="left:60px;top:180px;width:880px;height:420px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#E8772E;border-width:4px;"><div><span style='color:#A4501A;display:block'>B：Action を選んでしまう</span><br>「リソース側にだけある要素」と聞かれて、<br>操作を表す Action を選びがち</div></div>
+    <div id="q1c-e4" class="k-card" style="left:980px;top:180px;width:880px;height:200px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.4;color:#232F3E;"><div><b>Action</b> = 何をするか → <b>どちらにも書く</b></div></div>
+    <div id="q1c-e5" class="k-x" style="left:1780px;top:250px">✕</div>
+    <div id="q1c-e6" class="k-card" style="left:980px;top:410px;width:880px;height:200px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#2E8B57;border-width:4px;"><div><b>Principal</b> = 誰が → <b>リソース側だけ</b></div></div>
+    <div id="q1c-e7" class="k-v" style="left:1780px;top:480px">✓</div>
+    <div id="q1c-e8" class="k-card" style="left:60px;top:650px;width:1800px;height:160px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.4;color:#232F3E;"><div>Resource も同じ：アイデンティティベースポリシーでも、対象のリソースを書く</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q1c-e1", 0.1);
+    fi("#q1c-e2", 0.15);
+    fi("#q1c-e3", {{q1c-01}});
+    fi("#q1c-e4", {{q1c-03}});
+    pop("#q1c-e5", {{q1c-03}}+1.0);
+    fi("#q1c-e6", {{q1c-04}});
+    pop("#q1c-e7", {{q1c-04}}+0.6);
+    fi("#q1c-e8", {{q1c-05}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q1c"] = tl;
+  </script>
+</template>

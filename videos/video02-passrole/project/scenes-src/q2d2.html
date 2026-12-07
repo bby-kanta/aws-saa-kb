@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q2d2" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="q2d2-e11" class="ln g" pathLength="1" d="M300 515 L300 460" marker-end="url(#q2d2-ag)" style="opacity:0;"/>
+    </svg>
+    <div id="q2d2-e1" class="k-chip dark" style="left:80px;top:96px">Q2 深掘り②</div>
+    <div id="q2d2-e2" class="v-title" style="left:360px;top:98px">渡したロールは使い続ける・EC2 だけではない</div>
+    <div id="q2d2-e3" class="v-vpc" style="left:60px;top:180px;width:1000px;height:560px"><span class="v-tag">VPC</span></div>
+    <div id="q2d2-e4" class="v-sub" style="left:90px;top:230px;width:940px;height:480px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q2d2-e5" class="v-ec2f" style="left:130px;top:290px;width:540px;height:370px"><span>EC2</span></div>
+    <div id="q2d2-e6" class="k-box c-op" style="left:180px;top:350px;width:240px;height:100px;">アプリ</div>
+    <div id="q2d2-e7" class="k-box c-ct" style="left:180px;top:520px;width:240px;height:110px;">IMDS<small>169.254.169.254</small></div>
+    <div id="q2d2-e8" class="v-eni " style="left:628px;top:451px">ENI</div>
+    <div id="q2d2-e9" class="k-box c-ghost" style="left:760px;top:300px;width:250px;height:140px;">インスタンス<br>プロファイル<small>AppRole</small></div>
+    <div id="q2d2-e10" class="k-chip ok" style="left:720px;top:470px;font-size:24px;">起動後も付いたまま</div>
+    <div id="q2d2-e12" class="k-chip ok" style="left:440px;top:380px;font-size:22px;">一時的な認証情報</div>
+    <div id="q2d2-e13" class="k-chip dark" style="left:60px;top:760px;font-size:26px;">認証情報は自動で更新され続ける</div>
+    <div id="q2d2-e14" class="k-chip warn" style="left:60px;top:840px;font-size:26px;">付け替える人にも PassRole</div>
+    <div id="q2d2-e15" class="k-card" style="left:1100px;top:180px;width:760px;height:560px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:28px;font-weight:700;line-height:1.4;color:#232F3E;"><div><span style='color:#6B7A8C;display:block'>リソースがあとで自分でロールを使うサービス</span>・Lambda の実行ロール<br>・ECS のタスクロール／タスク実行ロール<br>・Step Functions<br>・EventBridge Pipes／ルールのターゲット<br>・CodeBuild、Glue など</div></div>
+    <div id="q2d2-e16" class="k-chip ok" style="left:1100px;top:760px;font-size:24px;">作る API に role の ARN → PassRole を確認</div>
+    <div id="q2d2-e17" class="k-chip dark" style="left:1100px;top:840px;font-size:22px;">不要：サービスリンクロール（ふつう）／リソースベースポリシー</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q2d2-e1", 0.1);
+    fi("#q2d2-e2", 0.15);
+    fi("#q2d2-e3", {{q2d2-01}}+0.3);
+    fi("#q2d2-e4", {{q2d2-01}}+0.3);
+    fi("#q2d2-e5", {{q2d2-01}}+0.3);
+    fi("#q2d2-e6", {{q2d2-01}}+0.3);
+    fi("#q2d2-e7", {{q2d2-03}});
+    fi("#q2d2-e8", {{q2d2-01}}+0.3);
+    fi("#q2d2-e9", {{q2d2-01}}+0.3);
+    pop("#q2d2-e10", {{q2d2-02}});
+    draw("#q2d2-e11", {{q2d2-03}}+3.0, 0.5);
+    pop("#q2d2-e12", {{q2d2-03}}+3.0);
+    pop("#q2d2-e13", {{q2d2-03}}+6.0);
+    pop("#q2d2-e14", {{q2d2-04}});
+    fi("#q2d2-e15", {{q2d2-06}});
+    pop("#q2d2-e16", {{q2d2-09}});
+    pop("#q2d2-e17", {{q2d2-10}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q2d2"] = tl;
+  </script>
+</template>

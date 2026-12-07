@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q2c" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q2c-e1" class="k-chip warn" style="left:80px;top:96px">Q2</div>
+    <div id="q2c-e2" class="v-title" style="left:210px;top:98px">陥りやすいポイント</div>
+    <div id="q2c-e3" class="k-card" style="left:60px;top:170px;width:580px;height:560px;border-color:#C0392B;border-width:4px;"></div>
+    <div id="q2c-e4" class="k-box" style="left:84px;top:192px;width:64px;height:64px;background:#232F3E;font-size:34px">C</div>
+    <div id="q2c-e5" class="k-t" style="left:164px;top:196px;width:450px;font-size:30px;font-weight:800;color:#232F3E">sts:AssumeRole</div>
+    <div id="q2c-e6" class="k-t" style="left:90px;top:290px;width:520px;font-size:27px;font-weight:600;line-height:1.45">開発者が<b>自分で</b> AppRole になる権限</div>
+    <div id="q2c-e7" class="k-t" style="left:90px;top:440px;width:520px;font-size:27px;font-weight:600;line-height:1.45">ロールを使うのは EC2。開発者は渡すだけ</div>
+    <div id="q2c-e8" class="k-t" style="left:90px;top:590px;width:520px;font-size:27px;font-weight:600;line-height:1.45">同じロールの権限なので選びがち</div>
+    <div id="q2c-e9" class="k-x" style="left:560px;top:194px">✕</div>
+    <div id="q2c-e10" class="k-card" style="left:670px;top:170px;width:580px;height:560px;border-color:#C0392B;border-width:4px;"></div>
+    <div id="q2c-e11" class="k-box" style="left:694px;top:192px;width:64px;height:64px;background:#232F3E;font-size:34px">A</div>
+    <div id="q2c-e12" class="k-t" style="left:774px;top:196px;width:450px;font-size:30px;font-weight:800;color:#232F3E">信頼ポリシーに開発者</div>
+    <div id="q2c-e13" class="k-t" style="left:700px;top:290px;width:520px;font-size:27px;font-weight:600;line-height:1.45">信頼ポリシーに書くのは<br>ロールを<b>引き受ける</b>相手</div>
+    <div id="q2c-e14" class="k-t" style="left:700px;top:440px;width:520px;font-size:27px;font-weight:600;line-height:1.45">EC2 用なら<br><span class='k-mono'>ec2.amazonaws.com</span></div>
+    <div id="q2c-e15" class="k-x" style="left:1170px;top:194px">✕</div>
+    <div id="q2c-e16" class="k-card" style="left:1280px;top:170px;width:580px;height:560px;border-color:#C0392B;border-width:4px;"></div>
+    <div id="q2c-e17" class="k-box" style="left:1304px;top:192px;width:64px;height:64px;background:#232F3E;font-size:34px">D</div>
+    <div id="q2c-e18" class="k-t" style="left:1384px;top:196px;width:450px;font-size:30px;font-weight:800;color:#232F3E">CreateRole など</div>
+    <div id="q2c-e19" class="k-t" style="left:1310px;top:290px;width:520px;font-size:27px;font-weight:600;line-height:1.45">ロールを作る・ポリシーを付ける権限</div>
+    <div id="q2c-e20" class="k-t" style="left:1310px;top:440px;width:520px;font-size:27px;font-weight:600;line-height:1.45">ロールはもうある</div>
+    <div id="q2c-e21" class="k-x" style="left:1780px;top:194px">✕</div>
+    <div id="q2c-e22" class="k-principle" style="top:770px;background:#FDEBDC;color:#A4501A;border:3px solid #E8772E">根っこの思い込み：「EC2 には最初から IAM ロールが付いている」</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw) => { const s = Math.min(W / r[2], H / r[3]); return { x: (W - r[2] * s) / 2 - r[0] * s, y: (H - r[3] * s) / 2 - r[1] * s, scale: s }; };
+        fi("#q2c-e1", 0.1);
+    fi("#q2c-e2", 0.15);
+    fi("#q2c-e3", {{q2c-02}});
+    fi("#q2c-e4", {{q2c-02}});
+    fi("#q2c-e5", {{q2c-02}});
+    fi("#q2c-e6", {{q2c-02}});
+    fi("#q2c-e7", {{q2c-03}});
+    fi("#q2c-e8", {{q2c-04}});
+    pop("#q2c-e9", {{q2c-04}});
+    fi("#q2c-e10", {{q2c-05}});
+    fi("#q2c-e11", {{q2c-05}});
+    fi("#q2c-e12", {{q2c-05}});
+    fi("#q2c-e13", {{q2c-05}});
+    fi("#q2c-e14", {{q2c-05}}+4.0);
+    pop("#q2c-e15", {{q2c-05}}+4.0);
+    fi("#q2c-e16", {{q2c-06}});
+    fi("#q2c-e17", {{q2c-06}});
+    fi("#q2c-e18", {{q2c-06}});
+    fi("#q2c-e19", {{q2c-06}});
+    fi("#q2c-e20", {{q2c-06}}+3.0);
+    pop("#q2c-e21", {{q2c-06}}+3.0);
+    fi("#q2c-e22", {{q2c-07}}+0.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q2c"] = tl;
+  </script>
+</template>

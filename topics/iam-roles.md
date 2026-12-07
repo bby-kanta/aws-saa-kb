@@ -49,6 +49,10 @@ domain: IAM・アクセス管理
 
 - [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
 
+EC2 に最初からロールが付いているわけではなく、起動する人が iam:PassRole で渡し、起動後もそのロールを使い続けることを扱っています。
+
+- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、非公開、27:21）
+
 ## 関連トピック
 
 - [iam:PassRole（サービスにロールを渡す権限）](iam-passrole.md)：ロールを EC2 や Lambda に渡すときの権限
