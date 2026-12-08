@@ -25,6 +25,32 @@ aws_cloudfront_origin_access_control（OAC）は CloudFront 側のリソース�
 - 片方だけだと 403 になります。
 - バケットポリシーはディストリビューションの ARN を使うので、aws_cloudfront_distribution を先に作り、その ARN を aws_s3_bucket_policy に渡します。モジュールを分ける場合も、この順番になります。
 
+## 署名付き URL と署名付き Cookie のインフラの流れ
+
+どちらも、公開鍵と秘密鍵の組を使います。事前に、公開鍵を aws_cloudfront_public_key（CloudFront の公開鍵）として登録し、aws_cloudfront_key_group（キーグループ）にまとめ、キャッシュ動作の trusted_key_groups に指定します。秘密鍵は aws_secretsmanager_secret（Secrets Manager のシークレット）に置き、アプリだけが読みます。
+
+**署名付き URL**
+
+1. 利用者がアプリにログインします。Route 53（または別のアプリのドメイン）から、パブリックサブネットの aws_lb（ALB）を通り、プライベートサブネットのアプリ（EC2／ECS）へ届きます。
+2. アプリが Secrets Manager から秘密鍵を読み、1 ファイル用の署名付き URL を作って返します（例：`https://dxxx.cloudfront.net/docs/report.pdf?Expires=…&Signature=…&Key-Pair-Id=K…`）。
+3. ブラウザが、その URL で CloudFront に GET します。
+4. CloudFront が、キーグループの公開鍵で署名と有効期限を確認します。失敗すると 403 です。
+5. 成功し、キャッシュに無いとき（キャッシュミス）は、OAC（aws_cloudfront_origin_access_control）で署名して、プライベートな aws_s3_bucket から取得します。
+6. ファイルを利用者に返します。ファイルごとに URL が必要です。
+
+![署名付き URL のインフラの流れ](../diagrams/cloudfront-signed-url-flow.drawio.svg)
+
+**署名付き Cookie**
+
+手順 ① と ④〜⑥ は署名付き URL と同じです。違うのは ② と ③ です。
+
+2. アプリが Set-Cookie を 3 つ返します（CloudFront-Policy または CloudFront-Expires、CloudFront-Signature、CloudFront-Key-Pair-Id）。ポリシーの Resource は `/videos/course1/*` のようなワイルドカードにできます。
+3. プレイヤーは index.m3u8 と多数の .ts ファイルを通常の URL でリクエストし、ブラウザが Cookie を自動で送ります。
+
+Cookie のドメインは CloudFront のドメインと一致させる必要があります。アプリと同じ example.com 配下のカスタムドメインにします（例：app.example.com と cdn.example.com）。
+
+![署名付き Cookie のインフラの流れ](../diagrams/cloudfront-signed-cookie-flow.drawio.svg)
+
 ## よく混同する点・勘太さんの誤答傾向
 
 （まだ回答がありません。set 29 の採点後に追記します）
