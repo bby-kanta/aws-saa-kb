@@ -43,7 +43,7 @@ md = f"""# YouTube 公開準備 — video02
 
 - 動画ファイル: renders/video02_full.mp4
 - サムネイル候補: renders/thumbnail_a.png（濃色・PassRole 大きく＋VPC 図）／ renders/thumbnail_b.png（なる vs 渡す の対比）
-- 公開設定: **非公開**でアップ（公開・限定公開への切り替えは勘太さん本人）。子ども向けではない。再生リストなし
+- 公開設定: **公開**でアップ。子ども向けではない。再生リストなし
 - アップロードは、勘太さんの確認のあと
 
 ## タイトル

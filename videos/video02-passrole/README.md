@@ -1,6 +1,6 @@
 # サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所
 
-- YouTube: https://youtu.be/-Q-4HKSpflQ（非公開）
+- YouTube: https://youtu.be/-Q-4HKSpflQ（公開）
 - 尺: 27:21（1920×1080、30 fps）
 - 元にした出題: 勉強 Bot の事前学習と全5問（補強問題なし）。出題の記録は [2026-11-16](../../sets/2026-11-16-set8.md)。深掘りの一部には [2026-12-06 の PassRole の会話](../../sets/2026-12-06-set28.md) も使っています
 - 制作日: 2026-12-07（JST）、アップ日: 2026-12-07（JST）

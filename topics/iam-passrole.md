@@ -106,7 +106,7 @@ terraform apply は、lambda:CreateFunction のように role にロールの AR
 
 主題です。AssumeRole との違い、起動する人がロールを渡すこと、Terraform の apply、権限の書き場所（渡す人のポリシーと信頼ポリシー）を、事前学習から全5問まで通して整理しています。
 
-- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、非公開、27:21）
+- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、公開、27:21）
 
 ## 関連トピック
 

@@ -52,7 +52,7 @@ Q4。許可セットごとに `ssm:StartSession` の範囲を分ける例を扱�
 
 事前学習の Okta → IAM Identity Center の例、Q3 でフェデレーションでは MFA 条件キーが入らないこと、Q5 のグループからタグを出す例を扱っています。
 
-- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、非公開、27:21）
+- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、公開、27:21）
 
 ## 関連トピック
 

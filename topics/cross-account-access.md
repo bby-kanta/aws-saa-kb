@@ -75,7 +75,7 @@ SaaS が顧客 A 用に発行した ExternalId を信頼ポリシーの Conditio
 
 Q4。sts:ExternalId を必須にして混乱した代理問題を防ぐ話を、外部 ID なし／ありの図で扱っています。
 
-- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、非公開、27:21）
+- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、公開、27:21）
 
 ## 関連トピック
 

@@ -51,7 +51,7 @@ domain: IAM・アクセス管理
 
 EC2 に最初からロールが付いているわけではなく、起動する人が iam:PassRole で渡し、起動後もそのロールを使い続けることを扱っています。
 
-- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、非公開、27:21）
+- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、公開、27:21）
 
 ## 関連トピック
 
