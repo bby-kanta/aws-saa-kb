@@ -57,3 +57,4 @@ aws_s3_bucket_policy（バケットポリシー）はリソースベースポリ
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：ネットワーク ACL で拒否されるとタイムアウトになり、AccessDenied は返らない
 - [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](cloudfront-origin-protection.md)：OAC 用のバケットポリシー（cloudfront.amazonaws.com と AWS:SourceArn）
 - [セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）](security-detection-services.md)：バケットポリシーは誰が読めるか、Macie は中に何が入っているか
+- [S3 の暗号化（SSE-S3 と SSE-KMS）](s3-encryption.md)：SSE-KMS では S3 の権限に加えて鍵の権限（kms:Decrypt）も必要

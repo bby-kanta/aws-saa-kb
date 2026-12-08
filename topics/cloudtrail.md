@@ -47,3 +47,4 @@ Q3。StartSession は記録されますが、セッション中のコマンド�
 - [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：StartSession は記録されるが、セッション中のコマンドはセッションログ（S3 / CloudWatch Logs）に残す。データイベントでもコマンドは残らない
 - [VPC Traffic Mirroring](traffic-mirroring.md)：パケットのコピーは取れるが、Session Manager の通信は TLS のためコマンドは読めない。CloudTrail とは別の記録
 - [セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）](security-detection-services.md)：GuardDuty は CloudTrail の管理イベントを AWS 側で分析し、漏れたアクセスキーの不正使用などを検出する
+- [S3 の暗号化（SSE-S3 と SSE-KMS）](s3-encryption.md)：SSE-KMS の Decrypt は CloudTrail に記録される（SSE-S3 は残らない）

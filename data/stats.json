@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09 00:32 JST",
+ "generated_at": "2026-12-09 00:47 JST",
  "overall": {
   "answered": 112,
   "correct": 77,
@@ -698,6 +698,19 @@
     "「不明」で回答"
    ],
    "priority": 6
+  },
+  "s3-encryption": {
+   "title": "S3 の暗号化（SSE-S3 と SSE-KMS）",
+   "domain": "データ保護・暗号化",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
   },
   "secrets-manager": {
    "title": "AWS Secrets Manager",

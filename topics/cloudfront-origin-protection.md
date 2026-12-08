@@ -153,3 +153,4 @@ CloudFront というサービスとして、SigV4 署名付きで S3 にアク�
 - [S3 バケットポリシーと経路の制限](s3-bucket-policy.md)：OAC では Principal に cloudfront.amazonaws.com、AWS:SourceArn で自分のディストリビューションに限定
 - [AWS WAF](waf.md)：CloudFront に付けた WAF は、ALB への直接アクセスには効かない
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：ALB のセキュリティグループの送信元を CloudFront 用のマネージドプレフィックスリストにする
+- [S3 の暗号化（SSE-S3 と SSE-KMS）](s3-encryption.md)：SSE-KMS で良くなる点と注意点（OAI 非対応、バケットキー）
