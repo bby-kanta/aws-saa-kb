@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08 23:27 JST",
- "today": "2026-12-08",
+ "generated_at": "2026-12-09 00:31 JST",
+ "today": "2026-12-09",
  "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
  "items": [
   {
@@ -810,7 +810,7 @@
   },
   {
    "due": "2026-12-08",
-   "overdue": false,
+   "overdue": true,
    "question_id": 29,
    "set_id": 28,
    "no": 5,
@@ -825,7 +825,7 @@
   },
   {
    "due": "2026-12-08",
-   "overdue": false,
+   "overdue": true,
    "question_id": 69,
    "set_id": 18,
    "no": 1,
@@ -840,7 +840,7 @@
   },
   {
    "due": "2026-12-08",
-   "overdue": false,
+   "overdue": true,
    "question_id": 70,
    "set_id": 18,
    "no": 2,
@@ -855,7 +855,7 @@
   },
   {
    "due": "2026-12-08",
-   "overdue": false,
+   "overdue": true,
    "question_id": 72,
    "set_id": 18,
    "no": 4,
@@ -870,7 +870,7 @@
   },
   {
    "due": "2026-12-08",
-   "overdue": false,
+   "overdue": true,
    "question_id": 73,
    "set_id": 18,
    "no": 5,
@@ -885,7 +885,7 @@
   },
   {
    "due": "2026-12-08",
-   "overdue": false,
+   "overdue": true,
    "question_id": 109,
    "set_id": 28,
    "no": 4,

@@ -26,6 +26,67 @@ domain: 高可用性・災害対策
 
 Terraform では、aws_cloudfront_distribution の `origin` ブロックに `domain_name`（オリジンのドメイン名）と `origin_id`（ディストリビューション内でオリジンを区別する名前）を書きます。キャッシュ動作の `target_origin_id` に、この `origin_id` を指定します。AWS 以外のサーバー（カスタムオリジン）も、同じ `origin` ブロックで指定できます。
 
+## ALB の前段に CloudFront を置く理由
+
+CloudFront を置かない場合、日本の利用者も海外の利用者も、東京リージョンの aws_lb（ALB）へ直接つながります。CloudFront を ALB の前段に置くと、利用者は近くのエッジロケーションへ接続します。
+
+![CloudFront なし：ALB に直接アクセス](../diagrams/alb-only.drawio.svg)
+
+日本の利用者も海外の利用者も、東京リージョンの VPC のパブリックサブネットにある aws_lb（ALB）へ直接アクセスします。海外からは長い往復になり、TLS は東京の ALB で終端します。静的ファイルを含むすべてのリクエストが ALB とプライベートサブネットの aws_instance（EC2）に届きます。aws_wafv2_web_acl（WAF）は ALB に付いているので、攻撃のリクエストは東京リージョンまで届いてからブロックされます。
+
+![CloudFront あり：ALB の前段に CloudFront](../diagrams/cloudfront-in-front-of-alb.drawio.svg)
+
+利用者は近くのエッジロケーション（aws_cloudfront_distribution）へ接続し、TLS はエッジで終端します。エッジから東京までは AWS のネットワークを通ります。キャッシュヒットはエッジから返すので、ALB には届きません。WAF（scope = CLOUDFRONT）、AWS Shield、geo_restriction（地理的制限）はエッジで働きます。パスで振り分け、`/static/*` は aws_s3_bucket（OAC 付き）、`/api/*` は aws_lb（ALB）へ送ります。
+
+### 4 つの利点
+
+1. **キャッシュ：** 静的ファイルなどはエッジのキャッシュから返すので、キャッシュヒットしたリクエストは ALB と EC2 に届きません。
+2. **世界中での遅延の短縮と、エッジでの TLS 終端：** 利用者は近くのエッジロケーションへ接続し、TLS もエッジで終端します。エッジからオリジン（東京）までは AWS のネットワークを通るので、海外の利用者でも往復が短くなります。
+3. **エッジでの WAF・Shield・地理的制限：** aws_wafv2_web_acl（scope = CLOUDFRONT）、AWS Shield、geo_restriction がエッジで働くので、攻撃や許可していない国からのリクエストを、東京リージョンに届く前に止められます。
+4. **1 つのドメインでパスによる振り分け：** 1 つの aws_cloudfront_distribution に複数のオリジンを置き、ordered_cache_behavior の path_pattern で、`/static/*` は S3、`/api/*` は ALB のように振り分けます。
+
+### エッジで止める良さ
+
+- 攻撃のリクエストが ALB や EC2 に届かないので、ALB に負荷がかからず、Auto Scaling による費用も増えません。
+- DDoS の通信は多数のエッジに分散されます。Shield Standard は、SYN フラッドなどの L3/L4 の攻撃をエッジで止めます。
+- オリジン（ALB など）を利用者から隠せます。
+
+### CloudFront を置かなくてもよい場合
+
+- 利用者が東京リージョンの近く（国内）だけで、海外からのアクセスがない場合。
+- キャッシュできる静的ファイルが少なく、ほとんどが動的な処理の場合。
+- 社内向けの管理画面など、インターネットに公開しない場合。
+
+### 注意：ALB への直接アクセスを止める
+
+CloudFront を置いても、ALB の DNS 名を知っていれば、CloudFront を通らずに ALB へ直接アクセスできます。その場合、CloudFront に付けた WAF や geo_restriction は効きません。次の 2 つで、CloudFront 経由だけにします。
+
+- ALB の aws_security_group（セキュリティグループ）の受信ルールの送信元を、AWS マネージドプレフィックスリスト `com.amazonaws.global.cloudfront.origin-facing` にする。
+- origin の custom_header（カスタムヘッダー）に秘密の値を付け、aws_lb_listener_rule（リスナールール）でその値がないリクエストを 403 にする。
+
+### WAF は CloudFront と ALB の両方に置ける（WCU の分散）
+
+- CloudFront には CLOUDFRONT スコープの Web ACL（us-east-1 で作成）を、ALB には REGIONAL スコープの Web ACL を紐づけます。1 つのリソースに紐づけられる Web ACL は 1 つまでです。
+- WCU（WAF のルールの容量）の上限 1500 は Web ACL ごとです。CloudFront と ALB に分ければ、合計 3000 まで使えます。申請すれば最大 5000 まで上げられますが、1500 を超えた分は追加料金です。
+- 分け方の例：CloudFront 側に地域制限・レートベースのルール・マネージドの共通ルール・Bot Control を置き、ALB 側にアプリ固有のパスやヘッダーのルールを置きます。
+- 注意点：
+  - ALB から見ると、送信元 IP は CloudFront の IP になります。ALB 側の IP ルールやレートベースのルールでは、forwarded IP（X-Forwarded-For）の設定が必要です。
+  - キャッシュヒットしたリクエストは、ALB 側の WAF を通りません。
+  - 両方の WAF を通るリクエストは、WAF のリクエスト料金が 2 回かかります。
+
+### CloudFront の費用感
+
+- AWS のオリジン（S3、ALB など）から CloudFront への転送は無料です。
+- インターネットへのデータ転送（送信）の料金は、ALB や EC2 から直接送る場合と同じくらいか、それより安いです。
+- 常時無料枠は、月 1TB の転送と 1000 万リクエストです。
+- キャッシュヒットが増えると、ALB の LCU と EC2 の使用量が減ります。
+- キャッシュヒット率が低い場合、WAF のルールが多い場合、Shield Advanced を使う場合は高くなります。
+- 正確な金額は AWS Pricing Calculator で確認します。
+
+### 実際の会社だと
+
+公開サイトは CloudFront ＋ WAF ＋ ALB の構成にします。社内向けの管理画面は、CloudFront を置かず ALB だけにします。
+
 ## よく混同する点・勘太さんの誤答傾向
 
 - 2026-11-29 に、CloudFront 用の WAF のリージョン設定を「不明」と回答しました。CloudFront はグローバルなサービスなので、WAF も us-east-1 で作ります。
@@ -67,6 +128,14 @@ provider の alias で us-east-1 を指定し、aws_acm_certificate をそちら
 ![オリジンとは](../diagrams/cloudfront-origin-basics.drawio.svg)
 
 利用者のリクエストはエッジロケーション（aws_cloudfront_distribution）へ届きます。キャッシュヒットならエッジから返し、キャッシュミスのときだけオリジンへ取りに行きます。1 つのディストリビューションで、`/static/*` は aws_s3_bucket（OAC 付き）、`/api/*` は VPC のパブリックサブネットにある aws_lb（ALB）→ プライベートサブネットの aws_instance（EC2）へ振り分けます。AWS 以外のサーバーもカスタムオリジンとして指定できます。
+
+![CloudFront なし：ALB に直接アクセス](../diagrams/alb-only.drawio.svg)
+
+日本と海外の利用者が東京リージョンの aws_lb（ALB）へ直接アクセスする構成。海外からは長い往復、TLS は東京で終端、静的ファイルも毎回 ALB と EC2 に届く。WAF は ALB に付いているので、攻撃は東京リージョンまで届いてからブロックされる。
+
+![CloudFront あり：ALB の前段に CloudFront](../diagrams/cloudfront-in-front-of-alb.drawio.svg)
+
+利用者が近くのエッジロケーションへ接続し、TLS はエッジで終端。エッジから東京までは AWS のネットワーク。キャッシュヒットはエッジから返し、WAF（CLOUDFRONT スコープ）・Shield・geo_restriction はエッジで働く。`/static/*` は S3（OAC）、`/api/*` は ALB。ALB への直接アクセスは、セキュリティグループのプレフィックスリストとカスタムヘッダーで止める。
 
 ## 関連トピック
 

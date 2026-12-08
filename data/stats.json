@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08 23:27 JST",
+ "generated_at": "2026-12-09 00:31 JST",
  "overall": {
   "answered": 112,
   "correct": 77,
@@ -903,7 +903,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 6
+   "priority": 5
   },
   "vpc-dhcp-options": {
    "title": "DHCP オプションセット",
