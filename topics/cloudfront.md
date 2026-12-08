@@ -74,6 +74,18 @@ CloudFront を置いても、ALB の DNS 名を知っていれば、CloudFront �
   - キャッシュヒットしたリクエストは、ALB 側の WAF を通りません。
   - 両方の WAF を通るリクエストは、WAF のリクエスト料金が 2 回かかります。
 
+#### 2 回通さない・パスで出し分ける工夫
+
+WAF の Web ACL はリソース（ALB）に紐づきます。そのため、CloudFront のオリジンの設定だけでは、ALB に紐づけた Web ACL を避けられません。ALB に届いたリクエストは、すべてその Web ACL を通ります。2 回通さないようにする方法は 3 つあります。
+
+1. **ルールにスコープダウン条件を付ける：** ALB 側のルールに、対象のパスだけを見る条件を付けます。ただし、WAF のリクエスト料金は、ルールの対象かどうかに関係なく、Web ACL を通ったリクエストの件数でかかります。
+2. **パスでオリジンを分ける：** ordered_cache_behavior（キャッシュ動作）で `/static/*` を aws_s3_bucket などに振り分ければ、そのリクエストは ALB に届かないので、ALB の WAF を通りません。WAF を付けない ALB を別に立てる方法もありますが、コストと管理が増えます。
+3. **ALB の Web ACL をやめる：** ALB の Web ACL を外し、セキュリティグループのプレフィックスリスト（com.amazonaws.global.cloudfront.origin-facing）とカスタムヘッダーで ALB への直接アクセスを塞ぎます。WAF は CloudFront の Web ACL 1 つにまとめ、ルールの中でパスごとに絞ります。WAF の課金は 1 回です。
+
+リクエスト料金の目安は、100 万件あたり約 0.6 ドルです。
+
+実際の会社だと：まず CloudFront 側の Web ACL 1 つで始め、WCU が足りなくなったら ALB 側にも分けます。
+
 ### CloudFront の費用感
 
 - AWS のオリジン（S3、ALB など）から CloudFront への転送は無料です。
