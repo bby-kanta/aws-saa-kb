@@ -20,7 +20,7 @@ domain: ネットワークセキュリティ
 
 aws_cloudfront_origin_access_control（OAC）は CloudFront 側のリソースです。S3 側では、その署名付きリクエストを受け入れる aws_s3_bucket_policy（バケットポリシー）を書きます。両方そろったときだけ、S3 は 200 を返します。
 
-- **CloudFront 側：** aws_cloudfront_origin_access_control を作り（origin_type = "s3"、signing_behavior = "always"、signing_protocol = "sigv4"）、aws_cloudfront_distribution の origin ブロックの origin_access_control_id で参照します。役割は、CloudFront が S3 へのリクエストに SigV4 の署名を付けることです。
+- **CloudFront 側：** aws_cloudfront_origin_access_control を作り（origin_access_control_origin_type = "s3"、signing_behavior = "always"、signing_protocol = "sigv4"）、aws_cloudfront_distribution の origin ブロックの origin_access_control_id で参照します。役割は、CloudFront が S3 へのリクエストに SigV4 の署名を付けることです。
 - **S3 側：** aws_s3_bucket_policy に、Principal Service = cloudfront.amazonaws.com、Action = s3:GetObject、Condition AWS:SourceArn = ディストリビューションの ARN を書きます。aws_s3_bucket_public_access_block（パブリックアクセスのブロック）は有効のままです。役割は、署名付きリクエストを受け入れることです。
 - 片方だけだと 403 になります。
 - バケットポリシーはディストリビューションの ARN を使うので、aws_cloudfront_distribution を先に作り、その ARN を aws_s3_bucket_policy に渡します。モジュールを分ける場合も、この順番になります。
