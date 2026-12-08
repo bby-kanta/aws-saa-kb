@@ -43,7 +43,19 @@ Organizations の中にセキュリティ用のアカウントを 1 つ作り、
 
 ## 図
 
-- 作るなら：材料（CloudTrail・フローログ・DNS／EC2・ECR・Lambda／S3）から GuardDuty・Inspector・Macie へ、それぞれの検出結果が Security Hub に集まり、GuardDuty から Detective で調査する流れ。Firewall Manager は管理者アカウントから全アカウントへルールを配る矢印で別の図にする。
+Set 30 の事前学習用の図です（答えを示さない、仕組みだけの図）。
+
+![検出サービスの材料と Security Hub への集約（事前学習）](../diagrams/set30-pre-detection-to-securityhub.drawio.svg)
+
+材料と検出サービスの対応です。aws_cloudtrail（CloudTrail）、VPC フローログ、DNS ログは aws_guardduty_detector（GuardDuty、脅威の検出）の材料です。aws_instance（EC2）、aws_ecr_repository（ECR のイメージ）、aws_lambda_function（Lambda 関数）は aws_inspector2_enabler（Inspector、脆弱性のスキャン）の対象です。aws_s3_bucket（S3 バケット）は aws_macie2_account（Macie、機密データの検出）の対象です。それぞれの検出結果は aws_securityhub_account（Security Hub、検出結果をまとめて見る）に集まります。GuardDuty はログを直接読みます。VPC フローログや CloudTrail の証跡を自分で有効にしなくても、GuardDuty は AWS 側のログを分析します。
+
+![Detective は検出結果を調査するためのグラフ（事前学習）](../diagrams/set30-pre-detective.drawio.svg)
+
+GuardDuty の検出結果を調査するときは aws_detective_graph（動作グラフ）を使います。どの IP アドレス（例：203.0.113.10）が、どの IAM ロール（aws_iam_role）で、どのリソース（aws_s3_bucket）に触れたかを、つながりのグラフと時間の並び（10:00 → 10:05 → 10:20）でたどれます。Detective は検出をしない（調査用）です。検出するのは GuardDuty などで、Detective はその原因をたどるために使います。
+
+![Firewall Manager が組織全体に共通の WAF を配る仕組み（事前学習）](../diagrams/set30-pre-firewall-manager.drawio.svg)
+
+AWS Organizations（aws_organizations_organization）の中に Firewall Manager の管理者アカウント（aws_fms_admin_account）があります。そこの aws_fms_policy（remediation_enabled = true）が、メンバーアカウントの VPC のパブリックサブネットにある aws_lb（ALB）と、aws_cloudfront_distribution に、共通の aws_wafv2_web_acl（WAF）を適用します。新しく追加したアカウントのリソースにも自動で適用されます。Firewall Manager を使うには AWS Organizations が必要です。
 
 ## 関連トピック
 
