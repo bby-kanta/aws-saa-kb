@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-07 23:18 JST",
- "today": "2026-12-07",
+ "generated_at": "2026-12-08 21:28 JST",
+ "today": "2026-12-08",
  "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
  "items": [
   {
@@ -47,51 +47,6 @@
    "point": "外部ID（sts:ExternalId）と混乱した代理問題",
    "interval_days": 3,
    "streak": 1
-  },
-  {
-   "due": "2026-11-20",
-   "overdue": true,
-   "question_id": 44,
-   "set_id": 29,
-   "no": 6,
-   "set_file": "sets/2026-12-07-set29.md",
-   "topics": [
-    "rds-multi-az-read-replica"
-   ],
-   "domain": "高可用性・災害対策",
-   "point": "RDS リードレプリカと Multi-AZ の違い",
-   "interval_days": 1,
-   "streak": 0
-  },
-  {
-   "due": "2026-11-20",
-   "overdue": true,
-   "question_id": 45,
-   "set_id": 29,
-   "no": 7,
-   "set_file": "sets/2026-12-07-set29.md",
-   "topics": [
-    "auto-scaling"
-   ],
-   "domain": "高可用性・災害対策",
-   "point": "Auto Scaling グループのヘルスチェック種類",
-   "interval_days": 1,
-   "streak": 0
-  },
-  {
-   "due": "2026-11-22",
-   "overdue": true,
-   "question_id": 59,
-   "set_id": 29,
-   "no": 8,
-   "set_file": "sets/2026-12-07-set29.md",
-   "topics": [
-    "aws-backup"
-   ],
-   "domain": "高可用性・災害対策",
-   "point": "AWS Backup",
-   "interval_days": 1,
-   "streak": 0
   },
   {
    "due": "2026-11-22",
@@ -839,7 +794,7 @@
   },
   {
    "due": "2026-12-07",
-   "overdue": false,
+   "overdue": true,
    "question_id": 115,
    "set_id": 27,
    "no": 3,
@@ -947,6 +902,21 @@
   {
    "due": "2026-12-09",
    "overdue": false,
+   "question_id": 59,
+   "set_id": 29,
+   "no": 8,
+   "set_file": "sets/2026-12-07-set29.md",
+   "topics": [
+    "aws-backup"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "AWS Backup",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-09",
+   "overdue": false,
    "question_id": 74,
    "set_id": 19,
    "no": 1,
@@ -1020,6 +990,53 @@
    "streak": 1
   },
   {
+   "due": "2026-12-09",
+   "overdue": false,
+   "question_id": 121,
+   "set_id": 29,
+   "no": 2,
+   "set_file": "sets/2026-12-07-set29.md",
+   "topics": [
+    "cloudfront-origin-protection",
+    "security-groups-nacl"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "CloudFront を迂回した ALB への直接アクセスを防ぐ（マネージドプレフィックスリストとカスタムヘッダー）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-09",
+   "overdue": false,
+   "question_id": 122,
+   "set_id": 29,
+   "no": 3,
+   "set_file": "sets/2026-12-07-set29.md",
+   "topics": [
+    "cloudfront-origin-protection"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "有料会員だけに配信する（署名付き Cookie と信頼されたキーグループ）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-09",
+   "overdue": false,
+   "question_id": 124,
+   "set_id": 29,
+   "no": 5,
+   "set_file": "sets/2026-12-07-set29.md",
+   "topics": [
+    "cloudfront-origin-protection",
+    "s3-bucket-policy"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "SSE-KMS で暗号化したバケットを CloudFront から読む（OAI から OAC への移行と KMS キーポリシー）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
    "due": "2026-12-10",
    "overdue": false,
    "question_id": 79,
@@ -1062,6 +1079,36 @@
    "domain": "ネットワークセキュリティ",
    "point": "Transit Gateway によるハブ＆スポーク",
    "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-11",
+   "overdue": false,
+   "question_id": 44,
+   "set_id": 29,
+   "no": 6,
+   "set_file": "sets/2026-12-07-set29.md",
+   "topics": [
+    "rds-multi-az-read-replica"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "RDS リードレプリカと Multi-AZ の違い",
+   "interval_days": 3,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-11",
+   "overdue": false,
+   "question_id": 45,
+   "set_id": 29,
+   "no": 7,
+   "set_file": "sets/2026-12-07-set29.md",
+   "topics": [
+    "auto-scaling"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "Auto Scaling グループのヘルスチェック種類",
+   "interval_days": 3,
    "streak": 1
   },
   {
@@ -1416,6 +1463,37 @@
    ],
    "domain": "ネットワークセキュリティ",
    "point": "ACM 証明書の自動更新（DNS 検証と検証用 CNAME）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-22",
+   "overdue": false,
+   "question_id": 120,
+   "set_id": 29,
+   "no": 1,
+   "set_file": "sets/2026-12-07-set29.md",
+   "topics": [
+    "cloudfront-origin-protection",
+    "s3-bucket-policy"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "CloudFront 経由だけで S3 を読ませる（オリジンアクセスコントロールとバケットポリシー）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-22",
+   "overdue": false,
+   "question_id": 123,
+   "set_id": 29,
+   "no": 4,
+   "set_file": "sets/2026-12-07-set29.md",
+   "topics": [
+    "cloudfront-origin-protection"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "国単位で配信を止める（CloudFront の地理的制限と price_class の違い）",
    "interval_days": 14,
    "streak": 1
   }

@@ -26,7 +26,7 @@ backup=daily のタグを付けたリソースを自動で対象にし、大阪�
 |---|---|---|---|
 | 2026-11-18 | [Set 12 Q1](../sets/2026-11-18-set12.md) | DR 戦略：バックアップと復元（AWS Backup のリージョン間コピー） | 期限切れ |
 | 2026-11-19 | [Set 15 Q5](../sets/2026-11-19-set15.md) | AWS Backup | ❌（D→C） |
-| 2026-12-07 | [Set 29 Q8](../sets/2026-12-07-set29.md) | AWS Backup | 未回答 |
+| 2026-12-07 | [Set 29 Q8](../sets/2026-12-07-set29.md) | AWS Backup | ❌（B→C） |
 <!-- AUTO:history:end -->
 
 ## 図
