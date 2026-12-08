@@ -18,6 +18,14 @@ domain: 高可用性・災害対策
 - エッジロケーションはキャッシュを持ち、TLS をここで復号します。キャッシュにあればオリジンへは行きません。キャッシュに無いときだけ、オリジン（例：東京リージョンの S3 や ALB）へ取りに行きます。TLS をどこで終端するかは、[TLS と終端する場所](tls-termination.md) を参照してください。
 - リージョンは、自分で EC2 や ACM などのリソースを作る場所です。エッジロケーションには、自分でリソースを置くことはできません。CloudFront、Route 53、WAF、Lambda@Edge が自動で使います。
 
+## オリジンとは
+
+オリジンは、aws_cloudfront_distribution（ディストリビューション）が、キャッシュに無いコンテンツを取りに行く元の場所です。利用者のリクエストはまずエッジロケーションへ届きます。キャッシュにあれば（キャッシュヒット）、エッジからそのまま返します。キャッシュに無いとき（キャッシュミス）だけ、エッジがオリジンへ取りに行きます。
+
+1 つのディストリビューションに、オリジンを複数置けます。どのパスをどのオリジンへ送るかは、ordered_cache_behavior（キャッシュ動作）の path_pattern で決めます。図の例では、`/static/*` は aws_s3_bucket（静的ファイル、OAC 付き）、`/api/*` は VPC のパブリックサブネットにある aws_lb（ALB）です。ALB の先は、プライベートサブネットの aws_instance（EC2）で API を処理します。
+
+Terraform では、aws_cloudfront_distribution の `origin` ブロックに `domain_name`（オリジンのドメイン名）と `origin_id`（ディストリビューション内でオリジンを区別する名前）を書きます。キャッシュ動作の `target_origin_id` に、この `origin_id` を指定します。AWS 以外のサーバー（カスタムオリジン）も、同じ `origin` ブロックで指定できます。
+
 ## よく混同する点・勘太さんの誤答傾向
 
 - 2026-11-29 に、CloudFront 用の WAF のリージョン設定を「不明」と回答しました。CloudFront はグローバルなサービスなので、WAF も us-east-1 で作ります。
@@ -55,6 +63,10 @@ CloudFront に付けられる証明書は us-east-1 の ACM だけです。東�
 provider の alias で us-east-1 を指定し、aws_acm_certificate をそちらで作ります。
 
 - 作るなら：CloudFront ＋ WAF（us-east-1）＋ 東京のオリジンの構成図
+
+![オリジンとは](../diagrams/cloudfront-origin-basics.drawio.svg)
+
+利用者のリクエストはエッジロケーション（aws_cloudfront_distribution）へ届きます。キャッシュヒットならエッジから返し、キャッシュミスのときだけオリジンへ取りに行きます。1 つのディストリビューションで、`/static/*` は aws_s3_bucket（OAC 付き）、`/api/*` は VPC のパブリックサブネットにある aws_lb（ALB）→ プライベートサブネットの aws_instance（EC2）へ振り分けます。AWS 以外のサーバーもカスタムオリジンとして指定できます。
 
 ## 関連トピック
 
