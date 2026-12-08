@@ -16,6 +16,15 @@ domain: ネットワークセキュリティ
 - 国単位の制限は restrictions の geo_restriction（地理的制限、whitelist / blacklist）で 403 を返します。price_class（価格クラス）は配信に使うエッジの範囲と費用の設定で、アクセス制限ではありません。
 - CloudFront に付けた WAF や地理的制限は、CloudFront を通るリクエストにしか効きません。
 
+## OAC は CloudFront 側と S3 側の両方で設定する
+
+aws_cloudfront_origin_access_control（OAC）は CloudFront 側のリソースです。S3 側では、その署名付きリクエストを受け入れる aws_s3_bucket_policy（バケットポリシー）を書きます。両方そろったときだけ、S3 は 200 を返します。
+
+- **CloudFront 側：** aws_cloudfront_origin_access_control を作り（origin_type = "s3"、signing_behavior = "always"、signing_protocol = "sigv4"）、aws_cloudfront_distribution の origin ブロックの origin_access_control_id で参照します。役割は、CloudFront が S3 へのリクエストに SigV4 の署名を付けることです。
+- **S3 側：** aws_s3_bucket_policy に、Principal Service = cloudfront.amazonaws.com、Action = s3:GetObject、Condition AWS:SourceArn = ディストリビューションの ARN を書きます。aws_s3_bucket_public_access_block（パブリックアクセスのブロック）は有効のままです。役割は、署名付きリクエストを受け入れることです。
+- 片方だけだと 403 になります。
+- バケットポリシーはディストリビューションの ARN を使うので、aws_cloudfront_distribution を先に作り、その ARN を aws_s3_bucket_policy に渡します。モジュールを分ける場合も、この順番になります。
+
 ## よく混同する点・勘太さんの誤答傾向
 
 （まだ回答がありません。set 29 の採点後に追記します）
@@ -77,6 +86,10 @@ CloudFront の署名付き Cookie は CloudFront にアクセスさせるので�
 ![price_class は「使うエッジの範囲」と費用の設定](../diagrams/set29-pre-price-class.drawio.svg)
 
 PriceClass_100 は北米・欧州、200 はそこにアジア・中東・アフリカを加えた範囲、All はすべてのエッジです。範囲外の地域の利用者も、選んだ範囲の遠いエッジから配信されます。アクセス制限ではありません。
+
+![OAC は CloudFront 側と S3 側の両方で設定する](../diagrams/oac-two-sided-setup.drawio.svg)
+
+左は CloudFront 側（OAC を作り、origin_access_control_id で参照して SigV4 の署名を付ける）、右は S3 側（バケットポリシーで cloudfront.amazonaws.com と AWS:SourceArn を書き、署名付きリクエストを受け入れる）です。両方設定すると 200、片方だけだと 403 です。
 
 ## 関連トピック
 
