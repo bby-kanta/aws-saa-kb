@@ -51,6 +51,28 @@ Cookie のドメインは CloudFront のドメインと一致させる必要が�
 
 ![署名付き Cookie のインフラの流れ](../diagrams/cloudfront-signed-cookie-flow.drawio.svg)
 
+## OAI と OAC の違い
+
+どちらも「S3 を CloudFront からだけ読めるようにする」仕組みです。aws_cloudfront_origin_access_identity（OAI）が旧方式（レガシー、非推奨）で、aws_cloudfront_origin_access_control（OAC）がそれに代わる推奨の方式です。違いは、S3 側から見て「誰がアクセスしてきたか」の表し方です。
+
+| | OAI（旧方式・レガシー） | OAC（推奨） |
+|---|---|---|
+| S3 から見たアクセス元 | CloudFront 専用の OAI ユーザー | CloudFront というサービス |
+| オリジンへの指定 | `origin { s3_origin_config { origin_access_identity = aws_cloudfront_origin_access_identity.x.cloudfront_access_identity_path } }` | `origin { origin_access_control_id = aws_cloudfront_origin_access_control.x.id }` |
+| バケットポリシーの Principal | `"AWS": "arn:aws:iam::cloudfront:user/CloudFront Origin Access Identity EXXXXXXXX"` | `"Service": "cloudfront.amazonaws.com"` と Condition の `AWS:SourceArn`（ディストリビューションの ARN） |
+| リクエストの署名 | 専用ユーザーとしてアクセス | リクエストごとに SigV4 の署名を付ける（signing_protocol = "sigv4"、signing_behavior = "always"） |
+| SSE-KMS（aws_kms_key、カスタマー管理キー） | 使えない。KMS のキーポリシーに OAI を書けず、kms:Decrypt を許可できない | 使える。キーポリシーにも同じ Principal と条件で kms:Decrypt を許可する |
+| リージョン | 2022 年 12 月以降に追加されたリージョン（オプトインリージョン）の S3 は使えない | すべてのリージョンで使える |
+| HTTP メソッド | 読み取りだけ（PUT / DELETE は送れない） | PUT / DELETE も送れる |
+
+![OAI（aws_cloudfront_origin_access_identity）：旧方式](../diagrams/oai-basics.drawio.svg)
+
+CloudFront 側で aws_cloudfront_origin_access_identity を作り、origin の s3_origin_config に指定します。S3 へのアクセスは CloudFront 専用の OAI ユーザーとして行われ、aws_s3_bucket_policy の Principal は "AWS" の OAI ユーザーです。下の制限（SSE-KMS、2022 年 12 月以降のリージョン、PUT / DELETE）のため、レガシー扱いです。
+
+![OAC（aws_cloudfront_origin_access_control）：推奨](../diagrams/oac-basics.drawio.svg)
+
+aws_cloudfront_origin_access_control（sigv4、always）を origin_access_control_id でオリジンに付け、リクエストごとに SigV4 の署名を付けます。aws_s3_bucket_policy の Principal は "Service": "cloudfront.amazonaws.com"、Condition は AWS:SourceArn です。SSE-KMS のときは、aws_kms_key のキーポリシーにも同じ Principal と条件で kms:Decrypt を許可します。
+
 ## よく混同する点・勘太さんの誤答傾向
 
 （まだ回答がありません。set 29 の採点後に追記します）
@@ -116,6 +138,14 @@ PriceClass_100 は北米・欧州、200 はそこにアジア・中東・アフ�
 ![OAC は CloudFront 側と S3 側の両方で設定する](../diagrams/oac-two-sided-setup.drawio.svg)
 
 左は CloudFront 側（OAC を作り、origin_access_control_id で参照して SigV4 の署名を付ける）、右は S3 側（バケットポリシーで cloudfront.amazonaws.com と AWS:SourceArn を書き、署名付きリクエストを受け入れる）です。両方設定すると 200、片方だけだと 403 です。
+
+![OAI（aws_cloudfront_origin_access_identity）：旧方式](../diagrams/oai-basics.drawio.svg)
+
+CloudFront 専用の OAI ユーザーとして S3 にアクセスする旧方式。バケットポリシーの Principal は "AWS" の OAI ユーザー。SSE-KMS、2022 年 12 月以降のリージョン、PUT / DELETE に対応しない。
+
+![OAC（aws_cloudfront_origin_access_control）：推奨](../diagrams/oac-basics.drawio.svg)
+
+CloudFront というサービスとして、SigV4 署名付きで S3 にアクセスする推奨方式。バケットポリシー（と任意で aws_kms_key のキーポリシー）の Principal は "Service": "cloudfront.amazonaws.com" と AWS:SourceArn。SSE-KMS、すべてのリージョン、PUT / DELETE に対応。
 
 ## 関連トピック
 
