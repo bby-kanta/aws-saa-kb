@@ -35,6 +35,7 @@ domain: ネットワークセキュリティ
 | 2026-12-03 | [Set 26 Q5](../sets/2026-12-03-set26.md) | ゲートウェイ型エンドポイント経由のアクセスと送信元 IP の条件 | ❌（未回答→C） |
 | 2026-12-07 | [Set 29 Q1](../sets/2026-12-07-set29.md) | CloudFront 経由だけで S3 を読ませる（オリジンアクセスコントロールとバケットポリシー） | ⭕ |
 | 2026-12-07 | [Set 29 Q5](../sets/2026-12-07-set29.md) | SSE-KMS で暗号化したバケットを CloudFront から読む（OAI から OAC への移行と KMS キーポリシー） | ❌（A→B） |
+| 2026-12-08 | [Set 30 Q3](../sets/2026-12-08-set30.md) | S3 の中の個人情報の洗い出し（Macie） | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -55,3 +56,4 @@ aws_s3_bucket_policy（バケットポリシー）はリソースベースポリ
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](vpc-endpoints.md)：aws:SourceVpce でバケット側から経路を限定
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：ネットワーク ACL で拒否されるとタイムアウトになり、AccessDenied は返らない
 - [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](cloudfront-origin-protection.md)：OAC 用のバケットポリシー（cloudfront.amazonaws.com と AWS:SourceArn）
+- [セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）](security-detection-services.md)：バケットポリシーは誰が読めるか、Macie は中に何が入っているか

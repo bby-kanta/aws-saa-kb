@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08 22:18 JST",
+ "generated_at": "2026-12-08 23:03 JST",
  "today": "2026-12-08",
  "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
  "items": [
@@ -52,9 +52,9 @@
    "due": "2026-11-22",
    "overdue": true,
    "question_id": 66,
-   "set_id": 17,
-   "no": 2,
-   "set_file": "sets/2026-11-21-set17.md",
+   "set_id": 30,
+   "no": 6,
+   "set_file": "sets/2026-12-08-set30.md",
    "topics": [
     "efs"
    ],
@@ -82,9 +82,9 @@
    "due": "2026-11-25",
    "overdue": true,
    "question_id": 71,
-   "set_id": 18,
-   "no": 3,
-   "set_file": "sets/2026-11-21-set18.md",
+   "set_id": 30,
+   "no": 7,
+   "set_file": "sets/2026-12-08-set30.md",
    "topics": [
     "route53-routing"
    ],
@@ -172,9 +172,9 @@
    "due": "2026-11-27",
    "overdue": true,
    "question_id": 81,
-   "set_id": 20,
-   "no": 3,
-   "set_file": "sets/2026-11-25-set20.md",
+   "set_id": 30,
+   "no": 8,
+   "set_file": "sets/2026-12-08-set30.md",
    "topics": [
     "privatelink"
    ],

@@ -399,5 +399,22 @@
     "cloudfront-origin-protection",
     "s3-bucket-policy"
   ],
+  "125": [
+    "security-detection-services"
+  ],
+  "126": [
+    "security-detection-services"
+  ],
+  "127": [
+    "security-detection-services",
+    "s3-bucket-policy"
+  ],
+  "128": [
+    "security-detection-services"
+  ],
+  "129": [
+    "security-detection-services",
+    "waf"
+  ],
   "_note": "問題 ID → topics/ のスラッグ。新しい問題を作ったら必ず追記する。"
 }

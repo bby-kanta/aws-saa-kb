@@ -37,3 +37,4 @@ domain: ネットワークセキュリティ
 - [VPC フローログ](vpc-flow-logs.md)：フローログは通信、Config は設定の変更履歴
 - [VPC Reachability Analyzer](reachability-analyzer.md)：止めている設定を特定した後、いつ変わったかを Config で見る
 - [AWS CloudTrail（API の操作履歴）](cloudtrail.md)：いつ変わったか（Config）の後に、誰が変えたか（CloudTrail）
+- [セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）](security-detection-services.md)：Security Hub のセキュリティ標準と Firewall Manager は、Config の有効化が前提

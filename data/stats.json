@@ -1,13 +1,15 @@
 {
- "generated_at": "2026-12-08 22:18 JST",
+ "generated_at": "2026-12-08 23:03 JST",
  "overall": {
   "answered": 112,
   "correct": 77,
   "accuracy": 68.8,
-  "questions": 124,
-  "lessons": 26,
-  "sets": 29,
-  "open_sets": []
+  "questions": 129,
+  "lessons": 27,
+  "sets": 30,
+  "open_sets": [
+   30
+  ]
  },
  "domains": [
   {
@@ -703,6 +705,19 @@
    "answered": 1,
    "correct": 1,
    "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "security-detection-services": {
+   "title": "セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）",
+   "domain": "ネットワークセキュリティ",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
    "unknown_answers": 0,
    "last_wrong": null,
    "self_reported": [],

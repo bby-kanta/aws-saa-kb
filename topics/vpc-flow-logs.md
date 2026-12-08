@@ -58,3 +58,4 @@ Q3。フローログに残るのはメタデータだけで、コマンドの中
 - [AWS CloudTrail（API の操作履歴）](cloudtrail.md)：フローログは通信、CloudTrail は API の操作履歴
 - [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：フローログはメタデータだけ。セッション中のコマンドはセッションログに残す
 - [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：フローログは平文でもメタデータだけ。中身は終端する場所で取る
+- [セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）](security-detection-services.md)：フローログを自分で作らなくても、GuardDuty は AWS 側でフローログを分析して不審な通信を検出する

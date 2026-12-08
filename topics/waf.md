@@ -28,6 +28,7 @@ EC サイトの CloudFront に AWS マネージドルールとレートベース
 | 2026-11-26 | [Set 21 Q1](../sets/2026-11-26-set21.md) | WAF の保護対象と L7 攻撃 | ⭕ |
 | 2026-11-26 | [Set 21 Q2](../sets/2026-11-26-set21.md) | WAF レートベースルール | ⭕ |
 | 2026-11-26 | [Set 21 Q5](../sets/2026-11-26-set21.md) | CloudFront と WAF のスコープ | ❌（不明→A） |
+| 2026-12-08 | [Set 30 Q5](../sets/2026-12-08-set30.md) | 組織全体への WAF ルールの強制（Firewall Manager） | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -41,3 +42,4 @@ EC サイトの CloudFront に AWS マネージドルールとレートベース
 - [AWS Network Firewall](network-firewall.md)：HTTP の検査（WAF）と VPC の経路上の検査（Network Firewall）
 - [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：ALB が復号したあとの L7 を WAF が見る。途中の TLS 区間では中身は見えない
 - [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](cloudfront-origin-protection.md)：オリジンへの直接アクセスは WAF を通らないので、オリジン側でも止める
+- [セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）](security-detection-services.md)：Firewall Manager で共通の Web ACL を組織全体に自動適用する
