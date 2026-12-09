@@ -147,6 +147,13 @@ CloudFront 専用の OAI ユーザーとして S3 にアクセスする旧方式
 
 CloudFront というサービスとして、SigV4 署名付きで S3 にアクセスする推奨方式。バケットポリシー（と任意で aws_kms_key のキーポリシー）の Principal は "Service": "cloudfront.amazonaws.com" と AWS:SourceArn。SSE-KMS、すべてのリージョン、PUT / DELETE に対応。
 
+
+## 解説動画
+
+主題です。S3 オリジンは OAC とバケットポリシー、ALB オリジンはセキュリティグループの CloudFront 用プレフィックスリストとカスタムヘッダー、という守り方の違い、署名付き URL と署名付き Cookie の流れ、geo_restriction と price_class の違い、OAI と OAC と SSE-KMS を、事前学習から全5問まで通して整理しています。
+
+- [S3はOAC、ALBはSGとカスタムヘッダー｜CloudFrontのオリジン保護とアクセス制限の5問](../videos/video03-cloudfront/README.md)（[YouTube](https://youtu.be/NfkFAN2YpBQ)、公開、32:22）
+
 ## 関連トピック
 
 - [Amazon CloudFront](cloudfront.md)：ディストリビューションの基本とエッジロケーション

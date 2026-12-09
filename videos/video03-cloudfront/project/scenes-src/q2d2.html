@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q2d2" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q2d2-e1" class="k-chip dark" style="left:80px;top:96px">Q2 深掘り②</div>
+    <div id="q2d2-e2" class="v-title" style="left:360px;top:98px">CloudFront なしの場合</div>
+    <div class="v-panel" id="q2d2-e3" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q2d2-e3c"><img src="assets/diagrams/05-alb-only.png" width="2569" height="1705" alt=""><div class="v-hl " id="q2d2-e3h0" style="left:1400px;top:530px;width:760px;height:200px"></div><div class="v-hl r" id="q2d2-e3h1" style="left:2120px;top:530px;width:330px;height:300px"></div></div><div class="src">図：CloudFront なし</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q2d2-e1", 0.1);
+    fi("#q2d2-e2", 0.15);
+    tl.set("#q2d2-e3c", camP([0, 0, 2569, 1705], 1840, 790, 2569, 1705), 0);
+    fi("#q2d2-e3", 0.15);
+    tl.to("#q2d2-e3c", { ...camP([0, 200, 2569, 1150], 1840, 790, 2569, 1705), duration: 0.8, ease: "power2.inOut" }, {{q2d2-01}});
+    tl.to("#q2d2-e3c", { ...camP([1330, 400, 1239, 540], 1840, 790, 2569, 1705), duration: 0.8, ease: "power2.inOut" }, {{q2d2-02}}+3.0);
+    tl.to("#q2d2-e3c", { ...camP([0, 1350, 2569, 355], 1840, 790, 2569, 1705), duration: 0.8, ease: "power2.inOut" }, {{q2d2-02}}+6.5);
+    tl.to("#q2d2-e3c", { ...camP([1330, 400, 1239, 540], 1840, 790, 2569, 1705), duration: 0.8, ease: "power2.inOut" }, {{q2d2-04}});
+    tl.to("#q2d2-e3c", { ...camP([0, 0, 2569, 1705], 1840, 790, 2569, 1705), duration: 0.8, ease: "power2.inOut" }, {{q2d2-04.end}}+0.1);
+    tl.fromTo("#q2d2-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q2d2-02}}+3.4);
+    tl.to("#q2d2-e3h0", { opacity: 0, duration: 0.3 }, {{q2d2-02}}+6.4);
+    tl.fromTo("#q2d2-e3h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q2d2-04}}+0.4);
+    tl.to("#q2d2-e3h1", { opacity: 0, duration: 0.3 }, {{q2d2-04.end}}+0.0);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q2d2"] = tl;
+  </script>
+</template>

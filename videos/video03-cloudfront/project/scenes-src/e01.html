@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="e01" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="e01-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
+    <div id="e01-e2" class="v-title" style="left:270px;top:98px">0. エッジロケーションとオリジン</div>
+    <div class="v-panel" id="e01-e3" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="e01-e3c"><img src="assets/diagrams/07-edge-location-basics.png" width="2529" height="1935" alt=""><div class="v-hl " id="e01-e3h0" style="left:575px;top:380px;width:200px;height:200px"></div><div class="v-hl " id="e01-e3h1" style="left:515px;top:625px;width:735px;height:90px"></div><div class="v-hl g" id="e01-e3h2" style="left:1425px;top:315px;width:1035px;height:1200px"></div></div><div class="src">図：エッジロケーションとは</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#e01-e1", 0.1);
+    fi("#e01-e2", 0.15);
+    tl.set("#e01-e3c", camP([0, 0, 2529, 1935], 1840, 790, 2529, 1935), 0);
+    fi("#e01-e3", 0.15);
+    tl.to("#e01-e3c", { ...camP([0, 230, 1450, 640], 1840, 790, 2529, 1935), duration: 0.8, ease: "power2.inOut" }, {{e01-03}}+0.2);
+    tl.to("#e01-e3c", { ...camP([1090, 1570, 1439, 365], 1840, 790, 2529, 1935), duration: 0.8, ease: "power2.inOut" }, {{e01-03}}+5.2);
+    tl.to("#e01-e3c", { ...camP([0, 230, 1450, 640], 1840, 790, 2529, 1935), duration: 0.8, ease: "power2.inOut" }, {{e01-04}});
+    tl.to("#e01-e3c", { ...camP([440, 220, 2089, 900], 1840, 790, 2529, 1935), duration: 0.8, ease: "power2.inOut" }, {{e01-04}}+3.2);
+    tl.to("#e01-e3c", { ...camP([0, 0, 2529, 1935], 1840, 790, 2529, 1935), duration: 0.8, ease: "power2.inOut" }, {{e01-04.end}}+0.2);
+    tl.fromTo("#e01-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{e01-03}}+1.0);
+    tl.to("#e01-e3h0", { opacity: 0, duration: 0.3 }, {{e01-03}}+5.0);
+    tl.fromTo("#e01-e3h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{e01-04}}+0.6);
+    tl.to("#e01-e3h1", { opacity: 0, duration: 0.3 }, {{e01-04}}+3.2);
+    tl.fromTo("#e01-e3h2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{e01-04}}+3.6);
+    tl.to("#e01-e3h2", { opacity: 0, duration: 0.3 }, {{e01-04.end}}+0.0);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["e01"] = tl;
+  </script>
+</template>

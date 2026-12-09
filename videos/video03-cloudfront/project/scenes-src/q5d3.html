@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q5d3" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q5d3-e1" class="k-chip dark" style="left:80px;top:96px">Q5 深掘り③</div>
+    <div id="q5d3-e2" class="v-title" style="left:360px;top:98px">SSE-KMS で何が良くなるか</div>
+    <div id="q5d3-e3" class="k-card" style="left:60px;top:170px;width:1800px;height:120px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:28px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#6B7A8C;border-width:4px;"><div>S3 は 2023年1月以降、何も設定しなくても新しいオブジェクトを <b>SSE-S3</b> で暗号化 → 暗号化そのものは理由ではない</div></div>
+    <div id="q5d3-e4" class="k-card" style="left:60px;top:310px;width:1800px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#7A4FD8;border-width:4px;"><div>SSE-KMS → S3 の権限とは別に<b>鍵の権限がもう1枚</b>（<span class="k-mono">s3:GetObject</span> ＋ <span class="k-mono">kms:Decrypt</span>）</div></div>
+    <div class="v-panel" id="q5d3-e5" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q5d3-e5c"><img src="assets/diagrams/09-sse-kms-cloudfront-two-permission-layers.png" width="2905" height="2205" alt=""><div class="v-hl r" id="q5d3-e5h0" style="left:1235px;top:1240px;width:915px;height:220px"></div></div><div class="src">図：SSE-KMS の2段階</div></div>
+    <div class="v-panel" id="q5d3-e6" style="left:40px;top:160px;width:1180px;height:790px"><div class="cam" id="q5d3-e6c"><img src="assets/diagrams/c21-sse-kms-audit.png" width="2946" height="1826" alt=""></div></div>
+    <div id="q5d3-e7" class="k-card" style="left:1250px;top:170px;width:630px;height:135px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:27px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div>① 鍵の権限で絞れる</div></div>
+    <div id="q5d3-e8" class="k-card" style="left:1250px;top:320px;width:630px;height:135px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:27px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div>② CloudTrail に記録が残る</div></div>
+    <div id="q5d3-e9" class="k-card" style="left:1250px;top:470px;width:630px;height:135px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:27px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div>③ 鍵を自分で管理<br><span style='font-size:22px'>自動ローテーション・無効化</span></div></div>
+    <div id="q5d3-e10" class="k-card" style="left:1250px;top:620px;width:630px;height:135px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:27px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div>④ クロスアカウントを<br>キーポリシーで制御</div></div>
+    <div id="q5d3-e11" class="k-card" style="left:1250px;top:780px;width:630px;height:150px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:25px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div>注意：KMS は課金・秒間上限あり<br>→ <b>S3 バケットキー</b>で呼び出しを減らす</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q5d3-e1", 0.1);
+    fi("#q5d3-e2", 0.15);
+    fi("#q5d3-e3", {{q5d3-02}});
+    fo("#q5d3-e3", {{q5d3-04}});
+    fi("#q5d3-e4", {{q5d3-03}});
+    fo("#q5d3-e4", {{q5d3-04}});
+    tl.set("#q5d3-e5c", camP([0, 0, 2905, 2205], 1840, 790, 2905, 2205), 0);
+    fi("#q5d3-e5", {{q5d3-04}});
+    tl.to("#q5d3-e5c", { ...camP([0, 240, 2905, 860], 1840, 790, 2905, 2205), duration: 0.8, ease: "power2.inOut" }, {{q5d3-04}}+0.3);
+    tl.to("#q5d3-e5c", { ...camP([0, 1140, 2905, 850], 1840, 790, 2905, 2205), duration: 0.8, ease: "power2.inOut" }, {{q5d3-04}}+8.0);
+    tl.to("#q5d3-e5c", { ...camP([0, 1655, 1560, 290], 1840, 790, 2905, 2205), duration: 0.8, ease: "power2.inOut" }, {{q5d3-04}}+12.5);
+    tl.to("#q5d3-e5c", { ...camP([0, 240, 2905, 860], 1840, 790, 2905, 2205), duration: 0.8, ease: "power2.inOut" }, {{q5d3-05}});
+    tl.fromTo("#q5d3-e5h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q5d3-04}}+9.0);
+    tl.to("#q5d3-e5h0", { opacity: 0, duration: 0.3 }, {{q5d3-04}}+12.4);
+    fo("#q5d3-e5", {{q5d3-06}});
+    tl.set("#q5d3-e6c", camP([0, 0, 2946, 1826], 1180, 790, 2946, 1826), 0);
+    fi("#q5d3-e6", {{q5d3-06}});
+    tl.to("#q5d3-e6c", { ...camP([0, 250, 1450, 1300], 1180, 790, 2946, 1826), duration: 0.8, ease: "power2.inOut" }, {{q5d3-06}});
+    tl.to("#q5d3-e6c", { ...camP([1450, 250, 1496, 1300], 1180, 790, 2946, 1826), duration: 0.8, ease: "power2.inOut" }, {{q5d3-07}});
+    tl.to("#q5d3-e6c", { ...camP([0, 1560, 2946, 266], 1180, 790, 2946, 1826), duration: 0.8, ease: "power2.inOut" }, {{q5d3-09}});
+    fi("#q5d3-e7", {{q5d3-06}});
+    fi("#q5d3-e8", {{q5d3-06}});
+    fi("#q5d3-e9", {{q5d3-07}});
+    fi("#q5d3-e10", {{q5d3-08}});
+    fi("#q5d3-e11", {{q5d3-09}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q5d3"] = tl;
+  </script>
+</template>

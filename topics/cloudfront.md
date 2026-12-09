@@ -149,6 +149,13 @@ provider の alias で us-east-1 を指定し、aws_acm_certificate をそちら
 
 利用者が近くのエッジロケーションへ接続し、TLS はエッジで終端。エッジから東京までは AWS のネットワーク。キャッシュヒットはエッジから返し、WAF（CLOUDFRONT スコープ）・Shield・geo_restriction はエッジで働く。`/static/*` は S3（OAC）、`/api/*` は ALB。ALB への直接アクセスは、セキュリティグループのプレフィックスリストとカスタムヘッダーで止める。
 
+
+## 解説動画
+
+事前学習の冒頭の「エッジロケーションとは」「オリジンとは」と、Q2 の深掘り（ALB の前段に CloudFront を置く理由、エッジで止める良さ、費用感、WAF の WCU の分散）で扱っています。
+
+- [S3はOAC、ALBはSGとカスタムヘッダー｜CloudFrontのオリジン保護とアクセス制限の5問](../videos/video03-cloudfront/README.md)（[YouTube](https://youtu.be/NfkFAN2YpBQ)、公開、32:22）
+
 ## 関連トピック
 
 - [Route 53 のルーティングポリシー](route53-routing.md)：CloudFront のオリジンフェイルオーバーとの使い分け

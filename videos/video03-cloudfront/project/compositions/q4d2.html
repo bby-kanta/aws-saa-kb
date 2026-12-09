@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    /* ---- 共通デザイン（S05以降）: 試作と同じ色・角丸・文字サイズ ---- */
+    .k-card { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; box-shadow: 0 6px 18px rgba(35,47,62,0.06); }
+    .k-box { position: absolute; border-radius: 16px; color: #fff; font-weight: 800; font-size: 28px; line-height: 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px 10px; }
+    .k-box small { font-size: 26px; font-weight: 700; opacity: 0.92; }
+    .c-op { background: #5A6B7F; } .c-ssm { background: #E7157B; } .c-ec2 { background: #ED7100; } .c-s3 { background: #3F8624; }
+    .c-cwl { background: #B0255E; } .c-ct { background: #2F6FB5; } .c-flow { background: #7A4FD8; } .c-tm { background: #5B3FA0; }
+    .c-alb { background: #8C4FFF; } .c-rds { background: #3B48CC; } .c-web { background: #5A6B7F; } .c-ep { background: #6B7C93; }
+    .c-ghost { background: #fff; color: #232F3E; border: 3px solid #232F3E; }
+    .k-chip { position: absolute; border-radius: 999px; padding: 6px 22px; font-size: 28px; font-weight: 800; white-space: nowrap; }
+    .ok { background: #E3F4EA; color: #1F6B41; border: 2px solid #2E8B57; }
+    .ng { background: #FBE7E5; color: #A93226; border: 2px solid #C0392B; }
+    .warn { background: #FDEBDC; color: #A4501A; border: 2px solid #E8772E; }
+    .dark { background: #232F3E; color: #fff; }
+    .k-band { position: absolute; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #fff; transform-origin: 0 50%; }
+    .b-tls { background: #E8772E; } .b-plain { background: #2E8B57; }
+    .k-h { position: absolute; font-size: 40px; font-weight: 800; color: #232F3E; }
+    .k-t { position: absolute; font-size: 30px; font-weight: 600; color: #3B4B5F; line-height: 1.45; }
+    .k-mono { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; }
+    .k-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+    .k-svg .ln { fill: none; stroke: #232F3E; stroke-width: 5; stroke-linecap: round; }
+    .k-svg .ln.g { stroke: #2E8B57; } .k-svg .ln.o { stroke: #E8772E; } .k-svg .ln.r { stroke: #C0392B; } .k-svg .ln.dash { stroke-dasharray: 14 12; }
+    .k-x { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #C0392B; color: #fff; font-size: 38px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-v { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #2E8B57; color: #fff; font-size: 34px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-mark { background-image: linear-gradient(transparent 58%, #FFE27A 58%); background-repeat: no-repeat; background-size: 0% 100%; }
+    .k-principle { position: absolute; left: 80px; right: 80px; height: 104px; border-radius: 20px; background: #232F3E; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; }
+    .k-principle .o { color: #F5A15F; }
+    /* 図ビューア（draw.io の SVG をズーム／パン） */
+    .k-dv { position: absolute; left: 0; top: 72px; width: 1920px; height: 888px; background: #F5F7FA; overflow: hidden; }
+    .k-dv .frame { position: absolute; left: 40px; top: 14px; right: 40px; bottom: 14px; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; overflow: hidden; }
+    .k-dv .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .k-dv .cam img { display: block; }
+    .k-dv .src { position: absolute; right: 60px; top: 24px; z-index: 2; font-size: 28px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 12px; padding: 4px 16px; }
+    /* ---- v2 追加（新規シーン用。既存シーンには影響しない v- 接頭辞） ---- */
+    .v-title { position: absolute; font-size: 38px; font-weight: 800; color: #232F3E; white-space: nowrap; line-height: 52px; }
+    .v-ct { position: absolute; left: 24px; top: 14px; font-size: 30px; font-weight: 800; white-space: nowrap; }
+    .v-code { position: absolute; background: #1E2733; color: #E6EDF3; border-radius: 14px; padding: 18px 24px; font-family: "DejaVu Sans Mono", monospace; font-weight: 700; line-height: 1.55; white-space: pre; }
+    .v-code .y { color: #FFE27A; } .v-code .g { color: #9FE3B4; } .v-code .c { color: #8FA3B8; }
+    .v-vpc { position: absolute; border: 4px solid #8C4FFF; border-radius: 16px; background: rgba(140,79,255,0.035); }
+    .v-sub { position: absolute; border: 3px dashed #147EBA; border-radius: 12px; background: rgba(20,126,186,0.05); }
+    .v-sub.pub { border-color: #6A9A0E; background: rgba(122,161,22,0.06); }
+    .v-tag { position: absolute; left: 14px; top: -17px; background: #fff; padding: 0 10px; font-size: 24px; font-weight: 800; line-height: 30px; color: #6A3CC9; border-radius: 8px; white-space: nowrap; }
+    .v-sub .v-tag { color: #0F5E8C; }
+    .v-sub.pub .v-tag { color: #4D7209; }
+    .v-eni { position: absolute; width: 84px; height: 48px; border-radius: 10px; background: #232F3E; color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 0 0 2px #232F3E; }
+    .v-eni.ep { background: #4B5B70; box-shadow: 0 0 0 2px #4B5B70; }
+    .c-gw { background: #fff; color: #3F8624; border: 4px dashed #3F8624; }
+    .c-gw small { color: #3F8624; }
+    .c-ep small { font-size: 22px; }
+    .v-rt { position: absolute; background: #fff; border: 2px solid #8C99AA; border-radius: 12px; overflow: hidden; font-size: 24px; font-weight: 700; color: #3B4B5F; }
+    .v-rt .h { background: #EEF1F5; padding: 4px 14px; font-weight: 800; color: #232F3E; }
+    .v-rt .r { padding: 4px 14px; border-top: 1px solid #E4E7EC; font-family: "DejaVu Sans Mono", "Noto Sans JP", monospace; white-space: nowrap; }
+    .v-rt .r.hl { background: #E3F4EA; color: #1F6B41; }
+    .v-rt .r.ng { background: #FBE7E5; color: #A93226; }
+    .v-cloud { border-radius: 60px; }
+    .v-panel { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; overflow: hidden; }
+    .v-panel .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .v-panel .cam img { display: block; }
+    .v-panel .src { position: absolute; right: 12px; top: 10px; z-index: 2; font-size: 22px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 10px; padding: 2px 12px; }
+    .k-svg .ln.p { stroke: #5B3FA0; } .k-svg .ln.b { stroke: #2F6FB5; }
+    #root > .k-card, #root > .v-vpc, #root > .v-sub, #root > .v-panel { z-index: 1; }
+    #root > .k-box, #root > .k-chip, #root > .v-eni, #root > .k-x, #root > .k-v, #root > .k-t, #root > .v-rt, #root > .v-code, #root > .v-title { z-index: 4; }
+    .v-ec2f { position: absolute; border: 4px solid #ED7100; border-radius: 18px; background: #FFF6EE; }
+    .v-ec2f > span { position: absolute; left: 16px; top: 6px; font-size: 28px; font-weight: 800; color: #B85400; }
+    #root > .v-ec2f { z-index: 1; }
+    /* ---- video03 追加：図の中のハイライト枠（カメラと一緒に動く。座標は画像の px） ---- */
+    .v-panel .cam .v-hl { position: absolute; border: 12px solid #E8772E; border-radius: 26px; box-shadow: 0 0 0 10px rgba(232,119,46,0.22); opacity: 0; }
+    .v-panel .cam .v-hl.r { border-color: #C0392B; box-shadow: 0 0 0 10px rgba(192,57,43,0.20); }
+    .v-panel .cam .v-hl.g { border-color: #2E8B57; box-shadow: 0 0 0 10px rgba(46,139,87,0.20); }
+    .v-opt { position: absolute; background: #fff; border: 3px solid #D0D5DD; border-radius: 18px; padding: 16px 26px 16px 100px; font-size: 27px; font-weight: 600; line-height: 1.45; color: #232F3E; }
+    .v-opt .k { position: absolute; left: 22px; top: 18px; width: 58px; height: 58px; border-radius: 12px; background: #232F3E; color: #fff; font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .v-tbl { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; overflow: hidden; }
+    .v-tbl .tr { display: grid; border-top: 1px solid #E4E7EC; }
+    .v-tbl .tr > div { padding: 12px 20px; font-size: 26px; font-weight: 600; line-height: 1.35; color: #232F3E; display: flex; align-items: center; }
+    .v-tbl .th > div { background: #232F3E; color: #fff; font-weight: 800; }
+    .v-tbl .tr > div:first-child { font-weight: 800; }
+    #root > .v-opt, #root > .v-tbl { z-index: 2; }
+
+
+  </style>
+  <div id="root" data-composition-id="q4d2" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+      <defs>
+        <marker id="q4d2-ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker>
+        <marker id="q4d2-ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker>
+        <marker id="q4d2-ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8772E"/></marker>
+        <marker id="q4d2-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
+        <marker id="q4d2-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B3FA0"/></marker>
+        <marker id="q4d2-ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FB5"/></marker>
+      </defs>
+
+
+    </svg>
+    <div id="q4d2-e1" class="k-chip dark" style="left:80px;top:96px">Q4 深掘り②</div>
+    <div id="q4d2-e2" class="v-title" style="left:360px;top:98px">price_class との違い</div>
+    <div class="v-panel" id="q4d2-e3" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q4d2-e3c"><img src="assets/diagrams/c08-price-class.png" width="2188" height="1366" alt=""></div></div>
+    <div id="q4d2-e4" class="k-chip ng" style="left:1500px;top:840px;font-size:36px;">止まらない</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q4d2-e1", 0.1);
+    fi("#q4d2-e2", 0.15);
+    tl.set("#q4d2-e3c", camP([0, 0, 2188, 1366], 1840, 790, 2188, 1366), 0);
+    fi("#q4d2-e3", 0.15);
+    tl.to("#q4d2-e3c", { ...camP([0, 200, 1120, 850], 1840, 790, 2188, 1366), duration: 0.8, ease: "power2.inOut" }, 0.8);
+    tl.to("#q4d2-e3c", { ...camP([1120, 200, 1068, 850], 1840, 790, 2188, 1366), duration: 0.8, ease: "power2.inOut" }, 6.619);
+    tl.to("#q4d2-e3c", { ...camP([0, 0, 2188, 1366], 1840, 790, 2188, 1366), duration: 0.8, ease: "power2.inOut" }, 12.88+0.1);
+    pop("#q4d2-e4", 6.619+3.5);
+    tl.to({}, { duration: 13.667 }, 0);
+    window.__timelines["q4d2"] = tl;
+  </script>
+</template>

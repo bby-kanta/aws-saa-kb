@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q1d3" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q1d3-e1" class="k-chip dark" style="left:80px;top:96px">Q1 深掘り</div>
+    <div id="q1d3-e2" class="v-title" style="left:330px;top:98px">D はなぜダメか</div>
+    <div id="q1d3-e3" class="v-opt" style="left:60px;top:170px;width:1800px;font-size:27px;"><span class="k">D</span>S3 用のゲートウェイ型 VPC エンドポイント（aws_vpc_endpoint）を作り、バケットポリシーの aws:SourceVpce 条件キーにそのエンドポイント ID を指定して、エンドポイントを通ったリクエストにだけ s3:GetObject を許可し、ほかは拒否する</div>
+    <div id="q1d3-e4" class="k-card" style="left:60px;top:450px;width:885px;height:420px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div>CloudFront のエッジは<br><b>自社の VPC の中にない</b><br>→ VPC エンドポイントは通らない</div></div>
+    <div id="q1d3-e5" class="k-x" style="left:875px;top:470px">✕</div>
+    <div id="q1d3-e6" class="k-card" style="left:975px;top:450px;width:885px;height:420px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div><span class="k-mono">aws:SourceVpce</span> は<br>VPC 内の EC2 などからの<br>アクセスを絞る条件</div></div>
+    <div id="q1d3-e7" class="k-x" style="left:1790px;top:470px">✕</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q1d3-e1", 0.1);
+    fi("#q1d3-e2", 0.15);
+    fi("#q1d3-e3", 0.2);
+    fi("#q1d3-e4", {{q1d3-02}});
+    pop("#q1d3-e5", {{q1d3-02}});
+    fi("#q1d3-e6", {{q1d3-03}});
+    pop("#q1d3-e7", {{q1d3-03}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q1d3"] = tl;
+  </script>
+</template>

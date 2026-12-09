@@ -1,0 +1,62 @@
+[
+ {
+  "q": "Q1",
+  "topic": "S3 オリジンを CloudFront 経由だけにする",
+  "stem": "社内ポータルの静的ファイルを S3 バケット（aws_s3_bucket）に置き、aws_cloudfront_distribution（CloudFront ディストリビューション）で配信しています。現在はバケットを公開しているため、S3 の URL を直接開いてもファイルが見えてしまいます。aws_s3_bucket_public_access_block（パブリックアクセスのブロック）をすべて有効にしたうえで、CloudFront を通したリクエストだけがファイルを読めるようにしたいです。最も適切な方法はどれですか。",
+  "choices": {
+   "A": "S3 の静的ウェブサイトホスティング（aws_s3_bucket_website_configuration）をオリジンにし、バケットポリシーで aws:Referer 条件キーに社内ポータルのドメインを指定したリクエストだけに s3:GetObject を許可する",
+   "B": "aws_cloudfront_origin_access_control をオリジンに指定し、バケットポリシーで cloudfront.amazonaws.com に、AWS:SourceArn 条件でこのディストリビューションに限って s3:GetObject を許可する",
+   "C": "バケットポリシーの aws:SourceIp 条件キーに、AWS が公開している CloudFront の IP アドレス範囲をすべて列挙し、その範囲から来たリクエストだけに s3:GetObject を許可して、ほかの送信元からの読み取りは拒否する",
+   "D": "S3 用のゲートウェイ型 VPC エンドポイント（aws_vpc_endpoint）を作り、バケットポリシーの aws:SourceVpce 条件キーにそのエンドポイント ID を指定して、エンドポイントを通ったリクエストにだけ s3:GetObject を許可し、ほかは拒否する"
+  },
+  "answer": "B"
+ },
+ {
+  "q": "Q2",
+  "topic": "ALB オリジンへの直接アクセス",
+  "stem": "EC サイトの API は、aws_cloudfront_distribution（CloudFront ディストリビューション）のオリジンとして、パブリックサブネットの aws_lb（ALB）に転送しています。AWS WAF の Web ACL（aws_wafv2_web_acl）は CloudFront に付けています。ところが攻撃者が ALB の DNS 名を見つけ、ALB に直接リクエストを送って WAF を通らずにアクセスしていることが分かりました。ALB を CloudFront からの通信だけに絞る方法として最も適切なのはどれですか。",
+  "choices": {
+   "A": "ALB を aws_cloudfront_origin_access_control（オリジンアクセスコントロール）の対象にし、origin_access_control_origin_type を ALB 用に設定して、CloudFront の署名が付いていないリクエストを ALB に拒否させる",
+   "B": "ALB のサブネットの aws_network_acl（ネットワーク ACL）に、日本の IP アドレス範囲からの 443 だけを許可するルールを小さいルール番号で入れ、ほかの送信元からの通信はすべて拒否する",
+   "C": "aws_cloudfront_distribution の restrictions で geo_restriction（地理的制限）を有効にし、日本以外の国からのリクエストを拒否して、攻撃者が ALB に直接届かないようにする",
+   "D": "ALB の aws_security_group の受信ルールの送信元を、AWS マネージドプレフィックスリスト com.amazonaws.global.cloudfront.origin-facing にし、CloudFront が付けるカスタムヘッダーも ALB で確認する"
+  },
+  "answer": "D"
+ },
+ {
+  "q": "Q3",
+  "topic": "利用者を絞る（署名付き URL／Cookie）",
+  "stem": "有料会員向けの動画講座を aws_cloudfront_distribution（CloudFront ディストリビューション）で配信しています。1本の動画は HLS 形式で、数百個の .ts ファイルと .m3u8 ファイルに分かれています。ログインした有料会員だけが一定時間視聴できるようにしたいです。動画プレイヤーが読み込む各ファイルの URL は変えたくありません。最も適切な方法はどれですか。",
+  "choices": {
+   "A": "aws_cloudfront_public_key と aws_cloudfront_key_group を作ってキャッシュ動作の trusted_key_groups に指定し、ログイン後にアプリが有効期限付きの署名付き Cookie を発行する",
+   "B": "aws_cloudfront_public_key と aws_cloudfront_key_group を作ってキャッシュ動作の trusted_key_groups に指定し、ログイン後にアプリが各ファイルの署名付き URL を発行する",
+   "C": "アプリが S3 の GetObject に対する署名付き URL（presigned URL）を各ファイルごとに発行し、動画プレイヤーには CloudFront ではなく S3 から直接ファイルを読み込ませる",
+   "D": "aws_cloudfront_distribution の restrictions で geo_restriction（地理的制限）を whitelist にし、locations に JP を指定して、日本からのリクエストだけを有料会員として許可する"
+  },
+  "answer": "A"
+ },
+ {
+  "q": "Q4",
+  "topic": "国単位の配信制限",
+  "stem": "配信権の契約により、ある動画は日本国内の利用者にだけ配信する必要があります。動画は aws_cloudfront_distribution（CloudFront ディストリビューション）で配信しており、日本以外の国からのリクエストにはエラーを返したいです。追加のサービスや費用をかけず、設定だけで実現する方法として最も適切なのはどれですか。",
+  "choices": {
+   "A": "aws_cloudfront_distribution の price_class を PriceClass_200 に変えて、南米やオセアニアなど日本から遠い地域のエッジロケーションを使わないようにし、その地域の利用者には配信しない",
+   "B": "Route 53 のレコード（aws_route53_record）に geolocation_routing_policy（位置情報ルーティング）を設定し、日本からの名前解決にだけ CloudFront のドメイン名を返して、日本以外のほかの国には何も返さないようにする",
+   "C": "aws_cloudfront_distribution の restrictions で geo_restriction の restriction_type を whitelist、locations を JP にして、ほかの国からのリクエストには 403 を返す",
+   "D": "オリジンの aws_lb（ALB）の aws_security_group で、送信元を日本の IP アドレス範囲だけに絞る受信ルールを書き、海外からのリクエストが ALB に届かないようにして、エラーを返す"
+  },
+  "answer": "C"
+ },
+ {
+  "q": "Q5",
+  "topic": "SSE-KMS のバケットと CloudFront",
+  "stem": "aws_cloudfront_distribution（CloudFront ディストリビューション）から S3 を読むために、以前から aws_cloudfront_origin_access_identity（オリジンアクセスアイデンティティ、OAI）を使っています。セキュリティ部門の方針で、バケットの既定の暗号化を、カスタマー管理キー（aws_kms_key）を使った SSE-KMS に変えたところ、CloudFront 経由のリクエストがすべて 403 になりました。カスタマー管理キーによる暗号化は続ける必要があります。最も適切な対応はどれですか。",
+  "choices": {
+   "A": "aws_kms_key のキーポリシーで、OAI の S3 正規ユーザー ID を Principal にして kms:Decrypt と kms:GenerateDataKey を許可し、バケットポリシーはそのまま OAI に s3:GetObject を許可しておく",
+   "B": "OAI をやめて aws_cloudfront_origin_access_control に切り替え、バケットポリシーとキーポリシーで cloudfront.amazonaws.com に s3:GetObject と kms:Decrypt を許可する",
+   "C": "aws_cloudfront_distribution のオリジンで origin_shield（オリジンシールド）を有効にし、復号を S3 の手前のキャッシュ層で行わせて、エッジからは平文のファイルを受け取るようにする",
+   "D": "aws_cloudfront_distribution の viewer_protocol_policy を https-only に変えて利用者と CloudFront の間も暗号化し、SSE-KMS のキーで暗号化されたファイルを利用者のブラウザ側で復号させる"
+  },
+  "answer": "B"
+ }
+]

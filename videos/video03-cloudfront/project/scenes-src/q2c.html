@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q2c" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q2c-e1" class="k-chip warn" style="left:80px;top:96px">Q2</div>
+    <div id="q2c-e2" class="v-title" style="left:210px;top:98px">陥りやすいポイント</div>
+    <div id="q2c-e3" class="v-opt" style="left:60px;top:165px;width:1080px;font-size:24px;border-color:#E8772E;"><span class="k">A</span>ALB を aws_cloudfront_origin_access_control（オリジンアクセスコントロール）の対象にし、origin_access_control_origin_type を ALB 用に設定して、CloudFront の署名が付いていないリクエストを ALB に拒否させる</div>
+    <div id="q2c-e4" class="k-card" style="left:60px;top:420px;width:1080px;height:150px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div>OAC は S3 などのオリジン用。<b style='color:#A93226'>ALB は対象外</b><br><span style='font-size:26px'>ALB は CloudFront の署名を検証しない</span></div></div>
+    <div class="v-panel" id="q2c-e5" style="left:1170px;top:165px;width:690px;height:405px"><div class="cam" id="q2c-e5c"><img src="assets/diagrams/02-pre-alb-origin-protect.png" width="2417" height="1685" alt=""></div><div class="src">図：ALB オリジンを守る</div></div>
+    <div id="q2c-e6" class="k-card" style="left:60px;top:600px;width:885px;height:150px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:32px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#3F8624;border-width:4px;"><div>S3 → <b>OAC ＋ バケットポリシー</b></div></div>
+    <div id="q2c-e7" class="k-card" style="left:975px;top:600px;width:885px;height:150px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:32px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#8C4FFF;border-width:4px;"><div>ALB → <b>SG のプレフィックスリスト<br>＋ カスタムヘッダー</b></div></div>
+    <div id="q2c-e8" class="k-card" style="left:60px;top:780px;width:885px;height:150px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:28px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div>B：日本の IP から直接来られると通る</div></div>
+    <div id="q2c-e9" class="k-card" style="left:975px;top:780px;width:885px;height:150px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:28px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div>C：地理的制限は CloudFront を<br>通るリクエストにしか効かない</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q2c-e1", 0.1);
+    fi("#q2c-e2", 0.15);
+    fi("#q2c-e3", {{q2c-01}});
+    fi("#q2c-e4", {{q2c-02}}+3.0);
+    tl.set("#q2c-e5c", camP([0, 0, 2417, 1685], 690, 405, 2417, 1685), 0);
+    fi("#q2c-e5", {{q2c-01}}+0.3);
+    fi("#q2c-e6", {{q2c-03}}+1.5);
+    fi("#q2c-e7", {{q2c-03}}+5.0);
+    fi("#q2c-e8", {{q2c-04}});
+    fi("#q2c-e9", {{q2c-04}}+4.0);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q2c"] = tl;
+  </script>
+</template>

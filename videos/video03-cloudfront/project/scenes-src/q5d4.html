@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q5d4" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q5d4-e1" class="k-chip dark" style="left:80px;top:96px">Q5 深掘り④</div>
+    <div id="q5d4-e2" class="v-title" style="left:360px;top:98px">2段階の確認と会社の例</div>
+    <div class="v-panel" id="q5d4-e3" style="left:40px;top:160px;width:1840px;height:560px"><div class="cam" id="q5d4-e3c"><img src="assets/diagrams/09-sse-kms-cloudfront-two-permission-layers.png" width="2905" height="2205" alt=""><div class="v-hl g" id="q5d4-e3h0" style="left:290px;top:280px;width:840px;height:230px"></div><div class="v-hl g" id="q5d4-e3h1" style="left:1230px;top:280px;width:920px;height:230px"></div></div><div class="src">図：SSE-KMS の2段階</div></div>
+    <div id="q5d4-e4" class="k-chip ok" style="left:1160px;top:640px;font-size:32px;">許可する相手は、どちらも CloudFront</div>
+    <div id="q5d4-e5" class="k-card" style="left:60px;top:740px;width:1800px;height:190px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div>実際の会社だと：セキュリティ部門が AWS Config で「S3 はカスタマー管理キーで暗号化」を必須に → OAI から OAC へ移行<br>Terraform：OAC を追加して <span class="k-mono">origin_access_control_id</span> に切り替え、同じ apply でバケットポリシーとキーポリシーの両方に足す</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q5d4-e1", 0.1);
+    fi("#q5d4-e2", 0.15);
+    tl.set("#q5d4-e3c", camP([0, 240, 2905, 860], 1840, 560, 2905, 2205), 0);
+    fi("#q5d4-e3", 0.15);
+    tl.to("#q5d4-e3c", { ...camP([250, 240, 1000, 300], 1840, 560, 2905, 2205), duration: 0.8, ease: "power2.inOut" }, {{q5d4-02}}+0.3);
+    tl.to("#q5d4-e3c", { ...camP([1200, 240, 1000, 300], 1840, 560, 2905, 2205), duration: 0.8, ease: "power2.inOut" }, {{q5d4-02}}+8.0);
+    tl.to("#q5d4-e3c", { ...camP([0, 240, 2905, 860], 1840, 560, 2905, 2205), duration: 0.8, ease: "power2.inOut" }, {{q5d4-03}});
+    tl.fromTo("#q5d4-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q5d4-02}}+0.6);
+    tl.to("#q5d4-e3h0", { opacity: 0, duration: 0.3 }, {{q5d4-02}}+7.8);
+    tl.fromTo("#q5d4-e3h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q5d4-02}}+8.3);
+    tl.to("#q5d4-e3h1", { opacity: 0, duration: 0.3 }, {{q5d4-02.end}}+0.0);
+    pop("#q5d4-e4", {{q5d4-03}});
+    fi("#q5d4-e5", {{q5d4-04}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q5d4"] = tl;
+  </script>
+</template>

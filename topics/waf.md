@@ -35,6 +35,13 @@ EC サイトの CloudFront に AWS マネージドルールとレートベース
 
 ![TLS：どこで中身が取れるか（Session Manager と、ALB で終端するよくある Web 構成の比較）](../diagrams/tls-where-content-is-visible.drawio.svg)
 
+
+## 解説動画
+
+Q2 の深掘り。WAF は CloudFront と ALB の両方に置ける（WCU は Web ACL ごと）こと、キャッシュヒットは ALB 側の WAF を通らないこと、WAF を2回通さない・パスで出し分ける工夫を扱っています。
+
+- [S3はOAC、ALBはSGとカスタムヘッダー｜CloudFrontのオリジン保護とアクセス制限の5問](../videos/video03-cloudfront/README.md)（[YouTube](https://youtu.be/NfkFAN2YpBQ)、公開、32:22）
+
 ## 関連トピック
 
 - [Amazon CloudFront](cloudfront.md)：CloudFront 用 WAF は CLOUDFRONT スコープで us-east-1

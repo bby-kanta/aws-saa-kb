@@ -10,6 +10,7 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 |---|---|---|---|
 | [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](video01-set27-session-manager/README.md) | [Set 27](../sets/2026-12-05-set27.md) | 23:52 | [youtu.be/P4zVW7v3yrU](https://youtu.be/P4zVW7v3yrU)（公開前） |
 | [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](video02-passrole/README.md) | [2026-11-16](../sets/2026-11-16-set8.md)、[2026-12-06](../sets/2026-12-06-set28.md) | 27:21 | [youtu.be/-Q-4HKSpflQ](https://youtu.be/-Q-4HKSpflQ)（公開） |
+| [S3はOAC、ALBはSGとカスタムヘッダー｜CloudFrontのオリジン保護とアクセス制限の5問](video03-cloudfront/README.md) | [2026-12-07](../sets/2026-12-07-set29.md) | 32:22 | [youtu.be/NfkFAN2YpBQ](https://youtu.be/NfkFAN2YpBQ)（公開） |
 
 ## 置き方（今後の動画でも同じ）
 

@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="ja" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans JP"; src: url("assets/fonts/NotoSansJP-VF.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F5F7FA; }
+      #root { width: 100%; height: 100%; position: relative; font-family: "Noto Sans JP", sans-serif; }
+      #bg { position: absolute; inset: 0; background: #F5F7FA; z-index: 0; }
+      #topbar { z-index: 30; }
+      #topbar .bar { position: absolute; left: 0; right: 0; top: 0; height: 72px; background: #232F3E; color: #fff; display: flex; align-items: center; padding: 0 40px; font-size: 28px; font-weight: 700; letter-spacing: 0.02em; }
+      #topbar .bar b { color: #F5A15F; font-weight: 800; margin-right: 18px; }
+      #capband { z-index: 30; }
+      #capband .band { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: rgba(255,255,255,0.97); border-top: 2px solid #232F3E; }
+      .cap { z-index: 31; text-wrap: balance; }
+      .cap span { position: absolute; left: 80px; right: 80px; bottom: 0; height: 120px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 36px; font-weight: 700; color: #232F3E; line-height: 1.35; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1942.333" data-width="1920" data-height="1080">
+      <div id="bg"></div>
+      <div id="ttl" data-composition-id="ttl" data-composition-src="compositions/ttl.html"
+        data-start="0.0" data-duration="11.467" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="e01" data-composition-id="e01" data-composition-src="compositions/e01.html"
+        data-start="11.467" data-duration="24.7" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="e02" data-composition-id="e02" data-composition-src="compositions/e02.html"
+        data-start="36.167" data-duration="23.533" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="l01" data-composition-id="l01" data-composition-src="compositions/l01.html"
+        data-start="59.7" data-duration="17.533" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="l02" data-composition-id="l02" data-composition-src="compositions/l02.html"
+        data-start="77.233" data-duration="75.6" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="l03" data-composition-id="l03" data-composition-src="compositions/l03.html"
+        data-start="152.833" data-duration="53.033" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="l04" data-composition-id="l04" data-composition-src="compositions/l04.html"
+        data-start="205.867" data-duration="62.867" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="l05" data-composition-id="l05" data-composition-src="compositions/l05.html"
+        data-start="268.733" data-duration="39.967" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="brg" data-composition-id="brg" data-composition-src="compositions/brg.html"
+        data-start="308.7" data-duration="3.367" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q1a" data-composition-id="q1a" data-composition-src="compositions/q1a.html"
+        data-start="312.067" data-duration="77.766" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q1t" data-composition-id="q1t" data-composition-src="compositions/q1t.html"
+        data-start="384.833" data-duration="5.0" data-track-index="2"
+        data-width="1920" data-height="1080" style="z-index:40"></div>
+      <div id="q1b" data-composition-id="q1b" data-composition-src="compositions/q1b.html"
+        data-start="389.833" data-duration="27.0" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q1c" data-composition-id="q1c" data-composition-src="compositions/q1c.html"
+        data-start="416.833" data-duration="16.033" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q1d1" data-composition-id="q1d1" data-composition-src="compositions/q1d1.html"
+        data-start="432.867" data-duration="18.033" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q1d2" data-composition-id="q1d2" data-composition-src="compositions/q1d2.html"
+        data-start="450.9" data-duration="19.5" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q1d3" data-composition-id="q1d3" data-composition-src="compositions/q1d3.html"
+        data-start="470.4" data-duration="15.967" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q1d4" data-composition-id="q1d4" data-composition-src="compositions/q1d4.html"
+        data-start="486.367" data-duration="36.767" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q2a" data-composition-id="q2a" data-composition-src="compositions/q2a.html"
+        data-start="523.133" data-duration="73.467" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q2t" data-composition-id="q2t" data-composition-src="compositions/q2t.html"
+        data-start="591.6" data-duration="5.0" data-track-index="2"
+        data-width="1920" data-height="1080" style="z-index:40"></div>
+      <div id="q2b" data-composition-id="q2b" data-composition-src="compositions/q2b.html"
+        data-start="596.6" data-duration="27.367" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q2c" data-composition-id="q2c" data-composition-src="compositions/q2c.html"
+        data-start="623.967" data-duration="38.7" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q2d1" data-composition-id="q2d1" data-composition-src="compositions/q2d1.html"
+        data-start="662.667" data-duration="35.367" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q2d2" data-composition-id="q2d2" data-composition-src="compositions/q2d2.html"
+        data-start="698.033" data-duration="27.333" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q2d3" data-composition-id="q2d3" data-composition-src="compositions/q2d3.html"
+        data-start="725.367" data-duration="47.933" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q2d4" data-composition-id="q2d4" data-composition-src="compositions/q2d4.html"
+        data-start="773.3" data-duration="59.967" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q2d5" data-composition-id="q2d5" data-composition-src="compositions/q2d5.html"
+        data-start="833.267" data-duration="80.7" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q2d6" data-composition-id="q2d6" data-composition-src="compositions/q2d6.html"
+        data-start="913.967" data-duration="85.767" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q2d7" data-composition-id="q2d7" data-composition-src="compositions/q2d7.html"
+        data-start="999.733" data-duration="18.167" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q3a" data-composition-id="q3a" data-composition-src="compositions/q3a.html"
+        data-start="1017.9" data-duration="70.533" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q3t" data-composition-id="q3t" data-composition-src="compositions/q3t.html"
+        data-start="1083.433" data-duration="5.0" data-track-index="2"
+        data-width="1920" data-height="1080" style="z-index:40"></div>
+      <div id="q3b" data-composition-id="q3b" data-composition-src="compositions/q3b.html"
+        data-start="1088.433" data-duration="24.133" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q3c" data-composition-id="q3c" data-composition-src="compositions/q3c.html"
+        data-start="1112.567" data-duration="22.933" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q3d1" data-composition-id="q3d1" data-composition-src="compositions/q3d1.html"
+        data-start="1135.5" data-duration="23.4" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q3d2" data-composition-id="q3d2" data-composition-src="compositions/q3d2.html"
+        data-start="1158.9" data-duration="48.933" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q3d3" data-composition-id="q3d3" data-composition-src="compositions/q3d3.html"
+        data-start="1207.833" data-duration="49.467" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q3d4" data-composition-id="q3d4" data-composition-src="compositions/q3d4.html"
+        data-start="1257.3" data-duration="36.733" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q4a" data-composition-id="q4a" data-composition-src="compositions/q4a.html"
+        data-start="1294.033" data-duration="74.8" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q4t" data-composition-id="q4t" data-composition-src="compositions/q4t.html"
+        data-start="1363.833" data-duration="5.0" data-track-index="2"
+        data-width="1920" data-height="1080" style="z-index:40"></div>
+      <div id="q4b" data-composition-id="q4b" data-composition-src="compositions/q4b.html"
+        data-start="1368.833" data-duration="22.3" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q4c" data-composition-id="q4c" data-composition-src="compositions/q4c.html"
+        data-start="1391.133" data-duration="23.067" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q4d1" data-composition-id="q4d1" data-composition-src="compositions/q4d1.html"
+        data-start="1414.2" data-duration="22.5" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q4d2" data-composition-id="q4d2" data-composition-src="compositions/q4d2.html"
+        data-start="1436.7" data-duration="13.667" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q4d3" data-composition-id="q4d3" data-composition-src="compositions/q4d3.html"
+        data-start="1450.367" data-duration="38.267" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q5a" data-composition-id="q5a" data-composition-src="compositions/q5a.html"
+        data-start="1488.633" data-duration="81.867" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q5t" data-composition-id="q5t" data-composition-src="compositions/q5t.html"
+        data-start="1565.5" data-duration="5.0" data-track-index="2"
+        data-width="1920" data-height="1080" style="z-index:40"></div>
+      <div id="q5b" data-composition-id="q5b" data-composition-src="compositions/q5b.html"
+        data-start="1570.5" data-duration="33.467" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q5c" data-composition-id="q5c" data-composition-src="compositions/q5c.html"
+        data-start="1603.967" data-duration="36.067" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q5d1" data-composition-id="q5d1" data-composition-src="compositions/q5d1.html"
+        data-start="1640.033" data-duration="34.367" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q5d2" data-composition-id="q5d2" data-composition-src="compositions/q5d2.html"
+        data-start="1674.4" data-duration="47.533" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q5d3" data-composition-id="q5d3" data-composition-src="compositions/q5d3.html"
+        data-start="1721.933" data-duration="91.933" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q5d4" data-composition-id="q5d4" data-composition-src="compositions/q5d4.html"
+        data-start="1813.867" data-duration="57.233" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="sum" data-composition-id="sum" data-composition-src="compositions/sum.html"
+        data-start="1871.1" data-duration="61.233" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="crd" data-composition-id="crd" data-composition-src="compositions/crd.html"
+        data-start="1932.333" data-duration="10.0" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="topbar" class="clip" data-start="11.467" data-duration="1920.866" data-track-index="3"><div class="bar"><b>AWS解説</b>S3はOAC、ALBはSGとカスタムヘッダー</div></div>
+      <div id="capband" class="clip" data-start="0" data-duration="1932.333" data-track-index="5"><div class="band"></div></div>
+      <div id="cap-ttl-01-0" class="clip cap" data-start="1.0" data-duration="3.342" data-track-index="4" data-track-kind="captions"><span>S3はOAC、ALBはSGとカスタムヘッダー。</span></div>
+      <div id="cap-ttl-01-1" class="clip cap" data-start="4.342" data-duration="5.922" data-track-index="4" data-track-kind="captions"><span>CloudFrontのオリジン保護とアクセス制限を、5つの問題で整理します。</span></div>
+      <div id="cap-e01-01" class="clip cap" data-start="12.667" data-duration="2.299" data-track-index="4" data-track-kind="captions"><span>まず、事前学習です。</span></div>
+      <div id="cap-e01-02" class="clip cap" data-start="14.966" data-duration="5.36" data-track-index="4" data-track-kind="captions"><span>最初に、2つの言葉を確認します。エッジロケーションと、オリジンです。</span></div>
+      <div id="cap-e01-03-0" class="clip cap" data-start="20.326" data-duration="3.669" data-track-index="4" data-track-kind="captions"><span>エッジロケーションは、AWSが世界中に置いている拠点です。</span></div>
+      <div id="cap-e01-03-1" class="clip cap" data-start="23.995" data-duration="5.84" data-track-index="4" data-track-kind="captions"><span>CloudFrontへのリクエストは、利用者から一番近いエッジロケーションに届きます。</span></div>
+      <div id="cap-e01-04" class="clip cap" data-start="29.835" data-duration="6.224" data-track-index="4" data-track-kind="captions"><span>エッジロケーションはキャッシュを持っていて、キャッシュにあれば、オリジンには行かずに、そこから返します。</span></div>
+      <div id="cap-e02-01-0" class="clip cap" data-start="36.667" data-duration="5.798" data-track-index="4" data-track-kind="captions"><span>オリジンは、キャッシュにないものを、CloudFrontが取りに行く、元の場所です。</span></div>
+      <div id="cap-e02-01-1" class="clip cap" data-start="42.465" data-duration="3.989" data-track-index="4" data-track-kind="captions"><span>たとえば、S3のバケットや、VPCの中のALBです。</span></div>
+      <div id="cap-e02-02-0" class="clip cap" data-start="46.454" data-duration="5.687" data-track-index="4" data-track-kind="captions"><span>キャッシュにあれば、キャッシュヒット。エッジからそのまま返します。ないときは、キャッシュミス。</span></div>
+      <div id="cap-e02-02-1" class="clip cap" data-start="52.141" data-duration="2.457" data-track-index="4" data-track-kind="captions"><span>エッジがオリジンに取りに行きます。</span></div>
+      <div id="cap-e02-03-0" class="clip cap" data-start="54.598" data-duration="2.652" data-track-index="4" data-track-kind="captions"><span>1つのディストリビューションに、オリジンは複数置けます。パスごとに、送り先を決められます。</span></div>
+      <div id="cap-e02-03-1" class="clip cap" data-start="57.25" data-duration="2.345" data-track-index="4" data-track-kind="captions"><span>たとえば、/static/以下はS3、/api/以下はALBです。</span></div>
+      <div id="cap-l01-02-0" class="clip cap" data-start="60.2" data-duration="5.029" data-track-index="4" data-track-kind="captions"><span>CloudFrontにWAFを付けても、裏側のオリジンに直接アクセスできてしまうと、</span></div>
+      <div id="cap-l01-02-1" class="clip cap" data-start="65.229" data-duration="3.872" data-track-index="4" data-track-kind="captions"><span>WAFも、キャッシュも通らずに、中身を取られてしまいます。</span></div>
+      <div id="cap-l01-03-0" class="clip cap" data-start="69.101" data-duration="5.129" data-track-index="4" data-track-kind="captions"><span>そこで、CloudFrontを通ったリクエストだけをオリジンに届かせる方法と、</span></div>
+      <div id="cap-l01-03-1" class="clip cap" data-start="74.23" data-duration="2.899" data-track-index="4" data-track-kind="captions"><span>入口で利用者を絞る方法を、整理します。</span></div>
+      <div id="cap-l02-01" class="clip cap" data-start="78.033" data-duration="5.136" data-track-index="4" data-track-kind="captions"><span>1つ目は、S3オリジンを、CloudFront経由だけにする方法です。</span></div>
+      <div id="cap-l02-02-0" class="clip cap" data-start="83.169" data-duration="5.871" data-track-index="4" data-track-kind="captions"><span>CloudFront側では、OAC、オリジンアクセスコントロールを、オリジンに指定します。</span></div>
+      <div id="cap-l02-02-1" class="clip cap" data-start="89.04" data-duration="5.75" data-track-index="4" data-track-kind="captions"><span>すると、CloudFrontは、S3へのリクエストに、SigV4の署名を付けます。</span></div>
+      <div id="cap-l02-03-0" class="clip cap" data-start="94.79" data-duration="7.806" data-track-index="4" data-track-kind="captions"><span>S3側では、バケットポリシーで、プリンシパルを cloudfront.amazonaws.com にします。</span></div>
+      <div id="cap-l02-03-1" class="clip cap" data-start="102.596" data-duration="5.927" data-track-index="4" data-track-kind="captions"><span>条件のAWS:SourceArnに、自分のディストリビューションのARNを書いて、</span></div>
+      <div id="cap-l02-03-2" class="clip cap" data-start="108.523" data-duration="3.147" data-track-index="4" data-track-kind="captions"><span>s3:GetObjectを許可します。</span></div>
+      <div id="cap-l02-04-0" class="clip cap" data-start="111.67" data-duration="6.627" data-track-index="4" data-track-kind="captions"><span>これは公開ポリシーではないので、パブリックアクセスのブロックは、全部有効のままで動きます。</span></div>
+      <div id="cap-l02-04-1" class="clip cap" data-start="118.297" data-duration="3.64" data-track-index="4" data-track-kind="captions"><span>S3のURLを直接開くと、403になります。</span></div>
+      <div id="cap-l02-05-0" class="clip cap" data-start="121.937" data-duration="4.835" data-track-index="4" data-track-kind="captions"><span>バケットをSSE-KMSで暗号化しているときは、キーポリシーでも、</span></div>
+      <div id="cap-l02-05-1" class="clip cap" data-start="126.772" data-duration="4.942" data-track-index="4" data-track-kind="captions"><span>同じプリンシパルと条件で、kms:Decryptを許可します。</span></div>
+      <div id="cap-l02-06-0" class="clip cap" data-start="131.713" data-duration="6.404" data-track-index="4" data-track-kind="captions"><span>古いOAI、オリジンアクセスアイデンティティは、SSE-KMSに対応していません。</span></div>
+      <div id="cap-l02-06-1" class="clip cap" data-start="138.117" data-duration="3.212" data-track-index="4" data-track-kind="captions"><span>新しく作るときは、OACを使います。</span></div>
+      <div id="cap-l02-07-0" class="clip cap" data-start="141.329" data-duration="5.635" data-track-index="4" data-track-kind="captions"><span>S3の静的ウェブサイトのエンドポイントは、公開が前提なので、OACでは守れません。</span></div>
+      <div id="cap-l02-07-1" class="clip cap" data-start="146.964" data-duration="5.485" data-track-index="4" data-track-kind="captions"><span>OACを使うときは、バケットのRESTエンドポイントを、オリジンにします。</span></div>
+      <div id="cap-l03-01" class="clip cap" data-start="153.633" data-duration="4.976" data-track-index="4" data-track-kind="captions"><span>2つ目は、ALBオリジンへの、直接アクセスを止める方法です。</span></div>
+      <div id="cap-l03-02" class="clip cap" data-start="158.609" data-duration="4.667" data-track-index="4" data-track-kind="captions"><span>OACが使えるのはS3などで、ALBには使えません。</span></div>
+      <div id="cap-l03-03-0" class="clip cap" data-start="163.276" data-duration="6.901" data-track-index="4" data-track-kind="captions"><span>ALBのセキュリティグループの受信ルールで、送信元を、AWSのマネージドプレフィックスリスト、</span></div>
+      <div id="cap-l03-03-1" class="clip cap" data-start="170.177" data-duration="7.489" data-track-index="4" data-track-kind="captions"><span>com.amazonaws.global.cloudfront.origin-facing にします。</span></div>
+      <div id="cap-l03-03-2" class="clip cap" data-start="177.666" data-duration="7.301" data-track-index="4" data-track-kind="captions"><span>CloudFrontがオリジンに接続するときのIP範囲が入っていて、AWSが自動で更新します。</span></div>
+      <div id="cap-l03-04-0" class="clip cap" data-start="184.967" data-duration="3.496" data-track-index="4" data-track-kind="captions"><span>この範囲は、ほかの人のCloudFrontも使います。</span></div>
+      <div id="cap-l03-04-1" class="clip cap" data-start="188.463" data-duration="3.496" data-track-index="4" data-track-kind="captions"><span>そこで、オリジンのカスタムヘッダーに秘密の値を付けて、</span></div>
+      <div id="cap-l03-04-2" class="clip cap" data-start="191.958" data-duration="4.673" data-track-index="4" data-track-kind="captions"><span>ALBのリスナールールで、その値がないリクエストを403にします。</span></div>
+      <div id="cap-l03-05-0" class="clip cap" data-start="196.631" data-duration="3.226" data-track-index="4" data-track-kind="captions"><span>CloudFrontに付けたWAFや、地理的制限は、</span></div>
+      <div id="cap-l03-05-1" class="clip cap" data-start="199.857" data-duration="5.611" data-track-index="4" data-track-kind="captions"><span>CloudFrontを通る分にしか効かないので、直接アクセスの対策には、なりません。</span></div>
+      <div id="cap-l04-01" class="clip cap" data-start="206.667" data-duration="6.501" data-track-index="4" data-track-kind="captions"><span>3つ目は、CloudFrontの入口で、利用者を絞る方法です。4つの設定を比べます。</span></div>
+      <div id="cap-l04-02-0" class="clip cap" data-start="213.168" data-duration="5.354" data-track-index="4" data-track-kind="captions"><span>署名付きURLは、URLのクエリ文字列に付けた、署名と有効期限を見ます。</span></div>
+      <div id="cap-l04-02-1" class="clip cap" data-start="218.522" data-duration="8.134" data-track-index="4" data-track-kind="captions"><span>1つのファイル、たとえばPDFを、期限付きで配るときに向いています。URLは、ファイルごとに変わります。</span></div>
+      <div id="cap-l04-03-0" class="clip cap" data-start="226.656" data-duration="4.681" data-track-index="4" data-track-kind="captions"><span>署名付きCookieは、Cookieに入れた署名と有効期限を見ます。</span></div>
+      <div id="cap-l04-03-1" class="clip cap" data-start="231.337" data-duration="6.044" data-track-index="4" data-track-kind="captions"><span>数百個のファイル、たとえばHLSの動画を、URLを変えずに、まとめて許可できます。</span></div>
+      <div id="cap-l04-04-0" class="clip cap" data-start="237.381" data-duration="5.367" data-track-index="4" data-track-kind="captions"><span>geo_restrictionは、利用者のIPアドレスから判定した、国を見ます。</span></div>
+      <div id="cap-l04-04-1" class="clip cap" data-start="242.748" data-duration="5.23" data-track-index="4" data-track-kind="captions"><span>配信権など、国単位で止めたいときに使い、止めた国には、403を返します。</span></div>
+      <div id="cap-l04-05" class="clip cap" data-start="247.978" data-duration="6.832" data-track-index="4" data-track-kind="captions"><span>price_classは、制限ではありません。配信に使うエッジロケーションの範囲と、費用を選ぶだけです。</span></div>
+      <div id="cap-l04-06-0" class="clip cap" data-start="254.81" data-duration="6.123" data-track-index="4" data-track-kind="captions"><span>署名の検証には、公開鍵をまとめたキーグループを、trusted_key_groupsに指定します。</span></div>
+      <div id="cap-l04-06-1" class="clip cap" data-start="260.933" data-duration="7.397" data-track-index="4" data-track-kind="captions"><span>なお、S3のpresigned URLは、CloudFrontを通らないので、キャッシュも、WAFも効きません。</span></div>
+      <div id="cap-l05-01-0" class="clip cap" data-start="269.533" data-duration="4.371" data-track-index="4" data-track-kind="captions"><span>実際の会社では、本番アカウントの1つのディストリビューションに、</span></div>
+      <div id="cap-l05-01-1" class="clip cap" data-start="273.904" data-duration="6.546" data-track-index="4" data-track-kind="captions"><span>静的ファイル用のS3オリジンと、/api/用のALBオリジンを並べる構成が、よくあります。</span></div>
+      <div id="cap-l05-03" class="clip cap" data-start="280.45" data-duration="2.117" data-track-index="4" data-track-kind="captions"><span>ここまでの、まとめです。</span></div>
+      <div id="cap-l05-04" class="clip cap" data-start="282.567" data-duration="8.507" data-track-index="4" data-track-kind="captions"><span>S3オリジンは、OACと、バケットポリシーで守ります。SSE-KMSなら、キーポリシーも使います。</span></div>
+      <div id="cap-l05-05-0" class="clip cap" data-start="291.074" data-duration="5.007" data-track-index="4" data-track-kind="captions"><span>ALBオリジンは、セキュリティグループのCloudFront用プレフィックスリストと、</span></div>
+      <div id="cap-l05-05-1" class="clip cap" data-start="296.081" data-duration="2.38" data-track-index="4" data-track-kind="captions"><span>カスタムヘッダーの確認で守ります。</span></div>
+      <div id="cap-l05-06-0" class="clip cap" data-start="298.461" data-duration="6.583" data-track-index="4" data-track-kind="captions"><span>利用者を絞るのは、署名付きURLか、署名付きCookie。国単位なら、geo_restrictionです。</span></div>
+      <div id="cap-l05-06-1" class="clip cap" data-start="305.044" data-duration="3.257" data-track-index="4" data-track-kind="captions"><span>price_classは、制限ではありません。</span></div>
+      <div id="cap-brg-01" class="clip cap" data-start="309.1" data-duration="2.779" data-track-index="4" data-track-kind="captions"><span>では、この内容で、5問です。</span></div>
+      <div id="cap-q1a-01" class="clip cap" data-start="312.867" data-duration="2.053" data-track-index="4" data-track-kind="captions"><span>では、1問目です。</span></div>
+      <div id="cap-q1a-02-0" class="clip cap" data-start="314.92" data-duration="6.155" data-track-index="4" data-track-kind="captions"><span>社内ポータルの静的ファイルを、S3バケットに置いて、CloudFrontで配信しています。</span></div>
+      <div id="cap-q1a-02-1" class="clip cap" data-start="321.075" data-duration="6.555" data-track-index="4" data-track-kind="captions"><span>今は、バケットを公開しているので、S3のURLを直接開いても、ファイルが見えてしまいます。</span></div>
+      <div id="cap-q1a-03-0" class="clip cap" data-start="327.629" data-duration="3.405" data-track-index="4" data-track-kind="captions"><span>パブリックアクセスのブロックを、すべて有効にしたうえで、</span></div>
+      <div id="cap-q1a-03-1" class="clip cap" data-start="331.034" data-duration="4.864" data-track-index="4" data-track-kind="captions"><span>CloudFrontを通したリクエストだけが、ファイルを読めるようにしたいです。</span></div>
+      <div id="cap-q1a-03-2" class="clip cap" data-start="335.898" data-duration="3.067" data-track-index="4" data-track-kind="captions"><span>最も適切な方法は、どれでしょうか。</span></div>
+      <div id="cap-q1a-04-0" class="clip cap" data-start="338.965" data-duration="3.014" data-track-index="4" data-track-kind="captions"><span>Aは、静的ウェブサイトホスティングをオリジンにして、</span></div>
+      <div id="cap-q1a-04-1" class="clip cap" data-start="341.979" data-duration="4.558" data-track-index="4" data-track-kind="captions"><span>Refererが社内ポータルのドメインのリクエストだけを、許可します。</span></div>
+      <div id="cap-q1a-05-0" class="clip cap" data-start="346.537" data-duration="7.877" data-track-index="4" data-track-kind="captions"><span>Bは、OACをオリジンに指定して、バケットポリシーで、cloudfront.amazonaws.com に、</span></div>
+      <div id="cap-q1a-05-1" class="clip cap" data-start="354.414" data-duration="7.94" data-track-index="4" data-track-kind="captions"><span>AWS:SourceArnでこのディストリビューションに限って、s3:GetObjectを許可します。</span></div>
+      <div id="cap-q1a-06-0" class="clip cap" data-start="362.354" data-duration="2.338" data-track-index="4" data-track-kind="captions"><span>Cは、aws:SourceIpに、</span></div>
+      <div id="cap-q1a-06-1" class="clip cap" data-start="364.692" data-duration="6.002" data-track-index="4" data-track-kind="captions"><span>CloudFrontのIPアドレス範囲をすべて並べて、その範囲だけを許可します。</span></div>
+      <div id="cap-q1a-07-0" class="clip cap" data-start="370.694" data-duration="4.164" data-track-index="4" data-track-kind="captions"><span>Dは、S3のゲートウェイ型VPCエンドポイントを作って、</span></div>
+      <div id="cap-q1a-07-1" class="clip cap" data-start="374.858" data-duration="6.847" data-track-index="4" data-track-kind="captions"><span>aws:SourceVpceでそのIDを指定し、通ったリクエストにだけ、許可します。</span></div>
+      <div id="cap-q1a-08" class="clip cap" data-start="381.705" data-duration="2.715" data-track-index="4" data-track-kind="captions"><span>では、5秒考えてみてください。</span></div>
+      <div id="cap-q1b-01" class="clip cap" data-start="390.633" data-duration="2.011" data-track-index="4" data-track-kind="captions"><span>正解は、Bです。</span></div>
+      <div id="cap-q1b-02" class="clip cap" data-start="392.644" data-duration="6.288" data-track-index="4" data-track-kind="captions"><span>OACをオリジンに指定すると、CloudFrontが、S3へのリクエストに署名を付けます。</span></div>
+      <div id="cap-q1b-03-0" class="clip cap" data-start="398.932" data-duration="7.632" data-track-index="4" data-track-kind="captions"><span>バケットポリシーでは、cloudfront.amazonaws.com に、AWS:SourceArnで、</span></div>
+      <div id="cap-q1b-03-1" class="clip cap" data-start="406.564" data-duration="6.016" data-track-index="4" data-track-kind="captions"><span>このディストリビューションだけに限って、s3:GetObjectを許可します。</span></div>
+      <div id="cap-q1b-04" class="clip cap" data-start="412.58" data-duration="3.845" data-track-index="4" data-track-kind="captions"><span>パブリックアクセスのブロックは、有効のままで動きます。</span></div>
+      <div id="cap-q1c-01" class="clip cap" data-start="417.633" data-duration="5.925" data-track-index="4" data-track-kind="captions"><span>つまずきやすいのは、Bを選べても、ほかの選択肢がダメな理由が、言えないことです。</span></div>
+      <div id="cap-q1c-03-0" class="clip cap" data-start="423.558" data-duration="6.461" data-track-index="4" data-track-kind="captions"><span>この問題は、「公開と両立しない」「変わる」「CloudFrontは自社のVPCの中にない」の、</span></div>
+      <div id="cap-q1c-03-1" class="clip cap" data-start="430.019" data-duration="2.462" data-track-index="4" data-track-kind="captions"><span>3つの切り方で見分けられます。</span></div>
+      <div id="cap-q1d1-02-0" class="clip cap" data-start="433.467" data-duration="3.147" data-track-index="4" data-track-kind="captions"><span>ここからは、ほかの選択肢を、1つずつ切ります。</span></div>
+      <div id="cap-q1d1-02-1" class="clip cap" data-start="436.614" data-duration="7.514" data-track-index="4" data-track-kind="captions"><span>Aの静的ウェブサイトのエンドポイントは、公開が前提なので、パブリックアクセスのブロックと、両立しません。</span></div>
+      <div id="cap-q1d1-03" class="clip cap" data-start="444.128" data-duration="6.373" data-track-index="4" data-track-kind="captions"><span>さらに、Refererヘッダーは、利用者が自由に書き換えられます。アクセス制御には、なりません。</span></div>
+      <div id="cap-q1d2-02-0" class="clip cap" data-start="451.7" data-duration="4.679" data-track-index="4" data-track-kind="captions"><span>Cの、CloudFrontのIP範囲は、変わるので、保守が大変です。</span></div>
+      <div id="cap-q1d2-02-1" class="clip cap" data-start="456.379" data-duration="4.817" data-track-index="4" data-track-kind="captions"><span>さらに、IPで許可するバケットポリシーは、公開ポリシーとして扱われて、</span></div>
+      <div id="cap-q1d2-02-2" class="clip cap" data-start="461.196" data-duration="3.565" data-track-index="4" data-track-kind="captions"><span>パブリックアクセスのブロックと、両立しません。</span></div>
+      <div id="cap-q1d2-03" class="clip cap" data-start="464.761" data-duration="5.243" data-track-index="4" data-track-kind="captions"><span>しかも、ほかの人が作ったCloudFrontからのリクエストも、通ってしまいます。</span></div>
+      <div id="cap-q1d3-02" class="clip cap" data-start="471.2" data-duration="7.109" data-track-index="4" data-track-kind="captions"><span>Dは、CloudFrontのエッジが、自社のVPCの中にないので、VPCエンドポイントを通りません。</span></div>
+      <div id="cap-q1d3-03" class="clip cap" data-start="478.309" data-duration="7.664" data-track-index="4" data-track-kind="captions"><span>aws:SourceVpceは、VPCの中のEC2などからのアクセスを、絞るための条件です。</span></div>
+      <div id="cap-q1d4-01" class="clip cap" data-start="487.167" data-duration="6.299" data-track-index="4" data-track-kind="captions"><span>最後に、OACは、CloudFront側と、S3側の、両方で設定します。</span></div>
+      <div id="cap-q1d4-02-0" class="clip cap" data-start="493.466" data-duration="4.799" data-track-index="4" data-track-kind="captions"><span>CloudFront側では、OACを作って、ディストリビューションのオリジンに、</span></div>
+      <div id="cap-q1d4-02-1" class="clip cap" data-start="498.265" data-duration="3.719" data-track-index="4" data-track-kind="captions"><span>origin_access_control_idで指定します。</span></div>
+      <div id="cap-q1d4-02-2" class="clip cap" data-start="501.984" data-duration="3.519" data-track-index="4" data-track-kind="captions"><span>役割は、S3へのリクエストに、署名を付けることです。</span></div>
+      <div id="cap-q1d4-03-0" class="clip cap" data-start="505.503" data-duration="5.296" data-track-index="4" data-track-kind="captions"><span>S3側では、バケットポリシーで、その署名付きのリクエストを受け入れます。</span></div>
+      <div id="cap-q1d4-03-1" class="clip cap" data-start="510.799" data-duration="5.696" data-track-index="4" data-track-kind="captions"><span>両方そろったときだけ、S3は200を返します。片方だけだと、403です。</span></div>
+      <div id="cap-q1d4-04" class="clip cap" data-start="516.495" data-duration="6.224" data-track-index="4" data-track-kind="captions"><span>作る順番は、先にディストリビューションを作って、そのARNを、バケットポリシーに渡します。</span></div>
+      <div id="cap-q2a-01" class="clip cap" data-start="523.933" data-duration="1.904" data-track-index="4" data-track-kind="captions"><span>では、2問目です。</span></div>
+      <div id="cap-q2a-02-0" class="clip cap" data-start="525.837" data-duration="6.427" data-track-index="4" data-track-kind="captions"><span>ECサイトのAPIは、CloudFrontのオリジンとして、パブリックサブネットのALBに転送しています。</span></div>
+      <div id="cap-q2a-02-1" class="clip cap" data-start="532.264" data-duration="3.189" data-track-index="4" data-track-kind="captions"><span>WAFは、CloudFrontに付けています。</span></div>
+      <div id="cap-q2a-03-0" class="clip cap" data-start="535.453" data-duration="5.287" data-track-index="4" data-track-kind="captions"><span>ところが、攻撃者がALBのDNS名を見つけて、ALBに直接リクエストを送り、</span></div>
+      <div id="cap-q2a-03-1" class="clip cap" data-start="540.74" data-duration="3.618" data-track-index="4" data-track-kind="captions"><span>WAFを通らずにアクセスしていることが分かりました。</span></div>
+      <div id="cap-q2a-03-2" class="clip cap" data-start="544.358" data-duration="7.54" data-track-index="4" data-track-kind="captions"><span>ALBを、CloudFrontからの通信だけに絞る方法として、最も適切なのは、どれでしょうか。</span></div>
+      <div id="cap-q2a-04" class="clip cap" data-start="551.898" data-duration="8.255" data-track-index="4" data-track-kind="captions"><span>Aは、ALBをOACの対象にして、CloudFrontの署名が付いていないリクエストを、ALBに拒否させます。</span></div>
+      <div id="cap-q2a-05-0" class="clip cap" data-start="560.153" data-duration="5.545" data-track-index="4" data-track-kind="captions"><span>Bは、ALBのサブネットのネットワークACLに、日本のIPアドレス範囲からの、</span></div>
+      <div id="cap-q2a-05-1" class="clip cap" data-start="565.698" data-duration="4.907" data-track-index="4" data-track-kind="captions"><span>443だけを許可するルールを入れて、ほかの送信元は拒否します。</span></div>
+      <div id="cap-q2a-06" class="clip cap" data-start="570.605" data-duration="6.655" data-track-index="4" data-track-kind="captions"><span>Cは、CloudFrontの地理的制限を有効にして、日本以外の国からのリクエストを拒否します。</span></div>
+      <div id="cap-q2a-07-0" class="clip cap" data-start="577.26" data-duration="6.526" data-track-index="4" data-track-kind="captions"><span>Dは、ALBのセキュリティグループの送信元を、CloudFront用のマネージドプレフィックスリストにして、</span></div>
+      <div id="cap-q2a-07-1" class="clip cap" data-start="583.786" data-duration="4.709" data-track-index="4" data-track-kind="captions"><span>CloudFrontが付けるカスタムヘッダーも、ALBで確認します。</span></div>
+      <div id="cap-q2a-08" class="clip cap" data-start="588.495" data-duration="2.715" data-track-index="4" data-track-kind="captions"><span>では、5秒考えてみてください。</span></div>
+      <div id="cap-q2b-01" class="clip cap" data-start="597.4" data-duration="1.979" data-track-index="4" data-track-kind="captions"><span>正解は、Dです。</span></div>
+      <div id="cap-q2b-02-0" class="clip cap" data-start="599.379" data-duration="6.489" data-track-index="4" data-track-kind="captions"><span>ALBのセキュリティグループの送信元を、CloudFront用のマネージドプレフィックスリストにします。</span></div>
+      <div id="cap-q2b-02-1" class="clip cap" data-start="605.868" data-duration="6.764" data-track-index="4" data-track-kind="captions"><span>このリストはAWSが自動で更新するので、CloudFront以外からの直接の接続は、届かなくなります。</span></div>
+      <div id="cap-q2b-03-0" class="clip cap" data-start="612.632" data-duration="4.463" data-track-index="4" data-track-kind="captions"><span>ただし、ほかの人のCloudFrontも、同じIP範囲から来ます。</span></div>
+      <div id="cap-q2b-03-1" class="clip cap" data-start="617.095" data-duration="6.486" data-track-index="4" data-track-kind="captions"><span>そこで、カスタムヘッダーの秘密の値を、リスナールールで確認して、ない場合は403にします。</span></div>
+      <div id="cap-q2c-01" class="clip cap" data-start="624.767" data-duration="2.459" data-track-index="4" data-track-kind="captions"><span>つまずきやすいのは、Aです。</span></div>
+      <div id="cap-q2c-02-0" class="clip cap" data-start="627.226" data-duration="4.483" data-track-index="4" data-track-kind="captions"><span>S3を守るOACを、ALBにも使えると思ってしまいます。</span></div>
+      <div id="cap-q2c-02-1" class="clip cap" data-start="631.709" data-duration="6.084" data-track-index="4" data-track-kind="captions"><span>でも、OACが使えるオリジンは、S3などに限られていて、ALBは対象外です。</span></div>
+      <div id="cap-q2c-02-2" class="clip cap" data-start="637.794" data-duration="4.723" data-track-index="4" data-track-kind="captions"><span>ALBは、CloudFrontの署名を、検証しません。</span></div>
+      <div id="cap-q2c-03-0" class="clip cap" data-start="642.517" data-duration="5.136" data-track-index="4" data-track-kind="captions"><span>S3とALBでは、守り方が違います。S3は、OACとバケットポリシー。</span></div>
+      <div id="cap-q2c-03-1" class="clip cap" data-start="647.653" data-duration="6.123" data-track-index="4" data-track-kind="captions"><span>ALBは、セキュリティグループのプレフィックスリストと、カスタムヘッダーです。</span></div>
+      <div id="cap-q2c-04-0" class="clip cap" data-start="653.776" data-duration="3.39" data-track-index="4" data-track-kind="captions"><span>Bは、日本のIPから直接来られると通ってしまいます。</span></div>
+      <div id="cap-q2c-04-1" class="clip cap" data-start="657.166" data-duration="5.095" data-track-index="4" data-track-kind="captions"><span>Cの地理的制限は、CloudFrontを通るリクエストにしか効きません。</span></div>
+      <div id="cap-q2d1-01" class="clip cap" data-start="663.267" data-duration="3.888" data-track-index="4" data-track-kind="captions"><span>ここからは、この問題を、もう少し深く見ていきます。</span></div>
+      <div id="cap-q2d1-02-0" class="clip cap" data-start="667.155" data-duration="2.387" data-track-index="4" data-track-kind="captions"><span>まず、BのネットワークACLです。</span></div>
+      <div id="cap-q2d1-02-1" class="clip cap" data-start="669.542" data-duration="5.617" data-track-index="4" data-track-kind="captions"><span>攻撃者が、日本のIPアドレスから、ALBに直接アクセスすれば、通ってしまいます。</span></div>
+      <div id="cap-q2d1-02-2" class="clip cap" data-start="675.159" data-duration="6.86" data-track-index="4" data-track-kind="captions"><span>また、CloudFrontがオリジンに接続するIPアドレスは、日本の範囲だけではありません。</span></div>
+      <div id="cap-q2d1-03-0" class="clip cap" data-start="682.019" data-duration="4.36" data-track-index="4" data-track-kind="captions"><span>Cの地理的制限は、CloudFrontを通るリクエストにだけ効きます。</span></div>
+      <div id="cap-q2d1-03-1" class="clip cap" data-start="686.379" data-duration="5.757" data-track-index="4" data-track-kind="captions"><span>ALBに直接送られたリクエストは、CloudFrontを通らないので、止められません。</span></div>
+      <div id="cap-q2d1-04" class="clip cap" data-start="692.136" data-duration="5.509" data-track-index="4" data-track-kind="captions"><span>では、そもそも、なぜALBの前段に、CloudFrontを置くのでしょうか。</span></div>
+      <div id="cap-q2d2-01-0" class="clip cap" data-start="698.833" data-duration="2.707" data-track-index="4" data-track-kind="captions"><span>CloudFrontを置かない場合です。</span></div>
+      <div id="cap-q2d2-01-1" class="clip cap" data-start="701.54" data-duration="5.544" data-track-index="4" data-track-kind="captions"><span>日本の利用者も、海外の利用者も、東京リージョンのALBに、直接つながります。</span></div>
+      <div id="cap-q2d2-02-0" class="clip cap" data-start="707.084" data-duration="2.555" data-track-index="4" data-track-kind="captions"><span>海外からは、往復が長くなります。</span></div>
+      <div id="cap-q2d2-02-1" class="clip cap" data-start="709.639" data-duration="8.544" data-track-index="4" data-track-kind="captions"><span>TLSも、東京のALBで終わり、静的ファイルを含めて、すべてのリクエストが、ALBとEC2に届きます。</span></div>
+      <div id="cap-q2d2-04" class="clip cap" data-start="718.183" data-duration="6.779" data-track-index="4" data-track-kind="captions"><span>WAFもALBに付いているので、攻撃のリクエストは、東京リージョンまで届いてから、ブロックされます。</span></div>
+      <div id="cap-q2d3-01-0" class="clip cap" data-start="726.167" data-duration="7.44" data-track-index="4" data-track-kind="captions"><span>CloudFrontを前段に置くと、利用者は、近くのエッジロケーションに接続して、TLSもエッジで終わります。</span></div>
+      <div id="cap-q2d3-01-1" class="clip cap" data-start="733.607" data-duration="4.053" data-track-index="4" data-track-kind="captions"><span>エッジから東京までは、AWSのネットワークを通ります。</span></div>
+      <div id="cap-q2d3-02" class="clip cap" data-start="737.66" data-duration="7.632" data-track-index="4" data-track-kind="captions"><span>利点は4つあります。1つ目は、キャッシュです。キャッシュヒットしたリクエストは、ALBとEC2に届きません。</span></div>
+      <div id="cap-q2d3-03" class="clip cap" data-start="745.292" data-duration="7.611" data-track-index="4" data-track-kind="captions"><span>2つ目は、遅延の短縮です。海外の利用者でも、近くのエッジに接続するので、往復が短くなります。</span></div>
+      <div id="cap-q2d3-04-0" class="clip cap" data-start="752.903" data-duration="3.924" data-track-index="4" data-track-kind="captions"><span>3つ目は、エッジでのWAF、Shield、地理的制限です。</span></div>
+      <div id="cap-q2d3-04-1" class="clip cap" data-start="756.827" data-duration="5.948" data-track-index="4" data-track-kind="captions"><span>攻撃や、許可していない国からのリクエストを、東京リージョンに届く前に止められます。</span></div>
+      <div id="cap-q2d3-05-0" class="clip cap" data-start="762.775" data-duration="4.264" data-track-index="4" data-track-kind="captions"><span>4つ目は、1つのドメインで、パスによる振り分けができることです。</span></div>
+      <div id="cap-q2d3-05-1" class="clip cap" data-start="767.039" data-duration="5.864" data-track-index="4" data-track-kind="captions"><span>/static/以下はS3、/api/以下はALBのように、送り先を分けられます。</span></div>
+      <div id="cap-q2d4-01" class="clip cap" data-start="774.1" data-duration="2.843" data-track-index="4" data-track-kind="captions"><span>エッジで止める良さを、もう少し見ます。</span></div>
+      <div id="cap-q2d4-02-0" class="clip cap" data-start="776.943" data-duration="4.898" data-track-index="4" data-track-kind="captions"><span>攻撃のリクエストが、ALBやEC2に届かないので、ALBに負荷がかからず、</span></div>
+      <div id="cap-q2d4-02-1" class="clip cap" data-start="781.841" data-duration="3.577" data-track-index="4" data-track-kind="captions"><span>Auto Scalingによる費用も増えません。</span></div>
+      <div id="cap-q2d4-03-0" class="clip cap" data-start="785.418" data-duration="3.252" data-track-index="4" data-track-kind="captions"><span>DDoSの通信は、多数のエッジに分散されます。</span></div>
+      <div id="cap-q2d4-03-1" class="clip cap" data-start="788.67" data-duration="6.646" data-track-index="4" data-track-kind="captions"><span>Shield Standardは、SYNフラッドなどの、L3、L4の攻撃を、エッジで止めます。</span></div>
+      <div id="cap-q2d4-03-2" class="clip cap" data-start="795.316" data-duration="3.793" data-track-index="4" data-track-kind="captions"><span>そして、オリジンのALBを、利用者から隠せます。</span></div>
+      <div id="cap-q2d4-04-0" class="clip cap" data-start="799.109" data-duration="5.859" data-track-index="4" data-track-kind="captions"><span>費用の感覚です。AWSのオリジンからCloudFrontへの転送は、無料です。</span></div>
+      <div id="cap-q2d4-04-1" class="clip cap" data-start="804.968" data-duration="7.16" data-track-index="4" data-track-kind="captions"><span>インターネットへの送信料金は、ALBやEC2から直接送るのと、同じくらいか、安くなります。</span></div>
+      <div id="cap-q2d4-05-0" class="clip cap" data-start="812.128" data-duration="4.565" data-track-index="4" data-track-kind="captions"><span>常時無料枠は、月に1テラバイトの転送と、1000万リクエストです。</span></div>
+      <div id="cap-q2d4-05-1" class="clip cap" data-start="816.693" data-duration="4.827" data-track-index="4" data-track-kind="captions"><span>キャッシュヒットが増えるほど、ALBとEC2の使用量は減ります。</span></div>
+      <div id="cap-q2d4-06-0" class="clip cap" data-start="821.52" data-duration="4.137" data-track-index="4" data-track-kind="captions"><span>逆に、キャッシュヒット率が低いとき、WAFのルールが多いとき、</span></div>
+      <div id="cap-q2d4-06-1" class="clip cap" data-start="825.657" data-duration="3.87" data-track-index="4" data-track-kind="captions"><span>Shield Advancedを使うときは、高くなります。</span></div>
+      <div id="cap-q2d4-06-2" class="clip cap" data-start="829.528" data-duration="3.336" data-track-index="4" data-track-kind="captions"><span>正確な金額は、料金の計算ツールで確認します。</span></div>
+      <div id="cap-q2d5-01" class="clip cap" data-start="834.067" data-duration="6.256" data-track-index="4" data-track-kind="captions"><span>次は、WAFの置き場所です。WAFは、CloudFrontとALBの、両方に置けます。</span></div>
+      <div id="cap-q2d5-02-0" class="clip cap" data-start="840.323" data-duration="6.991" data-track-index="4" data-track-kind="captions"><span>CloudFrontには、スコープがCLOUDFRONTのWeb ACLを、us-east-1で作って付けます。</span></div>
+      <div id="cap-q2d5-02-1" class="clip cap" data-start="847.314" data-duration="4.12" data-track-index="4" data-track-kind="captions"><span>ALBには、スコープがREGIONALのWeb ACLを付けます。</span></div>
+      <div id="cap-q2d5-02-2" class="clip cap" data-start="851.434" data-duration="4.02" data-track-index="4" data-track-kind="captions"><span>1つのリソースに付けられるWeb ACLは、1つまでです。</span></div>
+      <div id="cap-q2d5-03-0" class="clip cap" data-start="855.454" data-duration="6.54" data-track-index="4" data-track-kind="captions"><span>ここで効いてくるのが、WCUです。ルールの容量の上限、1500は、Web ACLごとです。</span></div>
+      <div id="cap-q2d5-03-1" class="clip cap" data-start="861.994" data-duration="5.087" data-track-index="4" data-track-kind="captions"><span>CloudFrontとALBに分ければ、合計で、3000まで使えます。</span></div>
+      <div id="cap-q2d5-03-2" class="clip cap" data-start="867.081" data-duration="6.213" data-track-index="4" data-track-kind="captions"><span>申請すれば、最大5000まで上げられますが、1500を超えた分は、追加料金です。</span></div>
+      <div id="cap-q2d5-04-0" class="clip cap" data-start="873.294" data-duration="1.097" data-track-index="4" data-track-kind="captions"><span>分け方の例です。</span></div>
+      <div id="cap-q2d5-04-1" class="clip cap" data-start="874.391" data-duration="3.976" data-track-index="4" data-track-kind="captions"><span>CloudFront側に、地域制限、レートベースのルール、</span></div>
+      <div id="cap-q2d5-04-2" class="clip cap" data-start="878.367" data-duration="3.976" data-track-index="4" data-track-kind="captions"><span>マネージドの共通ルール、Bot Controlを置きます。</span></div>
+      <div id="cap-q2d5-04-3" class="clip cap" data-start="882.344" data-duration="4.513" data-track-index="4" data-track-kind="captions"><span>ALB側に、アプリ固有の、パスやヘッダーのルールを置きます。</span></div>
+      <div id="cap-q2d5-05-0" class="clip cap" data-start="886.857" data-duration="7.416" data-track-index="4" data-track-kind="captions"><span>注意点が3つあります。1つ目。ALBから見ると、送信元IPは、CloudFrontのIPになります。</span></div>
+      <div id="cap-q2d5-05-1" class="clip cap" data-start="894.273" data-duration="8.557" data-track-index="4" data-track-kind="captions"><span>ALB側で、IPのルールや、レートベースのルールを使うときは、X-Forwarded-Forの設定が必要です。</span></div>
+      <div id="cap-q2d5-06-0" class="clip cap" data-start="902.83" data-duration="5.369" data-track-index="4" data-track-kind="captions"><span>2つ目。キャッシュヒットしたリクエストは、ALB側のWAFを通りません。3つ目。</span></div>
+      <div id="cap-q2d5-06-1" class="clip cap" data-start="908.199" data-duration="5.367" data-track-index="4" data-track-kind="captions"><span>両方のWAFを通るリクエストは、WAFのリクエスト料金が、2回かかります。</span></div>
+      <div id="cap-q2d6-01" class="clip cap" data-start="914.767" data-duration="4.656" data-track-index="4" data-track-kind="captions"><span>では、WAFを2回通さないようにするには、どうすればよいでしょうか。</span></div>
+      <div id="cap-q2d6-02-0" class="clip cap" data-start="919.423" data-duration="3.214" data-track-index="4" data-track-kind="captions"><span>WAFのWeb ACLは、リソースに紐づきます。</span></div>
+      <div id="cap-q2d6-02-1" class="clip cap" data-start="922.637" data-duration="6.964" data-track-index="4" data-track-kind="captions"><span>そのため、CloudFrontのオリジンの設定だけでは、ALBに付けたWeb ACLを、避けられません。</span></div>
+      <div id="cap-q2d6-02-2" class="clip cap" data-start="929.601" data-duration="5.891" data-track-index="4" data-track-kind="captions"><span>ALBに届いたリクエストは、すべて、そのWeb ACLを通ります。方法は3つです。</span></div>
+      <div id="cap-q2d6-03-0" class="clip cap" data-start="935.492" data-duration="7.04" data-track-index="4" data-track-kind="captions"><span>1つ目は、ALB側のルールに、スコープダウン条件を付けることです。対象のパスだけを見るようにします。</span></div>
+      <div id="cap-q2d6-03-1" class="clip cap" data-start="942.532" data-duration="4.646" data-track-index="4" data-track-kind="captions"><span>ただし、WAFのリクエスト料金は、ルールの対象かどうかに関係なく、</span></div>
+      <div id="cap-q2d6-03-2" class="clip cap" data-start="947.178" data-duration="4.202" data-track-index="4" data-track-kind="captions"><span>Web ACLを通ったリクエストの件数で、かかります。</span></div>
+      <div id="cap-q2d6-04-0" class="clip cap" data-start="951.38" data-duration="2.751" data-track-index="4" data-track-kind="captions"><span>2つ目は、パスでオリジンを分けることです。</span></div>
+      <div id="cap-q2d6-04-1" class="clip cap" data-start="954.131" data-duration="7.205" data-track-index="4" data-track-kind="captions"><span>/static/以下をS3に振り分ければ、そのリクエストは、ALBに届かないので、ALBのWAFを通りません。</span></div>
+      <div id="cap-q2d6-04-2" class="clip cap" data-start="961.335" data-duration="5.378" data-track-index="4" data-track-kind="captions"><span>WAFを付けない別のALBを立てる方法もありますが、コストと管理が増えます。</span></div>
+      <div id="cap-q2d6-05-0" class="clip cap" data-start="966.713" data-duration="3.362" data-track-index="4" data-track-kind="captions"><span>3つ目は、ALBのWeb ACLをやめることです。</span></div>
+      <div id="cap-q2d6-05-1" class="clip cap" data-start="970.075" data-duration="6.59" data-track-index="4" data-track-kind="captions"><span>WAFは、CloudFrontのWeb ACL、1つにまとめて、ルールの中で、パスごとに絞ります。</span></div>
+      <div id="cap-q2d6-05-2" class="clip cap" data-start="976.666" data-duration="6.725" data-track-index="4" data-track-kind="captions"><span>ALBへの直接アクセスは、セキュリティグループのプレフィックスリストと、カスタムヘッダーで塞ぎます。</span></div>
+      <div id="cap-q2d6-05-3" class="clip cap" data-start="983.391" data-duration="1.61" data-track-index="4" data-track-kind="captions"><span>課金は、1回です。</span></div>
+      <div id="cap-q2d6-06-0" class="clip cap" data-start="985.001" data-duration="4.543" data-track-index="4" data-track-kind="captions"><span>リクエスト料金の目安は、100万件あたり、約0.6ドルです。</span></div>
+      <div id="cap-q2d6-06-1" class="clip cap" data-start="989.544" data-duration="4.694" data-track-index="4" data-track-kind="captions"><span>実際の会社では、まず、CloudFront側のWeb ACL、</span></div>
+      <div id="cap-q2d6-06-2" class="clip cap" data-start="994.238" data-duration="5.094" data-track-index="4" data-track-kind="captions"><span>1つで始めて、WCUが足りなくなったら、ALB側にも分けます。</span></div>
+      <div id="cap-q2d7-01" class="clip cap" data-start="1000.233" data-duration="2.352" data-track-index="4" data-track-kind="captions"><span>ここで、2問目に戻ります。</span></div>
+      <div id="cap-q2d7-02-0" class="clip cap" data-start="1002.585" data-duration="4.131" data-track-index="4" data-track-kind="captions"><span>前段に置いたCloudFrontの、WAFや地理的制限を、</span></div>
+      <div id="cap-q2d7-02-1" class="clip cap" data-start="1006.716" data-duration="5.101" data-track-index="4" data-track-kind="captions"><span>確実に効かせるには、ALBへの直接アクセスを、塞ぐ必要があります。</span></div>
+      <div id="cap-q2d7-03" class="clip cap" data-start="1011.817" data-duration="5.669" data-track-index="4" data-track-kind="captions"><span>その方法が、Dの、セキュリティグループのプレフィックスリストと、カスタムヘッダーです。</span></div>
+      <div id="cap-q3a-01" class="clip cap" data-start="1018.7" data-duration="2.011" data-track-index="4" data-track-kind="captions"><span>では、3問目です。</span></div>
+      <div id="cap-q3a-02-0" class="clip cap" data-start="1020.711" data-duration="4.761" data-track-index="4" data-track-kind="captions"><span>有料会員向けの動画講座を、CloudFrontで配信しています。</span></div>
+      <div id="cap-q3a-02-1" class="clip cap" data-start="1025.472" data-duration="7.095" data-track-index="4" data-track-kind="captions"><span>1本の動画は、HLS形式で、数百個の.tsファイルと、.m3u8ファイルに分かれています。</span></div>
+      <div id="cap-q3a-03-0" class="clip cap" data-start="1032.567" data-duration="4.474" data-track-index="4" data-track-kind="captions"><span>ログインした有料会員だけが、一定時間視聴できるようにしたいです。</span></div>
+      <div id="cap-q3a-03-1" class="clip cap" data-start="1037.041" data-duration="8.131" data-track-index="4" data-track-kind="captions"><span>動画プレイヤーが読み込む、各ファイルのURLは、変えたくありません。最も適切な方法は、どれでしょうか。</span></div>
+      <div id="cap-q3a-04-0" class="clip cap" data-start="1045.172" data-duration="3.954" data-track-index="4" data-track-kind="captions"><span>Aは、キーグループをtrusted_key_groupsに指定し、</span></div>
+      <div id="cap-q3a-04-1" class="clip cap" data-start="1049.126" data-duration="4.813" data-track-index="4" data-track-kind="captions"><span>ログイン後に、アプリが有効期限付きの、署名付きCookieを発行します。</span></div>
+      <div id="cap-q3a-05" class="clip cap" data-start="1053.939" data-duration="8.084" data-track-index="4" data-track-kind="captions"><span>Bは、同じく、キーグループを指定し、ログイン後に、アプリが各ファイルの、署名付きURLを発行します。</span></div>
+      <div id="cap-q3a-06-0" class="clip cap" data-start="1062.023" data-duration="4.933" data-track-index="4" data-track-kind="captions"><span>Cは、アプリが、S3の署名付きURLを、各ファイルごとに発行して、</span></div>
+      <div id="cap-q3a-06-1" class="clip cap" data-start="1066.956" data-duration="6.18" data-track-index="4" data-track-kind="captions"><span>プレイヤーには、CloudFrontではなく、S3から直接、読み込ませます。</span></div>
+      <div id="cap-q3a-07" class="clip cap" data-start="1073.136" data-duration="7.181" data-track-index="4" data-track-kind="captions"><span>Dは、地理的制限をホワイトリストにして、日本からのリクエストだけを、有料会員として許可します。</span></div>
+      <div id="cap-q3a-08" class="clip cap" data-start="1080.317" data-duration="2.715" data-track-index="4" data-track-kind="captions"><span>では、5秒考えてみてください。</span></div>
+      <div id="cap-q3b-01" class="clip cap" data-start="1089.233" data-duration="2.064" data-track-index="4" data-track-kind="captions"><span>正解は、Aです。</span></div>
+      <div id="cap-q3b-02-0" class="clip cap" data-start="1091.297" data-duration="3.848" data-track-index="4" data-track-kind="captions"><span>キーグループを、trusted_key_groupsに指定すると、</span></div>
+      <div id="cap-q3b-02-1" class="clip cap" data-start="1095.145" data-duration="3.315" data-track-index="4" data-track-kind="captions"><span>そのパスは、署名のないリクエストを403にします。</span></div>
+      <div id="cap-q3b-03-0" class="clip cap" data-start="1098.46" data-duration="3.816" data-track-index="4" data-track-kind="captions"><span>アプリは、ログイン後に、署名付きCookieを発行します。</span></div>
+      <div id="cap-q3b-03-1" class="clip cap" data-start="1102.276" data-duration="4.343" data-track-index="4" data-track-kind="captions"><span>Cookieは、ブラウザが、同じドメインへのすべてのリクエストに、</span></div>
+      <div id="cap-q3b-03-2" class="clip cap" data-start="1106.619" data-duration="5.532" data-track-index="4" data-track-kind="captions"><span>自動で付けるので、数百個のファイルを、URLを変えずに、まとめて許可できます。</span></div>
+      <div id="cap-q3c-01" class="clip cap" data-start="1113.367" data-duration="2.405" data-track-index="4" data-track-kind="captions"><span>つまずきやすいのは、Bです。</span></div>
+      <div id="cap-q3c-02-0" class="clip cap" data-start="1115.772" data-duration="5.532" data-track-index="4" data-track-kind="captions"><span>署名付きURLも、署名付きCookieも、同じキーグループで、署名を検証します。</span></div>
+      <div id="cap-q3c-02-1" class="clip cap" data-start="1121.304" data-duration="3.028" data-track-index="4" data-track-kind="captions"><span>だから、どちらでもよさそうに見えます。</span></div>
+      <div id="cap-q3c-03-0" class="clip cap" data-start="1124.332" data-duration="4.123" data-track-index="4" data-track-kind="captions"><span>でも、署名付きURLは、ファイルごとにURLが変わります。</span></div>
+      <div id="cap-q3c-03-1" class="clip cap" data-start="1128.455" data-duration="6.656" data-track-index="4" data-track-kind="captions"><span>この問題は、「各ファイルのURLは変えたくない」と書いてあります。ここが、分かれ目です。</span></div>
+      <div id="cap-q3d1-01" class="clip cap" data-start="1136.1" data-duration="2.533" data-track-index="4" data-track-kind="captions"><span>まず、Bがダメな理由です。</span></div>
+      <div id="cap-q3d1-02" class="clip cap" data-start="1138.633" data-duration="8.699" data-track-index="4" data-track-kind="captions"><span>署名付きURLは、1つのURLごとに、署名をクエリ文字列に付けます。なので、ファイルごとにURLが変わります。</span></div>
+      <div id="cap-q3d1-03-0" class="clip cap" data-start="1147.332" data-duration="6.077" data-track-index="4" data-track-kind="captions"><span>.m3u8の中に書かれた、数百個の.tsのURLも、書き換えが必要になります。</span></div>
+      <div id="cap-q3d1-03-1" class="clip cap" data-start="1153.409" data-duration="5.075" data-track-index="4" data-track-kind="captions"><span>署名付きURLは、1つのファイルを配るときに、向いています。</span></div>
+      <div id="cap-q3d2-01" class="clip cap" data-start="1159.7" data-duration="4.027" data-track-index="4" data-track-kind="captions"><span>流れで比べます。まず、署名付きURLです。</span></div>
+      <div id="cap-q3d2-02-0" class="clip cap" data-start="1163.727" data-duration="2.563" data-track-index="4" data-track-kind="captions"><span>1つ目。利用者がアプリにログインします。</span></div>
+      <div id="cap-q3d2-02-1" class="clip cap" data-start="1166.29" data-duration="6.424" data-track-index="4" data-track-kind="captions"><span>リクエストは、パブリックサブネットのALBを通って、プライベートサブネットのアプリに届きます。</span></div>
+      <div id="cap-q3d2-03-0" class="clip cap" data-start="1172.714" data-duration="0.521" data-track-index="4" data-track-kind="captions"><span>2つ目。</span></div>
+      <div id="cap-q3d2-03-1" class="clip cap" data-start="1173.235" data-duration="7.698" data-track-index="4" data-track-kind="captions"><span>アプリが、Secrets Managerから秘密鍵を読んで、1つのファイル用の、署名付きURLを作って返します。</span></div>
+      <div id="cap-q3d2-04" class="clip cap" data-start="1180.933" data-duration="5.157" data-track-index="4" data-track-kind="captions"><span>3つ目。ブラウザが、そのURLで、CloudFrontにGETします。</span></div>
+      <div id="cap-q3d2-05" class="clip cap" data-start="1186.09" data-duration="8.517" data-track-index="4" data-track-kind="captions"><span>4つ目。CloudFrontが、キーグループの公開鍵で、署名と有効期限を確認します。失敗すると、403です。</span></div>
+      <div id="cap-q3d2-06-0" class="clip cap" data-start="1194.607" data-duration="7.948" data-track-index="4" data-track-kind="captions"><span>5つ目。成功して、キャッシュにないときは、OACで署名して、プライベートなS3バケットから取得します。6つ目。</span></div>
+      <div id="cap-q3d2-06-1" class="clip cap" data-start="1202.555" data-duration="4.88" data-track-index="4" data-track-kind="captions"><span>ファイルを利用者に返します。ファイルごとに、URLが必要です。</span></div>
+      <div id="cap-q3d3-01-0" class="clip cap" data-start="1208.633" data-duration="6.829" data-track-index="4" data-track-kind="captions"><span>次は、署名付きCookieです。1つ目と、4つ目から6つ目は、署名付きURLと同じです。</span></div>
+      <div id="cap-q3d3-01-1" class="clip cap" data-start="1215.462" data-duration="2.883" data-track-index="4" data-track-kind="captions"><span>違うのは、2つ目と、3つ目です。</span></div>
+      <div id="cap-q3d3-02-0" class="clip cap" data-start="1218.345" data-duration="4.107" data-track-index="4" data-track-kind="captions"><span>2つ目。アプリは、URLではなく、Set-Cookieを3つ返します。</span></div>
+      <div id="cap-q3d3-02-1" class="clip cap" data-start="1222.452" data-duration="6.101" data-track-index="4" data-track-kind="captions"><span>CloudFront-PolicyまたはExpires、Signature、Key-Pair-Idです。</span></div>
+      <div id="cap-q3d3-02-2" class="clip cap" data-start="1228.553" data-duration="6.149" data-track-index="4" data-track-kind="captions"><span>ポリシーのリソースには、/videos/course1/ 以下のように、ワイルドカードを使えます。</span></div>
+      <div id="cap-q3d3-03-0" class="clip cap" data-start="1234.702" data-duration="6.443" data-track-index="4" data-track-kind="captions"><span>3つ目。プレイヤーは、.m3u8と、多数の.tsを、通常のURLでリクエストします。</span></div>
+      <div id="cap-q3d3-03-1" class="clip cap" data-start="1241.145" data-duration="3.621" data-track-index="4" data-track-kind="captions"><span>ブラウザが、Cookieを自動で送ります。</span></div>
+      <div id="cap-q3d3-04-0" class="clip cap" data-start="1244.766" data-duration="3.322" data-track-index="4" data-track-kind="captions"><span>どちらも、署名を確かめるのは、CloudFrontです。</span></div>
+      <div id="cap-q3d3-04-1" class="clip cap" data-start="1248.088" data-duration="4.982" data-track-index="4" data-track-kind="captions"><span>Cookieのドメインは、CloudFrontのドメインと、合わせる必要があります。</span></div>
+      <div id="cap-q3d3-04-2" class="clip cap" data-start="1253.07" data-duration="3.84" data-track-index="4" data-track-kind="captions"><span>アプリと同じドメインの配下に、カスタムドメインを置きます。</span></div>
+      <div id="cap-q3d4-01" class="clip cap" data-start="1258.1" data-duration="3.504" data-track-index="4" data-track-kind="captions"><span>Cは、S3の署名付きURLです。</span></div>
+      <div id="cap-q3d4-02-0" class="clip cap" data-start="1261.604" data-duration="6.559" data-track-index="4" data-track-kind="captions"><span>動画プレイヤーが、S3に直接取りに行くので、CloudFrontのキャッシュも、WAFも使えません。</span></div>
+      <div id="cap-q3d4-02-1" class="clip cap" data-start="1268.163" data-duration="2.63" data-track-index="4" data-track-kind="captions"><span>各ファイルのURLも、変わります。</span></div>
+      <div id="cap-q3d4-03" class="clip cap" data-start="1270.793" data-duration="7.557" data-track-index="4" data-track-kind="captions"><span>Dの地理的制限は、国単位の制御です。ログインしているか、有料会員かどうかは、判別できません。</span></div>
+      <div id="cap-q3d4-04-0" class="clip cap" data-start="1278.35" data-duration="6.552" data-track-index="4" data-track-kind="captions"><span>実際の会社では、動画の/videos/以下のパスだけに、trusted_key_groupsを付けます。</span></div>
+      <div id="cap-q3d4-04-1" class="clip cap" data-start="1284.902" data-duration="3.528" data-track-index="4" data-track-kind="captions"><span>トップページや画像のパスは、誰でも見られるようにします。</span></div>
+      <div id="cap-q3d4-04-2" class="clip cap" data-start="1288.431" data-duration="5.188" data-track-index="4" data-track-kind="captions"><span>1本のPDFを、期限付きで配るような場面では、署名付きURLを使い分けます。</span></div>
+      <div id="cap-q4a-01" class="clip cap" data-start="1294.833" data-duration="1.979" data-track-index="4" data-track-kind="captions"><span>では、4問目です。</span></div>
+      <div id="cap-q4a-02-0" class="clip cap" data-start="1296.812" data-duration="5.394" data-track-index="4" data-track-kind="captions"><span>配信権の契約により、ある動画は、日本国内の利用者にだけ配信する必要があります。</span></div>
+      <div id="cap-q4a-02-1" class="clip cap" data-start="1302.206" data-duration="7.315" data-track-index="4" data-track-kind="captions"><span>動画は、CloudFrontで配信していて、日本以外の国からのリクエストには、エラーを返したいです。</span></div>
+      <div id="cap-q4a-03" class="clip cap" data-start="1309.521" data-duration="7.869" data-track-index="4" data-track-kind="captions"><span>追加のサービスや費用をかけず、設定だけで実現する方法として、最も適切なのは、どれでしょうか。</span></div>
+      <div id="cap-q4a-04-0" class="clip cap" data-start="1317.39" data-duration="5.504" data-track-index="4" data-track-kind="captions"><span>Aは、price_classをPriceClass_200に変えて、南米やオセアニアなど、</span></div>
+      <div id="cap-q4a-04-1" class="clip cap" data-start="1322.894" data-duration="6.004" data-track-index="4" data-track-kind="captions"><span>日本から遠い地域のエッジロケーションを使わないようにし、その地域の利用者には配信しません。</span></div>
+      <div id="cap-q4a-05-0" class="clip cap" data-start="1328.898" data-duration="6.35" data-track-index="4" data-track-kind="captions"><span>Bは、Route 53のレコードに、位置情報ルーティングを設定して、日本からの名前解決にだけ、</span></div>
+      <div id="cap-q4a-05-1" class="clip cap" data-start="1335.248" data-duration="5.094" data-track-index="4" data-track-kind="captions"><span>CloudFrontのドメイン名を返し、ほかの国には何も返しません。</span></div>
+      <div id="cap-q4a-06-0" class="clip cap" data-start="1340.342" data-duration="5.0" data-track-index="4" data-track-kind="captions"><span>Cは、restrictionsのgeo_restrictionで、ホワイトリストにして、</span></div>
+      <div id="cap-q4a-06-1" class="clip cap" data-start="1345.342" data-duration="4.705" data-track-index="4" data-track-kind="captions"><span>ロケーションをJPにして、ほかの国からのリクエストには、403を返します。</span></div>
+      <div id="cap-q4a-07-0" class="clip cap" data-start="1350.047" data-duration="6.339" data-track-index="4" data-track-kind="captions"><span>Dは、オリジンのALBのセキュリティグループで、送信元を日本のIPアドレス範囲だけに絞って、</span></div>
+      <div id="cap-q4a-07-1" class="clip cap" data-start="1356.386" data-duration="4.32" data-track-index="4" data-track-kind="captions"><span>海外からのリクエストが、ALBに届かないようにします。</span></div>
+      <div id="cap-q4a-08" class="clip cap" data-start="1360.706" data-duration="2.715" data-track-index="4" data-track-kind="captions"><span>では、5秒考えてみてください。</span></div>
+      <div id="cap-q4b-01" class="clip cap" data-start="1369.633" data-duration="1.989" data-track-index="4" data-track-kind="captions"><span>正解は、Cです。</span></div>
+      <div id="cap-q4b-02-0" class="clip cap" data-start="1371.622" data-duration="4.279" data-track-index="4" data-track-kind="captions"><span>geo_restrictionは、利用者のIPアドレスから国を判定して、</span></div>
+      <div id="cap-q4b-02-1" class="clip cap" data-start="1375.901" data-duration="3.609" data-track-index="4" data-track-kind="captions"><span>許可リスト、または拒否リストで、リクエストを止めます。</span></div>
+      <div id="cap-q4b-03-0" class="clip cap" data-start="1379.51" data-duration="3.034" data-track-index="4" data-track-kind="captions"><span>ホワイトリストで、ロケーションをJPにすると、</span></div>
+      <div id="cap-q4b-03-1" class="clip cap" data-start="1382.544" data-duration="4.88" data-track-index="4" data-track-kind="captions"><span>日本以外の国からのリクエストには、CloudFrontが403を返します。</span></div>
+      <div id="cap-q4b-03-2" class="clip cap" data-start="1387.424" data-duration="3.302" data-track-index="4" data-track-kind="captions"><span>追加のサービスも、追加の料金もかかりません。</span></div>
+      <div id="cap-q4c-01" class="clip cap" data-start="1391.933" data-duration="3.269" data-track-index="4" data-track-kind="captions"><span>つまずきやすいのは、Aのprice_classです。</span></div>
+      <div id="cap-q4c-02" class="clip cap" data-start="1395.202" data-duration="7.003" data-track-index="4" data-track-kind="captions"><span>「地域」「エッジロケーション」という言葉が出てくるので、国を制限する設定だと、思ってしまいます。</span></div>
+      <div id="cap-q4c-03" class="clip cap" data-start="1402.205" data-duration="7.184" data-track-index="4" data-track-kind="captions"><span>でも、price_classは、制限ではありません。使うエッジロケーションの範囲と、費用を選ぶ設定です。</span></div>
+      <div id="cap-q4c-04" class="clip cap" data-start="1409.389" data-duration="4.421" data-track-index="4" data-track-kind="captions"><span>「日本だけ」という、条件が付いたら、geo_restrictionです。</span></div>
+      <div id="cap-q4d1-01" class="clip cap" data-start="1414.8" data-duration="2.832" data-track-index="4" data-track-kind="captions"><span>まず、geo_restrictionのしくみです。</span></div>
+      <div id="cap-q4d1-02-0" class="clip cap" data-start="1417.632" data-duration="6.874" data-track-index="4" data-track-kind="captions"><span>利用者のIPアドレスから国を判定して、ホワイトリスト、またはブラックリストで、403を返します。</span></div>
+      <div id="cap-q4d1-02-1" class="clip cap" data-start="1424.506" data-duration="2.262" data-track-index="4" data-track-kind="captions"><span>追加料金は、かかりません。</span></div>
+      <div id="cap-q4d1-03-0" class="clip cap" data-start="1426.768" data-duration="5.365" data-track-index="4" data-track-kind="captions"><span>Terraformでは、ディストリビューションのrestrictionsの中に、geo_restrictionを書いて、</span></div>
+      <div id="cap-q4d1-03-1" class="clip cap" data-start="1432.133" data-duration="4.155" data-track-index="4" data-track-kind="captions"><span>restriction_typeをホワイトリスト、locationsをJPにします。</span></div>
+      <div id="cap-q4d2-01" class="clip cap" data-start="1437.5" data-duration="5.819" data-track-index="4" data-track-kind="captions"><span>Aのprice_classは、どのエッジロケーションを使うかを選んで、費用を抑える設定です。</span></div>
+      <div id="cap-q4d2-02" class="clip cap" data-start="1443.319" data-duration="6.661" data-track-index="4" data-track-kind="captions"><span>範囲の外にいる利用者も、選んだ範囲の、遠いエッジから配信されます。なので、止まりません。</span></div>
+      <div id="cap-q4d3-01-0" class="clip cap" data-start="1451.167" data-duration="4.479" data-track-index="4" data-track-kind="captions"><span>Bの、位置情報ルーティングは、名前解決の結果を、変えるだけです。</span></div>
+      <div id="cap-q4d3-01-1" class="clip cap" data-start="1455.646" data-duration="5.158" data-track-index="4" data-track-kind="captions"><span>CloudFrontのドメイン名を、直接使われると、止められません。</span></div>
+      <div id="cap-q4d3-02" class="clip cap" data-start="1460.804" data-duration="6.491" data-track-index="4" data-track-kind="captions"><span>それに、DNSリゾルバーの場所で判定されるので、国の判定も、正確ではありません。</span></div>
+      <div id="cap-q4d3-03-0" class="clip cap" data-start="1467.295" data-duration="7.917" data-track-index="4" data-track-kind="captions"><span>Dは、ALBに届くのが、CloudFrontのエッジからの通信で、利用者のIPではない、という点が間違いです。</span></div>
+      <div id="cap-q4d3-03-1" class="clip cap" data-start="1475.212" data-duration="5.294" data-track-index="4" data-track-kind="captions"><span>日本のIPに絞ると、海外のエッジからの、正規の通信が止まるだけです。</span></div>
+      <div id="cap-q4d3-04" class="clip cap" data-start="1480.506" data-duration="7.728" data-track-index="4" data-track-kind="captions"><span>補足です。特定のパスだけを国で止めたいとき、ログに理由を残したいときは、WAFの地理一致ルールを使い分けます。</span></div>
+      <div id="cap-q5a-01" class="clip cap" data-start="1489.433" data-duration="1.947" data-track-index="4" data-track-kind="captions"><span>では、5問目です。</span></div>
+      <div id="cap-q5a-02" class="clip cap" data-start="1491.38" data-duration="7.237" data-track-index="4" data-track-kind="captions"><span>CloudFrontからS3を読むために、以前から、OAI、オリジンアクセスアイデンティティを使っています。</span></div>
+      <div id="cap-q5a-03-0" class="clip cap" data-start="1498.617" data-duration="5.572" data-track-index="4" data-track-kind="captions"><span>セキュリティ部門の方針で、バケットの既定の暗号化を、カスタマー管理キーを使った、</span></div>
+      <div id="cap-q5a-03-1" class="clip cap" data-start="1504.189" data-duration="6.687" data-track-index="4" data-track-kind="captions"><span>SSE-KMSに変えたところ、CloudFront経由のリクエストが、すべて403になりました。</span></div>
+      <div id="cap-q5a-03-2" class="clip cap" data-start="1510.876" data-duration="7.269" data-track-index="4" data-track-kind="captions"><span>カスタマー管理キーによる暗号化は、続ける必要があります。最も適切な対応は、どれでしょうか。</span></div>
+      <div id="cap-q5a-04-0" class="clip cap" data-start="1518.145" data-duration="5.672" data-track-index="4" data-track-kind="captions"><span>Aは、キーポリシーで、OAIのS3正規ユーザーIDに、kms:Decryptと、</span></div>
+      <div id="cap-q5a-04-1" class="clip cap" data-start="1523.817" data-duration="3.687" data-track-index="4" data-track-kind="captions"><span>kms:GenerateDataKeyを許可します。</span></div>
+      <div id="cap-q5a-04-2" class="clip cap" data-start="1527.504" data-duration="3.194" data-track-index="4" data-track-kind="captions"><span>バケットポリシーは、そのままにします。</span></div>
+      <div id="cap-q5a-05-0" class="clip cap" data-start="1530.698" data-duration="5.971" data-track-index="4" data-track-kind="captions"><span>Bは、OAIをやめて、OACに切り替えて、バケットポリシーとキーポリシーで、</span></div>
+      <div id="cap-q5a-05-1" class="clip cap" data-start="1536.669" data-duration="4.243" data-track-index="4" data-track-kind="captions"><span>cloudfront.amazonaws.com に、</span></div>
+      <div id="cap-q5a-05-2" class="clip cap" data-start="1540.912" data-duration="5.529" data-track-index="4" data-track-kind="captions"><span>s3:GetObjectと、kms:Decryptを許可します。</span></div>
+      <div id="cap-q5a-06" class="clip cap" data-start="1546.441" data-duration="6.633" data-track-index="4" data-track-kind="captions"><span>Cは、オリジンシールドを有効にして、復号を、S3の手前のキャッシュ層で行わせます。</span></div>
+      <div id="cap-q5a-07-0" class="clip cap" data-start="1553.074" data-duration="3.508" data-track-index="4" data-track-kind="captions"><span>Dは、viewer_protocol_policyを、</span></div>
+      <div id="cap-q5a-07-1" class="clip cap" data-start="1556.582" data-duration="5.796" data-track-index="4" data-track-kind="captions"><span>https-onlyに変えて、ファイルの復号を、利用者のブラウザ側で行わせます。</span></div>
+      <div id="cap-q5a-08" class="clip cap" data-start="1562.378" data-duration="2.715" data-track-index="4" data-track-kind="captions"><span>では、5秒考えてみてください。</span></div>
+      <div id="cap-q5b-01" class="clip cap" data-start="1571.3" data-duration="2.011" data-track-index="4" data-track-kind="captions"><span>正解は、Bです。</span></div>
+      <div id="cap-q5b-02" class="clip cap" data-start="1573.311" data-duration="9.125" data-track-index="4" data-track-kind="captions"><span>OAIは、SSE-KMSで暗号化されたオブジェクトの読み取りに、対応していません。OACは、対応しています。</span></div>
+      <div id="cap-q5b-03-0" class="clip cap" data-start="1582.436" data-duration="8.398" data-track-index="4" data-track-kind="captions"><span>OACに切り替えて、バケットポリシーで、s3:GetObjectを。キーポリシーで、kms:Decryptを。</span></div>
+      <div id="cap-q5b-03-1" class="clip cap" data-start="1590.834" data-duration="6.05" data-track-index="4" data-track-kind="captions"><span>どちらも、cloudfront.amazonaws.com に許可します。</span></div>
+      <div id="cap-q5b-04" class="clip cap" data-start="1596.884" data-duration="6.693" data-track-index="4" data-track-kind="captions"><span>どちらも、条件のAWS:SourceArnに、このディストリビューションのARNを書いて、絞ります。</span></div>
+      <div id="cap-q5c-01" class="clip cap" data-start="1604.767" data-duration="2.459" data-track-index="4" data-track-kind="captions"><span>つまずきやすいのは、Aです。</span></div>
+      <div id="cap-q5c-02-0" class="clip cap" data-start="1607.226" data-duration="5.068" data-track-index="4" data-track-kind="captions"><span>「CloudFrontに、復号の権限を付ける」という方向は、合っています。</span></div>
+      <div id="cap-q5c-02-1" class="clip cap" data-start="1612.294" data-duration="4.921" data-track-index="4" data-track-kind="captions"><span>でも、OAIは、キーポリシーに書いても、読めるようにはなりません。</span></div>
+      <div id="cap-q5c-03" class="clip cap" data-start="1617.215" data-duration="6.555" data-track-index="4" data-track-kind="captions"><span>もうひとつ、引っかかりやすいのが、「S3に権限を付けるのは、違和感がある」という点です。</span></div>
+      <div id="cap-q5c-04-0" class="clip cap" data-start="1623.77" data-duration="2.465" data-track-index="4" data-track-kind="captions"><span>復号は、S3がサーバー側で行います。</span></div>
+      <div id="cap-q5c-04-1" class="clip cap" data-start="1626.235" data-duration="6.026" data-track-index="4" data-track-kind="captions"><span>でも、許可する相手は、バケットポリシーでも、キーポリシーでも、CloudFrontです。</span></div>
+      <div id="cap-q5c-04-2" class="clip cap" data-start="1632.262" data-duration="7.385" data-track-index="4" data-track-kind="captions"><span>「S3に付ける」のではなく、「S3のバケットポリシーにも、CloudFrontを許可する」と考えます。</span></div>
+      <div id="cap-q5d1-01" class="clip cap" data-start="1640.633" data-duration="2.299" data-track-index="4" data-track-kind="captions"><span>まず、ほかの選択肢です。</span></div>
+      <div id="cap-q5d1-02-0" class="clip cap" data-start="1642.932" data-duration="4.339" data-track-index="4" data-track-kind="captions"><span>Aは、OAIがSSE-KMSの復号に対応していないので、</span></div>
+      <div id="cap-q5d1-02-1" class="clip cap" data-start="1647.271" data-duration="4.893" data-track-index="4" data-track-kind="captions"><span>キーポリシーにOAIを書いても、読めるようにはなりません。</span></div>
+      <div id="cap-q5d1-03-0" class="clip cap" data-start="1652.164" data-duration="5.764" data-track-index="4" data-track-kind="captions"><span>Cの、オリジンシールドは、オリジンへのリクエストを減らすための、キャッシュ層です。</span></div>
+      <div id="cap-q5d1-03-1" class="clip cap" data-start="1657.928" data-duration="3.212" data-track-index="4" data-track-kind="captions"><span>KMSの復号権限とは、関係がありません。</span></div>
+      <div id="cap-q5d1-04-0" class="clip cap" data-start="1661.14" data-duration="7.204" data-track-index="4" data-track-kind="captions"><span>Dの、viewer_protocol_policyは、利用者とCloudFrontの間の通信の設定です。</span></div>
+      <div id="cap-q5d1-04-1" class="clip cap" data-start="1668.344" data-duration="5.665" data-track-index="4" data-track-kind="captions"><span>SSE-KMSの復号は、S3がサーバー側で行うので、ブラウザは復号しません。</span></div>
+      <div id="cap-q5d2-01" class="clip cap" data-start="1675.2" data-duration="6.192" data-track-index="4" data-track-kind="captions"><span>OAIとOACの違いは、S3から見て、「誰がアクセスしてきたか」の、表し方です。</span></div>
+      <div id="cap-q5d2-02-0" class="clip cap" data-start="1681.392" data-duration="4.406" data-track-index="4" data-track-kind="captions"><span>OAIは、CloudFront専用のユーザーとしてアクセスします。</span></div>
+      <div id="cap-q5d2-02-1" class="clip cap" data-start="1685.798" data-duration="4.806" data-track-index="4" data-track-kind="captions"><span>バケットポリシーのプリンシパルは、「AWS」のOAIユーザーです。</span></div>
+      <div id="cap-q5d2-03-0" class="clip cap" data-start="1690.603" data-duration="4.619" data-track-index="4" data-track-kind="captions"><span>OACは、CloudFrontというサービスとして、アクセスします。</span></div>
+      <div id="cap-q5d2-03-1" class="clip cap" data-start="1695.222" data-duration="6.249" data-track-index="4" data-track-kind="captions"><span>プリンシパルは、「Service」の cloudfront.amazonaws.com で、</span></div>
+      <div id="cap-q5d2-03-2" class="clip cap" data-start="1701.471" data-duration="2.989" data-track-index="4" data-track-kind="captions"><span>条件のAWS:SourceArnを付けます。</span></div>
+      <div id="cap-q5d2-03-3" class="clip cap" data-start="1704.459" data-duration="3.525" data-track-index="4" data-track-kind="captions"><span>リクエストごとに、SigV4の署名も付きます。</span></div>
+      <div id="cap-q5d2-04-0" class="clip cap" data-start="1707.984" data-duration="6.438" data-track-index="4" data-track-kind="captions"><span>OAIではできなくて、OACならできることは、3つです。SSE-KMSに対応していること。</span></div>
+      <div id="cap-q5d2-04-1" class="clip cap" data-start="1714.422" data-duration="7.125" data-track-index="4" data-track-kind="captions"><span>2022年12月以降に追加されたリージョンで使えること。PUTやDELETEも送れることです。</span></div>
+      <div id="cap-q5d3-01" class="clip cap" data-start="1722.733" data-duration="6.491" data-track-index="4" data-track-kind="captions"><span>ここで、疑問が出てきます。SSE-KMSにすると、何が良くなるのでしょうか。</span></div>
+      <div id="cap-q5d3-02-0" class="clip cap" data-start="1729.224" data-duration="8.703" data-track-index="4" data-track-kind="captions"><span>S3は、2023年1月以降、何も設定しなくても、すべての新しいオブジェクトを、SSE-S3で暗号化します。</span></div>
+      <div id="cap-q5d3-02-1" class="clip cap" data-start="1737.927" data-duration="4.177" data-track-index="4" data-track-kind="captions"><span>なので、暗号化そのものが、理由ではありません。</span></div>
+      <div id="cap-q5d3-03-0" class="clip cap" data-start="1742.104" data-duration="6.397" data-track-index="4" data-track-kind="captions"><span>SSE-KMSにすると、S3の権限とは別に、鍵の権限が、もう1枚増えます。</span></div>
+      <div id="cap-q5d3-03-1" class="clip cap" data-start="1748.501" data-duration="7.315" data-track-index="4" data-track-kind="captions"><span>読むには、s3:GetObjectと、kms:Decryptの、両方が要ります。</span></div>
+      <div id="cap-q5d3-04-0" class="clip cap" data-start="1755.816" data-duration="0.776" data-track-index="4" data-track-kind="captions"><span>図で見ます。</span></div>
+      <div id="cap-q5d3-04-1" class="clip cap" data-start="1756.592" data-duration="4.912" data-track-index="4" data-track-kind="captions"><span>CloudFrontに、両方の権限があれば、チェック1のバケットポリシーも、</span></div>
+      <div id="cap-q5d3-04-2" class="clip cap" data-start="1761.503" data-duration="3.361" data-track-index="4" data-track-kind="captions"><span>チェック2のキーポリシーも通って、200になります。</span></div>
+      <div id="cap-q5d3-04-3" class="clip cap" data-start="1764.864" data-duration="5.17" data-track-index="4" data-track-kind="captions"><span>s3:GetObjectだけだと、S3がKMSに復号を頼んだところで拒否されて、</span></div>
+      <div id="cap-q5d3-04-4" class="clip cap" data-start="1770.034" data-duration="2.727" data-track-index="4" data-track-kind="captions"><span>AccessDeniedになります。</span></div>
+      <div id="cap-q5d3-05" class="clip cap" data-start="1772.76" data-duration="7.301" data-track-index="4" data-track-kind="captions"><span>S3の権限を、広く付けてしまった場合でも、鍵の権限で絞れます。これが、1つ目の良い点です。</span></div>
+      <div id="cap-q5d3-06-0" class="clip cap" data-start="1780.061" data-duration="2.001" data-track-index="4" data-track-kind="captions"><span>2つ目は、記録が残ることです。</span></div>
+      <div id="cap-q5d3-06-1" class="clip cap" data-start="1782.062" data-duration="6.538" data-track-index="4" data-track-kind="captions"><span>Decryptのたびに、誰が、いつ、どの鍵を使ったかが、CloudTrailに記録されます。</span></div>
+      <div id="cap-q5d3-07-0" class="clip cap" data-start="1788.6" data-duration="2.684" data-track-index="4" data-track-kind="captions"><span>3つ目は、鍵を自分で管理できることです。</span></div>
+      <div id="cap-q5d3-07-1" class="clip cap" data-start="1791.284" data-duration="6.036" data-track-index="4" data-track-kind="captions"><span>自動ローテーションができて、キーを無効にすれば、データを消さずに、読めなくできます。</span></div>
+      <div id="cap-q5d3-08" class="clip cap" data-start="1797.32" data-duration="4.901" data-track-index="4" data-track-kind="captions"><span>4つ目は、クロスアカウントの利用を、キーポリシーで制御できることです。</span></div>
+      <div id="cap-q5d3-09-0" class="clip cap" data-start="1802.221" data-duration="5.647" data-track-index="4" data-track-kind="captions"><span>注意点もあります。KMSのリクエストは課金され、1秒あたりの上限もあります。</span></div>
+      <div id="cap-q5d3-09-1" class="clip cap" data-start="1807.868" data-duration="5.601" data-track-index="4" data-track-kind="captions"><span>S3バケットキーを有効にすると、KMSへの呼び出しを大幅に減らせます。</span></div>
+      <div id="cap-q5d4-01" class="clip cap" data-start="1814.667" data-duration="3.536" data-track-index="4" data-track-kind="captions"><span>もう一度、2段階の確認を、まとめます。</span></div>
+      <div id="cap-q5d4-02-0" class="clip cap" data-start="1818.203" data-duration="6.671" data-track-index="4" data-track-kind="captions"><span>1段階目は、バケットポリシーで、CloudFrontに、s3:GetObjectを許可します。</span></div>
+      <div id="cap-q5d4-02-1" class="clip cap" data-start="1824.874" data-duration="4.116" data-track-index="4" data-track-kind="captions"><span>2段階目は、S3が、KMSに、データキーの復号を頼みます。</span></div>
+      <div id="cap-q5d4-02-2" class="clip cap" data-start="1828.99" data-duration="7.213" data-track-index="4" data-track-kind="captions"><span>そこで、キーポリシーが、CloudFrontに、kms:Decryptを許可しているかを見ます。</span></div>
+      <div id="cap-q5d4-03" class="clip cap" data-start="1836.203" data-duration="3.504" data-track-index="4" data-track-kind="captions"><span>許可する相手は、どちらも、CloudFrontです。</span></div>
+      <div id="cap-q5d4-04-0" class="clip cap" data-start="1839.707" data-duration="5.922" data-track-index="4" data-track-kind="captions"><span>実際の会社だと、セキュリティ部門が、AWS Configのルールで、「S3は、</span></div>
+      <div id="cap-q5d4-04-1" class="clip cap" data-start="1845.629" data-duration="6.777" data-track-index="4" data-track-kind="captions"><span>カスタマー管理キーで暗号化」を必須にしたときに、OAIからOACへの移行が起きます。</span></div>
+      <div id="cap-q5d4-05-0" class="clip cap" data-start="1852.406" data-duration="2.703" data-track-index="4" data-track-kind="captions"><span>Terraformでは、OACを追加して、</span></div>
+      <div id="cap-q5d4-05-1" class="clip cap" data-start="1855.109" data-duration="6.048" data-track-index="4" data-track-kind="captions"><span>オリジンのorigin_access_control_idに切り替え、OAIの設定を外します。</span></div>
+      <div id="cap-q5d4-05-2" class="clip cap" data-start="1861.157" data-duration="3.732" data-track-index="4" data-track-kind="captions"><span>同じapplyで、バケットポリシーとキーポリシーの両方に、</span></div>
+      <div id="cap-q5d4-05-3" class="clip cap" data-start="1864.889" data-duration="5.805" data-track-index="4" data-track-kind="captions"><span>cloudfront.amazonaws.com を足すのを、忘れないようにします。</span></div>
+      <div id="cap-sum-01" class="clip cap" data-start="1872.1" data-duration="2.043" data-track-index="4" data-track-kind="captions"><span>最後に、まとめです。</span></div>
+      <div id="cap-sum-02-0" class="clip cap" data-start="1874.143" data-duration="7.835" data-track-index="4" data-track-kind="captions"><span>S3オリジンは、OACと、cloudfront.amazonaws.com のバケットポリシーで守ります。</span></div>
+      <div id="cap-sum-02-1" class="clip cap" data-start="1881.978" data-duration="3.252" data-track-index="4" data-track-kind="captions"><span>SSE-KMSなら、キーポリシーも要ります。</span></div>
+      <div id="cap-sum-02-2" class="clip cap" data-start="1885.231" data-duration="7.2" data-track-index="4" data-track-kind="captions"><span>ALBオリジンは、セキュリティグループのプレフィックスリストと、カスタムヘッダーで守ります。</span></div>
+      <div id="cap-sum-03" class="clip cap" data-start="1892.431" data-duration="7.141" data-track-index="4" data-track-kind="captions"><span>利用者を絞るのは、署名付きURLか、署名付きCookie。国単位なら、geo_restrictionです。</span></div>
+      <div id="cap-sum-04" class="clip cap" data-start="1899.572" data-duration="8.101" data-track-index="4" data-track-kind="captions"><span>1問目。Referer、IPの列挙、VPCエンドポイントでは、「CloudFront経由だけ」には、なりません。</span></div>
+      <div id="cap-sum-05" class="clip cap" data-start="1907.673" data-duration="7.408" data-track-index="4" data-track-kind="captions"><span>2問目。OACはALBに使えません。前段にCloudFrontを置いたら、直接アクセスを塞ぎます。</span></div>
+      <div id="cap-sum-06" class="clip cap" data-start="1915.081" data-duration="4.56" data-track-index="4" data-track-kind="captions"><span>3問目。URLを変えたくないなら、署名付きCookieです。</span></div>
+      <div id="cap-sum-07" class="clip cap" data-start="1919.641" data-duration="4.731" data-track-index="4" data-track-kind="captions"><span>4問目。price_classは制限ではなく、使うエッジの範囲です。</span></div>
+      <div id="cap-sum-08" class="clip cap" data-start="1924.372" data-duration="7.557" data-track-index="4" data-track-kind="captions"><span>5問目。許可する相手は、どちらのポリシーでも、CloudFrontです。OAIは、OACに切り替えます。</span></div>
+      <audio id="vo-ttl-01" src="assets/voice/ttl-01.wav" data-start="1.0" data-duration="8.864" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-e01-01" src="assets/voice/e01-01.wav" data-start="12.667" data-duration="1.899" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-e01-02" src="assets/voice/e01-02.wav" data-start="14.966" data-duration="4.96" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-e01-03" src="assets/voice/e01-03.wav" data-start="20.326" data-duration="9.109" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-e01-04" src="assets/voice/e01-04.wav" data-start="29.835" data-duration="5.824" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-e02-01" src="assets/voice/e02-01.wav" data-start="36.667" data-duration="9.387" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-e02-02" src="assets/voice/e02-02.wav" data-start="46.454" data-duration="7.744" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-e02-03" src="assets/voice/e02-03.wav" data-start="54.598" data-duration="4.597" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l01-02" src="assets/voice/l01-02.wav" data-start="60.2" data-duration="8.501" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l01-03" src="assets/voice/l01-03.wav" data-start="69.101" data-duration="7.627" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l02-01" src="assets/voice/l02-01.wav" data-start="78.033" data-duration="4.736" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l02-02" src="assets/voice/l02-02.wav" data-start="83.169" data-duration="11.221" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l02-03" src="assets/voice/l02-03.wav" data-start="94.79" data-duration="16.48" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l02-04" src="assets/voice/l02-04.wav" data-start="111.67" data-duration="9.867" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l02-05" src="assets/voice/l02-05.wav" data-start="121.937" data-duration="9.376" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l02-06" src="assets/voice/l02-06.wav" data-start="131.713" data-duration="9.216" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l02-07" src="assets/voice/l02-07.wav" data-start="141.329" data-duration="10.72" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l03-01" src="assets/voice/l03-01.wav" data-start="153.633" data-duration="4.576" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l03-02" src="assets/voice/l03-02.wav" data-start="158.609" data-duration="4.267" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l03-03" src="assets/voice/l03-03.wav" data-start="163.276" data-duration="21.291" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l03-04" src="assets/voice/l03-04.wav" data-start="184.967" data-duration="11.264" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l03-05" src="assets/voice/l03-05.wav" data-start="196.631" data-duration="8.437" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l04-01" src="assets/voice/l04-01.wav" data-start="206.667" data-duration="6.101" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l04-02" src="assets/voice/l04-02.wav" data-start="213.168" data-duration="13.088" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l04-03" src="assets/voice/l04-03.wav" data-start="226.656" data-duration="10.325" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l04-04" src="assets/voice/l04-04.wav" data-start="237.381" data-duration="10.197" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l04-05" src="assets/voice/l04-05.wav" data-start="247.978" data-duration="6.432" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l04-06" src="assets/voice/l04-06.wav" data-start="254.81" data-duration="13.12" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l05-01" src="assets/voice/l05-01.wav" data-start="269.533" data-duration="10.517" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l05-03" src="assets/voice/l05-03.wav" data-start="280.45" data-duration="1.717" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l05-04" src="assets/voice/l05-04.wav" data-start="282.567" data-duration="8.107" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l05-05" src="assets/voice/l05-05.wav" data-start="291.074" data-duration="6.987" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-l05-06" src="assets/voice/l05-06.wav" data-start="298.461" data-duration="9.44" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-brg-01" src="assets/voice/brg-01.wav" data-start="309.1" data-duration="2.379" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1a-01" src="assets/voice/q1a-01.wav" data-start="312.867" data-duration="1.653" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1a-02" src="assets/voice/q1a-02.wav" data-start="314.92" data-duration="12.309" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1a-03" src="assets/voice/q1a-03.wav" data-start="327.629" data-duration="10.336" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1a-04" src="assets/voice/q1a-04.wav" data-start="338.965" data-duration="7.072" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1a-05" src="assets/voice/q1a-05.wav" data-start="346.537" data-duration="15.317" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1a-06" src="assets/voice/q1a-06.wav" data-start="362.354" data-duration="7.84" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1a-07" src="assets/voice/q1a-07.wav" data-start="370.694" data-duration="10.411" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1a-08" src="assets/voice/q1a-08.wav" data-start="381.705" data-duration="2.315" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1b-01" src="assets/voice/q1b-01.wav" data-start="390.633" data-duration="1.611" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1b-02" src="assets/voice/q1b-02.wav" data-start="392.644" data-duration="5.888" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1b-03" src="assets/voice/q1b-03.wav" data-start="398.932" data-duration="13.248" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1b-04" src="assets/voice/q1b-04.wav" data-start="412.58" data-duration="3.445" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1c-01" src="assets/voice/q1c-01.wav" data-start="417.633" data-duration="5.525" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1c-03" src="assets/voice/q1c-03.wav" data-start="423.558" data-duration="8.523" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1d1-02" src="assets/voice/q1d1-02.wav" data-start="433.467" data-duration="10.261" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1d1-03" src="assets/voice/q1d1-03.wav" data-start="444.128" data-duration="5.973" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1d2-02" src="assets/voice/q1d2-02.wav" data-start="451.7" data-duration="12.661" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1d2-03" src="assets/voice/q1d2-03.wav" data-start="464.761" data-duration="4.843" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1d3-02" src="assets/voice/q1d3-02.wav" data-start="471.2" data-duration="6.709" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1d3-03" src="assets/voice/q1d3-03.wav" data-start="478.309" data-duration="7.264" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1d4-01" src="assets/voice/q1d4-01.wav" data-start="487.167" data-duration="5.899" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1d4-02" src="assets/voice/q1d4-02.wav" data-start="493.466" data-duration="11.637" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1d4-03" src="assets/voice/q1d4-03.wav" data-start="505.503" data-duration="10.592" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q1d4-04" src="assets/voice/q1d4-04.wav" data-start="516.495" data-duration="5.824" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2a-01" src="assets/voice/q2a-01.wav" data-start="523.933" data-duration="1.504" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2a-02" src="assets/voice/q2a-02.wav" data-start="525.837" data-duration="9.216" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2a-03" src="assets/voice/q2a-03.wav" data-start="535.453" data-duration="15.445" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2a-04" src="assets/voice/q2a-04.wav" data-start="551.898" data-duration="7.755" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2a-05" src="assets/voice/q2a-05.wav" data-start="560.153" data-duration="9.952" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2a-06" src="assets/voice/q2a-06.wav" data-start="570.605" data-duration="6.155" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2a-07" src="assets/voice/q2a-07.wav" data-start="577.26" data-duration="10.635" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2a-08" src="assets/voice/q2a-08.wav" data-start="588.495" data-duration="2.315" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2b-01" src="assets/voice/q2b-01.wav" data-start="597.4" data-duration="1.579" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2b-02" src="assets/voice/q2b-02.wav" data-start="599.379" data-duration="12.853" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2b-03" src="assets/voice/q2b-03.wav" data-start="612.632" data-duration="10.549" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2c-01" src="assets/voice/q2c-01.wav" data-start="624.767" data-duration="2.059" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2c-02" src="assets/voice/q2c-02.wav" data-start="627.226" data-duration="14.891" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2c-03" src="assets/voice/q2c-03.wav" data-start="642.517" data-duration="10.859" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2c-04" src="assets/voice/q2c-04.wav" data-start="653.776" data-duration="8.085" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d1-01" src="assets/voice/q2d1-01.wav" data-start="663.267" data-duration="3.488" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d1-02" src="assets/voice/q2d1-02.wav" data-start="667.155" data-duration="14.464" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d1-03" src="assets/voice/q2d1-03.wav" data-start="682.019" data-duration="9.717" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d1-04" src="assets/voice/q2d1-04.wav" data-start="692.136" data-duration="5.109" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d2-01" src="assets/voice/q2d2-01.wav" data-start="698.833" data-duration="7.851" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d2-02" src="assets/voice/q2d2-02.wav" data-start="707.084" data-duration="10.699" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d2-04" src="assets/voice/q2d2-04.wav" data-start="718.183" data-duration="6.379" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d3-01" src="assets/voice/q2d3-01.wav" data-start="726.167" data-duration="11.093" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d3-02" src="assets/voice/q2d3-02.wav" data-start="737.66" data-duration="7.232" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d3-03" src="assets/voice/q2d3-03.wav" data-start="745.292" data-duration="7.211" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d3-04" src="assets/voice/q2d3-04.wav" data-start="752.903" data-duration="9.472" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d3-05" src="assets/voice/q2d3-05.wav" data-start="762.775" data-duration="9.728" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d4-01" src="assets/voice/q2d4-01.wav" data-start="774.1" data-duration="2.443" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d4-02" src="assets/voice/q2d4-02.wav" data-start="776.943" data-duration="8.075" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d4-03" src="assets/voice/q2d4-03.wav" data-start="785.418" data-duration="13.291" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d4-04" src="assets/voice/q2d4-04.wav" data-start="799.109" data-duration="12.619" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d4-05" src="assets/voice/q2d4-05.wav" data-start="812.128" data-duration="8.992" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d4-06" src="assets/voice/q2d4-06.wav" data-start="821.52" data-duration="10.944" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d5-01" src="assets/voice/q2d5-01.wav" data-start="834.067" data-duration="5.856" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d5-02" src="assets/voice/q2d5-02.wav" data-start="840.323" data-duration="14.731" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d5-03" src="assets/voice/q2d5-03.wav" data-start="855.454" data-duration="17.44" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d5-04" src="assets/voice/q2d5-04.wav" data-start="873.294" data-duration="13.163" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d5-05" src="assets/voice/q2d5-05.wav" data-start="886.857" data-duration="15.573" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d5-06" src="assets/voice/q2d5-06.wav" data-start="902.83" data-duration="10.336" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d6-01" src="assets/voice/q2d6-01.wav" data-start="914.767" data-duration="4.256" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d6-02" src="assets/voice/q2d6-02.wav" data-start="919.423" data-duration="15.669" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d6-03" src="assets/voice/q2d6-03.wav" data-start="935.492" data-duration="15.488" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d6-04" src="assets/voice/q2d6-04.wav" data-start="951.38" data-duration="14.933" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d6-05" src="assets/voice/q2d6-05.wav" data-start="966.713" data-duration="17.888" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d6-06" src="assets/voice/q2d6-06.wav" data-start="985.001" data-duration="13.931" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d7-01" src="assets/voice/q2d7-01.wav" data-start="1000.233" data-duration="1.952" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d7-02" src="assets/voice/q2d7-02.wav" data-start="1002.585" data-duration="8.832" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q2d7-03" src="assets/voice/q2d7-03.wav" data-start="1011.817" data-duration="5.269" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3a-01" src="assets/voice/q3a-01.wav" data-start="1018.7" data-duration="1.611" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3a-02" src="assets/voice/q3a-02.wav" data-start="1020.711" data-duration="11.456" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3a-03" src="assets/voice/q3a-03.wav" data-start="1032.567" data-duration="11.605" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3a-04" src="assets/voice/q3a-04.wav" data-start="1045.172" data-duration="8.267" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3a-05" src="assets/voice/q3a-05.wav" data-start="1053.939" data-duration="7.584" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3a-06" src="assets/voice/q3a-06.wav" data-start="1062.023" data-duration="10.613" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3a-07" src="assets/voice/q3a-07.wav" data-start="1073.136" data-duration="6.581" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3a-08" src="assets/voice/q3a-08.wav" data-start="1080.317" data-duration="2.315" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3b-01" src="assets/voice/q3b-01.wav" data-start="1089.233" data-duration="1.664" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3b-02" src="assets/voice/q3b-02.wav" data-start="1091.297" data-duration="6.763" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3b-03" src="assets/voice/q3b-03.wav" data-start="1098.46" data-duration="13.291" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3c-01" src="assets/voice/q3c-01.wav" data-start="1113.367" data-duration="2.005" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3c-02" src="assets/voice/q3c-02.wav" data-start="1115.772" data-duration="8.16" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3c-03" src="assets/voice/q3c-03.wav" data-start="1124.332" data-duration="10.379" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d1-01" src="assets/voice/q3d1-01.wav" data-start="1136.1" data-duration="2.133" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d1-02" src="assets/voice/q3d1-02.wav" data-start="1138.633" data-duration="8.299" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d1-03" src="assets/voice/q3d1-03.wav" data-start="1147.332" data-duration="10.752" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d2-01" src="assets/voice/q3d2-01.wav" data-start="1159.7" data-duration="3.627" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d2-02" src="assets/voice/q3d2-02.wav" data-start="1163.727" data-duration="8.587" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d2-03" src="assets/voice/q3d2-03.wav" data-start="1172.714" data-duration="7.819" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d2-04" src="assets/voice/q3d2-04.wav" data-start="1180.933" data-duration="4.757" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d2-05" src="assets/voice/q3d2-05.wav" data-start="1186.09" data-duration="8.117" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d2-06" src="assets/voice/q3d2-06.wav" data-start="1194.607" data-duration="12.427" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d3-01" src="assets/voice/q3d3-01.wav" data-start="1208.633" data-duration="9.312" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d3-02" src="assets/voice/q3d3-02.wav" data-start="1218.345" data-duration="15.957" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d3-03" src="assets/voice/q3d3-03.wav" data-start="1234.702" data-duration="9.664" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d3-04" src="assets/voice/q3d3-04.wav" data-start="1244.766" data-duration="11.744" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d4-01" src="assets/voice/q3d4-01.wav" data-start="1258.1" data-duration="3.104" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d4-02" src="assets/voice/q3d4-02.wav" data-start="1261.604" data-duration="8.789" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d4-03" src="assets/voice/q3d4-03.wav" data-start="1270.793" data-duration="7.157" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q3d4-04" src="assets/voice/q3d4-04.wav" data-start="1278.35" data-duration="14.869" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4a-01" src="assets/voice/q4a-01.wav" data-start="1294.833" data-duration="1.579" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4a-02" src="assets/voice/q4a-02.wav" data-start="1296.812" data-duration="12.309" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4a-03" src="assets/voice/q4a-03.wav" data-start="1309.521" data-duration="6.869" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4a-04" src="assets/voice/q4a-04.wav" data-start="1317.39" data-duration="11.008" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4a-05" src="assets/voice/q4a-05.wav" data-start="1328.898" data-duration="10.944" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4a-06" src="assets/voice/q4a-06.wav" data-start="1340.342" data-duration="9.205" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4a-07" src="assets/voice/q4a-07.wav" data-start="1350.047" data-duration="10.059" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4a-08" src="assets/voice/q4a-08.wav" data-start="1360.706" data-duration="2.315" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4b-01" src="assets/voice/q4b-01.wav" data-start="1369.633" data-duration="1.589" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4b-02" src="assets/voice/q4b-02.wav" data-start="1371.622" data-duration="7.488" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4b-03" src="assets/voice/q4b-03.wav" data-start="1379.51" data-duration="10.816" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4c-01" src="assets/voice/q4c-01.wav" data-start="1391.933" data-duration="2.869" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4c-02" src="assets/voice/q4c-02.wav" data-start="1395.202" data-duration="6.603" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4c-03" src="assets/voice/q4c-03.wav" data-start="1402.205" data-duration="6.784" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4c-04" src="assets/voice/q4c-04.wav" data-start="1409.389" data-duration="4.021" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4d1-01" src="assets/voice/q4d1-01.wav" data-start="1414.8" data-duration="2.432" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4d1-02" src="assets/voice/q4d1-02.wav" data-start="1417.632" data-duration="8.736" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4d1-03" src="assets/voice/q4d1-03.wav" data-start="1426.768" data-duration="9.12" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4d2-01" src="assets/voice/q4d2-01.wav" data-start="1437.5" data-duration="5.419" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4d2-02" src="assets/voice/q4d2-02.wav" data-start="1443.319" data-duration="6.261" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4d3-01" src="assets/voice/q4d3-01.wav" data-start="1451.167" data-duration="9.237" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4d3-02" src="assets/voice/q4d3-02.wav" data-start="1460.804" data-duration="6.091" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4d3-03" src="assets/voice/q4d3-03.wav" data-start="1467.295" data-duration="12.811" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q4d3-04" src="assets/voice/q4d3-04.wav" data-start="1480.506" data-duration="7.328" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5a-01" src="assets/voice/q5a-01.wav" data-start="1489.433" data-duration="1.547" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5a-02" src="assets/voice/q5a-02.wav" data-start="1491.38" data-duration="6.837" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5a-03" src="assets/voice/q5a-03.wav" data-start="1498.617" data-duration="18.528" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5a-04" src="assets/voice/q5a-04.wav" data-start="1518.145" data-duration="12.053" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5a-05" src="assets/voice/q5a-05.wav" data-start="1530.698" data-duration="15.243" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5a-06" src="assets/voice/q5a-06.wav" data-start="1546.441" data-duration="6.133" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5a-07" src="assets/voice/q5a-07.wav" data-start="1553.074" data-duration="8.704" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5a-08" src="assets/voice/q5a-08.wav" data-start="1562.378" data-duration="2.315" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5b-01" src="assets/voice/q5b-01.wav" data-start="1571.3" data-duration="1.611" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5b-02" src="assets/voice/q5b-02.wav" data-start="1573.311" data-duration="8.725" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5b-03" src="assets/voice/q5b-03.wav" data-start="1582.436" data-duration="14.048" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5b-04" src="assets/voice/q5b-04.wav" data-start="1596.884" data-duration="6.293" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5c-01" src="assets/voice/q5c-01.wav" data-start="1604.767" data-duration="2.059" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5c-02" src="assets/voice/q5c-02.wav" data-start="1607.226" data-duration="9.589" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5c-03" src="assets/voice/q5c-03.wav" data-start="1617.215" data-duration="6.155" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5c-04" src="assets/voice/q5c-04.wav" data-start="1623.77" data-duration="15.477" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d1-01" src="assets/voice/q5d1-01.wav" data-start="1640.633" data-duration="1.899" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d1-02" src="assets/voice/q5d1-02.wav" data-start="1642.932" data-duration="8.832" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d1-03" src="assets/voice/q5d1-03.wav" data-start="1652.164" data-duration="8.576" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d1-04" src="assets/voice/q5d1-04.wav" data-start="1661.14" data-duration="12.469" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d2-01" src="assets/voice/q5d2-01.wav" data-start="1675.2" data-duration="5.792" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d2-02" src="assets/voice/q5d2-02.wav" data-start="1681.392" data-duration="8.811" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d2-03" src="assets/voice/q5d2-03.wav" data-start="1690.603" data-duration="16.981" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d2-04" src="assets/voice/q5d2-04.wav" data-start="1707.984" data-duration="13.163" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d3-01" src="assets/voice/q5d3-01.wav" data-start="1722.733" data-duration="6.091" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d3-02" src="assets/voice/q5d3-02.wav" data-start="1729.224" data-duration="12.48" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d3-03" src="assets/voice/q5d3-03.wav" data-start="1742.104" data-duration="13.312" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d3-04" src="assets/voice/q5d3-04.wav" data-start="1755.816" data-duration="16.544" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d3-05" src="assets/voice/q5d3-05.wav" data-start="1772.76" data-duration="6.901" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d3-06" src="assets/voice/q5d3-06.wav" data-start="1780.061" data-duration="8.139" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d3-07" src="assets/voice/q5d3-07.wav" data-start="1788.6" data-duration="8.32" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d3-08" src="assets/voice/q5d3-08.wav" data-start="1797.32" data-duration="4.501" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d3-09" src="assets/voice/q5d3-09.wav" data-start="1802.221" data-duration="10.848" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d4-01" src="assets/voice/q5d4-01.wav" data-start="1814.667" data-duration="3.136" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d4-02" src="assets/voice/q5d4-02.wav" data-start="1818.203" data-duration="17.6" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d4-03" src="assets/voice/q5d4-03.wav" data-start="1836.203" data-duration="3.104" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d4-04" src="assets/voice/q5d4-04.wav" data-start="1839.707" data-duration="12.299" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q5d4-05" src="assets/voice/q5d4-05.wav" data-start="1852.406" data-duration="17.888" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-sum-01" src="assets/voice/sum-01.wav" data-start="1872.1" data-duration="1.643" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-sum-02" src="assets/voice/sum-02.wav" data-start="1874.143" data-duration="17.888" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-sum-03" src="assets/voice/sum-03.wav" data-start="1892.431" data-duration="6.741" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-sum-04" src="assets/voice/sum-04.wav" data-start="1899.572" data-duration="7.701" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-sum-05" src="assets/voice/sum-05.wav" data-start="1907.673" data-duration="7.008" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-sum-06" src="assets/voice/sum-06.wav" data-start="1915.081" data-duration="4.16" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-sum-07" src="assets/voice/sum-07.wav" data-start="1919.641" data-duration="4.331" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-sum-08" src="assets/voice/sum-08.wav" data-start="1924.372" data-duration="7.157" data-track-index="6" data-volume="1"></audio>
+      <audio id="bgm" src="assets/bgm/bed.wav" data-start="0" data-duration="1942.333" data-track-index="7" data-volume="0.2" data-fade-in="1.5" data-fade-out="2.5" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:1.091,&quot;v&quot;:1},{&quot;t&quot;:1.241,&quot;v&quot;:0.625},{&quot;t&quot;:9.698,&quot;v&quot;:0.625},{&quot;t&quot;:10.098,&quot;v&quot;:1},{&quot;t&quot;:12.758,&quot;v&quot;:1},{&quot;t&quot;:12.908,&quot;v&quot;:0.625},{&quot;t&quot;:14.419,&quot;v&quot;:0.625},{&quot;t&quot;:14.819,&quot;v&quot;:1},{&quot;t&quot;:15.057,&quot;v&quot;:1},{&quot;t&quot;:15.207,&quot;v&quot;:0.625},{&quot;t&quot;:19.81,&quot;v&quot;:0.625},{&quot;t&quot;:20.21,&quot;v&quot;:1},{&quot;t&quot;:20.417,&quot;v&quot;:1},{&quot;t&quot;:20.567,&quot;v&quot;:0.625},{&quot;t&quot;:29.287,&quot;v&quot;:0.625},{&quot;t&quot;:29.687,&quot;v&quot;:1},{&quot;t&quot;:29.926,&quot;v&quot;:1},{&quot;t&quot;:30.076,&quot;v&quot;:0.625},{&quot;t&quot;:35.534,&quot;v&quot;:0.625},{&quot;t&quot;:35.934,&quot;v&quot;:1},{&quot;t&quot;:36.758,&quot;v&quot;:1},{&quot;t&quot;:36.908,&quot;v&quot;:0.625},{&quot;t&quot;:45.857,&quot;v&quot;:0.625},{&quot;t&quot;:46.257,&quot;v&quot;:1},{&quot;t&quot;:46.545,&quot;v&quot;:1},{&quot;t&quot;:46.695,&quot;v&quot;:0.625},{&quot;t&quot;:54.034,&quot;v&quot;:0.625},{&quot;t&quot;:54.434,&quot;v&quot;:1},{&quot;t&quot;:54.689,&quot;v&quot;:1},{&quot;t&quot;:54.839,&quot;v&quot;:0.625},{&quot;t&quot;:59.038,&quot;v&quot;:0.625},{&quot;t&quot;:59.438,&quot;v&quot;:1},{&quot;t&quot;:60.291,&quot;v&quot;:1},{&quot;t&quot;:60.441,&quot;v&quot;:0.625},{&quot;t&quot;:68.527,&quot;v&quot;:0.625},{&quot;t&quot;:68.927,&quot;v&quot;:1},{&quot;t&quot;:69.192,&quot;v&quot;:1},{&quot;t&quot;:69.342,&quot;v&quot;:0.625},{&quot;t&quot;:76.503,&quot;v&quot;:0.625},{&quot;t&quot;:76.903,&quot;v&quot;:1},{&quot;t&quot;:78.124,&quot;v&quot;:1},{&quot;t&quot;:78.274,&quot;v&quot;:0.625},{&quot;t&quot;:82.632,&quot;v&quot;:0.625},{&quot;t&quot;:83.032,&quot;v&quot;:1},{&quot;t&quot;:83.26,&quot;v&quot;:1},{&quot;t&quot;:83.41,&quot;v&quot;:0.625},{&quot;t&quot;:94.197,&quot;v&quot;:0.625},{&quot;t&quot;:94.597,&quot;v&quot;:1},{&quot;t&quot;:94.881,&quot;v&quot;:1},{&quot;t&quot;:95.031,&quot;v&quot;:0.625},{&quot;t&quot;:111.105,&quot;v&quot;:0.625},{&quot;t&quot;:111.505,&quot;v&quot;:1},{&quot;t&quot;:111.761,&quot;v&quot;:1},{&quot;t&quot;:111.911,&quot;v&quot;:0.625},{&quot;t&quot;:121.358,&quot;v&quot;:0.625},{&quot;t&quot;:121.758,&quot;v&quot;:1},{&quot;t&quot;:122.028,&quot;v&quot;:1},{&quot;t&quot;:122.178,&quot;v&quot;:0.625},{&quot;t&quot;:131.193,&quot;v&quot;:0.625},{&quot;t&quot;:131.593,&quot;v&quot;:1},{&quot;t&quot;:131.804,&quot;v&quot;:1},{&quot;t&quot;:131.954,&quot;v&quot;:0.625},{&quot;t&quot;:140.816,&quot;v&quot;:0.625},{&quot;t&quot;:141.216,&quot;v&quot;:1},{&quot;t&quot;:141.42,&quot;v&quot;:1},{&quot;t&quot;:141.57,&quot;v&quot;:0.625},{&quot;t&quot;:151.909,&quot;v&quot;:0.625},{&quot;t&quot;:152.309,&quot;v&quot;:1},{&quot;t&quot;:153.724,&quot;v&quot;:1},{&quot;t&quot;:153.874,&quot;v&quot;:0.625},{&quot;t&quot;:158.069,&quot;v&quot;:0.625},{&quot;t&quot;:158.469,&quot;v&quot;:1},{&quot;t&quot;:158.7,&quot;v&quot;:1},{&quot;t&quot;:158.85,&quot;v&quot;:0.625},{&quot;t&quot;:162.724,&quot;v&quot;:0.625},{&quot;t&quot;:163.124,&quot;v&quot;:1},{&quot;t&quot;:163.367,&quot;v&quot;:1},{&quot;t&quot;:163.517,&quot;v&quot;:0.625},{&quot;t&quot;:184.456,&quot;v&quot;:0.625},{&quot;t&quot;:184.856,&quot;v&quot;:1},{&quot;t&quot;:185.058,&quot;v&quot;:1},{&quot;t&quot;:185.208,&quot;v&quot;:0.625},{&quot;t&quot;:196.085,&quot;v&quot;:0.625},{&quot;t&quot;:196.485,&quot;v&quot;:1},{&quot;t&quot;:196.722,&quot;v&quot;:1},{&quot;t&quot;:196.872,&quot;v&quot;:0.625},{&quot;t&quot;:204.911,&quot;v&quot;:0.625},{&quot;t&quot;:205.311,&quot;v&quot;:1},{&quot;t&quot;:206.758,&quot;v&quot;:1},{&quot;t&quot;:206.908,&quot;v&quot;:0.625},{&quot;t&quot;:212.614,&quot;v&quot;:0.625},{&quot;t&quot;:213.014,&quot;v&quot;:1},{&quot;t&quot;:213.259,&quot;v&quot;:1},{&quot;t&quot;:213.409,&quot;v&quot;:0.625},{&quot;t&quot;:226.097,&quot;v&quot;:0.625},{&quot;t&quot;:226.497,&quot;v&quot;:1},{&quot;t&quot;:226.747,&quot;v&quot;:1},{&quot;t&quot;:226.897,&quot;v&quot;:0.625},{&quot;t&quot;:236.782,&quot;v&quot;:0.625},{&quot;t&quot;:237.182,&quot;v&quot;:1},{&quot;t&quot;:237.472,&quot;v&quot;:1},{&quot;t&quot;:237.622,&quot;v&quot;:0.625},{&quot;t&quot;:247.459,&quot;v&quot;:0.625},{&quot;t&quot;:247.859,&quot;v&quot;:1},{&quot;t&quot;:248.069,&quot;v&quot;:1},{&quot;t&quot;:248.219,&quot;v&quot;:0.625},{&quot;t&quot;:254.265,&quot;v&quot;:0.625},{&quot;t&quot;:254.665,&quot;v&quot;:1},{&quot;t&quot;:254.901,&quot;v&quot;:1},{&quot;t&quot;:255.051,&quot;v&quot;:0.625},{&quot;t&quot;:267.813,&quot;v&quot;:0.625},{&quot;t&quot;:268.213,&quot;v&quot;:1},{&quot;t&quot;:269.624,&quot;v&quot;:1},{&quot;t&quot;:269.774,&quot;v&quot;:0.625},{&quot;t&quot;:282.024,&quot;v&quot;:0.625},{&quot;t&quot;:282.424,&quot;v&quot;:1},{&quot;t&quot;:282.658,&quot;v&quot;:1},{&quot;t&quot;:282.808,&quot;v&quot;:0.625},{&quot;t&quot;:290.521,&quot;v&quot;:0.625},{&quot;t&quot;:290.921,&quot;v&quot;:1},{&quot;t&quot;:291.165,&quot;v&quot;:1},{&quot;t&quot;:291.315,&quot;v&quot;:0.625},{&quot;t&quot;:297.902,&quot;v&quot;:0.625},{&quot;t&quot;:298.302,&quot;v&quot;:1},{&quot;t&quot;:298.552,&quot;v&quot;:1},{&quot;t&quot;:298.702,&quot;v&quot;:0.625},{&quot;t&quot;:307.751,&quot;v&quot;:0.625},{&quot;t&quot;:308.151,&quot;v&quot;:1},{&quot;t&quot;:309.191,&quot;v&quot;:1},{&quot;t&quot;:309.341,&quot;v&quot;:0.625},{&quot;t&quot;:311.322,&quot;v&quot;:0.625},{&quot;t&quot;:311.722,&quot;v&quot;:1},{&quot;t&quot;:312.958,&quot;v&quot;:1},{&quot;t&quot;:313.108,&quot;v&quot;:0.625},{&quot;t&quot;:314.368,&quot;v&quot;:0.625},{&quot;t&quot;:314.768,&quot;v&quot;:1},{&quot;t&quot;:315.011,&quot;v&quot;:1},{&quot;t&quot;:315.161,&quot;v&quot;:0.625},{&quot;t&quot;:327.053,&quot;v&quot;:0.625},{&quot;t&quot;:327.453,&quot;v&quot;:1},{&quot;t&quot;:327.72,&quot;v&quot;:1},{&quot;t&quot;:327.87,&quot;v&quot;:0.625},{&quot;t&quot;:337.792,&quot;v&quot;:0.625},{&quot;t&quot;:338.192,&quot;v&quot;:1},{&quot;t&quot;:339.056,&quot;v&quot;:1},{&quot;t&quot;:339.206,&quot;v&quot;:0.625},{&quot;t&quot;:345.873,&quot;v&quot;:0.625},{&quot;t&quot;:346.273,&quot;v&quot;:1},{&quot;t&quot;:346.628,&quot;v&quot;:1},{&quot;t&quot;:346.778,&quot;v&quot;:0.625},{&quot;t&quot;:361.709,&quot;v&quot;:0.625},{&quot;t&quot;:362.109,&quot;v&quot;:1},{&quot;t&quot;:362.445,&quot;v&quot;:1},{&quot;t&quot;:362.595,&quot;v&quot;:0.625},{&quot;t&quot;:370.069,&quot;v&quot;:0.625},{&quot;t&quot;:370.469,&quot;v&quot;:1},{&quot;t&quot;:370.785,&quot;v&quot;:1},{&quot;t&quot;:370.935,&quot;v&quot;:0.625},{&quot;t&quot;:380.973,&quot;v&quot;:0.625},{&quot;t&quot;:381.373,&quot;v&quot;:1},{&quot;t&quot;:381.796,&quot;v&quot;:1},{&quot;t&quot;:381.946,&quot;v&quot;:0.625},{&quot;t&quot;:383.879,&quot;v&quot;:0.625},{&quot;t&quot;:384.279,&quot;v&quot;:1},{&quot;t&quot;:390.724,&quot;v&quot;:1},{&quot;t&quot;:390.874,&quot;v&quot;:0.625},{&quot;t&quot;:392.089,&quot;v&quot;:0.625},{&quot;t&quot;:392.489,&quot;v&quot;:1},{&quot;t&quot;:392.735,&quot;v&quot;:1},{&quot;t&quot;:392.885,&quot;v&quot;:0.625},{&quot;t&quot;:398.296,&quot;v&quot;:0.625},{&quot;t&quot;:398.696,&quot;v&quot;:1},{&quot;t&quot;:399.023,&quot;v&quot;:1},{&quot;t&quot;:399.173,&quot;v&quot;:0.625},{&quot;t&quot;:412.052,&quot;v&quot;:0.625},{&quot;t&quot;:412.452,&quot;v&quot;:1},{&quot;t&quot;:412.671,&quot;v&quot;:1},{&quot;t&quot;:412.821,&quot;v&quot;:0.625},{&quot;t&quot;:415.898,&quot;v&quot;:0.625},{&quot;t&quot;:416.298,&quot;v&quot;:1},{&quot;t&quot;:417.724,&quot;v&quot;:1},{&quot;t&quot;:417.874,&quot;v&quot;:0.625},{&quot;t&quot;:422.998,&quot;v&quot;:0.625},{&quot;t&quot;:423.398,&quot;v&quot;:1},{&quot;t&quot;:423.649,&quot;v&quot;:1},{&quot;t&quot;:423.799,&quot;v&quot;:0.625},{&quot;t&quot;:431.933,&quot;v&quot;:0.625},{&quot;t&quot;:432.333,&quot;v&quot;:1},{&quot;t&quot;:433.558,&quot;v&quot;:1},{&quot;t&quot;:433.708,&quot;v&quot;:0.625},{&quot;t&quot;:443.613,&quot;v&quot;:0.625},{&quot;t&quot;:444.013,&quot;v&quot;:1},{&quot;t&quot;:444.219,&quot;v&quot;:1},{&quot;t&quot;:444.369,&quot;v&quot;:0.625},{&quot;t&quot;:449.999,&quot;v&quot;:0.625},{&quot;t&quot;:450.399,&quot;v&quot;:1},{&quot;t&quot;:451.791,&quot;v&quot;:1},{&quot;t&quot;:451.941,&quot;v&quot;:0.625},{&quot;t&quot;:464.182,&quot;v&quot;:0.625},{&quot;t&quot;:464.582,&quot;v&quot;:1},{&quot;t&quot;:464.852,&quot;v&quot;:1},{&quot;t&quot;:465.002,&quot;v&quot;:0.625},{&quot;t&quot;:469.401,&quot;v&quot;:0.625},{&quot;t&quot;:469.801,&quot;v&quot;:1},{&quot;t&quot;:471.291,&quot;v&quot;:1},{&quot;t&quot;:471.441,&quot;v&quot;:0.625},{&quot;t&quot;:477.741,&quot;v&quot;:0.625},{&quot;t&quot;:478.141,&quot;v&quot;:1},{&quot;t&quot;:478.4,&quot;v&quot;:1},{&quot;t&quot;:478.55,&quot;v&quot;:0.625},{&quot;t&quot;:485.389,&quot;v&quot;:0.625},{&quot;t&quot;:485.789,&quot;v&quot;:1},{&quot;t&quot;:487.258,&quot;v&quot;:1},{&quot;t&quot;:487.408,&quot;v&quot;:0.625},{&quot;t&quot;:492.907,&quot;v&quot;:0.625},{&quot;t&quot;:493.307,&quot;v&quot;:1},{&quot;t&quot;:493.557,&quot;v&quot;:1},{&quot;t&quot;:493.707,&quot;v&quot;:0.625},{&quot;t&quot;:504.969,&quot;v&quot;:0.625},{&quot;t&quot;:505.369,&quot;v&quot;:1},{&quot;t&quot;:505.594,&quot;v&quot;:1},{&quot;t&quot;:505.744,&quot;v&quot;:0.625},{&quot;t&quot;:515.944,&quot;v&quot;:0.625},{&quot;t&quot;:516.344,&quot;v&quot;:1},{&quot;t&quot;:516.586,&quot;v&quot;:1},{&quot;t&quot;:516.736,&quot;v&quot;:0.625},{&quot;t&quot;:522.155,&quot;v&quot;:0.625},{&quot;t&quot;:522.555,&quot;v&quot;:1},{&quot;t&quot;:524.024,&quot;v&quot;:1},{&quot;t&quot;:524.174,&quot;v&quot;:0.625},{&quot;t&quot;:525.283,&quot;v&quot;:0.625},{&quot;t&quot;:525.683,&quot;v&quot;:1},{&quot;t&quot;:525.928,&quot;v&quot;:1},{&quot;t&quot;:526.078,&quot;v&quot;:0.625},{&quot;t&quot;:534.9,&quot;v&quot;:0.625},{&quot;t&quot;:535.3,&quot;v&quot;:1},{&quot;t&quot;:535.544,&quot;v&quot;:1},{&quot;t&quot;:535.694,&quot;v&quot;:0.625},{&quot;t&quot;:550.745,&quot;v&quot;:0.625},{&quot;t&quot;:551.145,&quot;v&quot;:1},{&quot;t&quot;:551.989,&quot;v&quot;:1},{&quot;t&quot;:552.139,&quot;v&quot;:0.625},{&quot;t&quot;:559.465,&quot;v&quot;:0.625},{&quot;t&quot;:559.865,&quot;v&quot;:1},{&quot;t&quot;:560.244,&quot;v&quot;:1},{&quot;t&quot;:560.394,&quot;v&quot;:0.625},{&quot;t&quot;:569.966,&quot;v&quot;:0.625},{&quot;t&quot;:570.366,&quot;v&quot;:1},{&quot;t&quot;:570.696,&quot;v&quot;:1},{&quot;t&quot;:570.846,&quot;v&quot;:0.625},{&quot;t&quot;:576.576,&quot;v&quot;:0.625},{&quot;t&quot;:576.976,&quot;v&quot;:1},{&quot;t&quot;:577.351,&quot;v&quot;:1},{&quot;t&quot;:577.501,&quot;v&quot;:0.625},{&quot;t&quot;:587.725,&quot;v&quot;:0.625},{&quot;t&quot;:588.125,&quot;v&quot;:1},{&quot;t&quot;:588.586,&quot;v&quot;:1},{&quot;t&quot;:588.736,&quot;v&quot;:0.625},{&quot;t&quot;:590.669,&quot;v&quot;:0.625},{&quot;t&quot;:591.069,&quot;v&quot;:1},{&quot;t&quot;:597.491,&quot;v&quot;:1},{&quot;t&quot;:597.641,&quot;v&quot;:0.625},{&quot;t&quot;:598.84,&quot;v&quot;:0.625},{&quot;t&quot;:599.24,&quot;v&quot;:1},{&quot;t&quot;:599.47,&quot;v&quot;:1},{&quot;t&quot;:599.62,&quot;v&quot;:0.625},{&quot;t&quot;:612.11,&quot;v&quot;:0.625},{&quot;t&quot;:612.51,&quot;v&quot;:1},{&quot;t&quot;:612.723,&quot;v&quot;:1},{&quot;t&quot;:612.873,&quot;v&quot;:0.625},{&quot;t&quot;:622.981,&quot;v&quot;:0.625},{&quot;t&quot;:623.381,&quot;v&quot;:1},{&quot;t&quot;:624.858,&quot;v&quot;:1},{&quot;t&quot;:625.008,&quot;v&quot;:0.625},{&quot;t&quot;:626.69,&quot;v&quot;:0.625},{&quot;t&quot;:627.09,&quot;v&quot;:1},{&quot;t&quot;:627.317,&quot;v&quot;:1},{&quot;t&quot;:627.467,&quot;v&quot;:0.625},{&quot;t&quot;:641.916,&quot;v&quot;:0.625},{&quot;t&quot;:642.316,&quot;v&quot;:1},{&quot;t&quot;:642.608,&quot;v&quot;:1},{&quot;t&quot;:642.758,&quot;v&quot;:0.625},{&quot;t&quot;:653.199,&quot;v&quot;:0.625},{&quot;t&quot;:653.599,&quot;v&quot;:1},{&quot;t&quot;:653.867,&quot;v&quot;:1},{&quot;t&quot;:654.017,&quot;v&quot;:0.625},{&quot;t&quot;:661.686,&quot;v&quot;:0.625},{&quot;t&quot;:662.086,&quot;v&quot;:1},{&quot;t&quot;:663.358,&quot;v&quot;:1},{&quot;t&quot;:663.508,&quot;v&quot;:0.625},{&quot;t&quot;:666.644,&quot;v&quot;:0.625},{&quot;t&quot;:667.044,&quot;v&quot;:1},{&quot;t&quot;:667.246,&quot;v&quot;:1},{&quot;t&quot;:667.396,&quot;v&quot;:0.625},{&quot;t&quot;:681.442,&quot;v&quot;:0.625},{&quot;t&quot;:681.842,&quot;v&quot;:1},{&quot;t&quot;:682.11,&quot;v&quot;:1},{&quot;t&quot;:682.26,&quot;v&quot;:0.625},{&quot;t&quot;:691.588,&quot;v&quot;:0.625},{&quot;t&quot;:691.988,&quot;v&quot;:1},{&quot;t&quot;:692.227,&quot;v&quot;:1},{&quot;t&quot;:692.377,&quot;v&quot;:0.625},{&quot;t&quot;:697.076,&quot;v&quot;:0.625},{&quot;t&quot;:697.476,&quot;v&quot;:1},{&quot;t&quot;:698.924,&quot;v&quot;:1},{&quot;t&quot;:699.074,&quot;v&quot;:0.625},{&quot;t&quot;:706.527,&quot;v&quot;:0.625},{&quot;t&quot;:706.927,&quot;v&quot;:1},{&quot;t&quot;:707.175,&quot;v&quot;:1},{&quot;t&quot;:707.325,&quot;v&quot;:0.625},{&quot;t&quot;:717.618,&quot;v&quot;:0.625},{&quot;t&quot;:718.018,&quot;v&quot;:1},{&quot;t&quot;:718.274,&quot;v&quot;:1},{&quot;t&quot;:718.424,&quot;v&quot;:0.625},{&quot;t&quot;:724.438,&quot;v&quot;:0.625},{&quot;t&quot;:724.838,&quot;v&quot;:1},{&quot;t&quot;:726.258,&quot;v&quot;:1},{&quot;t&quot;:726.408,&quot;v&quot;:0.625},{&quot;t&quot;:737.126,&quot;v&quot;:0.625},{&quot;t&quot;:737.526,&quot;v&quot;:1},{&quot;t&quot;:737.751,&quot;v&quot;:1},{&quot;t&quot;:737.901,&quot;v&quot;:0.625},{&quot;t&quot;:744.777,&quot;v&quot;:0.625},{&quot;t&quot;:745.177,&quot;v&quot;:1},{&quot;t&quot;:745.383,&quot;v&quot;:1},{&quot;t&quot;:745.533,&quot;v&quot;:0.625},{&quot;t&quot;:752.38,&quot;v&quot;:0.625},{&quot;t&quot;:752.78,&quot;v&quot;:1},{&quot;t&quot;:752.994,&quot;v&quot;:1},{&quot;t&quot;:753.144,&quot;v&quot;:0.625},{&quot;t&quot;:762.203,&quot;v&quot;:0.625},{&quot;t&quot;:762.603,&quot;v&quot;:1},{&quot;t&quot;:762.866,&quot;v&quot;:1},{&quot;t&quot;:763.016,&quot;v&quot;:0.625},{&quot;t&quot;:772.367,&quot;v&quot;:0.625},{&quot;t&quot;:772.767,&quot;v&quot;:1},{&quot;t&quot;:774.191,&quot;v&quot;:1},{&quot;t&quot;:774.341,&quot;v&quot;:0.625},{&quot;t&quot;:776.373,&quot;v&quot;:0.625},{&quot;t&quot;:776.773,&quot;v&quot;:1},{&quot;t&quot;:777.034,&quot;v&quot;:1},{&quot;t&quot;:777.184,&quot;v&quot;:0.625},{&quot;t&quot;:784.893,&quot;v&quot;:0.625},{&quot;t&quot;:785.293,&quot;v&quot;:1},{&quot;t&quot;:785.509,&quot;v&quot;:1},{&quot;t&quot;:785.659,&quot;v&quot;:0.625},{&quot;t&quot;:798.552,&quot;v&quot;:0.625},{&quot;t&quot;:798.952,&quot;v&quot;:1},{&quot;t&quot;:799.2,&quot;v&quot;:1},{&quot;t&quot;:799.35,&quot;v&quot;:0.625},{&quot;t&quot;:811.611,&quot;v&quot;:0.625},{&quot;t&quot;:812.011,&quot;v&quot;:1},{&quot;t&quot;:812.219,&quot;v&quot;:1},{&quot;t&quot;:812.369,&quot;v&quot;:0.625},{&quot;t&quot;:820.951,&quot;v&quot;:0.625},{&quot;t&quot;:821.351,&quot;v&quot;:1},{&quot;t&quot;:821.611,&quot;v&quot;:1},{&quot;t&quot;:821.761,&quot;v&quot;:0.625},{&quot;t&quot;:832.253,&quot;v&quot;:0.625},{&quot;t&quot;:832.653,&quot;v&quot;:1},{&quot;t&quot;:834.158,&quot;v&quot;:1},{&quot;t&quot;:834.308,&quot;v&quot;:0.625},{&quot;t&quot;:839.769,&quot;v&quot;:0.625},{&quot;t&quot;:840.169,&quot;v&quot;:1},{&quot;t&quot;:840.414,&quot;v&quot;:1},{&quot;t&quot;:840.564,&quot;v&quot;:0.625},{&quot;t&quot;:854.904,&quot;v&quot;:0.625},{&quot;t&quot;:855.304,&quot;v&quot;:1},{&quot;t&quot;:855.545,&quot;v&quot;:1},{&quot;t&quot;:855.695,&quot;v&quot;:0.625},{&quot;t&quot;:872.752,&quot;v&quot;:0.625},{&quot;t&quot;:873.152,&quot;v&quot;:1},{&quot;t&quot;:873.385,&quot;v&quot;:1},{&quot;t&quot;:873.535,&quot;v&quot;:0.625},{&quot;t&quot;:886.304,&quot;v&quot;:0.625},{&quot;t&quot;:886.704,&quot;v&quot;:1},{&quot;t&quot;:886.948,&quot;v&quot;:1},{&quot;t&quot;:887.098,&quot;v&quot;:0.625},{&quot;t&quot;:902.296,&quot;v&quot;:0.625},{&quot;t&quot;:902.696,&quot;v&quot;:1},{&quot;t&quot;:902.921,&quot;v&quot;:1},{&quot;t&quot;:903.071,&quot;v&quot;:0.625},{&quot;t&quot;:912.993,&quot;v&quot;:0.625},{&quot;t&quot;:913.393,&quot;v&quot;:1},{&quot;t&quot;:914.858,&quot;v&quot;:1},{&quot;t&quot;:915.008,&quot;v&quot;:0.625},{&quot;t&quot;:918.86,&quot;v&quot;:0.625},{&quot;t&quot;:919.26,&quot;v&quot;:1},{&quot;t&quot;:919.514,&quot;v&quot;:1},{&quot;t&quot;:919.664,&quot;v&quot;:0.625},{&quot;t&quot;:934.929,&quot;v&quot;:0.625},{&quot;t&quot;:935.329,&quot;v&quot;:1},{&quot;t&quot;:935.583,&quot;v&quot;:1},{&quot;t&quot;:935.733,&quot;v&quot;:0.625},{&quot;t&quot;:950.76,&quot;v&quot;:0.625},{&quot;t&quot;:951.16,&quot;v&quot;:1},{&quot;t&quot;:951.471,&quot;v&quot;:1},{&quot;t&quot;:951.621,&quot;v&quot;:0.625},{&quot;t&quot;:966.137,&quot;v&quot;:0.625},{&quot;t&quot;:966.537,&quot;v&quot;:1},{&quot;t&quot;:966.804,&quot;v&quot;:1},{&quot;t&quot;:966.954,&quot;v&quot;:0.625},{&quot;t&quot;:984.43,&quot;v&quot;:0.625},{&quot;t&quot;:984.83,&quot;v&quot;:1},{&quot;t&quot;:985.092,&quot;v&quot;:1},{&quot;t&quot;:985.242,&quot;v&quot;:0.625},{&quot;t&quot;:998.761,&quot;v&quot;:0.625},{&quot;t&quot;:999.161,&quot;v&quot;:1},{&quot;t&quot;:1000.324,&quot;v&quot;:1},{&quot;t&quot;:1000.474,&quot;v&quot;:0.625},{&quot;t&quot;:1002.04,&quot;v&quot;:0.625},{&quot;t&quot;:1002.44,&quot;v&quot;:1},{&quot;t&quot;:1002.676,&quot;v&quot;:1},{&quot;t&quot;:1002.826,&quot;v&quot;:0.625},{&quot;t&quot;:1011.278,&quot;v&quot;:0.625},{&quot;t&quot;:1011.678,&quot;v&quot;:1},{&quot;t&quot;:1011.908,&quot;v&quot;:1},{&quot;t&quot;:1012.058,&quot;v&quot;:0.625},{&quot;t&quot;:1016.923,&quot;v&quot;:0.625},{&quot;t&quot;:1017.323,&quot;v&quot;:1},{&quot;t&quot;:1018.791,&quot;v&quot;:1},{&quot;t&quot;:1018.941,&quot;v&quot;:0.625},{&quot;t&quot;:1020.151,&quot;v&quot;:0.625},{&quot;t&quot;:1020.551,&quot;v&quot;:1},{&quot;t&quot;:1020.802,&quot;v&quot;:1},{&quot;t&quot;:1020.952,&quot;v&quot;:0.625},{&quot;t&quot;:1044.035,&quot;v&quot;:0.625},{&quot;t&quot;:1044.435,&quot;v&quot;:1},{&quot;t&quot;:1045.263,&quot;v&quot;:1},{&quot;t&quot;:1045.413,&quot;v&quot;:0.625},{&quot;t&quot;:1053.313,&quot;v&quot;:0.625},{&quot;t&quot;:1053.713,&quot;v&quot;:1},{&quot;t&quot;:1054.03,&quot;v&quot;:1},{&quot;t&quot;:1054.18,&quot;v&quot;:0.625},{&quot;t&quot;:1061.351,&quot;v&quot;:0.625},{&quot;t&quot;:1061.751,&quot;v&quot;:1},{&quot;t&quot;:1062.114,&quot;v&quot;:1},{&quot;t&quot;:1062.264,&quot;v&quot;:0.625},{&quot;t&quot;:1072.466,&quot;v&quot;:0.625},{&quot;t&quot;:1072.866,&quot;v&quot;:1},{&quot;t&quot;:1073.227,&quot;v&quot;:1},{&quot;t&quot;:1073.377,&quot;v&quot;:0.625},{&quot;t&quot;:1079.557,&quot;v&quot;:0.625},{&quot;t&quot;:1079.957,&quot;v&quot;:1},{&quot;t&quot;:1080.408,&quot;v&quot;:1},{&quot;t&quot;:1080.558,&quot;v&quot;:0.625},{&quot;t&quot;:1082.491,&quot;v&quot;:0.625},{&quot;t&quot;:1082.891,&quot;v&quot;:1},{&quot;t&quot;:1089.324,&quot;v&quot;:1},{&quot;t&quot;:1089.474,&quot;v&quot;:0.625},{&quot;t&quot;:1090.755,&quot;v&quot;:0.625},{&quot;t&quot;:1091.155,&quot;v&quot;:1},{&quot;t&quot;:1091.388,&quot;v&quot;:1},{&quot;t&quot;:1091.538,&quot;v&quot;:0.625},{&quot;t&quot;:1097.908,&quot;v&quot;:0.625},{&quot;t&quot;:1098.308,&quot;v&quot;:1},{&quot;t&quot;:1098.551,&quot;v&quot;:1},{&quot;t&quot;:1098.701,&quot;v&quot;:0.625},{&quot;t&quot;:1111.554,&quot;v&quot;:0.625},{&quot;t&quot;:1111.954,&quot;v&quot;:1},{&quot;t&quot;:1113.458,&quot;v&quot;:1},{&quot;t&quot;:1113.608,&quot;v&quot;:0.625},{&quot;t&quot;:1115.224,&quot;v&quot;:0.625},{&quot;t&quot;:1115.624,&quot;v&quot;:1},{&quot;t&quot;:1115.863,&quot;v&quot;:1},{&quot;t&quot;:1116.013,&quot;v&quot;:0.625},{&quot;t&quot;:1123.763,&quot;v&quot;:0.625},{&quot;t&quot;:1124.163,&quot;v&quot;:1},{&quot;t&quot;:1124.423,&quot;v&quot;:1},{&quot;t&quot;:1124.573,&quot;v&quot;:0.625},{&quot;t&quot;:1134.541,&quot;v&quot;:0.625},{&quot;t&quot;:1134.941,&quot;v&quot;:1},{&quot;t&quot;:1136.191,&quot;v&quot;:1},{&quot;t&quot;:1136.341,&quot;v&quot;:0.625},{&quot;t&quot;:1138.073,&quot;v&quot;:0.625},{&quot;t&quot;:1138.473,&quot;v&quot;:1},{&quot;t&quot;:1138.724,&quot;v&quot;:1},{&quot;t&quot;:1138.874,&quot;v&quot;:0.625},{&quot;t&quot;:1146.704,&quot;v&quot;:0.625},{&quot;t&quot;:1147.104,&quot;v&quot;:1},{&quot;t&quot;:1147.423,&quot;v&quot;:1},{&quot;t&quot;:1147.573,&quot;v&quot;:0.625},{&quot;t&quot;:1157.904,&quot;v&quot;:0.625},{&quot;t&quot;:1158.304,&quot;v&quot;:1},{&quot;t&quot;:1159.791,&quot;v&quot;:1},{&quot;t&quot;:1159.941,&quot;v&quot;:0.625},{&quot;t&quot;:1163.136,&quot;v&quot;:0.625},{&quot;t&quot;:1163.536,&quot;v&quot;:1},{&quot;t&quot;:1163.818,&quot;v&quot;:1},{&quot;t&quot;:1163.968,&quot;v&quot;:0.625},{&quot;t&quot;:1180.368,&quot;v&quot;:0.625},{&quot;t&quot;:1180.768,&quot;v&quot;:1},{&quot;t&quot;:1181.024,&quot;v&quot;:1},{&quot;t&quot;:1181.174,&quot;v&quot;:0.625},{&quot;t&quot;:1185.507,&quot;v&quot;:0.625},{&quot;t&quot;:1185.907,&quot;v&quot;:1},{&quot;t&quot;:1186.181,&quot;v&quot;:1},{&quot;t&quot;:1186.331,&quot;v&quot;:0.625},{&quot;t&quot;:1194.002,&quot;v&quot;:0.625},{&quot;t&quot;:1194.402,&quot;v&quot;:1},{&quot;t&quot;:1194.698,&quot;v&quot;:1},{&quot;t&quot;:1194.848,&quot;v&quot;:0.625},{&quot;t&quot;:1206.924,&quot;v&quot;:0.625},{&quot;t&quot;:1207.324,&quot;v&quot;:1},{&quot;t&quot;:1208.724,&quot;v&quot;:1},{&quot;t&quot;:1208.874,&quot;v&quot;:0.625},{&quot;t&quot;:1217.763,&quot;v&quot;:0.625},{&quot;t&quot;:1218.163,&quot;v&quot;:1},{&quot;t&quot;:1218.436,&quot;v&quot;:1},{&quot;t&quot;:1218.586,&quot;v&quot;:0.625},{&quot;t&quot;:1234.126,&quot;v&quot;:0.625},{&quot;t&quot;:1234.526,&quot;v&quot;:1},{&quot;t&quot;:1234.793,&quot;v&quot;:1},{&quot;t&quot;:1234.943,&quot;v&quot;:0.625},{&quot;t&quot;:1244.21,&quot;v&quot;:0.625},{&quot;t&quot;:1244.61,&quot;v&quot;:1},{&quot;t&quot;:1244.857,&quot;v&quot;:1},{&quot;t&quot;:1245.007,&quot;v&quot;:0.625},{&quot;t&quot;:1256.415,&quot;v&quot;:0.625},{&quot;t&quot;:1256.815,&quot;v&quot;:1},{&quot;t&quot;:1258.191,&quot;v&quot;:1},{&quot;t&quot;:1258.341,&quot;v&quot;:0.625},{&quot;t&quot;:1261.022,&quot;v&quot;:0.625},{&quot;t&quot;:1261.422,&quot;v&quot;:1},{&quot;t&quot;:1261.695,&quot;v&quot;:1},{&quot;t&quot;:1261.845,&quot;v&quot;:0.625},{&quot;t&quot;:1270.262,&quot;v&quot;:0.625},{&quot;t&quot;:1270.662,&quot;v&quot;:1},{&quot;t&quot;:1270.884,&quot;v&quot;:1},{&quot;t&quot;:1271.034,&quot;v&quot;:0.625},{&quot;t&quot;:1277.807,&quot;v&quot;:0.625},{&quot;t&quot;:1278.207,&quot;v&quot;:1},{&quot;t&quot;:1278.441,&quot;v&quot;:1},{&quot;t&quot;:1278.591,&quot;v&quot;:0.625},{&quot;t&quot;:1293.101,&quot;v&quot;:0.625},{&quot;t&quot;:1293.501,&quot;v&quot;:1},{&quot;t&quot;:1294.924,&quot;v&quot;:1},{&quot;t&quot;:1295.074,&quot;v&quot;:0.625},{&quot;t&quot;:1296.26,&quot;v&quot;:0.625},{&quot;t&quot;:1296.66,&quot;v&quot;:1},{&quot;t&quot;:1296.903,&quot;v&quot;:1},{&quot;t&quot;:1297.053,&quot;v&quot;:0.625},{&quot;t&quot;:1308.86,&quot;v&quot;:0.625},{&quot;t&quot;:1309.26,&quot;v&quot;:1},{&quot;t&quot;:1309.612,&quot;v&quot;:1},{&quot;t&quot;:1309.762,&quot;v&quot;:0.625},{&quot;t&quot;:1316.172,&quot;v&quot;:0.625},{&quot;t&quot;:1316.572,&quot;v&quot;:1},{&quot;t&quot;:1317.481,&quot;v&quot;:1},{&quot;t&quot;:1317.631,&quot;v&quot;:0.625},{&quot;t&quot;:1328.199,&quot;v&quot;:0.625},{&quot;t&quot;:1328.599,&quot;v&quot;:1},{&quot;t&quot;:1328.989,&quot;v&quot;:1},{&quot;t&quot;:1329.139,&quot;v&quot;:0.625},{&quot;t&quot;:1339.64,&quot;v&quot;:0.625},{&quot;t&quot;:1340.04,&quot;v&quot;:1},{&quot;t&quot;:1340.433,&quot;v&quot;:1},{&quot;t&quot;:1340.583,&quot;v&quot;:0.625},{&quot;t&quot;:1349.362,&quot;v&quot;:0.625},{&quot;t&quot;:1349.762,&quot;v&quot;:1},{&quot;t&quot;:1350.138,&quot;v&quot;:1},{&quot;t&quot;:1350.288,&quot;v&quot;:0.625},{&quot;t&quot;:1359.921,&quot;v&quot;:0.625},{&quot;t&quot;:1360.321,&quot;v&quot;:1},{&quot;t&quot;:1360.797,&quot;v&quot;:1},{&quot;t&quot;:1360.947,&quot;v&quot;:0.625},{&quot;t&quot;:1362.88,&quot;v&quot;:0.625},{&quot;t&quot;:1363.28,&quot;v&quot;:1},{&quot;t&quot;:1369.724,&quot;v&quot;:1},{&quot;t&quot;:1369.874,&quot;v&quot;:0.625},{&quot;t&quot;:1371.073,&quot;v&quot;:0.625},{&quot;t&quot;:1371.473,&quot;v&quot;:1},{&quot;t&quot;:1371.713,&quot;v&quot;:1},{&quot;t&quot;:1371.863,&quot;v&quot;:0.625},{&quot;t&quot;:1378.964,&quot;v&quot;:0.625},{&quot;t&quot;:1379.364,&quot;v&quot;:1},{&quot;t&quot;:1379.601,&quot;v&quot;:1},{&quot;t&quot;:1379.751,&quot;v&quot;:0.625},{&quot;t&quot;:1390.094,&quot;v&quot;:0.625},{&quot;t&quot;:1390.494,&quot;v&quot;:1},{&quot;t&quot;:1392.024,&quot;v&quot;:1},{&quot;t&quot;:1392.174,&quot;v&quot;:0.625},{&quot;t&quot;:1394.658,&quot;v&quot;:0.625},{&quot;t&quot;:1395.058,&quot;v&quot;:1},{&quot;t&quot;:1395.293,&quot;v&quot;:1},{&quot;t&quot;:1395.443,&quot;v&quot;:0.625},{&quot;t&quot;:1401.683,&quot;v&quot;:0.625},{&quot;t&quot;:1402.083,&quot;v&quot;:1},{&quot;t&quot;:1402.296,&quot;v&quot;:1},{&quot;t&quot;:1402.446,&quot;v&quot;:0.625},{&quot;t&quot;:1408.815,&quot;v&quot;:0.625},{&quot;t&quot;:1409.215,&quot;v&quot;:1},{&quot;t&quot;:1409.48,&quot;v&quot;:1},{&quot;t&quot;:1409.63,&quot;v&quot;:0.625},{&quot;t&quot;:1413.289,&quot;v&quot;:0.625},{&quot;t&quot;:1413.689,&quot;v&quot;:1},{&quot;t&quot;:1414.891,&quot;v&quot;:1},{&quot;t&quot;:1415.041,&quot;v&quot;:0.625},{&quot;t&quot;:1417.096,&quot;v&quot;:0.625},{&quot;t&quot;:1417.496,&quot;v&quot;:1},{&quot;t&quot;:1417.723,&quot;v&quot;:1},{&quot;t&quot;:1417.873,&quot;v&quot;:0.625},{&quot;t&quot;:1426.23,&quot;v&quot;:0.625},{&quot;t&quot;:1426.63,&quot;v&quot;:1},{&quot;t&quot;:1426.859,&quot;v&quot;:1},{&quot;t&quot;:1427.009,&quot;v&quot;:0.625},{&quot;t&quot;:1435.796,&quot;v&quot;:0.625},{&quot;t&quot;:1436.196,&quot;v&quot;:1},{&quot;t&quot;:1437.591,&quot;v&quot;:1},{&quot;t&quot;:1437.741,&quot;v&quot;:0.625},{&quot;t&quot;:1442.779,&quot;v&quot;:0.625},{&quot;t&quot;:1443.179,&quot;v&quot;:1},{&quot;t&quot;:1443.41,&quot;v&quot;:1},{&quot;t&quot;:1443.56,&quot;v&quot;:0.625},{&quot;t&quot;:1449.413,&quot;v&quot;:0.625},{&quot;t&quot;:1449.813,&quot;v&quot;:1},{&quot;t&quot;:1451.258,&quot;v&quot;:1},{&quot;t&quot;:1451.408,&quot;v&quot;:0.625},{&quot;t&quot;:1460.163,&quot;v&quot;:0.625},{&quot;t&quot;:1460.563,&quot;v&quot;:1},{&quot;t&quot;:1460.895,&quot;v&quot;:1},{&quot;t&quot;:1461.045,&quot;v&quot;:0.625},{&quot;t&quot;:1466.715,&quot;v&quot;:0.625},{&quot;t&quot;:1467.115,&quot;v&quot;:1},{&quot;t&quot;:1467.386,&quot;v&quot;:1},{&quot;t&quot;:1467.536,&quot;v&quot;:0.625},{&quot;t&quot;:1479.959,&quot;v&quot;:0.625},{&quot;t&quot;:1480.359,&quot;v&quot;:1},{&quot;t&quot;:1480.597,&quot;v&quot;:1},{&quot;t&quot;:1480.747,&quot;v&quot;:0.625},{&quot;t&quot;:1487.634,&quot;v&quot;:0.625},{&quot;t&quot;:1488.034,&quot;v&quot;:1},{&quot;t&quot;:1489.524,&quot;v&quot;:1},{&quot;t&quot;:1489.674,&quot;v&quot;:0.625},{&quot;t&quot;:1490.81,&quot;v&quot;:0.625},{&quot;t&quot;:1491.21,&quot;v&quot;:1},{&quot;t&quot;:1491.471,&quot;v&quot;:1},{&quot;t&quot;:1491.621,&quot;v&quot;:0.625},{&quot;t&quot;:1517.066,&quot;v&quot;:0.625},{&quot;t&quot;:1517.466,&quot;v&quot;:1},{&quot;t&quot;:1518.236,&quot;v&quot;:1},{&quot;t&quot;:1518.386,&quot;v&quot;:0.625},{&quot;t&quot;:1530.054,&quot;v&quot;:0.625},{&quot;t&quot;:1530.454,&quot;v&quot;:1},{&quot;t&quot;:1530.789,&quot;v&quot;:1},{&quot;t&quot;:1530.939,&quot;v&quot;:0.625},{&quot;t&quot;:1545.782,&quot;v&quot;:0.625},{&quot;t&quot;:1546.182,&quot;v&quot;:1},{&quot;t&quot;:1546.532,&quot;v&quot;:1},{&quot;t&quot;:1546.682,&quot;v&quot;:0.625},{&quot;t&quot;:1552.399,&quot;v&quot;:0.625},{&quot;t&quot;:1552.799,&quot;v&quot;:1},{&quot;t&quot;:1553.165,&quot;v&quot;:1},{&quot;t&quot;:1553.315,&quot;v&quot;:0.625},{&quot;t&quot;:1561.623,&quot;v&quot;:0.625},{&quot;t&quot;:1562.023,&quot;v&quot;:1},{&quot;t&quot;:1562.469,&quot;v&quot;:1},{&quot;t&quot;:1562.619,&quot;v&quot;:0.625},{&quot;t&quot;:1564.552,&quot;v&quot;:0.625},{&quot;t&quot;:1564.952,&quot;v&quot;:1},{&quot;t&quot;:1571.391,&quot;v&quot;:1},{&quot;t&quot;:1571.541,&quot;v&quot;:0.625},{&quot;t&quot;:1572.756,&quot;v&quot;:0.625},{&quot;t&quot;:1573.156,&quot;v&quot;:1},{&quot;t&quot;:1573.402,&quot;v&quot;:1},{&quot;t&quot;:1573.552,&quot;v&quot;:0.625},{&quot;t&quot;:1581.849,&quot;v&quot;:0.625},{&quot;t&quot;:1582.249,&quot;v&quot;:1},{&quot;t&quot;:1582.527,&quot;v&quot;:1},{&quot;t&quot;:1582.677,&quot;v&quot;:0.625},{&quot;t&quot;:1603.082,&quot;v&quot;:0.625},{&quot;t&quot;:1603.482,&quot;v&quot;:1},{&quot;t&quot;:1604.858,&quot;v&quot;:1},{&quot;t&quot;:1605.008,&quot;v&quot;:0.625},{&quot;t&quot;:1606.69,&quot;v&quot;:0.625},{&quot;t&quot;:1607.09,&quot;v&quot;:1},{&quot;t&quot;:1607.317,&quot;v&quot;:1},{&quot;t&quot;:1607.467,&quot;v&quot;:0.625},{&quot;t&quot;:1616.606,&quot;v&quot;:0.625},{&quot;t&quot;:1617.006,&quot;v&quot;:1},{&quot;t&quot;:1617.306,&quot;v&quot;:1},{&quot;t&quot;:1617.456,&quot;v&quot;:0.625},{&quot;t&quot;:1623.214,&quot;v&quot;:0.625},{&quot;t&quot;:1623.614,&quot;v&quot;:1},{&quot;t&quot;:1623.861,&quot;v&quot;:1},{&quot;t&quot;:1624.011,&quot;v&quot;:0.625},{&quot;t&quot;:1639.025,&quot;v&quot;:0.625},{&quot;t&quot;:1639.425,&quot;v&quot;:1},{&quot;t&quot;:1640.724,&quot;v&quot;:1},{&quot;t&quot;:1640.874,&quot;v&quot;:0.625},{&quot;t&quot;:1642.406,&quot;v&quot;:0.625},{&quot;t&quot;:1642.806,&quot;v&quot;:1},{&quot;t&quot;:1643.023,&quot;v&quot;:1},{&quot;t&quot;:1643.173,&quot;v&quot;:0.625},{&quot;t&quot;:1651.554,&quot;v&quot;:0.625},{&quot;t&quot;:1651.954,&quot;v&quot;:1},{&quot;t&quot;:1652.255,&quot;v&quot;:1},{&quot;t&quot;:1652.405,&quot;v&quot;:0.625},{&quot;t&quot;:1660.583,&quot;v&quot;:0.625},{&quot;t&quot;:1660.983,&quot;v&quot;:1},{&quot;t&quot;:1661.231,&quot;v&quot;:1},{&quot;t&quot;:1661.381,&quot;v&quot;:0.625},{&quot;t&quot;:1673.422,&quot;v&quot;:0.625},{&quot;t&quot;:1673.822,&quot;v&quot;:1},{&quot;t&quot;:1675.291,&quot;v&quot;:1},{&quot;t&quot;:1675.441,&quot;v&quot;:0.625},{&quot;t&quot;:1680.802,&quot;v&quot;:0.625},{&quot;t&quot;:1681.202,&quot;v&quot;:1},{&quot;t&quot;:1681.483,&quot;v&quot;:1},{&quot;t&quot;:1681.633,&quot;v&quot;:0.625},{&quot;t&quot;:1689.994,&quot;v&quot;:0.625},{&quot;t&quot;:1690.394,&quot;v&quot;:1},{&quot;t&quot;:1690.694,&quot;v&quot;:1},{&quot;t&quot;:1690.844,&quot;v&quot;:0.625},{&quot;t&quot;:1707.36,&quot;v&quot;:0.625},{&quot;t&quot;:1707.76,&quot;v&quot;:1},{&quot;t&quot;:1708.075,&quot;v&quot;:1},{&quot;t&quot;:1708.225,&quot;v&quot;:0.625},{&quot;t&quot;:1721.043,&quot;v&quot;:0.625},{&quot;t&quot;:1721.443,&quot;v&quot;:1},{&quot;t&quot;:1722.824,&quot;v&quot;:1},{&quot;t&quot;:1722.974,&quot;v&quot;:0.625},{&quot;t&quot;:1728.687,&quot;v&quot;:0.625},{&quot;t&quot;:1729.087,&quot;v&quot;:1},{&quot;t&quot;:1729.315,&quot;v&quot;:1},{&quot;t&quot;:1729.465,&quot;v&quot;:0.625},{&quot;t&quot;:1755.22,&quot;v&quot;:0.625},{&quot;t&quot;:1755.62,&quot;v&quot;:1},{&quot;t&quot;:1755.907,&quot;v&quot;:1},{&quot;t&quot;:1756.057,&quot;v&quot;:0.625},{&quot;t&quot;:1772.179,&quot;v&quot;:0.625},{&quot;t&quot;:1772.579,&quot;v&quot;:1},{&quot;t&quot;:1772.851,&quot;v&quot;:1},{&quot;t&quot;:1773.001,&quot;v&quot;:0.625},{&quot;t&quot;:1779.532,&quot;v&quot;:0.625},{&quot;t&quot;:1779.932,&quot;v&quot;:1},{&quot;t&quot;:1780.152,&quot;v&quot;:1},{&quot;t&quot;:1780.302,&quot;v&quot;:0.625},{&quot;t&quot;:1796.729,&quot;v&quot;:0.625},{&quot;t&quot;:1797.129,&quot;v&quot;:1},{&quot;t&quot;:1797.411,&quot;v&quot;:1},{&quot;t&quot;:1797.561,&quot;v&quot;:0.625},{&quot;t&quot;:1801.698,&quot;v&quot;:0.625},{&quot;t&quot;:1802.098,&quot;v&quot;:1},{&quot;t&quot;:1802.312,&quot;v&quot;:1},{&quot;t&quot;:1802.462,&quot;v&quot;:0.625},{&quot;t&quot;:1812.885,&quot;v&quot;:0.625},{&quot;t&quot;:1813.285,&quot;v&quot;:1},{&quot;t&quot;:1814.758,&quot;v&quot;:1},{&quot;t&quot;:1814.908,&quot;v&quot;:0.625},{&quot;t&quot;:1817.652,&quot;v&quot;:0.625},{&quot;t&quot;:1818.052,&quot;v&quot;:1},{&quot;t&quot;:1818.294,&quot;v&quot;:1},{&quot;t&quot;:1818.444,&quot;v&quot;:0.625},{&quot;t&quot;:1835.591,&quot;v&quot;:0.625},{&quot;t&quot;:1835.991,&quot;v&quot;:1},{&quot;t&quot;:1836.294,&quot;v&quot;:1},{&quot;t&quot;:1836.444,&quot;v&quot;:0.625},{&quot;t&quot;:1839.18,&quot;v&quot;:0.625},{&quot;t&quot;:1839.58,&quot;v&quot;:1},{&quot;t&quot;:1839.798,&quot;v&quot;:1},{&quot;t&quot;:1839.948,&quot;v&quot;:0.625},{&quot;t&quot;:1851.875,&quot;v&quot;:0.625},{&quot;t&quot;:1852.275,&quot;v&quot;:1},{&quot;t&quot;:1852.497,&quot;v&quot;:1},{&quot;t&quot;:1852.647,&quot;v&quot;:0.625},{&quot;t&quot;:1870.224,&quot;v&quot;:0.625},{&quot;t&quot;:1870.624,&quot;v&quot;:1},{&quot;t&quot;:1872.191,&quot;v&quot;:1},{&quot;t&quot;:1872.341,&quot;v&quot;:0.625},{&quot;t&quot;:1873.582,&quot;v&quot;:0.625},{&quot;t&quot;:1873.982,&quot;v&quot;:1},{&quot;t&quot;:1874.234,&quot;v&quot;:1},{&quot;t&quot;:1874.384,&quot;v&quot;:0.625},{&quot;t&quot;:1891.832,&quot;v&quot;:0.625},{&quot;t&quot;:1892.232,&quot;v&quot;:1},{&quot;t&quot;:1892.522,&quot;v&quot;:1},{&quot;t&quot;:1892.672,&quot;v&quot;:0.625},{&quot;t&quot;:1899.021,&quot;v&quot;:0.625},{&quot;t&quot;:1899.421,&quot;v&quot;:1},{&quot;t&quot;:1899.663,&quot;v&quot;:1},{&quot;t&quot;:1899.813,&quot;v&quot;:0.625},{&quot;t&quot;:1914.559,&quot;v&quot;:0.625},{&quot;t&quot;:1914.959,&quot;v&quot;:1},{&quot;t&quot;:1915.172,&quot;v&quot;:1},{&quot;t&quot;:1915.322,&quot;v&quot;:0.625},{&quot;t&quot;:1919.104,&quot;v&quot;:0.625},{&quot;t&quot;:1919.504,&quot;v&quot;:1},{&quot;t&quot;:1919.732,&quot;v&quot;:1},{&quot;t&quot;:1919.882,&quot;v&quot;:0.625},{&quot;t&quot;:1923.807,&quot;v&quot;:0.625},{&quot;t&quot;:1924.207,&quot;v&quot;:1},{&quot;t&quot;:1924.463,&quot;v&quot;:1},{&quot;t&quot;:1924.613,&quot;v&quot;:0.625},{&quot;t&quot;:1931.388,&quot;v&quot;:0.625},{&quot;t&quot;:1931.788,&quot;v&quot;:1}]}]}"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 1942.333 }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

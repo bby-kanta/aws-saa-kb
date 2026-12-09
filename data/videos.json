@@ -26,6 +26,15 @@
       "duration": "27:21",
       "path": "videos/video02-passrole/README.md",
       "set_id": 28
+    },
+    {
+      "id": "video03-cloudfront",
+      "title": "S3はOAC、ALBはSGとカスタムヘッダー｜CloudFrontのオリジン保護とアクセス制限の5問",
+      "youtube_url": "https://youtu.be/NfkFAN2YpBQ",
+      "visibility_note": "公開",
+      "duration": "32:22",
+      "path": "videos/video03-cloudfront/README.md",
+      "set_id": 29
     }
   ]
 }

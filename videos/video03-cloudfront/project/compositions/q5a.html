@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    #q5a-label { position: absolute; left: 80px; top: 92px; height: 52px; padding: 0 22px; border-radius: 26px; background: #232F3E; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+    #q5a-src { position: absolute; left: 190px; top: 98px; font-size: 28px; font-weight: 600; color: #6B7A8C; }
+    #q5a-ask { position: absolute; right: 80px; top: 92px; height: 52px; padding: 0 24px; border-radius: 26px; background: #B8520F; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+    #q5a-col { position: absolute; left: 60px; right: 60px; top: 156px; bottom: 132px; display: flex; flex-direction: column; gap: 14px; }
+    #q5a-q { background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; padding: 14px 26px; font-size: 28px; line-height: 1.45; font-weight: 500; flex: none; }
+    #q5a-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; min-height: 0; }
+    .q5a-qo { background: #fff; border: 3px solid #D0D5DD; border-radius: 18px; padding: 10px 20px 10px 80px; position: relative; font-size: 26px; line-height: 1.4; font-weight: 500; overflow: hidden; display: flex; align-items: center; }
+    .q5a-qo .k { position: absolute; left: 16px; top: 14px; width: 48px; height: 48px; border-radius: 12px; background: #232F3E; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  </style>
+  <div id="root" data-composition-id="q5a" data-width="1920" data-height="1080">
+    <div id="q5a-label">Q5</div>
+    <div id="q5a-src">SSE-KMS のバケットと CloudFront</div>
+    <div id="q5a-ask">最も適切な対応は</div>
+    <div id="q5a-col">
+      <div id="q5a-q">aws_cloudfront_distribution（CloudFront ディストリビューション）から S3 を読むために、以前から aws_cloudfront_origin_access_identity（オリジンアクセスアイデンティティ、OAI）を使っています。セキュリティ部門の方針で、バケットの既定の暗号化を、カスタマー管理キー（aws_kms_key）を使った SSE-KMS に変えたところ、CloudFront 経由のリクエストがすべて 403 になりました。カスタマー管理キーによる暗号化は続ける必要があります。最も適切な対応はどれですか。</div>
+      <div id="q5a-grid"><div class="q5a-qo" id="q5a-oa"><span class="k">A</span>aws_kms_key のキーポリシーで、OAI の S3 正規ユーザー ID を Principal にして kms:Decrypt と kms:GenerateDataKey を許可し、バケットポリシーはそのまま OAI に s3:GetObject を許可しておく</div><div class="q5a-qo" id="q5a-ob"><span class="k">B</span>OAI をやめて aws_cloudfront_origin_access_control に切り替え、バケットポリシーとキーポリシーで cloudfront.amazonaws.com に s3:GetObject と kms:Decrypt を許可する</div><div class="q5a-qo" id="q5a-oc"><span class="k">C</span>aws_cloudfront_distribution のオリジンで origin_shield（オリジンシールド）を有効にし、復号を S3 の手前のキャッシュ層で行わせて、エッジからは平文のファイルを受け取るようにする</div><div class="q5a-qo" id="q5a-od"><span class="k">D</span>aws_cloudfront_distribution の viewer_protocol_policy を https-only に変えて利用者と CloudFront の間も暗号化し、SSE-KMS のキーで暗号化されたファイルを利用者のブラウザ側で復号させる</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(["#q5a-label", "#q5a-src"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
+    tl.fromTo("#q5a-q", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.3);
+    tl.fromTo(".q5a-qo", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: "power2.out" }, 0.8);
+    tl.fromTo("#q5a-ask", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 9.984);
+    const opts = ["#q5a-oa", "#q5a-ob", "#q5a-oc", "#q5a-od"];
+    const cues = [29.512, 42.065, 57.808, 64.441];
+    opts.forEach((sel, i) => {
+      tl.to(opts.filter((s) => s !== sel), { opacity: 0.4, duration: 0.2 }, cues[i]);
+      tl.to(sel, { opacity: 1, borderColor: "#232F3E", backgroundColor: "#FFF7F0", duration: 0.2 }, cues[i]);
+      if (i < 3) tl.to(sel, { borderColor: "#D0D5DD", backgroundColor: "#FFFFFF", duration: 0.2 }, cues[i + 1]);
+    });
+    tl.to(opts, { opacity: 1, borderColor: "#D0D5DD", backgroundColor: "#FFFFFF", duration: 0.25 }, 73.745);
+    tl.to({}, { duration: 81.867 }, 0);
+    window.__timelines["q5a"] = tl;
+  </script>
+</template>

@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q4d3" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q4d3-e1" class="k-chip dark" style="left:80px;top:96px">Q4 深掘り③</div>
+    <div id="q4d3-e2" class="v-title" style="left:360px;top:98px">B と D がダメな理由</div>
+    <div id="q4d3-e3" class="v-opt" style="left:60px;top:165px;width:885px;font-size:22px;"><span class="k">B</span>Route 53 のレコード（aws_route53_record）に geolocation_routing_policy（位置情報ルーティング）を設定し、日本からの名前解決にだけ CloudFront のドメイン名を返して、日本以外のほかの国には何も返さないようにする</div>
+    <div id="q4d3-e4" class="v-opt" style="left:975px;top:165px;width:885px;font-size:22px;"><span class="k">D</span>オリジンの aws_lb（ALB）の aws_security_group で、送信元を日本の IP アドレス範囲だけに絞る受信ルールを書き、海外からのリクエストが ALB に届かないようにして、エラーを返す</div>
+    <div id="q4d3-e5" class="k-card" style="left:60px;top:420px;width:885px;height:330px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div>・名前解決の結果を変えるだけ<br>・CloudFront のドメイン名を直接使われると止められない<br>・DNS リゾルバーの場所で判定 → 国の判定も正確でない</div></div>
+    <div id="q4d3-e6" class="k-x" style="left:870px;top:435px">✕</div>
+    <div id="q4d3-e7" class="k-card" style="left:975px;top:420px;width:885px;height:330px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div>・ALB に届くのは<b>エッジからの通信</b>で、利用者の IP ではない<br>・日本の IP に絞ると、海外のエッジからの正規の通信が止まる</div></div>
+    <div id="q4d3-e8" class="k-x" style="left:1785px;top:435px">✕</div>
+    <div id="q4d3-e9" class="k-card" style="left:60px;top:780px;width:1800px;height:140px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div>補足：パスごとに国で止めたい・ログに理由を残したい → <b>WAF の地理一致ルール</b></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q4d3-e1", 0.1);
+    fi("#q4d3-e2", 0.15);
+    fi("#q4d3-e3", {{q4d3-01}});
+    fi("#q4d3-e4", {{q4d3-03}});
+    fi("#q4d3-e5", {{q4d3-01}}+0.5);
+    pop("#q4d3-e6", {{q4d3-02}});
+    fi("#q4d3-e7", {{q4d3-03}}+0.5);
+    pop("#q4d3-e8", {{q4d3-03}}+4.0);
+    fi("#q4d3-e9", {{q4d3-04}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q4d3"] = tl;
+  </script>
+</template>

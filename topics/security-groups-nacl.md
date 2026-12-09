@@ -50,6 +50,13 @@ S3 のバケット名は HTTPS の中身にあり、セキュリティグルー�
 
 - 作るなら（追加）：セキュリティグループ（ENI 単位）とネットワーク ACL（サブネット単位）の適用範囲の図
 
+
+## 解説動画
+
+Q2。ALB への直接アクセスを止めるため、ALB のセキュリティグループの送信元を CloudFront 用のマネージドプレフィックスリストにし、カスタムヘッダーをリスナールールで確かめる構成を扱っています。
+
+- [S3はOAC、ALBはSGとカスタムヘッダー｜CloudFrontのオリジン保護とアクセス制限の5問](../videos/video03-cloudfront/README.md)（[YouTube](https://youtu.be/NfkFAN2YpBQ)、公開、32:22）
+
 ## 関連トピック
 
 - [VPC Reachability Analyzer](reachability-analyzer.md)：分析で止めている SG / NACL を特定する

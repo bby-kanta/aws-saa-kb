@@ -63,6 +63,13 @@ domain: データ保護・暗号化
 
 S3 が復号のたびに aws_kms_key へ kms:Decrypt を呼び、その記録が aws_cloudtrail に残ります（誰が・いつ・どの鍵）。aws_kms_key では、enable_key_rotation = true の自動ローテーション、キーの無効化（データを消さずに読めなくする）、キーポリシーによるクロスアカウントの利用の制御ができます。KMS のリクエストは課金され上限があるので、bucket_key_enabled = true（S3 バケットキー）で KMS への呼び出しを減らします。
 
+
+## 解説動画
+
+Q5。OAI では SSE-KMS のバケットを読めない理由、OAC に切り替えてバケットポリシーとキーポリシーの両方で CloudFront を許可すること、SSE-KMS で何が良くなるか（鍵の利用記録と鍵の管理）を扱っています。
+
+- [S3はOAC、ALBはSGとカスタムヘッダー｜CloudFrontのオリジン保護とアクセス制限の5問](../videos/video03-cloudfront/README.md)（[YouTube](https://youtu.be/NfkFAN2YpBQ)、公開、32:22）
+
 ## 関連トピック
 
 - [S3 バケットポリシーと経路の制限](s3-bucket-policy.md)：チェック①の S3 側の権限

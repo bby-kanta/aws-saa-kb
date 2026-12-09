@@ -1,0 +1,64 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="diagram-1">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="1100" pageHeight="640" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=30;fontStyle=1;fontFamily=Noto Sans CJK JP;fontColor=#9B1C1C;" value="S3 の署名付き URL は CloudFront を通らない" vertex="1">
+          <mxGeometry height="48" width="1236" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=17;fontStyle=0;fontFamily=Noto Sans CJK JP;fontColor=#545B64;" value="利用者は署名付き URL で S3 に直接つながるので、CloudFront のキャッシュも WAF も使われない" vertex="1">
+          <mxGeometry height="32" width="1236" x="22" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="line;strokeWidth=3;html=1;strokeColor=#FF9900;fontFamily=Noto Sans CJK JP;" value="" vertex="1">
+          <mxGeometry height="10" width="1236" x="22" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" value="VPC（aws_vpc）" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=16;fontStyle=1;fontFamily=Noto Sans CJK JP;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=#F6F1FF;verticalAlign=top;align=left;spacingLeft=36;fontColor=#8C4FFF;dashed=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="118" width="430" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="pub" value="パブリックサブネット（aws_subnet）" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=15;fontStyle=1;fontFamily=Noto Sans CJK JP;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_public_subnet;strokeColor=#3F8624;fillColor=#F2FAF0;verticalAlign=top;align=left;spacingLeft=36;fontColor=#3F8624;dashed=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="35" y="154" width="400" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=15;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fontFamily=Noto Sans CJK JP;shadow=0;" value="" vertex="1">
+          <mxGeometry height="72" width="72" x="60" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=16;fontStyle=0;fontFamily=Noto Sans CJK JP;fontColor=#232F3E;" value="アプリ&lt;br&gt;aws_instance（EC2）" vertex="1">
+          <mxGeometry height="60" width="205" x="226" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=15;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.users;fontFamily=Noto Sans CJK JP;shadow=0;" value="利用者" vertex="1">
+          <mxGeometry height="72" width="72" x="60" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="c6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;rounded=0;elbow=vertical;strokeColor=#147EBA;strokeWidth=4;fontFamily=Noto Sans CJK JP;fontSize=12;fontColor=#232F3E;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="c4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontFamily=Noto Sans CJK JP;fontColor=#0B4A6F;" value="① ログイン&lt;br&gt;② S3 の署名付き URL&lt;br&gt;（presigned URL）を受け取る" vertex="1">
+          <mxGeometry height="66" width="300" x="130" y="336" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3F8624;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=15;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.bucket;fontFamily=Noto Sans CJK JP;verticalLabelPosition=top;verticalAlign=bottom;" value="aws_s3_bucket" vertex="1">
+          <mxGeometry height="72" width="72" x="900" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="c6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;startArrow=none;startFill=1;rounded=0;elbow=vertical;strokeColor=#DD344C;strokeWidth=4;fontFamily=Noto Sans CJK JP;fontSize=16;fontColor=#232F3E;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c9" value="③ 署名付き URL で S3 へ直接アクセス">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=15;fontStyle=1;fontFamily=Noto Sans CJK JP;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#9AA0A6;fillColor=#F3F4F6;verticalAlign=top;align=left;spacingLeft=36;fontColor=#545B64;dashed=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;strokeWidth=2;" value="この経路では使われない" vertex="1">
+          <mxGeometry height="190" width="400" x="480" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#9AA0A6;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=13;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;fontFamily=Noto Sans CJK JP;shadow=0;" value="aws_cloudfront_distribution&lt;br&gt;（キャッシュ）" vertex="1">
+          <mxGeometry height="56" width="56" x="520" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#9AA0A6;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=13;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.waf;fontFamily=Noto Sans CJK JP;shadow=0;" value="aws_wafv2_web_acl&lt;br&gt;（WAF）" vertex="1">
+          <mxGeometry height="56" width="56" x="720" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEA;strokeColor=#DD344C;strokeWidth=3;fontColor=#9B1C1C;fontSize=17;fontStyle=0;fontFamily=Noto Sans CJK JP;align=left;verticalAlign=middle;arcSize=6;spacingLeft=8;spacingRight=8;spacingLeft=14;spacingRight=12;spacingTop=4;spacingBottom=4;" value="&lt;b&gt;キャッシュも WAF も効きません。&lt;/b&gt;署名付き URL は S3 に直接届くため、毎回 S3 へのアクセスになり、WAF のルールも通りません。&lt;br&gt;CloudFront 経由で配信するには、CloudFront の署名付き URL か署名付き Cookie を使います" vertex="1">
+          <mxGeometry height="130" width="1236" x="20" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="eni1" value="ENI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=16;fontStyle=1;fontFamily=Noto Sans CJK JP;arcSize=30;align=left;verticalAlign=middle;spacingLeft=30;spacingRight=2;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="142" y="226" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="eni1i" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FFFFFF;strokeColor=none;dashed=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.elastic_network_interface;" vertex="1" parent="1">
+          <mxGeometry x="148" y="230" width="20" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

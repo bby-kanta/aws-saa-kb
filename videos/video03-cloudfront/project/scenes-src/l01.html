@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="l01" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="l01-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
+    <div id="l01-e2" class="v-title" style="left:270px;top:98px">1. 今日のテーマ</div>
+    <div class="v-panel" id="l01-e3" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="l01-e3c"><img src="assets/diagrams/01-cloudfront-origin-basics.png" width="2569" height="1685" alt=""></div><div class="src">図：オリジンとは</div></div>
+    <div id="l01-e4" class="k-card" style="left:160px;top:260px;width:1600px;height:230px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:52px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#C0392B;border-width:4px;"><div>オリジンに直接アクセスできると、<br><span style='color:#C0392B'>WAF もキャッシュも通らない</span></div></div>
+    <div id="l01-e5" class="k-card" style="left:160px;top:560px;width:760px;height:170px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div>① CloudFront を通ったリクエストだけをオリジンへ</div></div>
+    <div id="l01-e6" class="k-card" style="left:1000px;top:560px;width:760px;height:170px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div>② CloudFront の入口で利用者を絞る</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#l01-e1", 0.1);
+    fi("#l01-e2", 0.15);
+    tl.set("#l01-e3c", camP([0, 0, 2569, 1685], 1840, 790, 2569, 1685), 0);
+    fi("#l01-e3", 0.1);
+    fo("#l01-e3", {{l01-02}}+0.2);
+    fi("#l01-e4", {{l01-02}}+0.4);
+    fi("#l01-e5", {{l01-03}}+0.3);
+    fi("#l01-e6", {{l01-03}}+3.6);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["l01"] = tl;
+  </script>
+</template>

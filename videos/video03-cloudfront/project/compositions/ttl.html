@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #F5F7FA; font-family: "Noto Sans JP", sans-serif; }
+    #ttl-wrap { position: absolute; left: 80px; right: 80px; top: 300px; text-align: center; }
+    #ttl-main { font-size: 84px; font-weight: 800; color: #232F3E; line-height: 1.3; }
+    #ttl-main .accent { color: #E8772E; }
+    #ttl-rule { width: 0px; height: 6px; background: #E8772E; margin: 48px auto 44px; border-radius: 3px; }
+    #ttl-sub { font-size: 54px; font-weight: 700; color: #3B4B5F; line-height: 1.4; }
+    #ttl-tag { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font-size: 30px; font-weight: 700; color: #6B7A8C; letter-spacing: 0.2em; }
+  </style>
+  <div id="root" data-composition-id="ttl" data-width="1920" data-height="1080">
+    <div id="ttl-tag">AWS 解説 第3弾</div>
+    <div id="ttl-wrap">
+      <div id="ttl-main">S3 は <span class="accent">OAC</span>、ALB は <span class="accent">SG</span> と<span class="accent">カスタムヘッダー</span></div>
+      <div id="ttl-rule"></div>
+      <div id="ttl-sub">CloudFront のオリジン保護とアクセス制限の5問</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ttl-tag", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+    tl.fromTo("#ttl-main", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0);
+    tl.to("#ttl-rule", { width: 640, duration: 0.5, ease: "power2.out" }, 0.4);
+    tl.fromTo("#ttl-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.6);
+    tl.to("#ttl-wrap", { opacity: 0, duration: 0.5 }, 11.467 - 0.6);
+    tl.to("#ttl-tag", { opacity: 0, duration: 0.5 }, 11.467 - 0.6);
+    tl.to({}, { duration: 11.467 }, 0);
+    window.__timelines["ttl"] = tl;
+  </script>
+</template>

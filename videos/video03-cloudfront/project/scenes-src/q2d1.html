@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q2d1" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q2d1-e1" class="k-chip dark" style="left:80px;top:96px">Q2 深掘り①</div>
+    <div id="q2d1-e2" class="v-title" style="left:360px;top:98px">ほかの選択肢の整理</div>
+    <div class="v-panel" id="q2d1-e3" style="left:40px;top:160px;width:1180px;height:790px"><div class="cam" id="q2d1-e3c"><img src="assets/diagrams/02-pre-alb-origin-protect.png" width="2417" height="1685" alt=""><div class="v-hl r" id="q2d1-e3h0" style="left:500px;top:745px;width:560px;height:300px"></div></div><div class="src">図：ALB オリジンを守る</div></div>
+    <div id="q2d1-e4" class="k-card" style="left:1250px;top:170px;width:630px;height:330px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div><b>B</b>（NACL で日本の IP だけ）<br>・日本の IP から直接来れば通る<br>・CloudFront がオリジンへ接続する IP は日本だけではない</div></div>
+    <div id="q2d1-e5" class="k-card" style="left:1250px;top:520px;width:630px;height:260px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div><b>C</b>（地理的制限）<br>CloudFront を通らない<br>リクエストは止められない</div></div>
+    <div id="q2d1-e6" class="k-card" style="left:1250px;top:800px;width:630px;height:130px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:28px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>なぜ ALB の前段に<br>CloudFront を置く？</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q2d1-e1", 0.1);
+    fi("#q2d1-e2", 0.15);
+    tl.set("#q2d1-e3c", camP([0, 0, 2417, 1685], 1180, 790, 2417, 1685), 0);
+    fi("#q2d1-e3", 0.15);
+    tl.to("#q2d1-e3c", { ...camP([0, 1080, 2417, 360], 1180, 790, 2417, 1685), duration: 0.8, ease: "power2.inOut" }, {{q2d1-02}});
+    tl.to("#q2d1-e3c", { ...camP([330, 260, 1050, 1000], 1180, 790, 2417, 1685), duration: 0.8, ease: "power2.inOut" }, {{q2d1-03}});
+    tl.to("#q2d1-e3c", { ...camP([0, 0, 2417, 1685], 1180, 790, 2417, 1685), duration: 0.8, ease: "power2.inOut" }, {{q2d1-04}});
+    tl.fromTo("#q2d1-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q2d1-03}}+0.5);
+    tl.to("#q2d1-e3h0", { opacity: 0, duration: 0.3 }, {{q2d1-03.end}}+0.0);
+    fi("#q2d1-e4", {{q2d1-02}});
+    fi("#q2d1-e5", {{q2d1-03}});
+    fi("#q2d1-e6", {{q2d1-04}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q2d1"] = tl;
+  </script>
+</template>

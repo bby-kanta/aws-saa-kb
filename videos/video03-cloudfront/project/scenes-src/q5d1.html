@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q5d1" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q5d1-e1" class="k-chip dark" style="left:80px;top:96px">Q5 深掘り①</div>
+    <div id="q5d1-e2" class="v-title" style="left:360px;top:98px">ほかの選択肢と OAI が読めない理由</div>
+    <div class="v-panel" id="q5d1-e3" style="left:40px;top:160px;width:1180px;height:790px"><div class="cam" id="q5d1-e3c"><img src="assets/diagrams/c14-oai-sse-kms-ng.png" width="2188" height="1486" alt=""></div></div>
+    <div id="q5d1-e4" class="k-card" style="left:1250px;top:170px;width:630px;height:220px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div><b>A</b>：OAI は SSE-KMS の復号に非対応<br>→ キーポリシーに書いても読めない</div></div>
+    <div id="q5d1-e5" class="k-card" style="left:1250px;top:410px;width:630px;height:240px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div><b>C</b>：オリジンシールドは<br>オリジンへのリクエストを減らすキャッシュ層。<br>復号の権限とは無関係</div></div>
+    <div id="q5d1-e6" class="k-card" style="left:1250px;top:670px;width:630px;height:260px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div><b>D</b>：<span class="k-mono">viewer_protocol_policy</span> は利用者と CloudFront の間の設定。<br>復号は S3 がサーバー側で行う</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q5d1-e1", 0.1);
+    fi("#q5d1-e2", 0.15);
+    tl.set("#q5d1-e3c", camP([0, 0, 2188, 1486], 1180, 790, 2188, 1486), 0);
+    fi("#q5d1-e3", 0.15);
+    tl.to("#q5d1-e3c", { ...camP([0, 200, 2188, 520], 1180, 790, 2188, 1486), duration: 0.8, ease: "power2.inOut" }, {{q5d1-02}});
+    tl.to("#q5d1-e3c", { ...camP([0, 780, 2188, 460], 1180, 790, 2188, 1486), duration: 0.8, ease: "power2.inOut" }, {{q5d1-02}}+4.0);
+    tl.to("#q5d1-e3c", { ...camP([0, 0, 2188, 1486], 1180, 790, 2188, 1486), duration: 0.8, ease: "power2.inOut" }, {{q5d1-03}});
+    fi("#q5d1-e4", {{q5d1-02}});
+    fi("#q5d1-e5", {{q5d1-03}});
+    fi("#q5d1-e6", {{q5d1-04}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q5d1"] = tl;
+  </script>
+</template>

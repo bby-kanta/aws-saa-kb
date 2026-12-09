@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q3d4" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q3d4-e1" class="k-chip dark" style="left:80px;top:96px">Q3 深掘り④</div>
+    <div id="q3d4-e2" class="v-title" style="left:360px;top:98px">C と D がダメな理由</div>
+    <div class="v-panel" id="q3d4-e3" style="left:40px;top:160px;width:1180px;height:790px"><div class="cam" id="q3d4-e3c"><img src="assets/diagrams/08-s3-presigned-bypass.png" width="2525" height="1405" alt=""></div><div class="src">図：S3 の署名付き URL</div></div>
+    <div id="q3d4-e4" class="k-card" style="left:1250px;top:170px;width:630px;height:300px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:27px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div><b>C</b>（S3 の署名付き URL）<br>S3 へ直接 → キャッシュも WAF も使えない<br>各ファイルの URL も変わる</div></div>
+    <div id="q3d4-e5" class="v-opt" style="left:60px;top:170px;width:1100px;font-size:26px;border-color:#C0392B;"><span class="k">D</span>aws_cloudfront_distribution の restrictions で geo_restriction（地理的制限）を whitelist にし、locations に JP を指定して、日本からのリクエストだけを有料会員として許可する</div>
+    <div id="q3d4-e6" class="k-card" style="left:60px;top:420px;width:1100px;height:150px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:28px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div>地理的制限は国単位。<b>ログインや有料会員かどうかは判別できない</b></div></div>
+    <div id="q3d4-e7" class="k-card" style="left:60px;top:600px;width:1820px;height:320px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:30px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div>実際の会社だと<br><span style='font-size:28px'>動画の <span class="k-mono">/videos/*</span> だけに <span class="k-mono">trusted_key_groups</span>。トップページや画像は誰でも見られる<br>1本の PDF を期限付きで配るなら、署名付き URL を使い分ける</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q3d4-e1", 0.1);
+    fi("#q3d4-e2", 0.15);
+    tl.set("#q3d4-e3c", camP([0, 0, 2525, 1405], 1180, 790, 2525, 1405), 0);
+    fi("#q3d4-e3", 0.15);
+    tl.to("#q3d4-e3c", { ...camP([0, 740, 2200, 480], 1180, 790, 2525, 1405), duration: 0.8, ease: "power2.inOut" }, {{q3d4-02}});
+    tl.to("#q3d4-e3c", { ...camP([860, 190, 1000, 480], 1180, 790, 2525, 1405), duration: 0.8, ease: "power2.inOut" }, {{q3d4-02}}+4.0);
+    tl.to("#q3d4-e3c", { ...camP([0, 0, 2525, 1405], 1180, 790, 2525, 1405), duration: 0.8, ease: "power2.inOut" }, {{q3d4-02.end}}+0.1);
+    fo("#q3d4-e3", {{q3d4-03}});
+    fi("#q3d4-e4", {{q3d4-02}});
+    fi("#q3d4-e5", {{q3d4-03}});
+    fi("#q3d4-e6", {{q3d4-03}}+0.5);
+    fi("#q3d4-e7", {{q3d4-04}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q3d4"] = tl;
+  </script>
+</template>

@@ -1,0 +1,843 @@
+{
+ "title": "S3はOAC、ALBはSGとカスタムヘッダー｜CloudFrontのオリジン保護とアクセス制限の5問",
+ "total_est": 1824.5301999999995,
+ "scenes": [
+  {
+   "id": "ttl",
+   "title": "タイトル",
+   "chapter": "タイトル",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": false,
+   "est_start": 0.0,
+   "est_dur": 11.0,
+   "lines": [
+    "ttl-01"
+   ]
+  },
+  {
+   "id": "e01",
+   "title": "事前学習0-1：エッジロケーションとは",
+   "chapter": "事前学習：エッジとオリジン、オリジンを守る、利用者を絞る",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 11.0,
+   "est_dur": 24.3,
+   "lines": [
+    "e01-01",
+    "e01-02",
+    "e01-03",
+    "e01-04"
+   ]
+  },
+  {
+   "id": "e02",
+   "title": "事前学習0-2：オリジンとは",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 35.3,
+   "est_dur": 23.3,
+   "lines": [
+    "e02-01",
+    "e02-02",
+    "e02-03"
+   ]
+  },
+  {
+   "id": "l01",
+   "title": "事前学習①：導入",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 58.6,
+   "est_dur": 16.3,
+   "lines": [
+    "l01-02",
+    "l01-03"
+   ]
+  },
+  {
+   "id": "l02",
+   "title": "事前学習②：S3オリジンをCloudFront経由だけにする",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 74.9,
+   "est_dur": 71.4,
+   "lines": [
+    "l02-01",
+    "l02-02",
+    "l02-03",
+    "l02-04",
+    "l02-05",
+    "l02-06",
+    "l02-07"
+   ]
+  },
+  {
+   "id": "l03",
+   "title": "事前学習③：ALBオリジンへの直接アクセスを止める",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 146.3,
+   "est_dur": 50.4,
+   "lines": [
+    "l03-01",
+    "l03-02",
+    "l03-03",
+    "l03-04",
+    "l03-05"
+   ]
+  },
+  {
+   "id": "l04",
+   "title": "事前学習④：CloudFrontの入口で利用者を絞る",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 196.7,
+   "est_dur": 57.3,
+   "lines": [
+    "l04-01",
+    "l04-02",
+    "l04-03",
+    "l04-04",
+    "l04-05",
+    "l04-06"
+   ]
+  },
+  {
+   "id": "l05",
+   "title": "事前学習⑤：会社の例と3行まとめ",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 254.0,
+   "est_dur": 38.1,
+   "lines": [
+    "l05-01",
+    "l05-03",
+    "l05-04",
+    "l05-05",
+    "l05-06"
+   ]
+  },
+  {
+   "id": "brg",
+   "title": "橋渡し",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 292.1,
+   "est_dur": 3.0,
+   "lines": [
+    "brg-01"
+   ]
+  },
+  {
+   "id": "q1a",
+   "title": "Q1 問題文",
+   "chapter": "Q1：S3を CloudFront 経由だけで読ませる方法は？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 295.2,
+   "est_dur": 72.0,
+   "lines": [
+    "q1a-01",
+    "q1a-02",
+    "q1a-03",
+    "q1a-04",
+    "q1a-05",
+    "q1a-06",
+    "q1a-07",
+    "q1a-08"
+   ]
+  },
+  {
+   "id": "q1t",
+   "title": "Q1 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 367.1,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q1b",
+   "title": "Q1 正解 B",
+   "chapter": "Q1 正解：B OAC とバケットポリシー",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 372.1,
+   "est_dur": 26.5,
+   "lines": [
+    "q1b-01",
+    "q1b-02",
+    "q1b-03",
+    "q1b-04"
+   ]
+  },
+  {
+   "id": "q1c",
+   "title": "Q1 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 398.6,
+   "est_dur": 14.7,
+   "lines": [
+    "q1c-01",
+    "q1c-03"
+   ]
+  },
+  {
+   "id": "q1d1",
+   "title": "Q1 深掘り①：Aはなぜダメか",
+   "chapter": "Q1 深掘り：ほかの選択肢を1つずつ切る",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 413.3,
+   "est_dur": 16.6,
+   "lines": [
+    "q1d1-02",
+    "q1d1-03"
+   ]
+  },
+  {
+   "id": "q1d2",
+   "title": "Q1 深掘り②：Cはなぜダメか",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 429.9,
+   "est_dur": 18.2,
+   "lines": [
+    "q1d2-02",
+    "q1d2-03"
+   ]
+  },
+  {
+   "id": "q1d3",
+   "title": "Q1 深掘り③：Dはなぜダメか",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 448.1,
+   "est_dur": 16.0,
+   "lines": [
+    "q1d3-02",
+    "q1d3-03"
+   ]
+  },
+  {
+   "id": "q1d4",
+   "title": "Q1 深掘り④：OACは両側で設定する",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 464.1,
+   "est_dur": 34.4,
+   "lines": [
+    "q1d4-01",
+    "q1d4-02",
+    "q1d4-03",
+    "q1d4-04"
+   ]
+  },
+  {
+   "id": "q2a",
+   "title": "Q2 問題文",
+   "chapter": "Q2：ALB への直接アクセスを止めるには？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 498.5,
+   "est_dur": 68.2,
+   "lines": [
+    "q2a-01",
+    "q2a-02",
+    "q2a-03",
+    "q2a-04",
+    "q2a-05",
+    "q2a-06",
+    "q2a-07",
+    "q2a-08"
+   ]
+  },
+  {
+   "id": "q2t",
+   "title": "Q2 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 566.7,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q2b",
+   "title": "Q2 正解 D",
+   "chapter": "Q2 正解：D プレフィックスリストとカスタムヘッダー",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 571.7,
+   "est_dur": 26.4,
+   "lines": [
+    "q2b-01",
+    "q2b-02",
+    "q2b-03"
+   ]
+  },
+  {
+   "id": "q2c",
+   "title": "Q2 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 598.1,
+   "est_dur": 36.5,
+   "lines": [
+    "q2c-01",
+    "q2c-02",
+    "q2c-03",
+    "q2c-04"
+   ]
+  },
+  {
+   "id": "q2d1",
+   "title": "Q2 深掘り①：ほかの選択肢の整理",
+   "chapter": "Q2 深掘り：ALB の前段に CloudFront を置く意味から、WAF の二重通過まで",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 634.6,
+   "est_dur": 33.3,
+   "lines": [
+    "q2d1-01",
+    "q2d1-02",
+    "q2d1-03",
+    "q2d1-04"
+   ]
+  },
+  {
+   "id": "q2d2",
+   "title": "Q2 深掘り②：CloudFront なしの場合",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 667.9,
+   "est_dur": 25.5,
+   "lines": [
+    "q2d2-01",
+    "q2d2-02",
+    "q2d2-04"
+   ]
+  },
+  {
+   "id": "q2d3",
+   "title": "Q2 深掘り③：CloudFront ありの場合と4つの利点",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 693.4,
+   "est_dur": 44.3,
+   "lines": [
+    "q2d3-01",
+    "q2d3-02",
+    "q2d3-03",
+    "q2d3-04",
+    "q2d3-05"
+   ]
+  },
+  {
+   "id": "q2d4",
+   "title": "Q2 深掘り④：エッジで止める良さと費用感",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 737.7,
+   "est_dur": 55.1,
+   "lines": [
+    "q2d4-01",
+    "q2d4-02",
+    "q2d4-03",
+    "q2d4-04",
+    "q2d4-05",
+    "q2d4-06"
+   ]
+  },
+  {
+   "id": "q2d5",
+   "title": "Q2 深掘り⑤：WAFは両方に置ける（WCUの分散）",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 792.8,
+   "est_dur": 72.7,
+   "lines": [
+    "q2d5-01",
+    "q2d5-02",
+    "q2d5-03",
+    "q2d5-04",
+    "q2d5-05",
+    "q2d5-06"
+   ]
+  },
+  {
+   "id": "q2d6",
+   "title": "Q2 深掘り⑥：WAFを2回通さない工夫",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 865.5,
+   "est_dur": 78.7,
+   "lines": [
+    "q2d6-01",
+    "q2d6-02",
+    "q2d6-03",
+    "q2d6-04",
+    "q2d6-05",
+    "q2d6-06"
+   ]
+  },
+  {
+   "id": "q2d7",
+   "title": "Q2 深掘り⑦：着地",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 944.2,
+   "est_dur": 17.1,
+   "lines": [
+    "q2d7-01",
+    "q2d7-02",
+    "q2d7-03"
+   ]
+  },
+  {
+   "id": "q3a",
+   "title": "Q3 問題文",
+   "chapter": "Q3：有料会員だけに HLS 動画を配信するには？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 961.3,
+   "est_dur": 61.1,
+   "lines": [
+    "q3a-01",
+    "q3a-02",
+    "q3a-03",
+    "q3a-04",
+    "q3a-05",
+    "q3a-06",
+    "q3a-07",
+    "q3a-08"
+   ]
+  },
+  {
+   "id": "q3t",
+   "title": "Q3 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 1022.3,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q3b",
+   "title": "Q3 正解 A",
+   "chapter": "Q3 正解：A 署名付き Cookie",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1027.3,
+   "est_dur": 22.6,
+   "lines": [
+    "q3b-01",
+    "q3b-02",
+    "q3b-03"
+   ]
+  },
+  {
+   "id": "q3c",
+   "title": "Q3 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1050.0,
+   "est_dur": 22.1,
+   "lines": [
+    "q3c-01",
+    "q3c-02",
+    "q3c-03"
+   ]
+  },
+  {
+   "id": "q3d1",
+   "title": "Q3 深掘り①：Bがダメな理由",
+   "chapter": "Q3 深掘り：URL と Cookie の流れを比べる",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1072.1,
+   "est_dur": 22.3,
+   "lines": [
+    "q3d1-01",
+    "q3d1-02",
+    "q3d1-03"
+   ]
+  },
+  {
+   "id": "q3d2",
+   "title": "Q3 深掘り②：署名付きURLの流れ",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1094.4,
+   "est_dur": 45.5,
+   "lines": [
+    "q3d2-01",
+    "q3d2-02",
+    "q3d2-03",
+    "q3d2-04",
+    "q3d2-05",
+    "q3d2-06"
+   ]
+  },
+  {
+   "id": "q3d3",
+   "title": "Q3 深掘り③：署名付きCookieの流れ",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1139.9,
+   "est_dur": 44.3,
+   "lines": [
+    "q3d3-01",
+    "q3d3-02",
+    "q3d3-03",
+    "q3d3-04"
+   ]
+  },
+  {
+   "id": "q3d4",
+   "title": "Q3 深掘り④：CとDがダメな理由",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1184.2,
+   "est_dur": 34.2,
+   "lines": [
+    "q3d4-01",
+    "q3d4-02",
+    "q3d4-03",
+    "q3d4-04"
+   ]
+  },
+  {
+   "id": "q4a",
+   "title": "Q4 問題文",
+   "chapter": "Q4：国単位で配信を止めるには？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1218.4,
+   "est_dur": 66.2,
+   "lines": [
+    "q4a-01",
+    "q4a-02",
+    "q4a-03",
+    "q4a-04",
+    "q4a-05",
+    "q4a-06",
+    "q4a-07",
+    "q4a-08"
+   ]
+  },
+  {
+   "id": "q4t",
+   "title": "Q4 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 1284.6,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q4b",
+   "title": "Q4 正解 C",
+   "chapter": "Q4 正解：C geo_restriction",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1289.6,
+   "est_dur": 21.4,
+   "lines": [
+    "q4b-01",
+    "q4b-02",
+    "q4b-03"
+   ]
+  },
+  {
+   "id": "q4c",
+   "title": "Q4 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1311.0,
+   "est_dur": 21.7,
+   "lines": [
+    "q4c-01",
+    "q4c-02",
+    "q4c-03",
+    "q4c-04"
+   ]
+  },
+  {
+   "id": "q4d1",
+   "title": "Q4 深掘り①：geo_restrictionのしくみ",
+   "chapter": "Q4 深掘り：price_class・Route 53・ALB との違い",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1332.7,
+   "est_dur": 23.2,
+   "lines": [
+    "q4d1-01",
+    "q4d1-02",
+    "q4d1-03"
+   ]
+  },
+  {
+   "id": "q4d2",
+   "title": "Q4 深掘り②：price_classとの違い",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1355.9,
+   "est_dur": 12.8,
+   "lines": [
+    "q4d2-01",
+    "q4d2-02"
+   ]
+  },
+  {
+   "id": "q4d3",
+   "title": "Q4 深掘り③：BとDがダメな理由",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1368.7,
+   "est_dur": 34.1,
+   "lines": [
+    "q4d3-01",
+    "q4d3-02",
+    "q4d3-03",
+    "q4d3-04"
+   ]
+  },
+  {
+   "id": "q5a",
+   "title": "Q5 問題文",
+   "chapter": "Q5：SSE-KMS のバケットを CloudFront から読むには？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1402.8,
+   "est_dur": 73.1,
+   "lines": [
+    "q5a-01",
+    "q5a-02",
+    "q5a-03",
+    "q5a-04",
+    "q5a-05",
+    "q5a-06",
+    "q5a-07",
+    "q5a-08"
+   ]
+  },
+  {
+   "id": "q5t",
+   "title": "Q5 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 1475.9,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q5b",
+   "title": "Q5 正解 B",
+   "chapter": "Q5 正解：B OAC に切り替え、2つのポリシーで許可",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1480.9,
+   "est_dur": 31.6,
+   "lines": [
+    "q5b-01",
+    "q5b-02",
+    "q5b-03",
+    "q5b-04"
+   ]
+  },
+  {
+   "id": "q5c",
+   "title": "Q5 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1512.5,
+   "est_dur": 33.2,
+   "lines": [
+    "q5c-01",
+    "q5c-02",
+    "q5c-03",
+    "q5c-04"
+   ]
+  },
+  {
+   "id": "q5d1",
+   "title": "Q5 深掘り①：C・Dがダメな理由とOAIが読めない理由",
+   "chapter": "Q5 深掘り：OAI と OAC、SSE-KMS で良くなること",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1545.7,
+   "est_dur": 31.5,
+   "lines": [
+    "q5d1-01",
+    "q5d1-02",
+    "q5d1-03",
+    "q5d1-04"
+   ]
+  },
+  {
+   "id": "q5d2",
+   "title": "Q5 深掘り②：OAIとOACの違い",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1577.2,
+   "est_dur": 46.0,
+   "lines": [
+    "q5d2-01",
+    "q5d2-02",
+    "q5d2-03",
+    "q5d2-04"
+   ]
+  },
+  {
+   "id": "q5d3",
+   "title": "Q5 深掘り③：SSE-KMSで何が良くなるか",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1623.2,
+   "est_dur": 81.3,
+   "lines": [
+    "q5d3-01",
+    "q5d3-02",
+    "q5d3-03",
+    "q5d3-04",
+    "q5d3-05",
+    "q5d3-06",
+    "q5d3-07",
+    "q5d3-08",
+    "q5d3-09"
+   ]
+  },
+  {
+   "id": "q5d4",
+   "title": "Q5 深掘り④：2段階の確認と会社の例",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1704.5,
+   "est_dur": 52.6,
+   "lines": [
+    "q5d4-01",
+    "q5d4-02",
+    "q5d4-03",
+    "q5d4-04",
+    "q5d4-05"
+   ]
+  },
+  {
+   "id": "sum",
+   "title": "まとめ",
+   "chapter": "まとめ",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1757.0,
+   "est_dur": 57.5,
+   "lines": [
+    "sum-01",
+    "sum-02",
+    "sum-03",
+    "sum-04",
+    "sum-05",
+    "sum-06",
+    "sum-07",
+    "sum-08"
+   ]
+  },
+  {
+   "id": "crd",
+   "title": "クレジット",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 10.0,
+   "chrome": false,
+   "est_start": 1814.5,
+   "est_dur": 10.0,
+   "lines": []
+  }
+ ]
+}

@@ -48,6 +48,13 @@ aws_s3_bucket_policy（バケットポリシー）はリソースベースポリ
 
 ![SCP・アイデンティティポリシー・リソースベースポリシーの評価](../diagrams/iam-policy-evaluation-scp-identity-resource.drawio.svg)
 
+
+## 解説動画
+
+Q1。OAC 用のバケットポリシー（Principal は cloudfront.amazonaws.com、AWS:SourceArn で自分のディストリビューションに限定）と、Referer・IP の列挙・VPC エンドポイントでは「CloudFront 経由だけ」にならない理由を扱っています。
+
+- [S3はOAC、ALBはSGとカスタムヘッダー｜CloudFrontのオリジン保護とアクセス制限の5問](../videos/video03-cloudfront/README.md)（[YouTube](https://youtu.be/NfkFAN2YpBQ)、公開、32:22）
+
 ## 関連トピック
 
 - [ポリシーの評価と条件キー](iam-policy-evaluation.md)：リソースベースポリシーの代表例（Principal 要素）

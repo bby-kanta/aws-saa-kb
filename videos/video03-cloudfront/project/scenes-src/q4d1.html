@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q4d1" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q4d1-e1" class="k-chip dark" style="left:80px;top:96px">Q4 深掘り①</div>
+    <div id="q4d1-e2" class="v-title" style="left:360px;top:98px">geo_restriction のしくみ</div>
+    <div class="v-panel" id="q4d1-e3" style="left:40px;top:160px;width:1180px;height:790px"><div class="cam" id="q4d1-e3c"><img src="assets/diagrams/c07-geo-restriction.png" width="2206" height="1336" alt=""></div></div>
+    <div id="q4d1-e4" class="k-chip ok" style="left:1250px;top:180px;font-size:30px;">追加料金なし</div>
+    <div id="q4d1-e5" class="v-code" style="left:1250px;top:270px;width:630px;font-size:28px"><span class="c"># aws_cloudfront_distribution</span><br>restrictions {<br>  geo_restriction {<br>    restriction_type<br>      = <span class="y">"whitelist"</span><br>    locations<br>      = [<span class="y">"JP"</span>]<br>  }<br>}</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q4d1-e1", 0.1);
+    fi("#q4d1-e2", 0.15);
+    tl.set("#q4d1-e3c", camP([0, 0, 2206, 1336], 1180, 790, 2206, 1336), 0);
+    fi("#q4d1-e3", 0.15);
+    pop("#q4d1-e4", {{q4d1-02}}+5.0);
+    fi("#q4d1-e5", {{q4d1-03}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q4d1"] = tl;
+  </script>
+</template>
