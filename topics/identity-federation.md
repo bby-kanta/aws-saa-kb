@@ -62,3 +62,4 @@ Q4。許可セットごとに `ssm:StartSession` の範囲を分ける例を扱�
 - [AWS Directory Service](directory-service.md)：Identity Center の ID ソースに AD を使う
 - [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：Okta などの IdP はログイン（認証）を担当し、社内ドメインの名前解決は本社の Active Directory の DNS が担当する、という役割の違い
 - [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：許可セットごとに ssm:StartSession の範囲を分ける
+- [AWS Client VPN（在宅の社員の PC から VPC に接続する）](client-vpn.md)：同じ Okta を、VPC への接続の SAML 認証にも使う（承認ルールは Okta のグループごと）

@@ -416,5 +416,20 @@
     "security-detection-services",
     "waf"
   ],
+  "130": [
+    "client-vpn"
+  ],
+  "131": [
+    "client-vpn"
+  ],
+  "132": [
+    "client-vpn"
+  ],
+  "133": [
+    "client-vpn"
+  ],
+  "134": [
+    "client-vpn"
+  ],
   "_note": "問題 ID → topics/ のスラッグ。新しい問題を作ったら必ず追記する。"
 }

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10 14:00 JST",
+ "generated_at": "2026-12-10 22:59 JST",
  "today": "2026-12-10",
  "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
  "items": [
@@ -142,9 +142,9 @@
    "due": "2026-11-27",
    "overdue": true,
    "question_id": 83,
-   "set_id": 20,
-   "no": 5,
-   "set_file": "sets/2026-11-25-set20.md",
+   "set_id": 31,
+   "no": 6,
+   "set_file": "sets/2026-12-10-set31.md",
    "topics": [
     "egress-only-igw"
    ],
@@ -248,9 +248,9 @@
    "due": "2026-11-30",
    "overdue": true,
    "question_id": 88,
-   "set_id": 21,
-   "no": 5,
-   "set_file": "sets/2026-11-26-set21.md",
+   "set_id": 31,
+   "no": 7,
+   "set_file": "sets/2026-12-10-set31.md",
    "topics": [
     "cloudfront",
     "waf"
@@ -385,9 +385,9 @@
    "due": "2026-12-01",
    "overdue": true,
    "question_id": 90,
-   "set_id": 22,
-   "no": 2,
-   "set_file": "sets/2026-11-29-set22.md",
+   "set_id": 31,
+   "no": 8,
+   "set_file": "sets/2026-12-10-set31.md",
    "topics": [
     "traffic-mirroring"
    ],

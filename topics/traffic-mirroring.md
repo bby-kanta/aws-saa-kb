@@ -49,6 +49,7 @@ Traffic Mirroring は、アプリや OS がログを「送り先」として指�
 | 2026-11-29 | [Set 22 Q2](../sets/2026-11-29-set22.md) | Traffic Mirroring によるパケット検査 | ❌（B→A） |
 | 2026-11-30 | [Set 23 Q2](../sets/2026-11-30-set23.md) | Traffic Mirroring によるパケット検査（セッション・フィルター・ターゲット） | ⭕ |
 | 2026-11-30 | [Set 23 Q4](../sets/2026-11-30-set23.md) | VPC フローログの TrafficType と出力先（ALL と S3） | ❌（B→C） |
+| 2026-12-10 | [Set 31 Q8](../sets/2026-12-10-set31.md) | Traffic Mirroring によるパケット検査 | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図

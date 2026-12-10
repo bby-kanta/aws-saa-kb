@@ -109,3 +109,4 @@ resource "aws_ssm_document" "session_manager_prefs" {
 - [VPC Traffic Mirroring](traffic-mirroring.md)：送り先ではなく ENI のパケットをコピーする。Session Manager では OS 内で TLS 化したあとなので、ミラーではコマンドは読めない（Q&A あり）
 - [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：端から端まで TLS。中身は復号する端点（セッションログ / OS の記録）で取る
 - [フェデレーションと IAM Identity Center](identity-federation.md)：許可セットごとに ssm:StartSession の範囲を分ける
+- [AWS Client VPN（在宅の社員の PC から VPC に接続する）](client-vpn.md)：シェル操作だけなら Session Manager、DB クライアントや社内 Web 画面まで使うなら Client VPN

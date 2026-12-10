@@ -1,0 +1,44 @@
+---
+slug: client-vpn
+title: AWS Client VPN（在宅の社員の PC から VPC に接続する）
+domain: ネットワークセキュリティ
+---
+
+# AWS Client VPN（在宅の社員の PC から VPC に接続する）
+
+## 仕組みの要点
+- AWS::EC2::ClientVpnEndpoint / aws_ec2_client_vpn_endpoint（クライアント VPN エンドポイント）は、社員の PC が 1 台ずつ、OpenVPN ベースの AWS VPN Client で VPC に接続するマネージド VPN です。拠点のネットワークと VPC をつなぐ Site-to-Site VPN（aws_vpn_connection）とは対象が違います。
+- server_certificate_arn（ACM のサーバー証明書）は必須です。authentication_options（認証方式）は certificate-authentication（相互証明書認証）、directory-service-authentication（AD）、federated-authentication（SAML。aws_iam_saml_provider に Okta などを登録）から選びます。
+- client_cidr_block（クライアント CIDR）は /12〜/22 の大きさで、VPC の CIDR とも、手で追加するルートの宛先とも重ならない範囲にします。
+- AWS::EC2::ClientVpnTargetNetworkAssociation / aws_ec2_client_vpn_network_association（ターゲットネットワークの関連付け）で入口の ENI を置くサブネットを指定します。AZ ごとに 1 つまでで、可用性のために 2 つ以上の AZ に関連付けます。関連付けると VPC の CIDR へのルートが自動で入ります。
+- AWS::EC2::ClientVpnAuthorizationRule / aws_ec2_client_vpn_authorization_rule（承認ルール）で、宛先 CIDR ごとに authorize_all_groups（全員）か access_group_id（IdP のグループ）を許可します。認証に成功しても、承認ルールがなければどこにも届きません。
+- AWS::EC2::ClientVpnRoute / aws_ec2_client_vpn_route（ルート）は、本社・ピアリング先・0.0.0.0/0 など VPC 以外の宛先に使います。追加するときは承認ルールもセットで入れます。
+- PC からの通信は、関連付けたサブネットの ENI の IP アドレスに送信元 NAT されます。VPC 側に client_cidr_block 宛ての戻りのルートは不要で、接続先の aws_security_group ではエンドポイントのセキュリティグループからの通信を許可します。
+- split_tunnel（スプリットトンネル）が false（初期値）だとすべての通信がトンネルに入り、true だとルートにある宛先だけがトンネルに入ります。connection_log_options（接続ログ）で接続・切断を CloudWatch Logs に記録できます。
+
+## よく混同する点・勘太さんの誤答傾向
+- 2026-12-10 の set 31 で初めて出題しました。まだ誤答の記録はありません。
+- 混同しやすい点：Site-to-Site VPN（拠点のルーター）と Client VPN（1 台ずつの PC）、認証（Okta でのログイン）と承認ルール（どの CIDR に入れるか）。
+
+## 実際の会社だと
+dev アカウントの VPC に Terraform で aws_ec2_client_vpn_endpoint を作り、Okta の SAML アプリと連携します。承認ルールは Okta のグループごとに分け、開発者は管理画面のサブネットだけ、DB 管理者は RDS のサブネットも許可します。split_tunnel = true で社内宛ての通信だけを VPN に通し、関連付けは ap-northeast-1a と 1c の 2 つにします。AWS コンソールへのログインは Okta → Identity Center、VPC 内への接続は Client VPN、と役割を分けます。
+
+## 出題履歴
+<!-- AUTO:history:start -->
+| 日付 | 問題 | 論点 | 結果 |
+|---|---|---|---|
+| 2026-12-10 | [Set 31 Q1](../sets/2026-12-10-set31.md) | 在宅の社員の PC から VPC に入る（Client VPN と Okta の SAML 連携） | 未回答 |
+| 2026-12-10 | [Set 31 Q2](../sets/2026-12-10-set31.md) | Client VPN で接続済みなのに届かない（承認ルール） | 未回答 |
+| 2026-12-10 | [Set 31 Q3](../sets/2026-12-10-set31.md) | VPN を通す通信を VPC 宛てだけにする（split_tunnel） | 未回答 |
+| 2026-12-10 | [Set 31 Q4](../sets/2026-12-10-set31.md) | Client VPN のクライアント CIDR の決め方（大きさと重複） | 未回答 |
+| 2026-12-10 | [Set 31 Q5](../sets/2026-12-10-set31.md) | Client VPN の可用性（複数 AZ のサブネットの関連付け） | 未回答 |
+<!-- AUTO:history:end -->
+
+## 図
+作るなら：在宅の PC →（Okta で SAML 認証）→ クライアント VPN エンドポイント → 2 つの AZ の関連付けサブネットの ENI（送信元 NAT）→ RDS・管理画面。承認ルールとスプリットトンネルの分岐を別の図にします。
+
+## 関連トピック
+- [Site-to-Site VPN](site-to-site-vpn.md)：拠点のネットワークと VPC をつなぐのが Site-to-Site VPN、1 台ずつの PC をつなぐのが Client VPN
+- [フェデレーション（Okta と IAM Identity Center）](identity-federation.md)：同じ Okta を、コンソールへのログインは Identity Center、VPC への接続は Client VPN の SAML 認証に使う
+- [NAT ゲートウェイ](nat-gateway.md)：スプリットトンネルを使わないと、在宅の PC のインターネット通信も NAT ゲートウェイを通って料金が増える
+- [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：シェル操作だけなら Session Manager、DB クライアントや社内 Web 画面まで使うなら Client VPN
