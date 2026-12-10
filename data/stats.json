@@ -1,15 +1,13 @@
 {
- "generated_at": "2026-12-09 12:02 JST",
+ "generated_at": "2026-12-10 14:00 JST",
  "overall": {
-  "answered": 112,
-  "correct": 77,
-  "accuracy": 68.8,
+  "answered": 120,
+  "correct": 83,
+  "accuracy": 69.2,
   "questions": 129,
   "lessons": 27,
   "sets": 30,
-  "open_sets": [
-   30
-  ]
+  "open_sets": []
  },
  "domains": [
   {
@@ -29,10 +27,10 @@
    "weight": 10.0,
    "confidence": 1,
    "cleared_at": null,
-   "answered": 55,
-   "correct": 34,
-   "accuracy": 61.8,
-   "last_wrong": "2026-12-08"
+   "answered": 61,
+   "correct": 38,
+   "accuracy": 62.3,
+   "last_wrong": "2026-12-10"
   },
   {
    "id": 3,
@@ -62,9 +60,9 @@
    "weight": 13.0,
    "confidence": 2,
    "cleared_at": "2026-11-24 09:46:14",
-   "answered": 24,
-   "correct": 18,
-   "accuracy": 75.0,
+   "answered": 25,
+   "correct": 19,
+   "accuracy": 76.0,
    "last_wrong": "2026-12-08"
   },
   {
@@ -73,9 +71,9 @@
    "weight": 7.0,
    "confidence": 1,
    "cleared_at": null,
-   "answered": 1,
-   "correct": 0,
-   "accuracy": 0.0,
+   "answered": 2,
+   "correct": 1,
+   "accuracy": 50.0,
    "last_wrong": "2026-11-21"
   },
   {
@@ -367,16 +365,15 @@
   "efs": {
    "title": "Amazon EFS",
    "domain": "ストレージ",
-   "answered": 1,
-   "correct": 0,
-   "accuracy": 0.0,
+   "answered": 2,
+   "correct": 1,
+   "accuracy": 50.0,
    "unknown_answers": 0,
    "last_wrong": "2026-11-21",
    "self_reported": [],
    "weak": true,
    "weak_reasons": [
-    "正答率 0.0%",
-    "直近の回答が誤答"
+    "正答率 50.0%"
    ],
    "priority": 1
   },
@@ -590,15 +587,15 @@
   "privatelink": {
    "title": "AWS PrivateLink（エンドポイントサービス）",
    "domain": "ネットワークセキュリティ",
-   "answered": 3,
-   "correct": 1,
-   "accuracy": 33.3,
+   "answered": 4,
+   "correct": 2,
+   "accuracy": 50.0,
    "unknown_answers": 0,
    "last_wrong": "2026-12-03",
    "self_reported": [],
    "weak": true,
    "weak_reasons": [
-    "正答率 33.3%"
+    "正答率 50.0%"
    ],
    "priority": 3
   },
@@ -670,34 +667,34 @@
   "route53-routing": {
    "title": "Route 53 のルーティングポリシー",
    "domain": "高可用性・災害対策",
-   "answered": 2,
-   "correct": 1,
-   "accuracy": 50.0,
+   "answered": 3,
+   "correct": 2,
+   "accuracy": 66.7,
    "unknown_answers": 0,
    "last_wrong": "2026-11-24",
    "self_reported": [],
    "weak": true,
    "weak_reasons": [
-    "正答率 50.0%"
+    "正答率 66.7%"
    ],
    "priority": 1
   },
   "s3-bucket-policy": {
    "title": "S3 バケットポリシーと経路の制限",
    "domain": "ネットワークセキュリティ",
-   "answered": 6,
+   "answered": 7,
    "correct": 3,
-   "accuracy": 50.0,
-   "unknown_answers": 1,
-   "last_wrong": "2026-12-08",
+   "accuracy": 42.9,
+   "unknown_answers": 2,
+   "last_wrong": "2026-12-10",
    "self_reported": [],
    "weak": true,
    "weak_reasons": [
-    "正答率 50.0%",
+    "正答率 42.9%",
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 6
+   "priority": 9
   },
   "s3-encryption": {
    "title": "S3 の暗号化（SSE-S3 と SSE-KMS）",
@@ -728,15 +725,17 @@
   "security-detection-services": {
    "title": "セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）",
    "domain": "ネットワークセキュリティ",
-   "answered": 0,
-   "correct": 0,
-   "accuracy": null,
-   "unknown_answers": 0,
-   "last_wrong": null,
+   "answered": 5,
+   "correct": 3,
+   "accuracy": 60.0,
+   "unknown_answers": 2,
+   "last_wrong": "2026-12-10",
    "self_reported": [],
-   "weak": false,
-   "weak_reasons": [],
-   "priority": 0
+   "weak": true,
+   "weak_reasons": [
+    "正答率 60.0%"
+   ],
+   "priority": 7
   },
   "security-groups-nacl": {
    "title": "セキュリティグループとネットワーク ACL",
@@ -964,19 +963,15 @@
   "waf": {
    "title": "AWS WAF",
    "domain": "ネットワークセキュリティ",
-   "answered": 3,
-   "correct": 2,
-   "accuracy": 66.7,
+   "answered": 4,
+   "correct": 3,
+   "accuracy": 75.0,
    "unknown_answers": 1,
    "last_wrong": "2026-11-29",
    "self_reported": [],
-   "weak": true,
-   "weak_reasons": [
-    "正答率 66.7%",
-    "直近の回答が誤答",
-    "「不明」で回答"
-   ],
-   "priority": 3
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
   }
  },
  "unmapped_questions": []

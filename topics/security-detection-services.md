@@ -34,11 +34,11 @@ Organizations の中にセキュリティ用のアカウントを 1 つ作り、
 <!-- AUTO:history:start -->
 | 日付 | 問題 | 論点 | 結果 |
 |---|---|---|---|
-| 2026-12-08 | [Set 30 Q1](../sets/2026-12-08-set30.md) | 不審な動きの自動検知（GuardDuty と Organizations の委任管理者） | 未回答 |
-| 2026-12-08 | [Set 30 Q2](../sets/2026-12-08-set30.md) | 既知の脆弱性（CVE）の継続スキャン（Inspector） | 未回答 |
-| 2026-12-08 | [Set 30 Q3](../sets/2026-12-08-set30.md) | S3 の中の個人情報の洗い出し（Macie） | 未回答 |
-| 2026-12-08 | [Set 30 Q4](../sets/2026-12-08-set30.md) | 検出結果と設定チェックの一元管理（Security Hub） | 未回答 |
-| 2026-12-08 | [Set 30 Q5](../sets/2026-12-08-set30.md) | 組織全体への WAF ルールの強制（Firewall Manager） | 未回答 |
+| 2026-12-08 | [Set 30 Q1](../sets/2026-12-08-set30.md) | 不審な動きの自動検知（GuardDuty と Organizations の委任管理者） | ❌（未回答→C） |
+| 2026-12-08 | [Set 30 Q2](../sets/2026-12-08-set30.md) | 既知の脆弱性（CVE）の継続スキャン（Inspector） | ⭕ |
+| 2026-12-08 | [Set 30 Q3](../sets/2026-12-08-set30.md) | S3 の中の個人情報の洗い出し（Macie） | ❌（未回答→D） |
+| 2026-12-08 | [Set 30 Q4](../sets/2026-12-08-set30.md) | 検出結果と設定チェックの一元管理（Security Hub） | ⭕ |
+| 2026-12-08 | [Set 30 Q5](../sets/2026-12-08-set30.md) | 組織全体への WAF ルールの強制（Firewall Manager） | ⭕ |
 <!-- AUTO:history:end -->
 
 ## 図

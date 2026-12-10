@@ -28,7 +28,7 @@ EC サイトの CloudFront に AWS マネージドルールとレートベース
 | 2026-11-26 | [Set 21 Q1](../sets/2026-11-26-set21.md) | WAF の保護対象と L7 攻撃 | ⭕ |
 | 2026-11-26 | [Set 21 Q2](../sets/2026-11-26-set21.md) | WAF レートベースルール | ⭕ |
 | 2026-11-26 | [Set 21 Q5](../sets/2026-11-26-set21.md) | CloudFront と WAF のスコープ | ❌（不明→A） |
-| 2026-12-08 | [Set 30 Q5](../sets/2026-12-08-set30.md) | 組織全体への WAF ルールの強制（Firewall Manager） | 未回答 |
+| 2026-12-08 | [Set 30 Q5](../sets/2026-12-08-set30.md) | 組織全体への WAF ルールの強制（Firewall Manager） | ⭕ |
 <!-- AUTO:history:end -->
 
 ## 図

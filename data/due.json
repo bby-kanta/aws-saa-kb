@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-09 12:02 JST",
- "today": "2026-12-09",
+ "generated_at": "2026-12-10 14:00 JST",
+ "today": "2026-12-10",
  "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
  "items": [
   {
@@ -49,21 +49,6 @@
    "streak": 1
   },
   {
-   "due": "2026-11-22",
-   "overdue": true,
-   "question_id": 66,
-   "set_id": 30,
-   "no": 6,
-   "set_file": "sets/2026-12-08-set30.md",
-   "topics": [
-    "efs"
-   ],
-   "domain": "ストレージ",
-   "point": "複数 AZ で共有する POSIX ファイルシステム（EFS）",
-   "interval_days": 1,
-   "streak": 0
-  },
-  {
    "due": "2026-11-24",
    "overdue": true,
    "question_id": 55,
@@ -77,21 +62,6 @@
    "point": "クロスリージョンリードレプリカ",
    "interval_days": 3,
    "streak": 1
-  },
-  {
-   "due": "2026-11-25",
-   "overdue": true,
-   "question_id": 71,
-   "set_id": 30,
-   "no": 7,
-   "set_file": "sets/2026-12-08-set30.md",
-   "topics": [
-    "route53-routing"
-   ],
-   "domain": "高可用性・災害対策",
-   "point": "Route 53 位置情報ルーティング",
-   "interval_days": 1,
-   "streak": 0
   },
   {
    "due": "2026-11-26",
@@ -167,21 +137,6 @@
    "point": "権限境界（Permissions Boundary）",
    "interval_days": 14,
    "streak": 1
-  },
-  {
-   "due": "2026-11-27",
-   "overdue": true,
-   "question_id": 81,
-   "set_id": 30,
-   "no": 8,
-   "set_file": "sets/2026-12-08-set30.md",
-   "topics": [
-    "privatelink"
-   ],
-   "domain": "ネットワークセキュリティ",
-   "point": "AWS PrivateLink（エンドポイントサービス）",
-   "interval_days": 1,
-   "streak": 0
   },
   {
    "due": "2026-11-27",
@@ -901,7 +856,7 @@
   },
   {
    "due": "2026-12-09",
-   "overdue": false,
+   "overdue": true,
    "question_id": 59,
    "set_id": 29,
    "no": 8,
@@ -916,7 +871,7 @@
   },
   {
    "due": "2026-12-09",
-   "overdue": false,
+   "overdue": true,
    "question_id": 74,
    "set_id": 19,
    "no": 1,
@@ -931,7 +886,7 @@
   },
   {
    "due": "2026-12-09",
-   "overdue": false,
+   "overdue": true,
    "question_id": 75,
    "set_id": 19,
    "no": 2,
@@ -946,7 +901,7 @@
   },
   {
    "due": "2026-12-09",
-   "overdue": false,
+   "overdue": true,
    "question_id": 76,
    "set_id": 19,
    "no": 3,
@@ -961,7 +916,7 @@
   },
   {
    "due": "2026-12-09",
-   "overdue": false,
+   "overdue": true,
    "question_id": 77,
    "set_id": 19,
    "no": 4,
@@ -976,7 +931,7 @@
   },
   {
    "due": "2026-12-09",
-   "overdue": false,
+   "overdue": true,
    "question_id": 78,
    "set_id": 19,
    "no": 5,
@@ -991,7 +946,7 @@
   },
   {
    "due": "2026-12-09",
-   "overdue": false,
+   "overdue": true,
    "question_id": 121,
    "set_id": 29,
    "no": 2,
@@ -1007,7 +962,7 @@
   },
   {
    "due": "2026-12-09",
-   "overdue": false,
+   "overdue": true,
    "question_id": 122,
    "set_id": 29,
    "no": 3,
@@ -1022,7 +977,7 @@
   },
   {
    "due": "2026-12-09",
-   "overdue": false,
+   "overdue": true,
    "question_id": 124,
    "set_id": 29,
    "no": 5,
@@ -1112,6 +1067,37 @@
    "streak": 1
   },
   {
+   "due": "2026-12-11",
+   "overdue": false,
+   "question_id": 125,
+   "set_id": 30,
+   "no": 1,
+   "set_file": "sets/2026-12-08-set30.md",
+   "topics": [
+    "security-detection-services"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "不審な動きの自動検知（GuardDuty と Organizations の委任管理者）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-11",
+   "overdue": false,
+   "question_id": 127,
+   "set_id": 30,
+   "no": 3,
+   "set_file": "sets/2026-12-08-set30.md",
+   "topics": [
+    "security-detection-services",
+    "s3-bucket-policy"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "S3 の中の個人情報の洗い出し（Macie）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
    "due": "2026-12-13",
    "overdue": false,
    "question_id": 65,
@@ -1125,6 +1111,51 @@
    "point": "S3 向けゲートウェイ型 VPC エンドポイント",
    "interval_days": 7,
    "streak": 2
+  },
+  {
+   "due": "2026-12-13",
+   "overdue": false,
+   "question_id": 66,
+   "set_id": 30,
+   "no": 6,
+   "set_file": "sets/2026-12-08-set30.md",
+   "topics": [
+    "efs"
+   ],
+   "domain": "ストレージ",
+   "point": "複数 AZ で共有する POSIX ファイルシステム（EFS）",
+   "interval_days": 3,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-13",
+   "overdue": false,
+   "question_id": 71,
+   "set_id": 30,
+   "no": 7,
+   "set_file": "sets/2026-12-08-set30.md",
+   "topics": [
+    "route53-routing"
+   ],
+   "domain": "高可用性・災害対策",
+   "point": "Route 53 位置情報ルーティング",
+   "interval_days": 3,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-13",
+   "overdue": false,
+   "question_id": 81,
+   "set_id": 30,
+   "no": 8,
+   "set_file": "sets/2026-12-08-set30.md",
+   "topics": [
+    "privatelink"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "AWS PrivateLink（エンドポイントサービス）",
+   "interval_days": 3,
+   "streak": 1
   },
   {
    "due": "2026-12-13",
@@ -1494,6 +1525,52 @@
    ],
    "domain": "ネットワークセキュリティ",
    "point": "国単位で配信を止める（CloudFront の地理的制限と price_class の違い）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-24",
+   "overdue": false,
+   "question_id": 126,
+   "set_id": 30,
+   "no": 2,
+   "set_file": "sets/2026-12-08-set30.md",
+   "topics": [
+    "security-detection-services"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "既知の脆弱性（CVE）の継続スキャン（Inspector）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-24",
+   "overdue": false,
+   "question_id": 128,
+   "set_id": 30,
+   "no": 4,
+   "set_file": "sets/2026-12-08-set30.md",
+   "topics": [
+    "security-detection-services"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "検出結果と設定チェックの一元管理（Security Hub）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-24",
+   "overdue": false,
+   "question_id": 129,
+   "set_id": 30,
+   "no": 5,
+   "set_file": "sets/2026-12-08-set30.md",
+   "topics": [
+    "security-detection-services",
+    "waf"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "組織全体への WAF ルールの強制（Firewall Manager）",
    "interval_days": 14,
    "streak": 1
   }
