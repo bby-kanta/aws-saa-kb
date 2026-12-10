@@ -35,7 +35,34 @@ dev アカウントの VPC に Terraform で aws_ec2_client_vpn_endpoint を作�
 <!-- AUTO:history:end -->
 
 ## 図
-作るなら：在宅の PC →（Okta で SAML 認証）→ クライアント VPN エンドポイント → 2 つの AZ の関連付けサブネットの ENI（送信元 NAT）→ RDS・管理画面。承認ルールとスプリットトンネルの分岐を別の図にします。
+
+事前学習の図（Set 31、答えを示さない、仕組みだけの図）です。
+
+![在宅の PC から VPC に入るまでの流れ（事前学習）](../diagrams/set31-pre-client-vpn-flow.drawio.svg)
+
+PC が Okta で SAML 認証を受けたあと、aws_ec2_client_vpn_endpoint（クライアント VPN エンドポイント）へ VPN トンネルでつなぎます。通信は ap-northeast-1a と 1c の関連付けサブネットにできる ENI から、ENI の IP アドレスに送信元 NAT されて、管理画面の aws_instance（EC2）と aws_db_instance（RDS）に届きます。接続先の aws_security_group は、エンドポイントのセキュリティグループからの通信を許可します。
+
+![split_tunnel = false（事前学習）](../diagrams/set31-pre-split-tunnel-false.drawio.svg)
+
+split_tunnel = false のときは、VPC 宛ても、インターネット宛て（Web サイト）も、PC のすべての通信がトンネルに入ります。インターネット宛ては VPC の aws_nat_gateway（NAT ゲートウェイ）と aws_internet_gateway から出ていきます。
+
+![split_tunnel = true（事前学習）](../diagrams/set31-pre-split-tunnel-true.drawio.svg)
+
+split_tunnel = true のときは、10.0.0.0/16 宛てだけがトンネルを通り、それ以外のインターネット宛ては自宅の回線から直接出ていきます。
+
+解説用の図（答えが分かる図）です。
+
+![認証は通っても承認ルールがないと届かない](../diagrams/set31-explain-no-authz-rule.drawio.svg)
+
+Okta の認証が通って「接続済み」になっても、aws_ec2_client_vpn_authorization_rule（承認ルール）が 1 つもないと、VPC の中の EC2 と RDS には届きません。認証（誰か）と承認（どの宛先 CIDR に入ってよいか）は別のしくみです。
+
+![Okta のグループごとの承認ルール](../diagrams/set31-explain-authz-rule-by-group.drawio.svg)
+
+access_group_id に Okta のグループ、target_network_cidr に宛先を指定します。開発者（developers）は 10.0.10.0/24、DB 管理者（db-admins）は 10.0.10.0/24 と 10.0.20.0/24 に入れます。
+
+![クライアント CIDR と VPC・本社のアドレス配置](../diagrams/set31-explain-client-cidr.drawio.svg)
+
+VPC 10.0.0.0/16、本社 192.168.0.0/16、クライアント CIDR 172.16.0.0/22 は 1 か所も重ならないようにします。client_cidr_block は /12〜/22 の範囲で、作成したあとは変更できません。
 
 ## 関連トピック
 - [Site-to-Site VPN](site-to-site-vpn.md)：拠点のネットワークと VPC をつなぐのが Site-to-Site VPN、1 台ずつの PC をつなぐのが Client VPN
