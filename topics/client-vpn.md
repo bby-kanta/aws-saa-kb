@@ -68,6 +68,15 @@ VPC 10.0.0.0/16、本社 192.168.0.0/16、クライアント CIDR 172.16.0.0/22 
 
 Set 31 Q5 の深掘りの図（解説用）。aws_ec2_client_vpn_endpoint（クライアント VPN エンドポイント）の関連付け方には「サブネット関連付け型（VPC ベース）」と「Transit Gateway 関連付け型」の 2 種類があります（公式ドキュメントで 2026-12-13 に確認）。この図はサブネット関連付け型の場合で、つなげる先は aws_ec2_client_vpn_network_association（サブネットの関連付け）のサブネットです。在宅の PC → エンドポイント → ap-northeast-1a と 1c の関連付けサブネットの ENI → そのサブネットの aws_route_table（192.168.0.0/16 → TGW）→ aws_ec2_transit_gateway（aws_ec2_transit_gateway_vpc_attachment で VPC と接続）→ Site-to-Site VPN または Direct Connect → 本社 192.168.0.0/16、の順に届きます。aws_ec2_client_vpn_route（192.168.0.0/16 → 関連付けサブネット）と aws_ec2_client_vpn_authorization_rule（192.168.0.0/16 を許可）も必要です。2 つの AZ に関連付けておけば、片方の AZ が落ちても入口が残ります。
 
+video04「VPC ネットワーク基礎」解説動画用の図（D15）。client_cidr_block の OK（172.16.0.0/22）と NG（VPC と同じ 10.0.0.0/16 の範囲、/24 は小さすぎる）を比べる。/22 は 3 つ目の数字が 0〜3 の 4 つ分であることを拡大カードで示す。aws_ec2_client_vpn_endpoint は VPC の外（リージョンのサービス）。
+
+![Client VPN のクライアント CIDR：VPC とも本社とも重ならない範囲を、/22 以上の大きさで](../diagrams/video04-client-cidr-ng-cases.drawio.svg)
+
+video04「VPC ネットワーク基礎」解説動画用の図（D16）。aws_ec2_client_vpn_endpoint（VPC の外）を ap-northeast-1a と 1c のサブネットに aws_ec2_client_vpn_network_association で関連付け、各サブネットに ENI ができる。1a だけだと 1a の障害で入れなくなるが、2 AZ なら 1c から入れる。
+
+![Client VPN の可用性：2 つの AZ のサブネットを関連付けると、入口の ENI が 2 つになる](../diagrams/video04-client-vpn-two-az.drawio.svg)
+
+
 ## 関連付けサブネットの条件（公式ドキュメントで 2026-12-13 に確認）
 - サブネットの CIDR は /27 以上で、空き IP アドレスが常に 20 個以上必要です。
 - サブネットの CIDR は、クライアント CIDR（client_cidr_block）と重なってはいけません。

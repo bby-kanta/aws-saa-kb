@@ -31,7 +31,11 @@ domain: ネットワークセキュリティ
 
 ## 図
 
-- まだありません。
+
+video04「VPC ネットワーク基礎」解説動画用の図（D17）。aws_nat_gateway はパブリックサブネットに ENI と Elastic IP（aws_eip）を持つ。プライベートサブネットのルートテーブルは同じ AZ の NAT へ向ける。NAT が 1 つだけだと、その AZ の障害で別の AZ のプライベートサブネットも外に出られない。
+
+![NAT ゲートウェイは AZ ごとに置く：1 つだけだと、その AZ の障害で全部止まる](../diagrams/video04-nat-per-az.drawio.svg)
+
 
 ## 関連トピック
 

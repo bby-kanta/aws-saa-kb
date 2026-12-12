@@ -53,6 +53,19 @@ domain: ネットワークセキュリティ
 
 - 作るなら（追加）：ゲートウェイ型（ルートテーブル経由）とインターフェイス型（ENI 経由・オンプレから利用可）の比較図
 
+video04「VPC ネットワーク基礎」解説動画用の図（D6）。どちらも aws_vpc_endpoint。左のゲートウェイ型（S3・DynamoDB）は ENI を作らず、aws_route_table に行を足す。右のインターフェイス型はサブネットに ENI を作り、ENI に aws_security_group、プライベート DNS で名前解決する。
+
+![VPC エンドポイントは 2 種類：ゲートウェイ型（ENI なし）とインターフェイス型（ENI あり）](../diagrams/video04-gateway-vs-interface-endpoint.drawio.svg)
+
+video04「VPC ネットワーク基礎」解説動画用の図（D19）。プライベートサブネットの EC2（ENI）→ aws_route_table（S3 のプレフィックスリスト → ゲートウェイ型）→ S3。aws_vpc_endpoint（vpc_endpoint_type = "Gateway"）は ENI を作らない。
+
+![S3 のゲートウェイ型エンドポイント：ENI はなく、ルートテーブルに行が足される](../diagrams/video04-s3-gateway-endpoint-routes.drawio.svg)
+
+video04「VPC ネットワーク基礎」解説動画用の図（D20）。プライベートサブネットに EC2（ENI）と aws_vpc_endpoint（vpc_endpoint_type = "Interface"）の ENI を置く。エンドポイントの aws_security_group で 443 を許可し、private_dns_enabled = true で ssm.ap-northeast-1.amazonaws.com がエンドポイント ENI の IP に解決される。
+
+![インターフェイス型エンドポイント（SSM）：サブネットに ENI、ENI にセキュリティグループ](../diagrams/video04-interface-endpoint-ssm.drawio.svg)
+
+
 ## 解説動画
 
 Q2 のインターフェイス型（ssm / ssmmessages / ec2messages）と、Q5 のゲートウェイ型を扱っています。

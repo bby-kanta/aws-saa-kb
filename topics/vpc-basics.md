@@ -333,6 +333,43 @@ VPC 10.0.○.○ と別の VPC 10.0.○.○ は全部同じなので、丸ごと
 
 作るなら：VPC 10.0.0.0/16 を 1a/1c × パブリック/アプリ/DB のサブネットに切り分け、各サブネットの ENI とルートテーブル（パブリックは IGW、プライベートは AZ ごとの NAT ゲートウェイ、S3 はゲートウェイ型エンドポイント）を 1 枚にした図。
 
+video04「VPC ネットワーク基礎」解説動画用の図（D1）。aws_vpc（VPC）10.0.0.0/16 を AZ ap-northeast-1a・1c ごとに aws_subnet（パブリック／プライベート）に分け、サブネットの中の ENI（aws_instance、aws_nat_gateway、RDS）を小さなバッジで示す。aws_internet_gateway（IGW）は VPC の外のリージョン側に置く。VPC は範囲（CIDR）を持つだけで、IP アドレスを持つのは ENI。
+
+![VPC ネットワーク基礎の地図：VPC・AZ・サブネット・ENI](../diagrams/video04-vpc-network-map.drawio.svg)
+
+video04「VPC ネットワーク基礎」解説動画用の図（D3）。aws_subnet（サブネット）10.0.10.0/24 の 256 個のうち、.0 ネットワーク、.1 ルーター、.2 DNS、.3 予約、.255 ブロードキャスト用の 5 個を AWS が予約する。ENI が使えるのは .4〜.254 の 251 個。
+
+![サブネットで使える IP は 5 つ引いた数](../diagrams/video04-subnet-reserved-5.drawio.svg)
+
+video04「VPC ネットワーク基礎」解説動画用の図（D4）。選択肢 A〜D を VPC に当てはめる。条件は「VPC の範囲の中」「ほかのサブネットと重ならない」「1 つのサブネットは 1 つの AZ の中だけ」の 3 つ。1a と 1c に同じ 10.0.1.0/24、AZ をまたぐ案、VPC の外の案は ×。
+
+![Q2：VPC 10.0.0.0/16 にサブネットを 4 つ作る（作れるのは B だけ）](../diagrams/video04-subnet-rules-q2.drawio.svg)
+
+video04「VPC ネットワーク基礎」解説動画用の図（D5）。ENI を持つもの（aws_instance、RDS、ALB/NLB、aws_nat_gateway、VPC 内の aws_lambda_function、インターフェイス型の aws_vpc_endpoint、aws_ec2_client_vpn_endpoint の関連付け ENI）をサブネットの中に ENI バッジ付きで示す。ゲートウェイ型エンドポイントと IGW は ENI を持たない。
+
+![IP アドレスを持つのは ENI：ENI を持つものと、持たないもの](../diagrams/video04-eni-owners.drawio.svg)
+
+video04「VPC ネットワーク基礎」解説動画用の図（D7）。パブリックの aws_route_table（0.0.0.0/0 → aws_internet_gateway）を 2 つのパブリックサブネットが共有する。プライベートは AZ ごとにルートテーブルを分け、0.0.0.0/0 を同じ AZ の aws_nat_gateway へ向ける。サブネットは同時に 1 つのルートテーブルにだけ関連付く。
+
+![ルートテーブル：パブリックは 1 つを共有、プライベートは AZ ごと、メインは local だけ](../diagrams/video04-route-tables-per-subnet.drawio.svg)
+
+video04「VPC ネットワーク基礎」解説動画用の図（D8）。新しい aws_subnet 10.0.30.0/24 に aws_route_table_association を書かないと、メインルートテーブルが使われる。メインに 0.0.0.0/0 → IGW があるとパブリックになる。対策後はメインを local だけにする。
+
+![関連付けを忘れたサブネットは、メインルートテーブルを使う](../diagrams/video04-main-route-table-trap.drawio.svg)
+
+video04「VPC ネットワーク基礎」解説動画用の図（D12）。OK：10.0.0.0/16 と 10.1.0.0/16 は aws_vpc_peering_connection を作れ、双方のルートテーブルに相手の CIDR を書く。NG：10.0.0.0/16 同士はピアリングを作れない。aws_ec2_transit_gateway 経由の場合も示す。
+
+![VPC 同士の CIDR：重ならなければつなげる。同じ範囲だとピアリングは作れない](../diagrams/video04-overlap-vpc-peering.drawio.svg)
+
+video04「VPC ネットワーク基礎」解説動画用の図（D13）。VPC 10.0.0.0/16 と本社を aws_vpn_connection（Site-to-Site VPN）でつなぐ場合。OK：本社 192.168.0.0/16。NG：本社 10.0.0.0/8 は VPC 全体を含み、local ルートが優先されて本社の同じ範囲に届かない。
+
+![VPC と本社の CIDR：重ならなければ区別できる。本社が 10.0.0.0/8 だと VPC を丸ごと含む](../diagrams/video04-overlap-vpc-onprem.drawio.svg)
+
+video04「VPC ネットワーク基礎」解説動画用の図（D21）。同じ VPC 10.0.0.0/16 の中で、aws_subnet A と B がどちらも 10.0.10.0/24 の場合と、/16 のサブネットが 10.0.10.0/24 を含む場合。数直線の拡大で、かぶる部分を示す。
+
+![サブネット同士がかぶる例（NG）：同じ VPC の中で、同じアドレスが 2 つのサブネットに入る](../diagrams/video04-cidr-overlap-ng-subnets.drawio.svg)
+
+
 ## 解説動画
 video04「VPC ネットワーク基礎」（としみつ担当、制作中）の冒頭の事前学習に、このレッスンを使う予定です。
 

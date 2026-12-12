@@ -30,7 +30,11 @@ IPv6 対応を進めている会社では、プライベートサブネットの
 
 ## 図
 
-- まだありません。
+
+video04「VPC ネットワーク基礎」解説動画用の図（D18）。プライベートサブネットの EC2（IPv6、ENI）から ::/0 → aws_egress_only_internet_gateway。外から始まる通信は拒否される。IPv4 の aws_nat_gateway と対にして示す。
+
+![送信専用インターネットゲートウェイ：IPv6 で、中から外への通信だけを通す](../diagrams/video04-egress-only-igw-ipv6.drawio.svg)
+
 
 ## 関連トピック
 
