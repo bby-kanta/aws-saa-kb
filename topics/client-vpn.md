@@ -66,7 +66,13 @@ VPC 10.0.0.0/16、本社 192.168.0.0/16、クライアント CIDR 172.16.0.0/22 
 
 ![Client VPN から Transit Gateway 経由で本社へ](../diagrams/explain-client-vpn-to-tgw-via-subnet.drawio.svg)
 
-Set 31 Q5 の深掘りの図（解説用）。aws_ec2_client_vpn_endpoint（クライアント VPN エンドポイント）は Transit Gateway に直接アタッチできず、つなげられる先は aws_ec2_client_vpn_network_association（サブネットの関連付け）のサブネットだけです。在宅の PC → エンドポイント → ap-northeast-1a と 1c の関連付けサブネットの ENI → そのサブネットの aws_route_table（192.168.0.0/16 → TGW）→ aws_ec2_transit_gateway（aws_ec2_transit_gateway_vpc_attachment で VPC と接続）→ Site-to-Site VPN または Direct Connect → 本社 192.168.0.0/16、の順に届きます。aws_ec2_client_vpn_route（192.168.0.0/16 → 関連付けサブネット）と aws_ec2_client_vpn_authorization_rule（192.168.0.0/16 を許可）も必要です。2 つの AZ に関連付けておけば、片方の AZ が落ちても入口が残ります。
+Set 31 Q5 の深掘りの図（解説用）。aws_ec2_client_vpn_endpoint（クライアント VPN エンドポイント）の関連付け方には「サブネット関連付け型（VPC ベース）」と「Transit Gateway 関連付け型」の 2 種類があります（公式ドキュメントで 2026-12-13 に確認）。この図はサブネット関連付け型の場合で、つなげる先は aws_ec2_client_vpn_network_association（サブネットの関連付け）のサブネットです。在宅の PC → エンドポイント → ap-northeast-1a と 1c の関連付けサブネットの ENI → そのサブネットの aws_route_table（192.168.0.0/16 → TGW）→ aws_ec2_transit_gateway（aws_ec2_transit_gateway_vpc_attachment で VPC と接続）→ Site-to-Site VPN または Direct Connect → 本社 192.168.0.0/16、の順に届きます。aws_ec2_client_vpn_route（192.168.0.0/16 → 関連付けサブネット）と aws_ec2_client_vpn_authorization_rule（192.168.0.0/16 を許可）も必要です。2 つの AZ に関連付けておけば、片方の AZ が落ちても入口が残ります。
+
+## 関連付けサブネットの条件（公式ドキュメントで 2026-12-13 に確認）
+- サブネットの CIDR は /27 以上で、空き IP アドレスが常に 20 個以上必要です。
+- サブネットの CIDR は、クライアント CIDR（client_cidr_block）と重なってはいけません。
+- 複数のサブネットを関連付けるときは、それぞれ別の AZ にします（1 つの AZ に 1 つ）。
+- 出典：[AWS Client VPN target networks](https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/cvpn-working-target.html)
 
 ## 関連トピック
 - [Site-to-Site VPN](site-to-site-vpn.md)：拠点のネットワークと VPC をつなぐのが Site-to-Site VPN、1 台ずつの PC をつなぐのが Client VPN
