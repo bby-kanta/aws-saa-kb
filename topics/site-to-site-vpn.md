@@ -46,3 +46,4 @@ domain: ネットワークセキュリティ
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：VPN が UP でも届かないときの確認先
 - [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：VPN で疎通できても、名前解決の転送先は別途用意する
 - [AWS Client VPN（在宅の社員の PC から VPC に接続する）](client-vpn.md)：拠点同士は Site-to-Site VPN、在宅の社員の PC 1 台ずつは Client VPN
+- [VPC ネットワーク基礎（CIDR・サブネット・ENI・ルートテーブル・CIDR の重複）](vpc-basics.md)：CIDR の読み方、サブネット、ENI、ルートテーブル、CIDR の重複の基礎

@@ -49,3 +49,4 @@ domain: ネットワークセキュリティ
 - [Site-to-Site VPN](site-to-site-vpn.md)：インターネット経由の IPsec と専用線の使い分け、DX の上に VPN を重ねる暗号化
 - [リージョン間の複製](cross-region-replication.md)：DX ゲートウェイで複数リージョンにつなぐ
 - [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：専用線で疎通できても、本社からプライベートホストゾーンを引くにはインバウンドエンドポイントへの転送が必要
+- [VPC ネットワーク基礎（CIDR・サブネット・ENI・ルートテーブル・CIDR の重複）](vpc-basics.md)：CIDR の読み方、サブネット、ENI、ルートテーブル、CIDR の重複の基礎

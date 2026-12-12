@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13 00:58 JST",
+ "generated_at": "2026-12-13 01:45 JST",
  "overall": {
   "answered": 128,
   "correct": 85,
@@ -935,6 +935,19 @@
     "「不明」で回答"
    ],
    "priority": 5
+  },
+  "vpc-basics": {
+   "title": "VPC ネットワーク基礎（CIDR・サブネット・ENI・ルートテーブル・CIDR の重複）",
+   "domain": "ネットワークセキュリティ",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
   },
   "vpc-dhcp-options": {
    "title": "DHCP オプションセット",

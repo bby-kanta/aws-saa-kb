@@ -74,3 +74,4 @@ Q1・Q4 の構成図で、S3 のゲートウェイ型（ENI なし、ルート�
 - [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：インターフェイス型の private_dns_enabled はサービス名の上書きで、本社との双方向の名前解決とは別
 - [DHCP オプションセット](vpc-dhcp-options.md)：インターフェイス型のプライベート DNS 名を引くには、インスタンスが AmazonProvidedDNS を使う必要がある
 - [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：NAT なしで Session Manager を使うには ssm / ssmmessages / ec2messages のインターフェイス型エンドポイントが必要
+- [VPC ネットワーク基礎（CIDR・サブネット・ENI・ルートテーブル・CIDR の重複）](vpc-basics.md)：CIDR の読み方、サブネット、ENI、ルートテーブル、CIDR の重複の基礎

@@ -5,7 +5,7 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-13 00:58 JST（`export_kb.py`）_
+_自動生成: 2026-12-13 01:45 JST（`export_kb.py`）_
 
 - 全体の正答率: **66.4%**（85/128 問）
 - 問題数 134、レッスン 28 回、セット 31 個
@@ -128,6 +128,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 - [TLS と終端する場所（中身を取れる場所）](topics/tls-termination.md) — 100.0%（3/3）
 - [VPC Traffic Mirroring](topics/traffic-mirroring.md) — 25.0%（1/4） ⚠️苦手
 - [Transit Gateway](topics/transit-gateway.md) — 50.0%（1/2） ⚠️苦手
+- [VPC ネットワーク基礎（CIDR・サブネット・ENI・ルートテーブル・CIDR の重複）](topics/vpc-basics.md) — 回答なし
 - [DHCP オプションセット](topics/vpc-dhcp-options.md) — 回答なし
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md) — 70.0%（7/10）
 - [VPC フローログ](topics/vpc-flow-logs.md) — 75.0%（3/4） ⚠️苦手

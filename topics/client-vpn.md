@@ -73,3 +73,4 @@ Set 31 Q5 の深掘りの図（解説用）。aws_ec2_client_vpn_endpoint（ク�
 - [フェデレーション（Okta と IAM Identity Center）](identity-federation.md)：同じ Okta を、コンソールへのログインは Identity Center、VPC への接続は Client VPN の SAML 認証に使う
 - [NAT ゲートウェイ](nat-gateway.md)：スプリットトンネルを使わないと、在宅の PC のインターネット通信も NAT ゲートウェイを通って料金が増える
 - [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：シェル操作だけなら Session Manager、DB クライアントや社内 Web 画面まで使うなら Client VPN
+- [VPC ネットワーク基礎（CIDR・サブネット・ENI・ルートテーブル・CIDR の重複）](vpc-basics.md)：CIDR の読み方、サブネット、ENI、ルートテーブル、CIDR の重複の基礎

@@ -39,3 +39,4 @@ domain: ネットワークセキュリティ
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](vpc-endpoints.md)：S3 / DynamoDB 宛てをエンドポイントに逃がして NAT の料金を減らす
 - [踏み台なしのインスタンス接続（Session Manager）](ssm-session-manager.md)：NAT のない VPC では SSM 用のインターフェイス型エンドポイントで代える
 - [AWS Client VPN（在宅の社員の PC から VPC に接続する）](client-vpn.md)：スプリットトンネルを使わないと、在宅の PC のインターネット通信も NAT ゲートウェイを通る
+- [VPC ネットワーク基礎（CIDR・サブネット・ENI・ルートテーブル・CIDR の重複）](vpc-basics.md)：CIDR の読み方、サブネット、ENI、ルートテーブル、CIDR の重複の基礎
