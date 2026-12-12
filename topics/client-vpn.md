@@ -27,11 +27,11 @@ dev アカウントの VPC に Terraform で aws_ec2_client_vpn_endpoint を作�
 <!-- AUTO:history:start -->
 | 日付 | 問題 | 論点 | 結果 |
 |---|---|---|---|
-| 2026-12-10 | [Set 31 Q1](../sets/2026-12-10-set31.md) | 在宅の社員の PC から VPC に入る（Client VPN と Okta の SAML 連携） | 未回答 |
-| 2026-12-10 | [Set 31 Q2](../sets/2026-12-10-set31.md) | Client VPN で接続済みなのに届かない（承認ルール） | 未回答 |
-| 2026-12-10 | [Set 31 Q3](../sets/2026-12-10-set31.md) | VPN を通す通信を VPC 宛てだけにする（split_tunnel） | 未回答 |
-| 2026-12-10 | [Set 31 Q4](../sets/2026-12-10-set31.md) | Client VPN のクライアント CIDR の決め方（大きさと重複） | 未回答 |
-| 2026-12-10 | [Set 31 Q5](../sets/2026-12-10-set31.md) | Client VPN の可用性（複数 AZ のサブネットの関連付け） | 未回答 |
+| 2026-12-10 | [Set 31 Q1](../sets/2026-12-10-set31.md) | 在宅の社員の PC から VPC に入る（Client VPN と Okta の SAML 連携） | ⭕ |
+| 2026-12-10 | [Set 31 Q2](../sets/2026-12-10-set31.md) | Client VPN で接続済みなのに届かない（承認ルール） | ❌（不明→D） |
+| 2026-12-10 | [Set 31 Q3](../sets/2026-12-10-set31.md) | VPN を通す通信を VPC 宛てだけにする（split_tunnel） | ⭕ |
+| 2026-12-10 | [Set 31 Q4](../sets/2026-12-10-set31.md) | Client VPN のクライアント CIDR の決め方（大きさと重複） | ❌（不明→C） |
+| 2026-12-10 | [Set 31 Q5](../sets/2026-12-10-set31.md) | Client VPN の可用性（複数 AZ のサブネットの関連付け） | ❌（C→D） |
 <!-- AUTO:history:end -->
 
 ## 図

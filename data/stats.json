@@ -1,15 +1,13 @@
 {
- "generated_at": "2026-12-10 23:13 JST",
+ "generated_at": "2026-12-13 00:50 JST",
  "overall": {
-  "answered": 120,
-  "correct": 83,
-  "accuracy": 69.2,
+  "answered": 128,
+  "correct": 85,
+  "accuracy": 66.4,
   "questions": 134,
   "lessons": 28,
   "sets": 31,
-  "open_sets": [
-   31
-  ]
+  "open_sets": []
  },
  "domains": [
   {
@@ -29,10 +27,10 @@
    "weight": 10.0,
    "confidence": 1,
    "cleared_at": null,
-   "answered": 61,
-   "correct": 38,
-   "accuracy": 62.3,
-   "last_wrong": "2026-12-10"
+   "answered": 69,
+   "correct": 40,
+   "accuracy": 58.0,
+   "last_wrong": "2026-12-13"
   },
   {
    "id": 3,
@@ -217,15 +215,19 @@
   "client-vpn": {
    "title": "AWS Client VPN（在宅の社員の PC から VPC に接続する）",
    "domain": "ネットワークセキュリティ",
-   "answered": 0,
-   "correct": 0,
-   "accuracy": null,
-   "unknown_answers": 0,
-   "last_wrong": null,
+   "answered": 5,
+   "correct": 2,
+   "accuracy": 40.0,
+   "unknown_answers": 2,
+   "last_wrong": "2026-12-13",
    "self_reported": [],
-   "weak": false,
-   "weak_reasons": [],
-   "priority": 0
+   "weak": true,
+   "weak_reasons": [
+    "正答率 40.0%",
+    "直近の回答が誤答",
+    "「不明」で回答"
+   ],
+   "priority": 8
   },
   "cloudfront-origin-protection": {
    "title": "CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）",
@@ -246,17 +248,19 @@
   "cloudfront": {
    "title": "Amazon CloudFront",
    "domain": "高可用性・災害対策",
-   "answered": 3,
+   "answered": 4,
    "correct": 2,
-   "accuracy": 66.7,
-   "unknown_answers": 1,
-   "last_wrong": "2026-11-29",
+   "accuracy": 50.0,
+   "unknown_answers": 2,
+   "last_wrong": "2026-12-13",
    "self_reported": [],
    "weak": true,
    "weak_reasons": [
-    "正答率 66.7%"
+    "正答率 50.0%",
+    "直近の回答が誤答",
+    "「不明」で回答"
    ],
-   "priority": 3
+   "priority": 7
   },
   "cloudtrail": {
    "title": "AWS CloudTrail（API の操作履歴）",
@@ -395,11 +399,11 @@
   "egress-only-igw": {
    "title": "送信専用インターネットゲートウェイ（IPv6）",
    "domain": "ネットワークセキュリティ",
-   "answered": 1,
+   "answered": 2,
    "correct": 0,
    "accuracy": 0.0,
    "unknown_answers": 1,
-   "last_wrong": "2026-11-26",
+   "last_wrong": "2026-12-13",
    "self_reported": [],
    "weak": true,
    "weak_reasons": [
@@ -407,7 +411,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 3
+   "priority": 5
   },
   "elb-nlb": {
    "title": "ELB の運用設定（NLB とターゲットグループ）",
@@ -612,7 +616,7 @@
    "weak_reasons": [
     "正答率 50.0%"
    ],
-   "priority": 3
+   "priority": 2
   },
   "rds-multi-az-read-replica": {
    "title": "RDS Multi-AZ とリードレプリカ",
@@ -812,7 +816,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 9
+   "priority": 8
   },
   "sns-fanout": {
    "title": "Amazon SNS とファンアウト",
@@ -897,21 +901,21 @@
   "traffic-mirroring": {
    "title": "VPC Traffic Mirroring",
    "domain": "ネットワークセキュリティ",
-   "answered": 3,
+   "answered": 4,
    "correct": 1,
-   "accuracy": 33.3,
+   "accuracy": 25.0,
    "unknown_answers": 0,
-   "last_wrong": "2026-11-30",
+   "last_wrong": "2026-12-13",
    "self_reported": [
     "ログ・調査系"
    ],
    "weak": true,
    "weak_reasons": [
-    "正答率 33.3%",
+    "正答率 25.0%",
     "直近の回答が誤答",
     "混同2回以上で確定: Traffic Mirroring とフローログ（ペイロードか／送り先は S3 ではなく ENI・NLB）"
    ],
-   "priority": 7
+   "priority": 9
   },
   "transit-gateway": {
    "title": "Transit Gateway",
@@ -978,15 +982,19 @@
   "waf": {
    "title": "AWS WAF",
    "domain": "ネットワークセキュリティ",
-   "answered": 4,
+   "answered": 5,
    "correct": 3,
-   "accuracy": 75.0,
-   "unknown_answers": 1,
-   "last_wrong": "2026-11-29",
+   "accuracy": 60.0,
+   "unknown_answers": 2,
+   "last_wrong": "2026-12-13",
    "self_reported": [],
-   "weak": false,
-   "weak_reasons": [],
-   "priority": 0
+   "weak": true,
+   "weak_reasons": [
+    "正答率 60.0%",
+    "直近の回答が誤答",
+    "「不明」で回答"
+   ],
+   "priority": 7
   }
  },
  "unmapped_questions": []

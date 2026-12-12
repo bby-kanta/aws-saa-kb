@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-10 23:13 JST",
- "today": "2026-12-10",
+ "generated_at": "2026-12-13 00:50 JST",
+ "today": "2026-12-13",
  "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
  "items": [
   {
@@ -139,21 +139,6 @@
    "streak": 1
   },
   {
-   "due": "2026-11-27",
-   "overdue": true,
-   "question_id": 83,
-   "set_id": 31,
-   "no": 6,
-   "set_file": "sets/2026-12-10-set31.md",
-   "topics": [
-    "egress-only-igw"
-   ],
-   "domain": "ネットワークセキュリティ",
-   "point": "送信専用インターネットゲートウェイ（IPv6）",
-   "interval_days": 1,
-   "streak": 0
-  },
-  {
    "due": "2026-11-28",
    "overdue": true,
    "question_id": 13,
@@ -243,22 +228,6 @@
    "point": "SQS による疎結合（同期処理の切り離し）",
    "interval_days": 14,
    "streak": 1
-  },
-  {
-   "due": "2026-11-30",
-   "overdue": true,
-   "question_id": 88,
-   "set_id": 31,
-   "no": 7,
-   "set_file": "sets/2026-12-10-set31.md",
-   "topics": [
-    "cloudfront",
-    "waf"
-   ],
-   "domain": "ネットワークセキュリティ",
-   "point": "CloudFront と WAF のスコープ",
-   "interval_days": 1,
-   "streak": 0
   },
   {
    "due": "2026-12-01",
@@ -380,21 +349,6 @@
    "point": "SNS FIFO トピック＋SQS FIFO キュー（MessageGroupId）",
    "interval_days": 14,
    "streak": 1
-  },
-  {
-   "due": "2026-12-01",
-   "overdue": true,
-   "question_id": 90,
-   "set_id": 31,
-   "no": 8,
-   "set_file": "sets/2026-12-10-set31.md",
-   "topics": [
-    "traffic-mirroring"
-   ],
-   "domain": "ネットワークセキュリティ",
-   "point": "Traffic Mirroring によるパケット検査",
-   "interval_days": 1,
-   "streak": 0
   },
   {
    "due": "2026-12-01",
@@ -993,7 +947,7 @@
   },
   {
    "due": "2026-12-10",
-   "overdue": false,
+   "overdue": true,
    "question_id": 79,
    "set_id": 20,
    "no": 1,
@@ -1008,7 +962,7 @@
   },
   {
    "due": "2026-12-10",
-   "overdue": false,
+   "overdue": true,
    "question_id": 80,
    "set_id": 20,
    "no": 2,
@@ -1023,7 +977,7 @@
   },
   {
    "due": "2026-12-10",
-   "overdue": false,
+   "overdue": true,
    "question_id": 82,
    "set_id": 20,
    "no": 4,
@@ -1038,7 +992,7 @@
   },
   {
    "due": "2026-12-11",
-   "overdue": false,
+   "overdue": true,
    "question_id": 44,
    "set_id": 29,
    "no": 6,
@@ -1053,7 +1007,7 @@
   },
   {
    "due": "2026-12-11",
-   "overdue": false,
+   "overdue": true,
    "question_id": 45,
    "set_id": 29,
    "no": 7,
@@ -1068,7 +1022,7 @@
   },
   {
    "due": "2026-12-11",
-   "overdue": false,
+   "overdue": true,
    "question_id": 125,
    "set_id": 30,
    "no": 1,
@@ -1083,7 +1037,7 @@
   },
   {
    "due": "2026-12-11",
-   "overdue": false,
+   "overdue": true,
    "question_id": 127,
    "set_id": 30,
    "no": 3,
@@ -1220,6 +1174,37 @@
   {
    "due": "2026-12-14",
    "overdue": false,
+   "question_id": 83,
+   "set_id": 31,
+   "no": 6,
+   "set_file": "sets/2026-12-10-set31.md",
+   "topics": [
+    "egress-only-igw"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "送信専用インターネットゲートウェイ（IPv6）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-14",
+   "overdue": false,
+   "question_id": 88,
+   "set_id": 31,
+   "no": 7,
+   "set_file": "sets/2026-12-10-set31.md",
+   "topics": [
+    "cloudfront",
+    "waf"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "CloudFront と WAF のスコープ",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-14",
+   "overdue": false,
    "question_id": 89,
    "set_id": 22,
    "no": 1,
@@ -1231,6 +1216,21 @@
    "point": "VPC フローログの用途と出力先",
    "interval_days": 14,
    "streak": 1
+  },
+  {
+   "due": "2026-12-14",
+   "overdue": false,
+   "question_id": 90,
+   "set_id": 31,
+   "no": 8,
+   "set_file": "sets/2026-12-10-set31.md",
+   "topics": [
+    "traffic-mirroring"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Traffic Mirroring によるパケット検査",
+   "interval_days": 1,
+   "streak": 0
   },
   {
    "due": "2026-12-14",
@@ -1310,6 +1310,51 @@
    "point": "疎通できないときの調査の順番（フローログ REJECT → Reachability Analyzer → Config → CloudTrail）",
    "interval_days": 14,
    "streak": 1
+  },
+  {
+   "due": "2026-12-14",
+   "overdue": false,
+   "question_id": 131,
+   "set_id": 31,
+   "no": 2,
+   "set_file": "sets/2026-12-10-set31.md",
+   "topics": [
+    "client-vpn"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Client VPN で接続済みなのに届かない（承認ルール）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-14",
+   "overdue": false,
+   "question_id": 133,
+   "set_id": 31,
+   "no": 4,
+   "set_file": "sets/2026-12-10-set31.md",
+   "topics": [
+    "client-vpn"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Client VPN のクライアント CIDR の決め方（大きさと重複）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-14",
+   "overdue": false,
+   "question_id": 134,
+   "set_id": 31,
+   "no": 5,
+   "set_file": "sets/2026-12-10-set31.md",
+   "topics": [
+    "client-vpn"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Client VPN の可用性（複数 AZ のサブネットの関連付け）",
+   "interval_days": 1,
+   "streak": 0
   },
   {
    "due": "2026-12-15",
@@ -1571,6 +1616,36 @@
    ],
    "domain": "ネットワークセキュリティ",
    "point": "組織全体への WAF ルールの強制（Firewall Manager）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-27",
+   "overdue": false,
+   "question_id": 130,
+   "set_id": 31,
+   "no": 1,
+   "set_file": "sets/2026-12-10-set31.md",
+   "topics": [
+    "client-vpn"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "在宅の社員の PC から VPC に入る（Client VPN と Okta の SAML 連携）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-27",
+   "overdue": false,
+   "question_id": 132,
+   "set_id": 31,
+   "no": 3,
+   "set_file": "sets/2026-12-10-set31.md",
+   "topics": [
+    "client-vpn"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "VPN を通す通信を VPC 宛てだけにする（split_tunnel）",
    "interval_days": 14,
    "streak": 1
   }
