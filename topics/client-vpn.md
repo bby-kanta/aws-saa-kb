@@ -64,6 +64,10 @@ access_group_id に Okta のグループ、target_network_cidr に宛先を指�
 
 VPC 10.0.0.0/16、本社 192.168.0.0/16、クライアント CIDR 172.16.0.0/22 は 1 か所も重ならないようにします。client_cidr_block は /12〜/22 の範囲で、作成したあとは変更できません。
 
+![Client VPN から Transit Gateway 経由で本社へ](../diagrams/explain-client-vpn-to-tgw-via-subnet.drawio.svg)
+
+Set 31 Q5 の深掘りの図（解説用）。aws_ec2_client_vpn_endpoint（クライアント VPN エンドポイント）は Transit Gateway に直接アタッチできず、つなげられる先は aws_ec2_client_vpn_network_association（サブネットの関連付け）のサブネットだけです。在宅の PC → エンドポイント → ap-northeast-1a と 1c の関連付けサブネットの ENI → そのサブネットの aws_route_table（192.168.0.0/16 → TGW）→ aws_ec2_transit_gateway（aws_ec2_transit_gateway_vpc_attachment で VPC と接続）→ Site-to-Site VPN または Direct Connect → 本社 192.168.0.0/16、の順に届きます。aws_ec2_client_vpn_route（192.168.0.0/16 → 関連付けサブネット）と aws_ec2_client_vpn_authorization_rule（192.168.0.0/16 を許可）も必要です。2 つの AZ に関連付けておけば、片方の AZ が落ちても入口が残ります。
+
 ## 関連トピック
 - [Site-to-Site VPN](site-to-site-vpn.md)：拠点のネットワークと VPC をつなぐのが Site-to-Site VPN、1 台ずつの PC をつなぐのが Client VPN
 - [フェデレーション（Okta と IAM Identity Center）](identity-federation.md)：同じ Okta を、コンソールへのログインは Identity Center、VPC への接続は Client VPN の SAML 認証に使う

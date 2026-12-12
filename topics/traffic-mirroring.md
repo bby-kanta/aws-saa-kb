@@ -60,6 +60,10 @@ Traffic Mirroring は、アプリや OS がログを「送り先」として指�
 
 本来の通信と VXLAN（UDP 4789）の複製を分けた図は、まだありません。
 
+![Traffic Mirroring：パケットをコピーして IDS に届け、ペイロードまで分析する](../diagrams/explain-traffic-mirroring-to-ids.drawio.svg)
+
+Set 31 Q8 の深掘りの図（解説用）。本番 Web サーバの ENI（Nitro、ミラーのソース）を出入りするパケットを、aws_ec2_traffic_mirror_session（ミラーセッション）と aws_ec2_traffic_mirror_filter（ミラーフィルター：ポート・プロトコル・CIDR で絞る）に従ってコピーし、VXLAN（UDP 4789）でカプセル化して aws_ec2_traffic_mirror_target（ミラーターゲット）＝ NLB（aws_lb、type = network）へ送ります。NLB の後ろの IDS（Suricata / Zeek on EC2）がペイロードを分析します。ミラーターゲットになれるのは ENI・NLB・Gateway Load Balancer のエンドポイントで、S3 は不可です。対比として、aws_flow_log（フローログ）は IP・ポート・バイト数・許可/拒否だけで中身がなく S3 や CloudWatch Logs に保存し、GuardDuty（aws_guardduty_detector）はフローログ・CloudTrail・DNS ログを読んで脅威を検出します（中身は見ません）。
+
 ## 解説動画
 
 Q3。ミラーは ENI のパケットコピーであり、TLS 化されていれば中身は読めません。
