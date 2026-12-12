@@ -97,9 +97,9 @@
     <div id="p04-e2" class="v-title" style="left:270px;top:98px">3. VPCの範囲をサブネットに切り分ける</div>
     <div class="v-panel" id="p04-e3" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="p04-e3c"><img src="assets/diagrams/vpc-network-map.png" width="1920" height="1069" alt=""><div class="v-hl " id="p04-e3h0" style="left:55px;top:190px;width:1360px;height:620px"></div></div><div class="src">図：vpc-network-map</div></div>
     <div class="v-panel" id="p04-e4" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="p04-e4c"><img src="assets/diagrams/cidr-inside-is-ok.png" width="1600" height="811" alt=""><div class="v-hl " id="p04-e4h0" style="left:235px;top:235px;width:900px;height:260px"></div></div><div class="src">図：cidr-inside-is-ok</div></div>
-    <div id="p04-e5" class="k-card" style="left:1300px;top:170px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div>条件3つ<br>① VPCの範囲の中<br>② ほかと重ならない<br>③ 1つのAZだけ</div></div>
-    <div id="p04-e6" class="k-card" style="left:1300px;top:296px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>IGW宛てがある<br>→ <b>パブリック</b><br>ない → <b>プライベート</b></div></div>
-    <div id="p04-e7" class="k-card" style="left:1300px;top:422px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div>0番台 パブリック<br>10番台 アプリ<br>20番台 DB<br><span style='font-size:22px'>3つ目の数字で用途を分ける</span></div></div>
+    <div id="p04-e5" class="k-card" style="left:1300px;top:170px;width:580px;height:172px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div>条件3つ<br>① VPCの範囲の中<br>② ほかと重ならない<br>③ 1つのAZだけ</div></div>
+    <div id="p04-e6" class="k-card" style="left:1300px;top:358px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>IGW宛てがある<br>→ <b>パブリック</b><br>ない → <b>プライベート</b></div></div>
+    <div id="p04-e7" class="k-card" style="left:1300px;top:511px;width:580px;height:172px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div>0番台 パブリック<br>10番台 アプリ<br>20番台 DB<br><span style='font-size:22px'>3つ目の数字で用途を分ける</span></div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -117,14 +117,14 @@
     tl.set("#p04-e3c", camP([0, 0, 1920, 1069], 1220, 790, 1920, 1069), 0);
     fi("#p04-e3", 0.15);
     tl.fromTo("#p04-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fo("#p04-e3", 25.21+0.25);
+    fo("#p04-e3", 25.354+0.25);
     tl.set("#p04-e4c", camP([0, 0, 1600, 811], 1220, 790, 1600, 811), 0);
-    fi("#p04-e4", 25.21+0.25);
+    fi("#p04-e4", 25.354+0.25);
     tl.fromTo("#p04-e4h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fi("#p04-e5", 5.35+0.4);
-    fi("#p04-e6", 29.83+0.3);
-    fi("#p04-e7", 39.65+0.3);
-    tl.to({}, { duration: 52.033 }, 0);
+    fi("#p04-e5", 5.445+0.4);
+    fi("#p04-e6", 30.074+0.3);
+    fi("#p04-e7", 39.999+0.3);
+    tl.to({}, { duration: 52.433 }, 0);
     window.__timelines["p04"] = tl;
   </script>
 </template>

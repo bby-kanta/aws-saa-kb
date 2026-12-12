@@ -95,7 +95,7 @@
     </svg>
     <div id="q03d1-e1" class="v-title" style="left:80px;top:98px">IPを持つのはENI</div>
     <div class="v-panel" id="q03d1-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q03d1-e2c"><img src="assets/diagrams/eni-owners.png" width="1920" height="1081" alt=""><div class="v-hl " id="q03d1-e2h0" style="left:40px;top:390px;width:1280px;height:450px"></div></div><div class="src">図：eni-owners</div></div>
-    <div id="q03d1-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:197px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>IPアドレスを持つのは、<b>ENI</b>です。<br>EC2のプライベートIPアドレスも、実は、<br>EC2の<b>ENI</b>のIPアドレスです。<b>ENI</b>は、<br>1つの<b>サブネット</b>に作られて、<b>サブネット</b>の範囲から、<br>IPアドレスを受け取ります。</div></div>
+    <div id="q03d1-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:206px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>IPアドレスを持つのは、<b>ENI</b>です。EC2のプライベートIPアドレスも、実は、EC2の<b>ENI</b>のIPアドレスです。<b>ENI</b>は、1つの<b>サブネット</b>に作られて、<b>サブネット</b>の範囲から、IPアドレスを受け取ります。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -111,9 +111,9 @@
         fi("#q03d1-e1", 0.15);
     tl.set("#q03d1-e2c", camP([0, 0, 1920, 1081], 1220, 790, 1920, 1081), 0);
     fi("#q03d1-e2", 0.15);
-    tl.fromTo("#q03d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.64+0.5);
-    fi("#q03d1-e3", 4.64+0.35);
-    tl.to({}, { duration: 20.267 }, 0);
+    tl.fromTo("#q03d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.688+0.5);
+    fi("#q03d1-e3", 4.688+0.35);
+    tl.to({}, { duration: 20.467 }, 0);
     window.__timelines["q03d1"] = tl;
   </script>
 </template>

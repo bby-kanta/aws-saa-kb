@@ -95,9 +95,9 @@
     </svg>
     <div id="q05d6-e1" class="v-title" style="left:80px;top:98px">Client VPNのクライアントの範囲</div>
     <div class="v-panel" id="q05d6-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q05d6-e2c"><img src="assets/diagrams/client-cidr-ng-cases.png" width="1920" height="1021" alt=""><div class="v-hl " id="q05d6-e2h0" style="left:1035px;top:125px;width:875px;height:650px"></div></div><div class="src">図：client-cidr-ng-cases</div></div>
-    <div id="q05d6-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:139px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>4つ目は、<b>Client VPN</b>の、クライアントの範囲です。<br><b>VPC</b>とも、本社とも、重ならないようにします。</div></div>
-    <div id="q05d6-e4" class="k-card" style="left:1300px;top:325px;width:580px;height:139px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>OKは、172.16.0.0/22。NGは、<br><b>VPC</b>と重なる10.0.0.0/22と、<br>本社と重なる192.168.0.0/22です。</div></div>
-    <div id="q05d6-e5" class="k-card" style="left:1300px;top:480px;width:580px;height:139px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>172.16.0.0/24は、かぶっていませんが、<br>小さすぎます。スラッシュ22は、次の6問目で見ます。</div></div>
+    <div id="q05d6-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>4つ目は、<b>Client VPN</b>の、クライアントの範囲です。<b>VPC</b>とも、本社とも、重ならないようにします。</div></div>
+    <div id="q05d6-e4" class="k-card" style="left:1300px;top:323px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>OKは、172.16.0.0/22。NGは、<b>VPC</b>と重なる10.0.0.0/22と、本社と重なる192.168.0.0/22です。</div></div>
+    <div id="q05d6-e5" class="k-card" style="left:1300px;top:476px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>172.16.0.0/24は、かぶっていませんが、小さすぎます。スラッシュ22は、次の6問目で見ます。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -115,9 +115,9 @@
     fi("#q05d6-e2", 0.15);
     tl.fromTo("#q05d6-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
     fi("#q05d6-e3", 0.8+0.35);
-    fi("#q05d6-e4", 9.11+0.35);
-    fi("#q05d6-e5", 24.16+0.35);
-    tl.to({}, { duration: 33.833 }, 0);
+    fi("#q05d6-e4", 9.179+0.35);
+    fi("#q05d6-e5", 24.246+0.35);
+    tl.to({}, { duration: 34.0 }, 0);
     window.__timelines["q05d6"] = tl;
   </script>
 </template>

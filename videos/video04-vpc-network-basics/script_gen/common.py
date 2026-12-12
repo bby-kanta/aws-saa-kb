@@ -9,7 +9,7 @@ def S(**kw):
     kw.setdefault("q", None)
     SCENES.append(kw)
 
-# 図の一覧（plan.md の「図の一覧」と同じ番号）。状態: 作成中=虫眼鏡が作成中（パス待ち）／新規=虫眼鏡に依頼予定／既存=そのまま／カード=HyperFrames の表・概念カード（図の依頼なし）
+# 図の一覧（plan.md の「図の一覧」と同じ番号）。状態: 完成=虫眼鏡が作成済み（2026-12-13）／既存=そのまま／カード=HyperFrames の表・概念カード（図の依頼なし）
 D = {
  1: "D1 vpc-network-map.png（完成・VPC 10.0.0.0/16、AZ 1a・1c、サブネット、ENI）",
  2: "D2 cidr-fixed-digits.png（完成 /workspace/diagrams/・IP は数字4つ、/ の数字＝前から何個固定か。/8・/16・/24）",

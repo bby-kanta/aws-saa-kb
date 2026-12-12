@@ -96,8 +96,8 @@
     <div id="q03d3-e1" class="v-title" style="left:80px;top:98px">ENIを持たないもの</div>
     <div class="v-panel" id="q03d3-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q03d3-e2c"><img src="assets/diagrams/eni-owners.png" width="1920" height="1081" alt=""><div class="v-hl " id="q03d3-e2h0" style="left:40px;top:390px;width:1280px;height:450px"></div></div><div class="src">図：eni-owners</div></div>
     <div class="v-panel" id="q03d3-e3" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q03d3-e3c"><img src="assets/diagrams/gateway-vs-interface-endpoint.png" width="1920" height="1056" alt=""><div class="v-hl " id="q03d3-e3h0" style="left:15px;top:125px;width:930px;height:765px"></div><div class="v-hl g" id="q03d3-e3h1" style="left:965px;top:125px;width:940px;height:765px"></div></div><div class="src">図：gateway-vs-interface-endpoint</div></div>
-    <div id="q03d3-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:139px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div><b>ENI</b>を持たないものは、S3とDynamoDBの、<br><b>ゲートウェイ型</b>のエンドポイント、IGW、<b>ルートテーブル</b>、<br>そして、<b>VPC</b>自体です。</div></div>
-    <div id="q03d3-e5" class="k-card" style="left:1300px;top:325px;width:580px;height:168px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>なお、<b>VPC</b>エンドポイントと、Client <br>VPNのエンドポイントは、別のものです。前者は、<br><b>VPC</b>からAWSのサービスへ出る出口。後者は、<br>外のPCから<b>VPC</b>へ入る入口です。</div></div>
+    <div id="q03d3-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div><b>ENI</b>を持たないものは、S3とDynamoDBの、<b>ゲートウェイ型</b>のエンドポイント、IGW、<b>ルートテーブル</b>、そして、<b>VPC</b>自体です。</div></div>
+    <div id="q03d3-e5" class="k-card" style="left:1300px;top:323px;width:580px;height:172px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>なお、<b>VPC</b>エンドポイントと、<b>Client VPN</b>のエンドポイントは、別のものです。前者は、<b>VPC</b>からAWSのサービスへ出る出口。後者は、外のPCから<b>VPC</b>へ入る入口です。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -114,15 +114,15 @@
     tl.set("#q03d3-e2c", camP([0, 0, 1920, 1081], 1220, 790, 1920, 1081), 0);
     fi("#q03d3-e2", 0.15);
     tl.fromTo("#q03d3-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fo("#q03d3-e2", 11.0+0.25);
+    fo("#q03d3-e2", 11.109+0.25);
     tl.set("#q03d3-e3c", camP([0, 0, 1920, 1056], 1220, 790, 1920, 1056), 0);
-    fi("#q03d3-e3", 11.0+0.25);
+    fi("#q03d3-e3", 11.109+0.25);
     tl.fromTo("#q03d3-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.4);
-    tl.to("#q03d3-e3h0", { opacity: 0, duration: 0.3 }, 11.0+0.4);
-    tl.fromTo("#q03d3-e3h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 11.0+0.4);
+    tl.to("#q03d3-e3h0", { opacity: 0, duration: 0.3 }, 11.109+0.4);
+    tl.fromTo("#q03d3-e3h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 11.109+0.4);
     fi("#q03d3-e4", 0.8+0.35);
-    fi("#q03d3-e5", 11.0+0.35);
-    tl.to({}, { duration: 25.7 }, 0);
+    fi("#q03d3-e5", 11.109+0.35);
+    tl.to({}, { duration: 25.833 }, 0);
     window.__timelines["q03d3"] = tl;
   </script>
 </template>

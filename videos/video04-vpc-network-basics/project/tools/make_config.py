@@ -32,6 +32,8 @@ for sc in SCENES:
 
 cfg = {"_note": "video04 本制作。script_gen/*.py から tools/make_config.py で生成（手で編集しない）",
        "fps": 30, "gap": 0.4, "topbar": "CIDRは重ねない、IPを持つのはENI",
-       "scenes": scenes, "captions": caps, "chapters": chapters}
+       "scenes": scenes, "captions": caps, "chapters": chapters,
+       "bgm": {"src": "assets/bgm/bed.wav", "speech_volume": 0.125, "idle_volume": 0.2,
+               "license": "OpenTracks 音源（bgm_playlist.json の credits_text）。OpenTracks 音源利用ライセンス"}}
 (P / "timeline.config.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n")
 print(len(scenes), "scenes", len(caps), "captions", len(chapters), "chapters")

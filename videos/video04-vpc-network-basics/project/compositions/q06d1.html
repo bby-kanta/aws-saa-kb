@@ -96,8 +96,8 @@
     <div id="q06d1-e1" class="v-title" style="left:80px;top:98px">3つの範囲を並べる</div>
     <div class="v-panel" id="q06d1-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q06d1-e2c"><img src="assets/diagrams/client-cidr-ng-cases.png" width="1920" height="1021" alt=""><div class="v-hl " id="q06d1-e2h0" style="left:1035px;top:125px;width:875px;height:650px"></div></div><div class="src">図：client-cidr-ng-cases</div></div>
     <div class="v-panel" id="q06d1-e3" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q06d1-e3c"><img src="assets/diagrams/cidr-overlap-ok.png" width="1600" height="844" alt=""><div class="v-hl " id="q06d1-e3h0" style="left:70px;top:115px;width:1460px;height:280px"></div></div><div class="src">図：cidr-overlap-ok</div></div>
-    <div id="q06d1-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:139px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>クライアントの範囲は、VPNにつないだPCに配る、<br>仮の住所の範囲です。<b>VPC</b>にも、本社にも、<br>すでに範囲があるので、別の範囲にします。</div></div>
-    <div id="q06d1-e5" class="k-card" style="left:1300px;top:325px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>3つを前から比べます。<b>VPC</b>は、10.0で始まります。本社は、<br>192.168で始まります。</div></div>
+    <div id="q06d1-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>クライアントの範囲は、VPNにつないだPCに配る、仮の住所の範囲です。<b>VPC</b>にも、本社にも、すでに範囲があるので、別の範囲にします。</div></div>
+    <div id="q06d1-e5" class="k-card" style="left:1300px;top:323px;width:580px;height:103px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>3つを前から比べます。<b>VPC</b>は、10.0で始まります。本社は、192.168で始まります。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -113,14 +113,14 @@
         fi("#q06d1-e1", 0.15);
     tl.set("#q06d1-e2c", camP([0, 0, 1920, 1021], 1220, 790, 1920, 1021), 0);
     fi("#q06d1-e2", 0.15);
-    tl.fromTo("#q06d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.64+0.5);
-    fo("#q06d1-e2", 15.05+0.25);
+    tl.fromTo("#q06d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.688+0.5);
+    fo("#q06d1-e2", 15.189+0.25);
     tl.set("#q06d1-e3c", camP([0, 0, 1600, 844], 1220, 790, 1600, 844), 0);
-    fi("#q06d1-e3", 15.05+0.25);
-    tl.fromTo("#q06d1-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.64+0.5);
-    fi("#q06d1-e4", 4.64+0.35);
-    fi("#q06d1-e5", 15.05+0.35);
-    tl.to({}, { duration: 36.633 }, 0);
+    fi("#q06d1-e3", 15.189+0.25);
+    tl.fromTo("#q06d1-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.688+0.5);
+    fi("#q06d1-e4", 4.688+0.35);
+    fi("#q06d1-e5", 15.189+0.35);
+    tl.to({}, { duration: 36.733 }, 0);
     window.__timelines["q06d1"] = tl;
   </script>
 </template>

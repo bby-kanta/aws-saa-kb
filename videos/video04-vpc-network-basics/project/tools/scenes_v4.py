@@ -157,20 +157,31 @@ def est_card_h(txt, fs=25):
     lines = max(2, (n + 22) // 23)
     return min(265, max(105, 52 + lines * int(fs * 1.18)))
 
+def card_lines(html_, fs, w):
+    """カードの実際の行数を見積もる（<br> ごとに、全角1・半角0.6 の幅で折り返し）。"""
+    import math
+    per = (w - 48 - 8) / fs
+    n = 0
+    for seg in re.split(r"<br\s*/?>", html_):
+        t = strip_tags(seg)
+        u = sum(0.6 if ord(ch) < 0x2E80 else 1.0 for ch in t)
+        n += max(1, math.ceil(u / per))
+    return n
+
 def rail_cards(S, cards, x=1300, y=170, w=580, bottom=930):
-    """右レールにカードを縦に積む。cards: (at, html, border, optional hue)"""
+    """右レールにカードを縦に積む。cards: (at, html, border, optional hue)
+    高さは文字数と折り返しから出し、入らなければ文字を小さくする（はみ出し・重なりを出さない）。"""
     if not cards: return
-    hs = [c[3] if len(c) > 3 and c[3] else est_card_h(c[1], 25) for c in cards]
-    total = sum(hs) + 18 * (len(cards) - 1)
     avail = bottom - y
-    scale = min(1.0, avail / total) if total else 1
-    fs = 25 if scale > 0.92 else (23 if scale > 0.78 else 21)
+    for fs in (25, 24, 23, 22, 21, 20, 19):
+        hs = [max(c[3] if len(c) > 3 and c[3] else 0, int(card_lines(c[1], fs, w) * fs * 1.38 + 34)) for c in cards]
+        total = sum(hs) + 16 * (len(cards) - 1)
+        if total <= avail: break
     cy = y
     for i, c in enumerate(cards):
         at, body, border = c[0], c[1], c[2] if len(c) > 2 else "#232F3E"
-        h = int(hs[i] * scale)
-        S.note(x, cy, w, h, body, at=at, border=border, fs=fs)
-        cy += h + 16
+        S.note(x, cy, w, hs[i], body, at=at, border=border, fs=fs)
+        cy += hs[i] + 16
 
 def auto_cards(sid, max_cards=3):
     cards = []
@@ -179,7 +190,7 @@ def auto_cards(sid, max_cards=3):
         parts = [x + "。" for x in txt.split("。") if x.strip()]
         use = "".join(parts[:3]) if len(parts) > 1 else txt
         if len(use) > 150: use = "".join(parts[:2])
-        cards.append((T(lid, 0.35), card_html(use, 23), "#232F3E"))
+        cards.append((T(lid, 0.35), card_html(use, 999), "#232F3E"))
     return cards
 
 def generic_scene(sid, title=None, chip=None, cards=None, hls_map=None, full=False):
@@ -271,10 +282,7 @@ def crd():
     </div>
   </div>
   <script>
-    const CREDIT_ITEMS = [
-      "BGM: （曲名・作曲者名は box が確定後に差し替え）",
-      "正解パート: Regu『START!!』"
-    ];
+    const CREDIT_ITEMS = __CREDIT_ITEMS__;
     document.querySelector("#crd-b").innerHTML = CREDIT_ITEMS.map((x) => `<div>${x}</div>`).join("");
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#crd-w", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
@@ -284,6 +292,14 @@ def crd():
   </script>
 </template>
 '''
+    # 曲名・作曲者名は ../bgm_playlist.json（box の pick_bgm.py）から。無ければ仮文。
+    pl = P.parent / "bgm_playlist.json"
+    if pl.exists():
+        cr = json.loads(pl.read_text())["credits"]
+        items = [f"{re.sub(r'（[^）]*）', '', c['composer'])}『{c['title']}』" for c in cr] + ["Regu『START!!』（正解パート）"]
+    else:
+        items = ["BGM: （曲名・作曲者名は box が確定後に差し替え）", "正解パート: Regu『START!!』"]
+    src = src.replace("__CREDIT_ITEMS__", json.dumps(items, ensure_ascii=False))
     (P / "scenes-src/crd.html").write_text(src)
 
 # ---------------- 問題文・カウントダウン・正解 ----------------

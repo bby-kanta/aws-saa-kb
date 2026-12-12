@@ -1,0 +1,86 @@
+{
+ "tag": "AWS 解説｜SAA",
+ "questions": "Q1〜Q11",
+ "headline1": "CIDRは重ねない",
+ "headline2": "IPを持つのはENI",
+ "subtitle": "CIDRの読み方・サブネット・ENI・ルートテーブル・CIDRの重複",
+ "diagram": {
+  "containers": [
+   {
+    "kind": "vpc",
+    "x": 60,
+    "y": 424,
+    "w": 1160,
+    "h": 216,
+    "label": "VPC 10.0.0.0/16"
+   },
+   {
+    "kind": "subnet",
+    "x": 80,
+    "y": 456,
+    "w": 540,
+    "h": 170,
+    "label": "パブリック 10.0.1.0/24"
+   },
+   {
+    "kind": "subnet",
+    "x": 660,
+    "y": 456,
+    "w": 540,
+    "h": 170,
+    "label": "プライベート 10.0.10.0/24"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "nat",
+    "text": "NAT GW",
+    "style": "purple",
+    "x": 130,
+    "y": 512,
+    "w": 290,
+    "h": 80,
+    "eni": true,
+    "align": "left"
+   },
+   {
+    "id": "ec2",
+    "text": "EC2",
+    "style": "orange",
+    "x": 690,
+    "y": 512,
+    "w": 200,
+    "h": 80,
+    "eni": true,
+    "align": "left"
+   },
+   {
+    "id": "rds",
+    "text": "RDS",
+    "style": "orange",
+    "x": 925,
+    "y": 512,
+    "w": 200,
+    "h": 80,
+    "eni": true,
+    "align": "left"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "ec2",
+    "to": "nat",
+    "from_side": "left",
+    "to_side": "right"
+   }
+  ],
+  "labels": [],
+  "badges": [
+   {
+    "text": "ルートテーブル",
+    "x": 470,
+    "y": 470
+   }
+  ]
+ }
+}

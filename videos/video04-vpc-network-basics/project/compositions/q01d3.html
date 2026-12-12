@@ -95,8 +95,8 @@
     </svg>
     <div id="q01d3-e1" class="v-title" style="left:80px;top:98px">実際の会社だと：余白を残して切る</div>
     <div class="v-panel" id="q01d3-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q01d3-e2c"><img src="assets/diagrams/subnet-reserved-5.png" width="1920" height="980" alt=""><div class="v-hl " id="q01d3-e2h0" style="left:55px;top:200px;width:1810px;height:180px"></div></div><div class="src">図：subnet-reserved-5</div></div>
-    <div id="q01d3-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:168px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>実際の会社だと、アプリ用や、DB用の<b>サブネット</b>は、<br>スラッシュ24くらいで切って、余白を残します。<br>ALBやLambdaは、<br>増えると<b>サブネット</b>のIPアドレスを使うからです。</div></div>
-    <div id="q01d3-e4" class="k-card" style="left:1300px;top:354px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div><b>VPC</b>は、スラッシュ16くらいで作って、その中を、<br>スラッシュ24などに切る形が、一般的です。</div></div>
+    <div id="q01d3-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:172px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>実際の会社だと、アプリ用や、DB用の<b>サブネット</b>は、スラッシュ24くらいで切って、余白を残します。ALBやLambdaは、増えると<b>サブネット</b>のIPアドレスを使うからです。</div></div>
+    <div id="q01d3-e4" class="k-card" style="left:1300px;top:358px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div><b>VPC</b>は、スラッシュ16くらいで作って、その中を、スラッシュ24などに切る形が、一般的です。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -114,8 +114,8 @@
     fi("#q01d3-e2", 0.15);
     tl.fromTo("#q01d3-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
     fi("#q01d3-e3", 0.8+0.35);
-    fi("#q01d3-e4", 12.64+0.35);
-    tl.to({}, { duration: 20.433 }, 0);
+    fi("#q01d3-e4", 12.677+0.35);
+    tl.to({}, { duration: 20.567 }, 0);
     window.__timelines["q01d3"] = tl;
   </script>
 </template>

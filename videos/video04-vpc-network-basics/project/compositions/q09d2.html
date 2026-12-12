@@ -95,8 +95,8 @@
     </svg>
     <div id="q09d2-e1" class="v-title" style="left:80px;top:98px">設定と、できること・できないこと</div>
     <div class="v-panel" id="q09d2-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q09d2-e2c"><img src="assets/diagrams/egress-only-igw-ipv6.png" width="1920" height="1076" alt=""><div class="v-hl " id="q09d2-e2h0" style="left:45px;top:440px;width:1020px;height:420px"></div></div><div class="src">図：egress-only-igw-ipv6</div></div>
-    <div id="q09d2-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>設定は、<b>ルートテーブル</b>の::/0に、<br>送信専用IGWを指定するだけです。IPv6専用です。</div></div>
-    <div id="q09d2-e4" class="k-card" style="left:1300px;top:296px;width:580px;height:168px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>送信専用IGWは、ステートフルで、外へ出た通信の返事は、<br>戻ります。<b>セキュリティグループ</b>は付けられず、制御は、<br><b>サブネット</b>のネットワークACLで行います。</div></div>
+    <div id="q09d2-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:103px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>設定は、<b>ルートテーブル</b>の::/0に、送信専用IGWを指定するだけです。IPv6専用です。</div></div>
+    <div id="q09d2-e4" class="k-card" style="left:1300px;top:289px;width:580px;height:172px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>送信専用IGWは、ステートフルで、外へ出た通信の返事は、戻ります。<b>セキュリティグループ</b>は付けられず、制御は、<b>サブネット</b>のネットワークACLで行います。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -114,8 +114,8 @@
     fi("#q09d2-e2", 0.15);
     tl.fromTo("#q09d2-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
     fi("#q09d2-e3", 0.8+0.35);
-    fi("#q09d2-e4", 9.97+0.35);
-    tl.to({}, { duration: 21.867 }, 0);
+    fi("#q09d2-e4", 10.107+0.35);
+    tl.to({}, { duration: 22.067 }, 0);
     window.__timelines["q09d2"] = tl;
   </script>
 </template>

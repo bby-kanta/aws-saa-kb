@@ -96,9 +96,9 @@
     <div id="p07-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
     <div id="p07-e2" class="v-title" style="left:270px;top:98px">6. CIDRの重複</div>
     <div class="v-panel" id="p07-e3" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="p07-e3c"><img src="assets/diagrams/cidr-inside-is-ok.png" width="1600" height="811" alt=""><div class="v-hl " id="p07-e3h0" style="left:235px;top:235px;width:900px;height:260px"></div></div><div class="src">図：cidr-inside-is-ok</div></div>
-    <div id="p07-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div>確かめ方<br><b>固定された数字を前から比べる</b><br>1つでも違えばかぶらない</div></div>
-    <div id="p07-e5" class="k-card" style="left:1300px;top:296px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div>中に入るのは <b style='color:#2E8B57'>OK</b><br>サブネットはVPCの中に入るのが正しい</div></div>
-    <div id="p07-e6" class="k-card" style="left:1300px;top:422px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div>区別する2つがかぶると <b style='color:#C0392B'>NG</b><br>サブネット同士／VPC同士<br>VPCと本社／Client VPN</div></div>
+    <div id="p07-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div>確かめ方<br><b>固定された数字を前から比べる</b><br>1つでも違えばかぶらない</div></div>
+    <div id="p07-e5" class="k-card" style="left:1300px;top:323px;width:580px;height:103px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div>中に入るのは <b style='color:#2E8B57'>OK</b><br>サブネットはVPCの中に入るのが正しい</div></div>
+    <div id="p07-e6" class="k-card" style="left:1300px;top:442px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div>区別する2つがかぶると <b style='color:#C0392B'>NG</b><br>サブネット同士／VPC同士<br>VPCと本社／Client VPN</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -116,10 +116,10 @@
     tl.set("#p07-e3c", camP([0, 0, 1600, 811], 1220, 790, 1600, 811), 0);
     fi("#p07-e3", 0.15);
     tl.fromTo("#p07-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fi("#p07-e4", 5.61+0.3);
-    fi("#p07-e5", 12.14+0.3);
-    fi("#p07-e6", 21.22+0.3);
-    tl.to({}, { duration: 33.5 }, 0);
+    fi("#p07-e4", 5.712+0.3);
+    fi("#p07-e5", 12.331+0.3);
+    fi("#p07-e6", 21.456+0.3);
+    tl.to({}, { duration: 33.767 }, 0);
     window.__timelines["p07"] = tl;
   </script>
 </template>

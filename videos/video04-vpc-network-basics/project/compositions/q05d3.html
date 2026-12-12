@@ -96,9 +96,9 @@
     <div id="q05d3-e1" class="v-title" style="left:80px;top:98px">サブネット同士の、OKとNG</div>
     <div class="v-panel" id="q05d3-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q05d3-e2c"><img src="assets/diagrams/cidr-overlap-ok.png" width="1600" height="844" alt=""><div class="v-hl " id="q05d3-e2h0" style="left:70px;top:115px;width:1460px;height:280px"></div></div><div class="src">図：cidr-overlap-ok</div></div>
     <div class="v-panel" id="q05d3-e3" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q05d3-e3c"><img src="assets/diagrams/cidr-overlap-ng-subnets.png" width="1920" height="1076" alt=""><div class="v-hl " id="q05d3-e3h0" style="left:200px;top:130px;width:1650px;height:340px"></div></div><div class="src">図：cidr-overlap-ng-subnets</div></div>
-    <div id="q05d3-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>1つ目の場面は、同じ<b>VPC</b>の中の、<b>サブネット</b>同士です。</div></div>
-    <div id="q05d3-e5" class="k-card" style="left:1300px;top:296px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>OKは、10.0.10.0/24と10.0.20.0/24。<br>3つ目が違います。</div></div>
-    <div id="q05d3-e6" class="k-card" style="left:1300px;top:422px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>NGは、同じ10.0.10.0/24が2つ。全部同じです。</div></div>
+    <div id="q05d3-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:103px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>1つ目の場面は、同じ<b>VPC</b>の中の、<b>サブネット</b>同士です。</div></div>
+    <div id="q05d3-e5" class="k-card" style="left:1300px;top:289px;width:580px;height:103px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>OKは、10.0.10.0/24と10.0.20.0/24。3つ目が違います。</div></div>
+    <div id="q05d3-e6" class="k-card" style="left:1300px;top:408px;width:580px;height:103px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>NGは、同じ10.0.10.0/24が2つ。全部同じです。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -115,14 +115,14 @@
     tl.set("#q05d3-e2c", camP([0, 0, 1600, 844], 1220, 790, 1600, 844), 0);
     fi("#q05d3-e2", 0.15);
     tl.fromTo("#q05d3-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fo("#q05d3-e2", 13.94+0.25);
+    fo("#q05d3-e2", 14.155+0.25);
     tl.set("#q05d3-e3c", camP([0, 0, 1920, 1076], 1220, 790, 1920, 1076), 0);
-    fi("#q05d3-e3", 13.94+0.25);
+    fi("#q05d3-e3", 14.155+0.25);
     tl.fromTo("#q05d3-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
     fi("#q05d3-e4", 0.8+0.35);
-    fi("#q05d3-e5", 5.43+0.35);
-    fi("#q05d3-e6", 13.94+0.35);
-    tl.to({}, { duration: 38.467 }, 0);
+    fi("#q05d3-e5", 5.531+0.35);
+    fi("#q05d3-e6", 14.155+0.35);
+    tl.to({}, { duration: 38.9 }, 0);
     window.__timelines["q05d3"] = tl;
   </script>
 </template>

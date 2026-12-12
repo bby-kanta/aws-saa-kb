@@ -95,8 +95,8 @@
     </svg>
     <div id="q05d1-e1" class="v-title" style="left:80px;top:98px">重複とは何か：前から数字を比べる</div>
     <div class="v-panel" id="q05d1-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q05d1-e2c"><img src="assets/diagrams/cidr-fixed-digits.png" width="1600" height="1004" alt=""><div class="v-hl " id="q05d1-e2h0" style="left:80px;top:280px;width:1470px;height:480px"></div></div><div class="src">図：cidr-fixed-digits</div></div>
-    <div id="q05d1-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:139px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>まず、重複とは何かです。2つの範囲に、同じアドレスが、<br>1つでも含まれることです。確かめ方は、1つだけです。</div></div>
-    <div id="q05d1-e4" class="k-card" style="left:1300px;top:325px;width:580px;height:168px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>10.0.10.0/24と10.0.20.0/24は、<br>1つ目と2つ目が同じで、3つ目が、10と20で違います。<br>1つでも違うので、かぶりません。</div></div>
+    <div id="q05d1-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>まず、重複とは何かです。2つの範囲に、同じアドレスが、1つでも含まれることです。確かめ方は、1つだけです。</div></div>
+    <div id="q05d1-e4" class="k-card" style="left:1300px;top:323px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>10.0.10.0/24と10.0.20.0/24は、1つ目と2つ目が同じで、3つ目が、10と20で違います。1つでも違うので、かぶりません。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -112,10 +112,10 @@
         fi("#q05d1-e1", 0.15);
     tl.set("#q05d1-e2c", camP([0, 0, 1600, 1004], 1220, 790, 1600, 1004), 0);
     fi("#q05d1-e2", 0.15);
-    tl.fromTo("#q05d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.8+0.5);
-    fi("#q05d1-e3", 6.8+0.35);
-    fi("#q05d1-e4", 20.39+0.35);
-    tl.to({}, { duration: 33.567 }, 0);
+    tl.fromTo("#q05d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.843+0.5);
+    fi("#q05d1-e3", 6.843+0.35);
+    fi("#q05d1-e4", 20.523+0.35);
+    tl.to({}, { duration: 33.733 }, 0);
     window.__timelines["q05d1"] = tl;
   </script>
 </template>

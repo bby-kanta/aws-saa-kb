@@ -21,16 +21,16 @@
     tl.fromTo(["#q10a-label", "#q10a-src"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
     tl.fromTo("#q10a-q", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.3);
     tl.fromTo(".q10a-qo", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: "power2.out" }, 0.8);
-    tl.fromTo("#q10a-ask", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.15);
-    const cues = {"A":21.57+0.25,"B":28.19+0.25,"C":37.1+0.25,"D":45.46+0.25};
+    tl.fromTo("#q10a-ask", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.224);
+    const cues = {"A":21.739+0.25,"B":28.454+0.25,"C":37.483+0.25,"D":45.936+0.25};
     Object.entries(cues).forEach(([letter, cue]) => {
       const sel = "#q10a-o" + letter.toLowerCase();
       const others = ["A", "B", "C", "D"].filter((x) => x !== letter).map((x) => "#q10a-o" + x.toLowerCase());
       tl.to(others, { opacity: 0.42, duration: 0.2 }, cue);
       tl.to(sel, { opacity: 1, borderColor: "#232F3E", backgroundColor: "#FFF7F0", duration: 0.2 }, cue);
     });
-    tl.to(".q10a-qo", { opacity: 1, borderColor: "#D0D5DD", backgroundColor: "#FFFFFF", duration: 0.25 }, 51.95);
-    tl.to({}, { duration: 62.467 }, 0);
+    tl.to(".q10a-qo", { opacity: 1, borderColor: "#D0D5DD", backgroundColor: "#FFFFFF", duration: 0.25 }, 52.533);
+    tl.to({}, { duration: 63.134 }, 0);
     window.__timelines["q10a"] = tl;
   </script>
 </template>

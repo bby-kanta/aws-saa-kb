@@ -95,8 +95,8 @@
     </svg>
     <div id="q11d2-e1" class="v-title" style="left:80px;top:98px">プライベートDNS</div>
     <div class="v-panel" id="q11d2-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q11d2-e2c"><img src="assets/diagrams/interface-endpoint-ssm.png" width="1920" height="1016" alt=""><div class="v-hl " id="q11d2-e2h0" style="left:45px;top:170px;width:970px;height:520px"></div></div><div class="src">図：interface-endpoint-ssm</div></div>
-    <div id="q11d2-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:197px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>次に、プライベートDNSです。有効にすると、いつもの、<br>SSMのサービス名が、エンドポイントの<b>ENI</b>の、<br>プライベートIPアドレスに、解決されます。使うには、<br><b>VPC</b>のDNSホスト名と、DNS解決が、<br>有効である必要があります。</div></div>
-    <div id="q11d2-e4" class="k-card" style="left:1300px;top:383px;width:580px;height:139px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>無効だと、サービス名は、<br>インターネット側のアドレスに解決されて、<br>インターネットに出られない構成では、つながりません。</div></div>
+    <div id="q11d2-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:206px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>次に、プライベートDNSです。有効にすると、いつもの、SSMのサービス名が、エンドポイントの<b>ENI</b>の、プライベートIPアドレスに、解決されます。使うには、<b>VPC</b>のDNSホスト名と、DNS解決が、有効である必要があります。</div></div>
+    <div id="q11d2-e4" class="k-card" style="left:1300px;top:392px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>無効だと、サービス名は、インターネット側のアドレスに解決されて、インターネットに出られない構成では、つながりません。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -114,8 +114,8 @@
     fi("#q11d2-e2", 0.15);
     tl.fromTo("#q11d2-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
     fi("#q11d2-e3", 0.8+0.35);
-    fi("#q11d2-e4", 18.95+0.35);
-    tl.to({}, { duration: 27.467 }, 0);
+    fi("#q11d2-e4", 19.067+0.35);
+    tl.to({}, { duration: 27.667 }, 0);
     window.__timelines["q11d2"] = tl;
   </script>
 </template>

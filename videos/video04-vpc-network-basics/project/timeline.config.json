@@ -1671,5 +1671,11 @@
    "title": "まとめ",
    "at": "sum"
   }
- ]
+ ],
+ "bgm": {
+  "src": "assets/bgm/bed.wav",
+  "speech_volume": 0.125,
+  "idle_volume": 0.2,
+  "license": "OpenTracks 音源（bgm_playlist.json の credits_text）。OpenTracks 音源利用ライセンス"
+ }
 }

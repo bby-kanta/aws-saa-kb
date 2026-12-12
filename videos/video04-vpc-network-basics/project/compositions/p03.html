@@ -96,9 +96,9 @@
     <div id="p03-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
     <div id="p03-e2" class="v-title" style="left:270px;top:98px">2. 予約される5個</div>
     <div class="v-panel" id="p03-e3" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="p03-e3c"><img src="assets/diagrams/subnet-reserved-5.png" width="1920" height="980" alt=""><div class="v-hl " id="p03-e3h0" style="left:55px;top:200px;width:1810px;height:180px"></div></div><div class="src">図：subnet-reserved-5</div></div>
-    <div id="p03-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div>.0 ネットワーク<br>.1 VPCルーター<br>.2 DNSサーバー<br>.3 将来用<br>.255 末尾</div></div>
-    <div id="p03-e5" class="k-card" style="left:1300px;top:296px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div><span style='font-size:42px'><b>256 − 5 ＝ 251</b></span><br>使えるのは .4〜.254</div></div>
-    <div id="p03-e6" class="k-card" style="left:1300px;top:422px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>VPCもサブネットも<br><b>/16より大きい範囲<br>（/8など）は使えない</b></div></div>
+    <div id="p03-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:206px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div>.0 ネットワーク<br>.1 VPCルーター<br>.2 DNSサーバー<br>.3 将来用<br>.255 末尾</div></div>
+    <div id="p03-e5" class="k-card" style="left:1300px;top:392px;width:580px;height:103px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div><span style='font-size:42px'><b>256 − 5 ＝ 251</b></span><br>使えるのは .4〜.254</div></div>
+    <div id="p03-e6" class="k-card" style="left:1300px;top:511px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>VPCもサブネットも<br><b>/16より大きい範囲<br>（/8など）は使えない</b></div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -116,10 +116,10 @@
     tl.set("#p03-e3c", camP([0, 0, 1920, 980], 1220, 790, 1920, 980), 0);
     fi("#p03-e3", 0.15);
     tl.fromTo("#p03-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fi("#p03-e4", 3.57+0.4);
-    fi("#p03-e5", 22.16+0.3);
-    fi("#p03-e6", 28.66+0.3);
-    tl.to({}, { duration: 34.967 }, 0);
+    fi("#p03-e4", 3.643+0.4);
+    fi("#p03-e5", 22.283+0.3);
+    fi("#p03-e6", 28.859+0.3);
+    tl.to({}, { duration: 35.233 }, 0);
     window.__timelines["p03"] = tl;
   </script>
 </template>

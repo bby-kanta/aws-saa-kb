@@ -96,10 +96,10 @@
     <div id="p02-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
     <div id="p02-e2" class="v-title" style="left:270px;top:98px">1. IPアドレスとCIDRの読み方</div>
     <div class="v-panel" id="p02-e3" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="p02-e3c"><img src="assets/diagrams/cidr-fixed-digits.png" width="1600" height="1004" alt=""><div class="v-hl " id="p02-e3h0" style="left:80px;top:280px;width:1470px;height:480px"></div></div><div class="src">図：cidr-fixed-digits</div></div>
-    <div id="p02-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>10.0.10.5<br>＝ <b>10 / 0 / 10 / 5</b><br>0〜255の数字が4つ</div></div>
-    <div id="p02-e5" class="k-card" style="left:1300px;top:296px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div><b>/8</b> 10.○.○.○<br>動く数字3つ → 約1677万個</div></div>
-    <div id="p02-e6" class="k-card" style="left:1300px;top:422px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div><b>/16</b> 10.0.○.○<br>動く数字2つ → 65,536個</div></div>
-    <div id="p02-e7" class="k-card" style="left:1300px;top:548px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div><b>/24</b> 10.0.10.○<br>動く数字1つ → 256個</div></div>
+    <div id="p02-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>10.0.10.5<br>＝ <b>10 / 0 / 10 / 5</b><br>0〜255の数字が4つ</div></div>
+    <div id="p02-e5" class="k-card" style="left:1300px;top:323px;width:580px;height:103px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div><b>/8</b> 10.○.○.○<br>動く数字3つ → 約1677万個</div></div>
+    <div id="p02-e6" class="k-card" style="left:1300px;top:442px;width:580px;height:103px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div><b>/16</b> 10.0.○.○<br>動く数字2つ → 65,536個</div></div>
+    <div id="p02-e7" class="k-card" style="left:1300px;top:561px;width:580px;height:103px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div><b>/24</b> 10.0.10.○<br>動く数字1つ → 256個</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -117,11 +117,11 @@
     tl.set("#p02-e3c", camP([0, 0, 1600, 1004], 1220, 790, 1600, 1004), 0);
     fi("#p02-e3", 0.15);
     tl.fromTo("#p02-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fi("#p02-e4", 4.63+0.4);
-    fi("#p02-e5", 23.27+0.2);
-    fi("#p02-e6", 30.68+0.2);
-    fi("#p02-e7", 38.16+0.2);
-    tl.to({}, { duration: 51.8 }, 0);
+    fi("#p02-e4", 4.699+0.4);
+    fi("#p02-e5", 23.462+0.2);
+    fi("#p02-e6", 30.934+0.2);
+    fi("#p02-e7", 38.523+0.2);
+    tl.to({}, { duration: 52.267 }, 0);
     window.__timelines["p02"] = tl;
   </script>
 </template>

@@ -95,7 +95,7 @@
     </svg>
     <div id="q10d4-e1" class="v-title" style="left:80px;top:98px">実際の会社だと</div>
     <div class="v-panel" id="q10d4-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q10d4-e2c"><img src="assets/diagrams/s3-gateway-endpoint-routes.png" width="1920" height="1016" alt=""><div class="v-hl " id="q10d4-e2h0" style="left:35px;top:170px;width:980px;height:520px"></div></div><div class="src">図：s3-gateway-endpoint-routes</div></div>
-    <div id="q10d4-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:139px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>実際の会社だと、本番の<b>VPC</b>には、<br>S3の<b>ゲートウェイ型</b>を標準で作り、エンドポイントポリシーで、<br>自社のバケットだけに絞ります。</div></div>
+    <div id="q10d4-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>実際の会社だと、本番の<b>VPC</b>には、S3の<b>ゲートウェイ型</b>を標準で作り、エンドポイントポリシーで、自社のバケットだけに絞ります。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -113,7 +113,7 @@
     fi("#q10d4-e2", 0.15);
     tl.fromTo("#q10d4-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
     fi("#q10d4-e3", 0.8+0.35);
-    tl.to({}, { duration: 10.6 }, 0);
+    tl.to({}, { duration: 10.667 }, 0);
     window.__timelines["q10d4"] = tl;
   </script>
 </template>

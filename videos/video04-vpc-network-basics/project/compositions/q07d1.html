@@ -95,8 +95,8 @@
     </svg>
     <div id="q07d1-e1" class="v-title" style="left:80px;top:98px">入口は、関連付けたサブネットのENI</div>
     <div class="v-panel" id="q07d1-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q07d1-e2c"><img src="assets/diagrams/client-vpn-two-az.png" width="1920" height="1074" alt=""><div class="v-hl " id="q07d1-e2h0" style="left:0px;top:120px;width:940px;height:720px"></div><div class="v-hl g" id="q07d1-e2h1" style="left:980px;top:120px;width:940px;height:720px"></div></div><div class="src">図：client-vpn-two-az</div></div>
-    <div id="q07d1-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:197px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>公式のドキュメントでは、<b>サブネット</b>を関連付けると、<br>その<b>サブネット</b>に、Client <br>VPNのネットワークインターフェイスが作られる、<br>と書かれています。<b>VPC</b>に入る通信は、この<b>ENI</b>を通ります。</div></div>
-    <div id="q07d1-e4" class="k-card" style="left:1300px;top:383px;width:580px;height:139px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>つまり、関連付けた<b>サブネット</b>の数が、入口の数です。<br>1aだけなら、入口は1つ。1aに障害が起きると、<br>入口がなくなります。</div></div>
+    <div id="q07d1-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:206px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>公式のドキュメントでは、<b>サブネット</b>を関連付けると、その<b>サブネット</b>に、<b>Client VPN</b>のネットワークインターフェイスが作られる、と書かれています。<b>VPC</b>に入る通信は、この<b>ENI</b>を通ります。</div></div>
+    <div id="q07d1-e4" class="k-card" style="left:1300px;top:392px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>つまり、関連付けた<b>サブネット</b>の数が、入口の数です。1aだけなら、入口は1つ。1aに障害が起きると、入口がなくなります。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -112,12 +112,12 @@
         fi("#q07d1-e1", 0.15);
     tl.set("#q07d1-e2c", camP([0, 0, 1920, 1074], 1220, 790, 1920, 1074), 0);
     fi("#q07d1-e2", 0.15);
-    tl.fromTo("#q07d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.64+0.4);
-    tl.to("#q07d1-e2h0", { opacity: 0, duration: 0.3 }, 18.23+0.4);
-    tl.fromTo("#q07d1-e2h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 18.23+0.4);
-    fi("#q07d1-e3", 4.64+0.35);
-    fi("#q07d1-e4", 18.23+0.35);
-    tl.to({}, { duration: 28.7 }, 0);
+    tl.fromTo("#q07d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.688+0.4);
+    tl.to("#q07d1-e2h0", { opacity: 0, duration: 0.3 }, 18.411+0.4);
+    tl.fromTo("#q07d1-e2h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 18.411+0.4);
+    fi("#q07d1-e3", 4.688+0.35);
+    fi("#q07d1-e4", 18.411+0.35);
+    tl.to({}, { duration: 28.9 }, 0);
     window.__timelines["q07d1"] = tl;
   </script>
 </template>

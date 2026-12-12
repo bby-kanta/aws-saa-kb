@@ -96,9 +96,9 @@
     <div id="p06-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
     <div id="p06-e2" class="v-title" style="left:270px;top:98px">5. ルートテーブル</div>
     <div class="v-panel" id="p06-e3" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="p06-e3c"><img src="assets/diagrams/route-tables-per-subnet.png" width="1920" height="1071" alt=""><div class="v-hl " id="p06-e3h0" style="left:1210px;top:175px;width:690px;height:640px"></div></div><div class="src">図：route-tables-per-subnet</div></div>
-    <div id="p06-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div>① サブネットは同時に1つ<br>② 1つを複数で共有できる<br>③ 紐づけなし＝メイン</div></div>
-    <div id="p06-e5" class="k-card" style="left:1300px;top:296px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>local ルート<br><span class='k-mono'>10.0.0.0/16 → local</span><br>最初から入っていて消せない</div></div>
-    <div id="p06-e6" class="k-card" style="left:1300px;top:422px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>パブリック<br><span class='k-mono'>0.0.0.0/0 → IGW</span><br>プライベート<br><span class='k-mono'>0.0.0.0/0 → 同じAZのNAT</span></div></div>
+    <div id="p06-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div>① サブネットは同時に1つ<br>② 1つを複数で共有できる<br>③ 紐づけなし＝メイン</div></div>
+    <div id="p06-e5" class="k-card" style="left:1300px;top:323px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>local ルート<br><span class='k-mono'>10.0.0.0/16 → local</span><br>最初から入っていて消せない</div></div>
+    <div id="p06-e6" class="k-card" style="left:1300px;top:476px;width:580px;height:172px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>パブリック<br><span class='k-mono'>0.0.0.0/0 → IGW</span><br>プライベート<br><span class='k-mono'>0.0.0.0/0 → 同じAZのNAT</span></div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -116,10 +116,10 @@
     tl.set("#p06-e3c", camP([0, 0, 1920, 1071], 1220, 790, 1920, 1071), 0);
     fi("#p06-e3", 0.15);
     tl.fromTo("#p06-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fi("#p06-e4", 3.15+0.4);
-    fi("#p06-e5", 20.54+0.3);
-    fi("#p06-e6", 27.06+0.3);
-    tl.to({}, { duration: 42.533 }, 0);
+    fi("#p06-e4", 3.227+0.4);
+    fi("#p06-e5", 20.715+0.3);
+    fi("#p06-e6", 27.323+0.3);
+    tl.to({}, { duration: 42.9 }, 0);
     window.__timelines["p06"] = tl;
   </script>
 </template>
