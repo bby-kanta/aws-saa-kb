@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; background: #FFFFFF; }
+    #crd-w { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+    #crd-v { font-size: 58px; font-weight: 800; }
+    #crd-h { font-size: 34px; font-weight: 800; color: #6B7A8C; margin-top: 10px; }
+    #crd-b { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 64px; font-size: 29px; font-weight: 650; color: #3B4B5F; }
+    #crd-o, #crd-r { font-size: 29px; font-weight: 700; color: #3B4B5F; }
+  </style>
+  <div id="root" data-composition-id="crd" data-width="1920" data-height="1080">
+    <div id="crd-w">
+      <div id="crd-v">音声: VOICEVOX:ずんだもん</div>
+      <div id="crd-h">BGM・効果音（OpenTracks）</div>
+      <div id="crd-b"></div>
+      <div id="crd-o">音源：OpenTracks（opentracks.com）</div>
+      <div id="crd-r">参考：AWS 公式ドキュメント</div>
+    </div>
+  </div>
+  <script>
+    const CREDIT_ITEMS = [
+      "BGM: （曲名・作曲者名は box が確定後に差し替え）",
+      "正解パート: Regu『START!!』"
+    ];
+    document.querySelector("#crd-b").innerHTML = CREDIT_ITEMS.map((x) => `<div>${x}</div>`).join("");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#crd-w", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+    tl.to("#crd-w", { opacity: 0, duration: 0.8 }, 10.0 - 1.2);
+    tl.to({}, { duration: 10.0 }, 0);
+    window.__timelines["crd"] = tl;
+  </script>
+</template>

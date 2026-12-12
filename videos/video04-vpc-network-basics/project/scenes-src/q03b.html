@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q03b" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q03b-e1" class="k-chip ok" style="left:80px;top:96px">Q3</div>
+    <div id="q03b-e2" class="v-title" style="left:210px;top:98px">正解と理由</div>
+    <div id="q03b-e3" class="k-card" style="left:60px;top:160px;width:540px;height:385px;border-color:#2E8B57;border-width:4px;"></div>
+    <div id="q03b-e4" class="k-chip ok" style="left:84px;top:180px;font-size:34px;">正解 C</div>
+    <div id="q03b-e5" class="k-t" style="left:84px;top:252px;width:500px;font-size:23px;font-weight:800;color:#1F4E8C;line-height:1.35">S3 用のゲートウェイ型 VPC エンドポイント（aws_vpc_endpoint、vpc_endpoint_type = Gateway）</div>
+    <div id="q03b-e6" class="k-card" style="left:60px;top:575px;width:540px;height:100px;display:flex;align-items:center;padding:0 60px 0 88px;font-size:21px;font-weight:700;line-height:1.25">AWS::ElasticLoadBalancingV2::LoadBalancer…</div>
+    <div id="q03b-e7" class="k-box" style="left:74px;top:597px;width:56px;height:56px;background:#232F3E;font-size:30px">A</div>
+    <div id="q03b-e8" class="k-x" style="left:525px;top:599px">✕</div>
+    <div id="q03b-e9" class="k-card" style="left:60px;top:690px;width:540px;height:100px;display:flex;align-items:center;padding:0 60px 0 88px;font-size:21px;font-weight:700;line-height:1.25">AWS::EC2::NatGateway / aws_nat_gateway（NA…</div>
+    <div id="q03b-e10" class="k-box" style="left:74px;top:712px;width:56px;height:56px;background:#232F3E;font-size:30px">B</div>
+    <div id="q03b-e11" class="k-x" style="left:525px;top:714px">✕</div>
+    <div id="q03b-e12" class="k-card" style="left:60px;top:805px;width:540px;height:100px;display:flex;align-items:center;padding:0 60px 0 88px;font-size:21px;font-weight:700;line-height:1.25">Systems Manager 用のインターフェイス型 VPC エンドポイント（a…</div>
+    <div id="q03b-e13" class="k-box" style="left:74px;top:827px;width:56px;height:56px;background:#232F3E;font-size:30px">D</div>
+    <div id="q03b-e14" class="k-x" style="left:525px;top:829px">✕</div>
+    <div class="v-panel" id="q03b-e15" style="left:630px;top:160px;width:1250px;height:790px"><div class="cam" id="q03b-e15c"><img src="assets/diagrams/eni-owners.png" width="1920" height="1081" alt=""><div class="v-hl " id="q03b-e15h0" style="left:40px;top:390px;width:1280px;height:450px"></div></div><div class="src">図：eni-owners</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q03b-e1", 0.1);
+    fi("#q03b-e2", 0.15);
+    fi("#q03b-e3", {{q03b-01}});
+    pop("#q03b-e4", {{q03b-01}}+0.1);
+    fi("#q03b-e5", {{q03b-01}}+0.35);
+    fi("#q03b-e6", {{q03b-01}}+0.5);
+    fi("#q03b-e7", {{q03b-01}}+0.5);
+    pop("#q03b-e8", {{q03b-01}}+0.85);
+    fi("#q03b-e9", {{q03b-01}}+0.5);
+    fi("#q03b-e10", {{q03b-01}}+0.5);
+    pop("#q03b-e11", {{q03b-01}}+0.97);
+    fi("#q03b-e12", {{q03b-01}}+0.5);
+    fi("#q03b-e13", {{q03b-01}}+0.5);
+    pop("#q03b-e14", {{q03b-01}}+1.0899999999999999);
+    tl.set("#q03b-e15c", camP([0, 0, 1920, 1081], 1250, 790, 1920, 1081), 0);
+    fi("#q03b-e15", {{q03b-01}}+0.55);
+    tl.fromTo("#q03b-e15h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q03b-01}}+0.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q03b"] = tl;
+  </script>
+</template>

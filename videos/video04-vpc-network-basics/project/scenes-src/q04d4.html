@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q04d4" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q04d4-e1" class="v-title" style="left:80px;top:98px">ローカルルートと、いちばん細かい行が優先</div>
+    <div class="v-panel" id="q04d4-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q04d4-e2c"><img src="assets/diagrams/route-tables-per-subnet.png" width="1920" height="1071" alt=""><div class="v-hl " id="q04d4-e2h0" style="left:1210px;top:175px;width:690px;height:640px"></div></div><div class="src">図：route-tables-per-subnet</div></div>
+    <div id="q04d4-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:168px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>ルートは、いちばん細かい範囲が優先です。<br>10.0.10.5宛ては、ローカルと、<br>0.0.0.0/0の両方に当てはまりますが、<br>細かいローカルが使われます。</div></div>
+    <div id="q04d4-e4" class="k-card" style="left:1300px;top:354px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>ローカルルートは、消せません。これは、5問目の重複の話でも、<br>効いてきます。</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q04d4-e1", 0.15);
+    tl.set("#q04d4-e2c", camP([0, 0, 1920, 1071], 1220, 790, 1920, 1071), 0);
+    fi("#q04d4-e2", 0.15);
+    tl.fromTo("#q04d4-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q04d4-01}}+0.5);
+    fi("#q04d4-e3", {{q04d4-01}}+0.35);
+    fi("#q04d4-e4", {{q04d4-02}}+0.35);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q04d4"] = tl;
+  </script>
+</template>

@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="p04" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="p04-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
+    <div id="p04-e2" class="v-title" style="left:270px;top:98px">3. VPCの範囲をサブネットに切り分ける</div>
+    <div class="v-panel" id="p04-e3" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="p04-e3c"><img src="assets/diagrams/vpc-network-map.png" width="1920" height="1069" alt=""><div class="v-hl " id="p04-e3h0" style="left:55px;top:190px;width:1360px;height:620px"></div></div><div class="src">図：vpc-network-map</div></div>
+    <div class="v-panel" id="p04-e4" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="p04-e4c"><img src="assets/diagrams/cidr-inside-is-ok.png" width="1600" height="811" alt=""><div class="v-hl " id="p04-e4h0" style="left:235px;top:235px;width:900px;height:260px"></div></div><div class="src">図：cidr-inside-is-ok</div></div>
+    <div id="p04-e5" class="k-card" style="left:1300px;top:170px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div>条件3つ<br>① VPCの範囲の中<br>② ほかと重ならない<br>③ 1つのAZだけ</div></div>
+    <div id="p04-e6" class="k-card" style="left:1300px;top:296px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>IGW宛てがある<br>→ <b>パブリック</b><br>ない → <b>プライベート</b></div></div>
+    <div id="p04-e7" class="k-card" style="left:1300px;top:422px;width:580px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div>0番台 パブリック<br>10番台 アプリ<br>20番台 DB<br><span style='font-size:22px'>3つ目の数字で用途を分ける</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#p04-e1", 0.1);
+    fi("#p04-e2", 0.15);
+    tl.set("#p04-e3c", camP([0, 0, 1920, 1069], 1220, 790, 1920, 1069), 0);
+    fi("#p04-e3", 0.15);
+    tl.fromTo("#p04-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{p04-01}}+0.5);
+    fo("#p04-e3", {{p04-03}}+0.25);
+    tl.set("#p04-e4c", camP([0, 0, 1600, 811], 1220, 790, 1600, 811), 0);
+    fi("#p04-e4", {{p04-03}}+0.25);
+    tl.fromTo("#p04-e4h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{p04-01}}+0.5);
+    fi("#p04-e5", {{p04-02}}+0.4);
+    fi("#p04-e6", {{p04-04}}+0.3);
+    fi("#p04-e7", {{p04-05}}+0.3);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["p04"] = tl;
+  </script>
+</template>
