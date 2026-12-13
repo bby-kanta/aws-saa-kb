@@ -10,7 +10,7 @@ allowed-tools:
 permissions:
   allow:
     - Read(videos/**)
-    - Read(tools/**)
+    - Read(.agents/skills/ryo-hyperframes/scripts/**)
     - Write(videos/**)
     - Exec(git)
     - Exec(python)
@@ -116,14 +116,14 @@ This skill is for the implementation role normally assigned to りょう: scene 
 
 依頼文は、この動画だけの条件（その回の図の規則など）をここに足すことはできますが、このセクションをゆるめることはできません。依頼文にこのセクションと違う書き方があれば、厳しいほうに従います。
 
-チェックスクリプトは KB の `tools/hyperframes-checks/` にあるものを、リポジトリのルートから使います。動画フォルダに `tools/overflow_check.mjs` や `tools/content_check.py` の写しがあっても使いません。スクリプトは書き換えません（誤検出だと思ったら直さずに報告します）。
+チェックスクリプトはこのスキルの `.agents/skills/ryo-hyperframes/scripts/` にあるものを、リポジトリのルートから使います。動画フォルダに `tools/overflow_check.mjs` や `tools/content_check.py` の写しがあっても使いません。スクリプトは書き換えません（誤検出だと思ったら直さずに報告します）。
 
 Devin の実行時間はいくらかけてもよい。急がず、下の項目を省略せず順に行う。「問題なさそう」で済ませない。見たものだけを OK にする。
 
 1. **A. スクリプトを全部通す**: リポジトリのルートで、対象の動画フォルダ `videos/<video-slug>/` に対して次の3つを実行する。
    - 対象の `project/` で `npx hyperframes check`
-   - `node tools/hyperframes-checks/overflow_check.mjs videos/<video-slug>/project`
-   - `python3 tools/hyperframes-checks/content_check.py videos/<video-slug> --review`
+   - `node .agents/skills/ryo-hyperframes/scripts/overflow_check.mjs videos/<video-slug>/project`
+   - `python3 .agents/skills/ryo-hyperframes/scripts/content_check.py videos/<video-slug> --review`
 
    1つでもエラーが出たら、原因を直してから3つとも最初からやり直す。エラー0件になるまで繰り返す（途中で push しない）。3つのスクリプトは書き換えない。
 2. **B. 全シーンを自分の目で見る**: 対象の `project/` で `npx hyperframes@<project/package.json のバージョン> snapshot --review`（各シーンの頭＋0.3秒と中間、カット前後のコマ）に加えて、シーンごとに `snapshot --composition <シーンid> --frames 5` でそのシーンの全体を撮る。コンタクトシートを **全シーン** 見る（一部のシーンだけ、は不可）。
@@ -138,7 +138,7 @@ Devin の実行時間はいくらかけてもよい。急がず、下の項目�
    - 次に全シーンの表（1シーン1行）: `| シーンid | OK または 直した | メモ（見たこと、直した内容） |`（各行の先頭の列はシーンid、2列目は **OK** か **直した** のどちらか1語）。
    - 表の下に、直せなかったこと・迷ったこと・勘太さんに伝えたい懸念の一覧（無ければ「なし」）。
    - 最後に次の3行を、実際に実行した結果の言葉で、そのまま書く: `content_check: exit 0` / `overflow_check: exit 0` / `hyperframes check: エラー 0 件`。
-   - 書いたら `python3 tools/hyperframes-checks/content_check.py videos/<video-slug> --review` をもう一度実行し、エラー0件を確かめる。
+   - 書いたら `python3 .agents/skills/ryo-hyperframes/scripts/content_check.py videos/<video-slug> --review` をもう一度実行し、エラー0件を確かめる。
 
 ## Final response
 
