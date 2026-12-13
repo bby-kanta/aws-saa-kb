@@ -83,6 +83,12 @@ video04「VPC ネットワーク基礎」解説動画用の図（D16）。aws_ec
 - 複数のサブネットを関連付けるときは、それぞれ別の AZ にします（1 つの AZ に 1 つ）。
 - 出典：[AWS Client VPN target networks](https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/cvpn-working-target.html)
 
+## 解説動画
+
+Q6（クライアント CIDR）と Q7（複数 AZ の関連付け）の深掘りで扱っています。
+
+- [CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問](../videos/video04-vpc-network-basics/README.md)（[YouTube](https://youtu.be/WllHDTQscvU)、公開、46:52）
+
 ## 関連トピック
 - [Site-to-Site VPN](site-to-site-vpn.md)：拠点のネットワークと VPC をつなぐのが Site-to-Site VPN、1 台ずつの PC をつなぐのが Client VPN
 - [フェデレーション（Okta と IAM Identity Center）](identity-federation.md)：同じ Okta を、コンソールへのログインは Identity Center、VPC への接続は Client VPN の SAML 認証に使う

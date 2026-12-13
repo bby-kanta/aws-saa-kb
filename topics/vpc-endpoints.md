@@ -76,6 +76,10 @@ Q1・Q4 の構成図で、S3 のゲートウェイ型（ENI なし、ルート�
 
 - [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、公開、27:21）
 
+Q10（S3 のゲートウェイ型）と Q11（SSM のインターフェイス型）の深掘りで扱っています。
+
+- [CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問](../videos/video04-vpc-network-basics/README.md)（[YouTube](https://youtu.be/WllHDTQscvU)、公開、46:52）
+
 ## 関連トピック
 
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：インターフェイス型エンドポイントの SG で 443 を許可
