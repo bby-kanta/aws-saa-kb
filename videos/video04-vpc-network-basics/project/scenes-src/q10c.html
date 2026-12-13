@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q10c" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q10c-e1" class="k-chip warn" style="left:80px;top:96px">Q10</div>
+    <div id="q10c-e2" class="v-title" style="left:240px;top:98px">陥りやすいポイント</div>
+    <div id="q10c-e3" class="v-opt" style="left:60px;top:165px;width:1100px;font-size:21px;border-color:#E8772E;"><span class="k">C</span>S3 用のインターフェイス型 VPC エンドポイント（aws_vpc_endpoint、vpc_endpoint_type = Interface）を各 AZ に作成し、プライベート DNS を有効にして名前解決で接続する</div>
+    <div class="v-panel" id="q10c-e4" style="left:1200px;top:165px;width:660px;height:430px"><div class="cam" id="q10c-e4c"><img src="assets/diagrams/gateway-vs-interface-endpoint.png" width="1920" height="1056" alt=""><div class="v-hl " id="q10c-e4h0" style="left:15px;top:125px;width:930px;height:765px"></div><div class="v-hl g" id="q10c-e4h1" style="left:965px;top:125px;width:940px;height:765px"></div></div><div class="src">図：gateway-vs-interface-endpoint</div></div>
+    <div id="q10c-e5" class="k-card" style="left:60px;top:540px;width:1800px;height:240px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:27px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>つまずきやすいのは、Cです。</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q10c-e1", 0.1);
+    fi("#q10c-e2", 0.15);
+    fi("#q10c-e3", {{q10c-01}}+0.25);
+    tl.set("#q10c-e4c", camP([0, 0, 1920, 1056], 660, 430, 1920, 1056), 0);
+    fi("#q10c-e4", {{q10c-01}}+0.35);
+    tl.fromTo("#q10c-e4h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q10c-01}}+0.4);
+    tl.to("#q10c-e4h0", { opacity: 0, duration: 0.3 }, {{q10c-02}}+0.4);
+    tl.fromTo("#q10c-e4h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q10c-02}}+0.4);
+    fi("#q10c-e5", {{q10c-01}}+0.35);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q10c"] = tl;
+  </script>
+</template>

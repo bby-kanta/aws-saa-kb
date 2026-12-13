@@ -1,0 +1,1503 @@
+{
+ "title": "CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問",
+ "total_est": 2789.3799999999997,
+ "scenes": [
+  {
+   "id": "ttl",
+   "title": "タイトル",
+   "chapter": "タイトル",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": false,
+   "est_start": 0.0,
+   "est_dur": 11.8,
+   "lines": [
+    "ttl-01"
+   ]
+  },
+  {
+   "id": "p01",
+   "title": "事前学習0：この動画で使う地図",
+   "chapter": "事前学習：IPの読み方、サブネット、ENI、ルートテーブル、重なり",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 11.8,
+   "est_dur": 36.0,
+   "lines": [
+    "p01-01",
+    "p01-02",
+    "p01-03"
+   ]
+  },
+  {
+   "id": "p02",
+   "title": "事前学習1：IPアドレスとCIDRの読み方",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 47.8,
+   "est_dur": 51.8,
+   "lines": [
+    "p02-01",
+    "p02-02",
+    "p02-03",
+    "p02-04",
+    "p02-05",
+    "p02-06",
+    "p02-07"
+   ]
+  },
+  {
+   "id": "p03",
+   "title": "事前学習2：予約される5個",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 99.6,
+   "est_dur": 35.0,
+   "lines": [
+    "p03-01",
+    "p03-02",
+    "p03-03",
+    "p03-04"
+   ]
+  },
+  {
+   "id": "p04",
+   "title": "事前学習3：VPCの範囲をサブネットに切り分ける",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 134.6,
+   "est_dur": 52.0,
+   "lines": [
+    "p04-01",
+    "p04-02",
+    "p04-03",
+    "p04-04",
+    "p04-05"
+   ]
+  },
+  {
+   "id": "p05",
+   "title": "事前学習4：IPアドレスを持つのはENI",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 186.6,
+   "est_dur": 42.8,
+   "lines": [
+    "p05-01",
+    "p05-02",
+    "p05-03",
+    "p05-04"
+   ]
+  },
+  {
+   "id": "p06",
+   "title": "事前学習5：ルートテーブル",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 229.5,
+   "est_dur": 42.5,
+   "lines": [
+    "p06-01",
+    "p06-02",
+    "p06-03",
+    "p06-04"
+   ]
+  },
+  {
+   "id": "p07",
+   "title": "事前学習6：CIDRの重複（予告）",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 272.0,
+   "est_dur": 33.5,
+   "lines": [
+    "p07-01",
+    "p07-02",
+    "p07-03",
+    "p07-04"
+   ]
+  },
+  {
+   "id": "p08",
+   "title": "事前学習：まとめ3行",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 305.5,
+   "est_dur": 28.9,
+   "lines": [
+    "p08-01",
+    "p08-02",
+    "p08-03"
+   ]
+  },
+  {
+   "id": "brg",
+   "title": "橋渡し",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 334.4,
+   "est_dur": 4.3,
+   "lines": [
+    "brg-01"
+   ]
+  },
+  {
+   "id": "q01a",
+   "title": "Q1 問題文",
+   "chapter": "Q1：/24 のサブネットに EC2 は何台入る？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 338.7,
+   "est_dur": 43.4,
+   "lines": [
+    "q01a-01",
+    "q01a-02",
+    "q01a-03",
+    "q01a-04",
+    "q01a-05"
+   ]
+  },
+  {
+   "id": "q01t",
+   "title": "Q1 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 382.1,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q01b",
+   "title": "Q1 正解 C",
+   "chapter": "Q1 正解：C",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 387.1,
+   "est_dur": 21.5,
+   "lines": [
+    "q01b-01",
+    "q01b-02"
+   ]
+  },
+  {
+   "id": "q01c",
+   "title": "Q1 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 408.6,
+   "est_dur": 21.2,
+   "lines": [
+    "q01c-01",
+    "q01c-02",
+    "q01c-03"
+   ]
+  },
+  {
+   "id": "q01d1",
+   "title": "Q1 深掘り①：スラッシュ8・16・24の個数と、VPCの中のサブネットの数",
+   "chapter": "Q1 深掘り：サイダーの3つの大きさと、予約の5つ",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 429.9,
+   "est_dur": 30.7,
+   "lines": [
+    "q01d1-01",
+    "q01d1-02",
+    "q01d1-04"
+   ]
+  },
+  {
+   "id": "q01d2",
+   "title": "Q1 深掘り②：予約の5つを1つずつ",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 460.6,
+   "est_dur": 33.3,
+   "lines": [
+    "q01d2-01",
+    "q01d2-02",
+    "q01d2-03"
+   ]
+  },
+  {
+   "id": "q01d3",
+   "title": "Q1 深掘り③：実際の会社だと：余白を残して切る",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 493.9,
+   "est_dur": 20.4,
+   "lines": [
+    "q01d3-01",
+    "q01d3-03"
+   ]
+  },
+  {
+   "id": "q02a",
+   "title": "Q2 問題文",
+   "chapter": "Q2：サブネットはどう切る？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 514.4,
+   "est_dur": 74.0,
+   "lines": [
+    "q02a-01",
+    "q02a-02",
+    "q02a-03",
+    "q02a-04",
+    "q02a-05",
+    "q02a-06",
+    "q02a-07"
+   ]
+  },
+  {
+   "id": "q02t",
+   "title": "Q2 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 588.4,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q02b",
+   "title": "Q2 正解 B",
+   "chapter": "Q2 正解：B",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 593.4,
+   "est_dur": 21.4,
+   "lines": [
+    "q02b-01",
+    "q02b-02"
+   ]
+  },
+  {
+   "id": "q02c",
+   "title": "Q2 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 614.8,
+   "est_dur": 23.4,
+   "lines": [
+    "q02c-01",
+    "q02c-02",
+    "q02c-03"
+   ]
+  },
+  {
+   "id": "q02d1",
+   "title": "Q2 深掘り①：VPCはIPを持たない、持つのはENI",
+   "chapter": "Q2 深掘り：VPCの範囲を、重ならないように、AZごとに切る",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 638.2,
+   "est_dur": 23.8,
+   "lines": [
+    "q02d1-01",
+    "q02d1-02"
+   ]
+  },
+  {
+   "id": "q02d2",
+   "title": "Q2 深掘り②：なぜ切り分けるのか",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 661.9,
+   "est_dur": 15.5,
+   "lines": [
+    "q02d2-01"
+   ]
+  },
+  {
+   "id": "q02d3",
+   "title": "Q2 深掘り③：数値で比べる：重なるサブネット",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 677.4,
+   "est_dur": 49.4,
+   "lines": [
+    "q02d3-01",
+    "q02d3-02",
+    "q02d3-03",
+    "q02d3-04",
+    "q02d3-05"
+   ]
+  },
+  {
+   "id": "q03a",
+   "title": "Q3 問題文",
+   "chapter": "Q3：ENIを作らないのはどれ？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 726.8,
+   "est_dur": 40.2,
+   "lines": [
+    "q03a-01",
+    "q03a-02",
+    "q03a-03",
+    "q03a-04",
+    "q03a-05"
+   ]
+  },
+  {
+   "id": "q03t",
+   "title": "Q3 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 766.9,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q03b",
+   "title": "Q3 正解 C",
+   "chapter": "Q3 正解：C",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 771.9,
+   "est_dur": 30.5,
+   "lines": [
+    "q03b-01",
+    "q03b-02",
+    "q03b-03"
+   ]
+  },
+  {
+   "id": "q03c",
+   "title": "Q3 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 802.5,
+   "est_dur": 18.8,
+   "lines": [
+    "q03c-01",
+    "q03c-02"
+   ]
+  },
+  {
+   "id": "q03d1",
+   "title": "Q3 深掘り①：IPを持つのはENI",
+   "chapter": "Q3 深掘り：ENIを持つもの、持たないもの",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 821.2,
+   "est_dur": 20.3,
+   "lines": [
+    "q03d1-01",
+    "q03d1-02"
+   ]
+  },
+  {
+   "id": "q03d2",
+   "title": "Q3 深掘り②：ENIを持つもの",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 841.5,
+   "est_dur": 24.0,
+   "lines": [
+    "q03d2-01",
+    "q03d2-02"
+   ]
+  },
+  {
+   "id": "q03d3",
+   "title": "Q3 深掘り③：ENIを持たないもの",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 865.6,
+   "est_dur": 25.7,
+   "lines": [
+    "q03d3-01",
+    "q03d3-02"
+   ]
+  },
+  {
+   "id": "q03d4",
+   "title": "Q3 深掘り④：ENIを知ると何が分かるのか",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 891.3,
+   "est_dur": 13.8,
+   "lines": [
+    "q03d4-02"
+   ]
+  },
+  {
+   "id": "q04a",
+   "title": "Q4 問題文",
+   "chapter": "Q4：新しいサブネットのルートテーブルは？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 905.1,
+   "est_dur": 71.1,
+   "lines": [
+    "q04a-01",
+    "q04a-02",
+    "q04a-03",
+    "q04a-04",
+    "q04a-05",
+    "q04a-06",
+    "q04a-07",
+    "q04a-08"
+   ]
+  },
+  {
+   "id": "q04t",
+   "title": "Q4 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 976.2,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q04b",
+   "title": "Q4 正解 B",
+   "chapter": "Q4 正解：B",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 981.2,
+   "est_dur": 24.3,
+   "lines": [
+    "q04b-01",
+    "q04b-02",
+    "q04b-03"
+   ]
+  },
+  {
+   "id": "q04c",
+   "title": "Q4 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1005.4,
+   "est_dur": 16.9,
+   "lines": [
+    "q04c-01",
+    "q04c-02"
+   ]
+  },
+  {
+   "id": "q04d1",
+   "title": "Q4 深掘り①：公式の3つのルール",
+   "chapter": "Q4 深掘り：ルートテーブルは、サブネットごとに作らなくてよい",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1022.3,
+   "est_dur": 22.3,
+   "lines": [
+    "q04d1-01",
+    "q04d1-02"
+   ]
+  },
+  {
+   "id": "q04d2",
+   "title": "Q4 深掘り②：ルートテーブルは、サブネットごとにあるの？",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1044.7,
+   "est_dur": 12.5,
+   "lines": [
+    "q04d2-01",
+    "q04d2-02"
+   ]
+  },
+  {
+   "id": "q04d3",
+   "title": "Q4 深掘り③：実際の会社の形",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1057.2,
+   "est_dur": 17.1,
+   "lines": [
+    "q04d3-01",
+    "q04d3-02"
+   ]
+  },
+  {
+   "id": "q04d4",
+   "title": "Q4 深掘り④：ローカルルートと、いちばん細かい行が優先",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1074.3,
+   "est_dur": 18.8,
+   "lines": [
+    "q04d4-01",
+    "q04d4-02"
+   ]
+  },
+  {
+   "id": "q04d5",
+   "title": "Q4 深掘り⑤：パブリックとプライベートの違い",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1093.1,
+   "est_dur": 11.4,
+   "lines": [
+    "q04d5-01",
+    "q04d5-02"
+   ]
+  },
+  {
+   "id": "q05a",
+   "title": "Q5 問題文",
+   "chapter": "Q5：つなぐVPC同士のCIDRが同じだったら？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1104.6,
+   "est_dur": 63.8,
+   "lines": [
+    "q05a-01",
+    "q05a-02",
+    "q05a-03",
+    "q05a-04",
+    "q05a-05",
+    "q05a-06",
+    "q05a-07"
+   ]
+  },
+  {
+   "id": "q05t",
+   "title": "Q5 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 1168.3,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q05b",
+   "title": "Q5 正解 C",
+   "chapter": "Q5 正解：C",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1173.3,
+   "est_dur": 29.3,
+   "lines": [
+    "q05b-01",
+    "q05b-02",
+    "q05b-03"
+   ]
+  },
+  {
+   "id": "q05c",
+   "title": "Q5 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1202.6,
+   "est_dur": 22.3,
+   "lines": [
+    "q05c-01",
+    "q05c-02"
+   ]
+  },
+  {
+   "id": "q05d1",
+   "title": "Q5 深掘り①：重複とは何か：前から数字を比べる",
+   "chapter": "Q5 深掘り：何と何ならOK、何がNGか。数値で比べる",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1224.9,
+   "est_dur": 33.6,
+   "lines": [
+    "q05d1-01",
+    "q05d1-02",
+    "q05d1-03"
+   ]
+  },
+  {
+   "id": "q05d2",
+   "title": "Q5 深掘り②：中に入るのはOK、かぶるのはNG",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1258.4,
+   "est_dur": 23.4,
+   "lines": [
+    "q05d2-01",
+    "q05d2-03"
+   ]
+  },
+  {
+   "id": "q05d3",
+   "title": "Q5 深掘り③：サブネット同士の、OKとNG",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1281.8,
+   "est_dur": 38.5,
+   "lines": [
+    "q05d3-01",
+    "q05d3-02",
+    "q05d3-03",
+    "q05d3-04",
+    "q05d3-05"
+   ]
+  },
+  {
+   "id": "q05d4",
+   "title": "Q5 深掘り④：VPC同士の、OKとNG",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1320.3,
+   "est_dur": 50.5,
+   "lines": [
+    "q05d4-01",
+    "q05d4-02",
+    "q05d4-03",
+    "q05d4-04",
+    "q05d4-05"
+   ]
+  },
+  {
+   "id": "q05d5",
+   "title": "Q5 深掘り⑤：VPCと本社の、OKとNG",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1370.8,
+   "est_dur": 59.5,
+   "lines": [
+    "q05d5-01",
+    "q05d5-02",
+    "q05d5-03",
+    "q05d5-04",
+    "q05d5-05"
+   ]
+  },
+  {
+   "id": "q05d6",
+   "title": "Q5 深掘り⑥：Client VPNのクライアントの範囲",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1430.3,
+   "est_dur": 33.9,
+   "lines": [
+    "q05d6-01",
+    "q05d6-02",
+    "q05d6-03"
+   ]
+  },
+  {
+   "id": "q05d7",
+   "title": "Q5 深掘り⑦：まとめの表と、実際の会社だと",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1464.1,
+   "est_dur": 49.7,
+   "lines": [
+    "q05d7-01",
+    "q05d7-02",
+    "q05d7-03",
+    "q05d7-04"
+   ]
+  },
+  {
+   "id": "q06a",
+   "title": "Q6 問題文",
+   "chapter": "Q6：Client VPNのクライアントCIDRはどれ？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1513.8,
+   "est_dur": 63.8,
+   "lines": [
+    "q06a-01",
+    "q06a-02",
+    "q06a-03",
+    "q06a-04",
+    "q06a-05",
+    "q06a-06",
+    "q06a-07",
+    "q06a-08"
+   ]
+  },
+  {
+   "id": "q06t",
+   "title": "Q6 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 1577.6,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q06b",
+   "title": "Q6 正解 C",
+   "chapter": "Q6 正解：C",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1582.6,
+   "est_dur": 16.0,
+   "lines": [
+    "q06b-01",
+    "q06b-02"
+   ]
+  },
+  {
+   "id": "q06c",
+   "title": "Q6 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1598.6,
+   "est_dur": 14.2,
+   "lines": [
+    "q06c-01",
+    "q06c-02"
+   ]
+  },
+  {
+   "id": "q06d1",
+   "title": "Q6 深掘り①：3つの範囲を並べる",
+   "chapter": "Q6 深掘り：クライアントの範囲は、VPCとも本社とも、重ねない",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1612.8,
+   "est_dur": 36.6,
+   "lines": [
+    "q06d1-01",
+    "q06d1-02",
+    "q06d1-03"
+   ]
+  },
+  {
+   "id": "q06d2",
+   "title": "Q6 深掘り②：スラッシュ22の読み方と、大きさの決まり",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1649.4,
+   "est_dur": 33.9,
+   "lines": [
+    "q06d2-01",
+    "q06d2-02",
+    "q06d2-03",
+    "q06d2-04"
+   ]
+  },
+  {
+   "id": "q06d3",
+   "title": "Q6 深掘り③：NGの選択肢を数値で見る",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1683.3,
+   "est_dur": 30.5,
+   "lines": [
+    "q06d3-01",
+    "q06d3-03"
+   ]
+  },
+  {
+   "id": "q07a",
+   "title": "Q7 問題文",
+   "chapter": "Q7：Client VPNを、AZ障害でも使い続けるには？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1713.8,
+   "est_dur": 54.3,
+   "lines": [
+    "q07a-01",
+    "q07a-02",
+    "q07a-03",
+    "q07a-04",
+    "q07a-05",
+    "q07a-06",
+    "q07a-07"
+   ]
+  },
+  {
+   "id": "q07t",
+   "title": "Q7 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 1768.1,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q07b",
+   "title": "Q7 正解 D",
+   "chapter": "Q7 正解：D",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1773.1,
+   "est_dur": 22.0,
+   "lines": [
+    "q07b-01",
+    "q07b-02"
+   ]
+  },
+  {
+   "id": "q07c",
+   "title": "Q7 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1795.1,
+   "est_dur": 19.8,
+   "lines": [
+    "q07c-01",
+    "q07c-02"
+   ]
+  },
+  {
+   "id": "q07d1",
+   "title": "Q7 深掘り①：入口は、関連付けたサブネットのENI",
+   "chapter": "Q7 深掘り：入口はサブネットのENI、AZごとに1つ",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1814.8,
+   "est_dur": 28.7,
+   "lines": [
+    "q07d1-01",
+    "q07d1-02",
+    "q07d1-03"
+   ]
+  },
+  {
+   "id": "q07d2",
+   "title": "Q7 深掘り②：2つのAZに関連付ける",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1843.5,
+   "est_dur": 27.1,
+   "lines": [
+    "q07d2-01",
+    "q07d2-02"
+   ]
+  },
+  {
+   "id": "q07d3",
+   "title": "Q7 深掘り③：ほかの選択肢を切る",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1870.6,
+   "est_dur": 24.7,
+   "lines": [
+    "q07d3-01",
+    "q07d3-03"
+   ]
+  },
+  {
+   "id": "q07d4",
+   "title": "Q7 深掘り④：実際の会社だと",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1895.3,
+   "est_dur": 21.8,
+   "lines": [
+    "q07d4-01",
+    "q07d4-02"
+   ]
+  },
+  {
+   "id": "q08a",
+   "title": "Q8 問題文",
+   "chapter": "Q8：NATゲートウェイは、AZごとに置く？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1917.1,
+   "est_dur": 51.8,
+   "lines": [
+    "q08a-01",
+    "q08a-02",
+    "q08a-03",
+    "q08a-04",
+    "q08a-05",
+    "q08a-06",
+    "q08a-07"
+   ]
+  },
+  {
+   "id": "q08t",
+   "title": "Q8 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 1968.9,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q08b",
+   "title": "Q8 正解 B",
+   "chapter": "Q8 正解：B",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1973.9,
+   "est_dur": 17.6,
+   "lines": [
+    "q08b-01",
+    "q08b-02"
+   ]
+  },
+  {
+   "id": "q08c",
+   "title": "Q8 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1991.5,
+   "est_dur": 20.9,
+   "lines": [
+    "q08c-01",
+    "q08c-02"
+   ]
+  },
+  {
+   "id": "q08d1",
+   "title": "Q8 深掘り①：NATゲートウェイはパブリックサブネットのENI",
+   "chapter": "Q8 深掘り：NATはパブリックに置き、ルートテーブルはAZごと",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2012.5,
+   "est_dur": 22.3,
+   "lines": [
+    "q08d1-01",
+    "q08d1-02",
+    "q08d1-03"
+   ]
+  },
+  {
+   "id": "q08d2",
+   "title": "Q8 深掘り②：ルートテーブルをAZごとに分ける",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2034.8,
+   "est_dur": 23.4,
+   "lines": [
+    "q08d2-01",
+    "q08d2-02"
+   ]
+  },
+  {
+   "id": "q08d3",
+   "title": "Q8 深掘り③：AZ障害のときの違い",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2058.1,
+   "est_dur": 15.2,
+   "lines": [
+    "q08d3-01"
+   ]
+  },
+  {
+   "id": "q08d4",
+   "title": "Q8 深掘り④：実際の会社だと",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2073.3,
+   "est_dur": 21.4,
+   "lines": [
+    "q08d4-01",
+    "q08d4-02"
+   ]
+  },
+  {
+   "id": "q09a",
+   "title": "Q9 問題文",
+   "chapter": "Q9：IPv6の外向きだけを許可するには？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2094.8,
+   "est_dur": 53.9,
+   "lines": [
+    "q09a-01",
+    "q09a-02",
+    "q09a-03",
+    "q09a-04",
+    "q09a-05",
+    "q09a-06",
+    "q09a-07"
+   ]
+  },
+  {
+   "id": "q09t",
+   "title": "Q9 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 2148.7,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q09b",
+   "title": "Q9 正解 C",
+   "chapter": "Q9 正解：C",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2153.7,
+   "est_dur": 20.6,
+   "lines": [
+    "q09b-01",
+    "q09b-02"
+   ]
+  },
+  {
+   "id": "q09c",
+   "title": "Q9 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2174.3,
+   "est_dur": 26.8,
+   "lines": [
+    "q09c-01",
+    "q09c-02",
+    "q09c-03"
+   ]
+  },
+  {
+   "id": "q09d1",
+   "title": "Q9 深掘り①：IPv6はNATを使わない",
+   "chapter": "Q9 深掘り：IPv6は公開が基本。外向きだけにするのが送信専用IGW",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2201.0,
+   "est_dur": 29.0,
+   "lines": [
+    "q09d1-01",
+    "q09d1-02",
+    "q09d1-03"
+   ]
+  },
+  {
+   "id": "q09d2",
+   "title": "Q9 深掘り②：設定と、できること・できないこと",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2230.0,
+   "est_dur": 21.9,
+   "lines": [
+    "q09d2-01",
+    "q09d2-02"
+   ]
+  },
+  {
+   "id": "q09d3",
+   "title": "Q9 深掘り③：NATゲートウェイと比べる",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2251.9,
+   "est_dur": 32.0,
+   "lines": [
+    "q09d3-01",
+    "q09d3-02",
+    "q09d3-03"
+   ]
+  },
+  {
+   "id": "q09d4",
+   "title": "Q9 深掘り④：ほかの選択肢と、実際の会社だと",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2283.8,
+   "est_dur": 24.6,
+   "lines": [
+    "q09d4-01",
+    "q09d4-02"
+   ]
+  },
+  {
+   "id": "q10a",
+   "title": "Q10 問題文",
+   "chapter": "Q10：S3へは、どの経路で行く？",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2308.4,
+   "est_dur": 57.5,
+   "lines": [
+    "q10a-01",
+    "q10a-02",
+    "q10a-03",
+    "q10a-04",
+    "q10a-05",
+    "q10a-06",
+    "q10a-07"
+   ]
+  },
+  {
+   "id": "q10t",
+   "title": "Q10 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 2365.9,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q10b",
+   "title": "Q10 正解 A",
+   "chapter": "Q10 正解：A",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2370.9,
+   "est_dur": 20.7,
+   "lines": [
+    "q10b-01",
+    "q10b-02"
+   ]
+  },
+  {
+   "id": "q10c",
+   "title": "Q10 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2391.6,
+   "est_dur": 19.3,
+   "lines": [
+    "q10c-01",
+    "q10c-02"
+   ]
+  },
+  {
+   "id": "q10d1",
+   "title": "Q10 深掘り①：ルートテーブルに行が足される",
+   "chapter": "Q10 深掘り：ゲートウェイ型はENIなし。ルートテーブルの行を足す",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2410.9,
+   "est_dur": 28.7,
+   "lines": [
+    "q10d1-01",
+    "q10d1-02",
+    "q10d1-03"
+   ]
+  },
+  {
+   "id": "q10d2",
+   "title": "Q10 深掘り②：ほかの選択肢との違い",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2439.6,
+   "est_dur": 17.0,
+   "lines": [
+    "q10d2-01",
+    "q10d2-02"
+   ]
+  },
+  {
+   "id": "q10d3",
+   "title": "Q10 深掘り③：ゲートウェイ型とインターフェイス型の比較",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2456.5,
+   "est_dur": 21.5,
+   "lines": [
+    "q10d3-01",
+    "q10d3-02",
+    "q10d3-03"
+   ]
+  },
+  {
+   "id": "q10d4",
+   "title": "Q10 深掘り④：実際の会社だと",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2478.0,
+   "est_dur": 10.6,
+   "lines": [
+    "q10d4-01"
+   ]
+  },
+  {
+   "id": "q11a",
+   "title": "Q11 問題文",
+   "chapter": "Q11：インターフェイス型エンドポイントがつながらない",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2488.6,
+   "est_dur": 56.0,
+   "lines": [
+    "q11a-01",
+    "q11a-02",
+    "q11a-03",
+    "q11a-04",
+    "q11a-05",
+    "q11a-06",
+    "q11a-07"
+   ]
+  },
+  {
+   "id": "q11t",
+   "title": "Q11 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 2544.6,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q11b",
+   "title": "Q11 正解 A",
+   "chapter": "Q11 正解：A",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2549.6,
+   "est_dur": 22.5,
+   "lines": [
+    "q11b-01",
+    "q11b-02"
+   ]
+  },
+  {
+   "id": "q11c",
+   "title": "Q11 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2572.1,
+   "est_dur": 23.2,
+   "lines": [
+    "q11c-01",
+    "q11c-02",
+    "q11c-03"
+   ]
+  },
+  {
+   "id": "q11d1",
+   "title": "Q11 深掘り①：ENIとセキュリティグループ",
+   "chapter": "Q11 深掘り：ENIにセキュリティグループ、名前はプライベートDNS",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2595.3,
+   "est_dur": 27.2,
+   "lines": [
+    "q11d1-01",
+    "q11d1-02",
+    "q11d1-03"
+   ]
+  },
+  {
+   "id": "q11d2",
+   "title": "Q11 深掘り②：プライベートDNS",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2622.5,
+   "est_dur": 27.5,
+   "lines": [
+    "q11d2-01",
+    "q11d2-02"
+   ]
+  },
+  {
+   "id": "q11d3",
+   "title": "Q11 深掘り③：ルートテーブルの行は要らない",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2649.9,
+   "est_dur": 17.9,
+   "lines": [
+    "q11d3-01",
+    "q11d3-02"
+   ]
+  },
+  {
+   "id": "q11d4",
+   "title": "Q11 深掘り④：ゲートウェイ型との比較表",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2667.9,
+   "est_dur": 17.5,
+   "lines": [
+    "q11d4-01"
+   ]
+  },
+  {
+   "id": "q11d5",
+   "title": "Q11 深掘り⑤：実際の会社だと",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2685.4,
+   "est_dur": 14.6,
+   "lines": [
+    "q11d5-01",
+    "q11d5-02"
+   ]
+  },
+  {
+   "id": "sum",
+   "title": "まとめ",
+   "chapter": "まとめ",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 2700.0,
+   "est_dur": 79.4,
+   "lines": [
+    "sum-01",
+    "sum-02",
+    "sum-03",
+    "sum-04",
+    "sum-06",
+    "sum-07",
+    "sum-08",
+    "sum-09"
+   ]
+  },
+  {
+   "id": "crd",
+   "title": "クレジット",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 10.0,
+   "chrome": false,
+   "est_start": 2779.4,
+   "est_dur": 10.0,
+   "lines": []
+  }
+ ]
+}

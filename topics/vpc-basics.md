@@ -402,7 +402,9 @@ video04「VPC ネットワーク基礎」解説動画用の図（D21）。同じ
 
 
 ## 解説動画
-video04「VPC ネットワーク基礎」（としみつ担当、制作中）の冒頭の事前学習に、このレッスンを使う予定です。
+動画全体（事前学習と Q1〜Q11）で、CIDR の読み方、予約5個、サブネット、ENI、ルートテーブル、CIDR の重複を数値つきで扱っています。
+
+- [CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問](../videos/video04-vpc-network-basics/README.md)（[YouTube](https://youtu.be/WllHDTQscvU)、公開、46:52）
 
 ## 関連トピック
 - [AWS Client VPN（在宅の社員の PC から VPC に接続する）](client-vpn.md)：client_cidr_block の大きさと重複の条件

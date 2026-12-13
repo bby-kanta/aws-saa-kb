@@ -36,6 +36,11 @@ video04「VPC ネットワーク基礎」解説動画用の図（D17）。aws_na
 
 ![NAT ゲートウェイは AZ ごとに置く：1 つだけだと、その AZ の障害で全部止まる](../diagrams/video04-nat-per-az.drawio.svg)
 
+## 解説動画
+
+Q8 の深掘り（NAT ゲートウェイはパブリックサブネットに AZ ごと、ルートテーブルも AZ ごと）で扱っています。
+
+- [CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問](../videos/video04-vpc-network-basics/README.md)（[YouTube](https://youtu.be/WllHDTQscvU)、公開、46:52）
 
 ## 関連トピック
 

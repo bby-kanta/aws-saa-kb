@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q11d4" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q11d4-e1" class="v-title" style="left:80px;top:98px">ゲートウェイ型との比較表</div>
+    <div class="v-panel" id="q11d4-e2" style="left:1290px;top:170px;width:570px;height:390px"><div class="cam" id="q11d4-e2c"><img src="assets/diagrams/gateway-vs-interface-endpoint.png" width="1920" height="1056" alt=""><div class="v-hl " id="q11d4-e2h0" style="left:15px;top:125px;width:930px;height:765px"></div><div class="v-hl g" id="q11d4-e2h1" style="left:965px;top:125px;width:940px;height:765px"></div></div><div class="src">図：gateway-vs-interface-endpoint</div></div>
+    <div class="v-tbl" id="q11d4-e3" style="left:60px;top:170px;width:1190px"><div class="tr th" id="q11d4-e3-r0" style="grid-template-columns:.9fr 1.25fr 1.35fr;min-height:54px"><div style="font-size:22px"><div></div></div><div style="font-size:22px"><div>ゲートウェイ型</div></div><div style="font-size:22px"><div>インターフェイス型</div></div></div><div class="tr" id="q11d4-e3-r1" style="grid-template-columns:.9fr 1.25fr 1.35fr;min-height:113px"><div style="font-size:22px"><div>ENI</div></div><div style="font-size:22px"><div>なし</div></div><div style="font-size:22px"><div>あり</div></div></div><div class="tr" id="q11d4-e3-r2" style="grid-template-columns:.9fr 1.25fr 1.35fr;min-height:113px"><div style="font-size:22px"><div>ルートテーブルの行</div></div><div style="font-size:22px"><div>足す</div></div><div style="font-size:22px"><div>足さない</div></div></div><div class="tr" id="q11d4-e3-r3" style="grid-template-columns:.9fr 1.25fr 1.35fr;min-height:113px"><div style="font-size:22px"><div>セキュリティグループ</div></div><div style="font-size:22px"><div>付けられない</div></div><div style="font-size:22px"><div>ENIに付く</div></div></div><div class="tr" id="q11d4-e3-r4" style="grid-template-columns:.9fr 1.25fr 1.35fr;min-height:113px"><div style="font-size:22px"><div>料金</div></div><div style="font-size:22px"><div>追加料金なし</div></div><div style="font-size:22px"><div>時間とデータ処理</div></div></div><div class="tr" id="q11d4-e3-r5" style="grid-template-columns:.9fr 1.25fr 1.35fr;min-height:113px"><div style="font-size:22px"><div>対象</div></div><div style="font-size:22px"><div>S3・DynamoDB</div></div><div style="font-size:22px"><div>多くのサービス</div></div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q11d4-e1", 0.15);
+    tl.set("#q11d4-e2c", camP([0, 0, 1920, 1056], 570, 390, 1920, 1056), 0);
+    fi("#q11d4-e2", 0.15);
+    tl.fromTo("#q11d4-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q11d4-01}}+0.4);
+    tl.to("#q11d4-e2h0", { opacity: 0, duration: 0.3 }, {{q11d4-01.end}}+0.0);
+    tl.fromTo("#q11d4-e2h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q11d4-01.end}}+0.0);
+    fi("#q11d4-e3", {{q11d4-01}}+0.1);
+    tl.set("#q11d4-e3 .tr:not(.th)", { opacity: 0.28 }, 0);
+    tl.to("#q11d4-e3-r1", { opacity: 1, duration: 0.3 }, ({{q11d4-01}}+0.35)+0.18);
+    tl.to("#q11d4-e3-r2", { opacity: 1, duration: 0.3 }, ({{q11d4-01}}+0.35)+0.36);
+    tl.to("#q11d4-e3-r3", { opacity: 1, duration: 0.3 }, ({{q11d4-01}}+0.35)+0.54);
+    tl.to("#q11d4-e3-r4", { opacity: 1, duration: 0.3 }, ({{q11d4-01}}+0.35)+0.72);
+    tl.to("#q11d4-e3-r5", { opacity: 1, duration: 0.3 }, ({{q11d4-01}}+0.35)+0.90);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q11d4"] = tl;
+  </script>
+</template>

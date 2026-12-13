@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    #q06a-label { position: absolute; left: 80px; top: 92px; height: 52px; padding: 0 22px; border-radius: 26px; background: #232F3E; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+    #q06a-src { position: absolute; left: 190px; top: 98px; font-size: 27px; font-weight: 650; color: #6B7A8C; }
+    #q06a-ask { position: absolute; right: 80px; top: 92px; height: 52px; padding: 0 24px; border-radius: 26px; background: #B8520F; color: #fff; font-size: 27px; font-weight: 800; display: flex; align-items: center; }
+    #q06a-col { position: absolute; left: 60px; right: 60px; top: 156px; bottom: 132px; display: flex; flex-direction: column; gap: 14px; }
+    #q06a-q { background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; padding: 13px 25px; font-size: 25px; line-height: 1.42; font-weight: 520; flex: none; }
+    #q06a-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; min-height: 0; }
+    .q06a-qo { background: #fff; border: 3px solid #D0D5DD; border-radius: 18px; padding: 10px 20px 10px 80px; position: relative; font-size: 26px; line-height: 1.34; font-weight: 520; overflow: hidden; display: flex; align-items: center; }
+    .q06a-qo .k { position: absolute; left: 16px; top: 14px; width: 48px; height: 48px; border-radius: 12px; background: #232F3E; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  </style>
+  <div id="root" data-composition-id="q06a" data-width="1920" data-height="1080">
+    <div id="q06a-label">Q6</div>
+    <div id="q06a-src">Client VPNのクライアントCIDRはどれ？</div>
+    <div id="q06a-ask">どれですか</div>
+    <div id="q06a-col"><div id="q06a-q">dev アカウントの VPC は 10.0.0.0/16 で、本社のネットワーク 192.168.0.0/16 とは Site-to-Site VPN でつながっています。在宅の社員が VPC と本社の両方にアクセスできるように aws_ec2_client_vpn_endpoint を作成し、本社宛てのルートも追加する予定です。同時に接続する社員は最大 300 人です。client_cidr_block（PC に払い出す IP アドレスの範囲）として、どれを指定しますか。</div><div id="q06a-grid"><div class="q06a-qo" id="q06a-oa"><span class="k">A</span>10.0.252.0/22（VPC の CIDR の中で、まだサブネットに使っていない範囲）</div><div class="q06a-qo" id="q06a-ob"><span class="k">B</span>172.16.0.0/28（VPC とも本社とも重ならない、小さめの範囲）</div><div class="q06a-qo" id="q06a-oc"><span class="k">C</span>172.16.0.0/22（VPC とも本社とも重ならない範囲）</div><div class="q06a-qo" id="q06a-od"><span class="k">D</span>192.168.252.0/22（本社のネットワークで、まだ使っていない範囲）</div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(["#q06a-label", "#q06a-src"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
+    tl.fromTo("#q06a-q", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.3);
+    tl.fromTo(".q06a-qo", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: "power2.out" }, 0.8);
+    tl.fromTo("#q06a-ask", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q06a-02}});
+    const cues = {"A":{{q06a-04}}+0.25,"B":{{q06a-05}}+0.25,"C":{{q06a-06}}+0.25,"D":{{q06a-07}}+0.25};
+    Object.entries(cues).forEach(([letter, cue]) => {
+      const sel = "#q06a-o" + letter.toLowerCase();
+      const others = ["A", "B", "C", "D"].filter((x) => x !== letter).map((x) => "#q06a-o" + x.toLowerCase());
+      tl.to(others, { opacity: 0.42, duration: 0.2 }, cue);
+      tl.to(sel, { opacity: 1, borderColor: "#232F3E", backgroundColor: "#FFF7F0", duration: 0.2 }, cue);
+    });
+    tl.to(".q06a-qo", { opacity: 1, borderColor: "#D0D5DD", backgroundColor: "#FFFFFF", duration: 0.25 }, {{q06a-08}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q06a"] = tl;
+  </script>
+</template>

@@ -35,6 +35,11 @@ video04「VPC ネットワーク基礎」解説動画用の図（D18）。プラ
 
 ![送信専用インターネットゲートウェイ：IPv6 で、中から外への通信だけを通す](../diagrams/video04-egress-only-igw-ipv6.drawio.svg)
 
+## 解説動画
+
+Q9 の深掘り（IPv6 は公開が基本、外向きだけにするのが送信専用 IGW）で扱っています。
+
+- [CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問](../videos/video04-vpc-network-basics/README.md)（[YouTube](https://youtu.be/WllHDTQscvU)、公開、46:52）
 
 ## 関連トピック
 

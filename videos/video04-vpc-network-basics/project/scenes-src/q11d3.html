@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q11d3" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q11d3-e1" class="v-title" style="left:80px;top:98px">ルートテーブルの行は要らない</div>
+    <div class="v-panel" id="q11d3-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q11d3-e2c"><img src="assets/diagrams/interface-endpoint-ssm.png" width="1920" height="1016" alt=""><div class="v-hl " id="q11d3-e2h0" style="left:45px;top:170px;width:970px;height:520px"></div></div><div class="src">図：interface-endpoint-ssm</div></div>
+    <div class="v-panel" id="q11d3-e3" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q11d3-e3c"><img src="assets/diagrams/s3-gateway-endpoint-routes.png" width="1920" height="1016" alt=""><div class="v-hl " id="q11d3-e3h0" style="left:35px;top:170px;width:980px;height:520px"></div></div><div class="src">図：s3-gateway-endpoint-routes</div></div>
+    <div id="q11d3-e4" class="k-card" style="left:1300px;top:170px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>Bを選びやすい理由は、10問目の、<b>ゲートウェイ型</b>の話です。<b>ゲートウェイ型</b>は、<b>ルートテーブル</b>に行を足します。</div></div>
+    <div id="q11d3-e5" class="k-card" style="left:1300px;top:323px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div><b>インターフェイス型</b>は、<b>ENI</b>が<b>サブネット</b>の中にあって、<b>VPC</b>のローカルルートで、届きます。<b>ルートテーブル</b>の行は、足しません。</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q11d3-e1", 0.15);
+    tl.set("#q11d3-e2c", camP([0, 0, 1920, 1016], 1220, 790, 1920, 1016), 0);
+    fi("#q11d3-e2", 0.15);
+    tl.fromTo("#q11d3-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q11d3-01}}+0.5);
+    fo("#q11d3-e2", {{q11d3-02}}+0.25);
+    tl.set("#q11d3-e3c", camP([0, 0, 1920, 1016], 1220, 790, 1920, 1016), 0);
+    fi("#q11d3-e3", {{q11d3-02}}+0.25);
+    tl.fromTo("#q11d3-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q11d3-01}}+0.5);
+    fi("#q11d3-e4", {{q11d3-01}}+0.35);
+    fi("#q11d3-e5", {{q11d3-02}}+0.35);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q11d3"] = tl;
+  </script>
+</template>
