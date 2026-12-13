@@ -19,6 +19,16 @@
 | `videos/` | 解説動画の HyperFrames ソースと YouTube URL。一覧は `videos/README.md` | AI（主に動画作成 bot）。新しい動画のたびに追加 |
 | `data/videos.json` | セット ID → 解説動画（`export_kb.py` が `sets/` の「解説動画」欄に出す） | AI |
 | `tools/export_kb.py` | 再生成スクリプトの控え（正本は box の `/home/box/study/export_kb.py`） | 自動コピー |
+| `.agents/skills/` | りょう向けの作業スキル（AWS構成図、HyperFrames動画実装） | AI（変更は勘太さんと合意したときだけ） |
+
+## スキル
+
+りょう向けのスキルが `.agents/skills/` にあります。該当する作業を依頼されたら、作業前に必ず該当する `SKILL.md` を読み、そこに書かれた範囲・禁止事項・レビュー手順に従います。
+
+| スキル | 使うとき | 要点 |
+|---|---|---|
+| `.agents/skills/ryo-aws-diagram/SKILL.md` | AWS 構成図の作成を依頼されたとき | 出力は `~/aws-diagrams/<依頼名>/` に限定し、KB の変更・コミット・push はしない。描き方の正本は `references/` |
+| `.agents/skills/ryo-hyperframes/SKILL.md` | `videos/<video-slug>/ryo_request.md` で HyperFrames 実装を依頼されたとき | 指定ブランチで対象動画ディレクトリ内だけを編集し、3つのチェックと全シーンの見た目レビューを済ませてから指定ブランチだけを push する |
 
 ## 読む順番
 1. `index.md`：全体の状況、苦手トピック一覧、次の復習。
