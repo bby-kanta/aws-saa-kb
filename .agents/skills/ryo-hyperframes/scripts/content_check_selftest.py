@@ -46,7 +46,14 @@ def good_review(d):
     (d / "ryo").mkdir(exist_ok=True)
     rows = "\n".join(f"| {s['id']} | OK | 見た |" for s in cfg["scenes"])
     (d / "ryo" / "review.md").write_text("# review\n\n| シーン | 結果 | メモ |\n|---|---|---|\n" + rows + "\n\ncontent_check: exit 0\noverflow_check: exit 0\nhyperframes check: エラー 0 件\n", encoding="utf-8")
+    (d / "retrospective.md").write_text("# 振り返り\n\n## 時間がかかった作業\n- なし\n\n## 台本・設計へのフィードバック\n- なし\n\n## ルール・手順へのフィードバック\n- なし\n\n## 実装・レビューで詰まった点\n- なし\n\n## box 側の気づき（音声・BGM・レンダー・公開）\n- 未実施\n", encoding="utf-8")
 cases.append(("review log complete", good_review, ["--review"], set(), 0))
+def no_retrospective(d):
+    good_review(d); os.unlink(d / "retrospective.md")
+cases.append(("retrospective missing", no_retrospective, ["--review"], {"retrospective"}, 1))
+def retrospective_missing_heading(d):
+    good_review(d); edit(d, "retrospective.md", lambda t: t.replace("## 台本・設計へのフィードバック\n", ""))
+cases.append(("retrospective lacks a heading", retrospective_missing_heading, ["--review"], {"retrospective"}, 1))
 def short_review(d):
     good_review(d); edit(d, "ryo/review.md", lambda t: t.replace(f"| {sid} | OK | 見た |\n", ""))
 cases.append(("review log lacks a scene", short_review, ["--review"], {"review"}, 1))

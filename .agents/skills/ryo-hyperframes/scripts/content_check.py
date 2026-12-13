@@ -5,7 +5,7 @@ hyperframes check or overflow_check can see. Everything that can be judged mecha
 Usage: python3 content_check.py [videoDir] [--stage devin|box] [--review]     (videoDir = folder holding project/; default: cwd)
   --stage devin (default): checks that need only what Devin delivers (project/, script.md, optional bgm_playlist.json).
   --stage box   : also requires bgm_playlist.json, credits that match it, the BGM bed and every voice wav on disk with the right durations.
-  --review      : also requires ryo/review.md (Devin's review log) in the format the request asks for.
+  --review      : also requires ryo/review.md (Devin's review log) in the format the request asks for, plus retrospective.md.
 Exit: 0 = no errors, 1 = errors, 2 = could not run. Read-only. stdlib only (ffprobe is optional; used for non-PCM audio).
 Output: one line per finding "ERROR <rule> <where>: <message>", last line "content_check: ...".
 """
@@ -205,6 +205,15 @@ def main():
             for key in ("content_check: exit 0", "overflow_check: exit 0", "hyperframes check: エラー 0 件"):
                 if key not in t: err("review", "ryo/review.md", f"line 「{key}」 missing")
         checks.append("review")
+
+        rt = V / "retrospective.md"
+        if not rt.is_file() or not rt.read_text(encoding="utf-8").strip():
+            err("retrospective", "retrospective.md", "retrospective missing or empty")
+        else:
+            t = rt.read_text(encoding="utf-8")
+            for key in ("## 時間がかかった作業", "## 台本・設計へのフィードバック", "## ルール・手順へのフィードバック", "## 実装・レビューで詰まった点", "## box 側の気づき"):
+                if key not in t: err("retrospective", "retrospective.md", f"heading 「{key}」 missing")
+        checks.append("retrospective")
 
     for e in errors: print(e)
     print(f"content_check: {len(errors)} error(s) [{', '.join(checks)}] stage={a.stage}")
