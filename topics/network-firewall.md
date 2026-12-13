@@ -27,6 +27,7 @@ domain: ネットワークセキュリティ
 | 日付 | 問題 | 論点 | 結果 |
 |---|---|---|---|
 | 2026-11-26 | [Set 21 Q3](../sets/2026-11-26-set21.md) | Network Firewall のドメイン制御 | ⭕ |
+| 2026-12-13 | [Set 32 Q4](../sets/2026-12-13-set32.md) | 運用を増やさずに外向きの通信をドメインと攻撃パターンで制限する（Network Firewall と GWLB の使い分け） | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -47,3 +48,4 @@ domain: ネットワークセキュリティ
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](vpc-endpoints.md)：ゲートウェイ型への経路は通常 Network Firewall を通らない。バケット単位の制限はエンドポイントポリシーで行う
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：セキュリティグループとネットワーク ACL は IP とポートだけを見る。ドメインリストは SNI を見られる
 - [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：TLS 検査なしでは SNI まで。中身を見るには検査（終端に近い処理）が必要
+- [Gateway Load Balancer と検査用 VPC（GWLB エンドポイント・アプライアンスモード）](gateway-load-balancer.md)：ベンダー製アプライアンスを使うなら GWLB、運用を減らすなら Network Firewall

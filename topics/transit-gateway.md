@@ -27,6 +27,7 @@ domain: ネットワークセキュリティ
 |---|---|---|---|
 | 2026-11-25 | [Set 20 Q4](../sets/2026-11-25-set20.md) | Transit Gateway によるハブ＆スポーク | ⭕ |
 | 2026-11-30 | [Set 24 Q5](../sets/2026-11-30-set24.md) | Transit Gateway と VPN の ECMP | ❌（不明→C） |
+| 2026-12-13 | [Set 32 Q3](../sets/2026-12-13-set32.md) | 検査用 VPC と Transit Gateway の行きと戻りの AZ（アプライアンスモード） | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -44,3 +45,4 @@ domain: ネットワークセキュリティ
 - [AWS Network Firewall](network-firewall.md)：検査用 VPC に TGW 経由で通信を集める
 - [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：複数 VPC を TGW でつないでも、転送ルールは使う VPC ごとに関連付けが必要
 - [VPC ネットワーク基礎（CIDR・サブネット・ENI・ルートテーブル・CIDR の重複）](vpc-basics.md)：CIDR の読み方、サブネット、ENI、ルートテーブル、CIDR の重複の基礎
+- [Gateway Load Balancer と検査用 VPC（GWLB エンドポイント・アプライアンスモード）](gateway-load-balancer.md)：検査用 VPC のアタッチメントでアプライアンスモードを有効にする

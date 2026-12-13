@@ -431,5 +431,23 @@
   "134": [
     "client-vpn"
   ],
+  "135": [
+    "gateway-load-balancer"
+  ],
+  "136": [
+    "gateway-load-balancer"
+  ],
+  "137": [
+    "gateway-load-balancer",
+    "transit-gateway"
+  ],
+  "138": [
+    "network-firewall",
+    "gateway-load-balancer"
+  ],
+  "139": [
+    "gateway-load-balancer",
+    "privatelink"
+  ],
   "_note": "問題 ID → topics/ のスラッグ。新しい問題を作ったら必ず追記する。"
 }

@@ -30,6 +30,7 @@ SaaS 事業者が顧客に API を非公開で提供するとき、NLB ＋ エ�
 | 2026-12-01 | [Set 25 Q3](../sets/2026-12-01-set25.md) | インターフェイス型エンドポイントのセキュリティグループとプライベート DNS | ❌（B→A） |
 | 2026-12-01 | [Set 25 Q5](../sets/2026-12-01-set25.md) | オンプレミスからの S3 プライベート接続（インターフェイス型エンドポイント） | ⭕ |
 | 2026-12-08 | [Set 30 Q8](../sets/2026-12-08-set30.md) | AWS PrivateLink（エンドポイントサービス） | ⭕ |
+| 2026-12-13 | [Set 32 Q5](../sets/2026-12-13-set32.md) | 別アカウントの VPC から検査用アプライアンスを使う（GWLB のエンドポイントサービスと allowed_principals） | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -42,3 +43,4 @@ SaaS 事業者が顧客に API を非公開で提供するとき、NLB ＋ エ�
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](vpc-endpoints.md)：インターフェイス型エンドポイントは PrivateLink の仕組み
 - [Transit Gateway](transit-gateway.md)：サービス単位の公開か、VPC 同士の接続か
 - [ELB の運用設定（NLB とターゲットグループ）](elb-nlb.md)：エンドポイントサービスの背後には NLB を置く
+- [Gateway Load Balancer と検査用 VPC（GWLB エンドポイント・アプライアンスモード）](gateway-load-balancer.md)：GWLB もエンドポイントサービスで公開し、各 VPC に GWLB エンドポイントを作る

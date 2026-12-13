@@ -5,11 +5,11 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-13 01:48 JST（`export_kb.py`）_
+_自動生成: 2026-12-13 09:02 JST（`export_kb.py`）_
 
 - 全体の正答率: **66.4%**（85/128 問）
-- 問題数 134、レッスン 28 回、セット 31 個
-- 未回答のセット: なし
+- 問題数 139、レッスン 29 回、セット 32 個
+- 未回答のセット: [Set 32](sets/2026-12-13-set32.md)
 
 ### 分野ごとの正答率
 
@@ -114,6 +114,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 - [AWS CloudTrail（API の操作履歴）](topics/cloudtrail.md) — 66.7%（2/3） ⚠️苦手
 - [AWS Direct Connect](topics/direct-connect.md) — 25.0%（1/4） ⚠️苦手
 - [送信専用インターネットゲートウェイ（IPv6）](topics/egress-only-igw.md) — 0.0%（0/2） ⚠️苦手
+- [Gateway Load Balancer と検査用 VPC（GWLB エンドポイント・アプライアンスモード）](topics/gateway-load-balancer.md) — 回答なし
 - [NAT ゲートウェイ](topics/nat-gateway.md) — 100.0%（2/2）
 - [AWS Network Firewall](topics/network-firewall.md) — 100.0%（1/1）
 - [AWS PrivateLink（エンドポイントサービス）](topics/privatelink.md) — 50.0%（2/4） ⚠️苦手
