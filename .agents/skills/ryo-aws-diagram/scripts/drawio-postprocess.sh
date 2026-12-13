@@ -26,7 +26,7 @@ while [[ -L "$SELF" ]]; do
   if [[ "$LINK" == /* ]]; then SELF="$LINK"; else SELF="$(dirname "$SELF")/$LINK"; fi
 done
 REAL_DIR="$(cd -P "$(dirname "$SELF")" && pwd)"
-KB_ROOT="$(cd -P "$REAL_DIR/../.." && pwd)"
+KB_ROOT="$(cd -P "$REAL_DIR/../../../.." && pwd)"
 
 if [[ -z "${PLUGIN_LIB:-}" ]]; then
   for d in "${AGENT_PLUGINS_DIR:-}" "$INVOKED_DIR/agent-plugins" "$KB_ROOT/agent-plugins" \

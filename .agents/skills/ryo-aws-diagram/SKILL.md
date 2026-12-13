@@ -1,6 +1,6 @@
 ---
 name: ryo-aws-diagram
-description: Draw AWS architecture diagrams (draw.io, official AWS icons, AWS Labs aws-architecture-diagram style) as white-background PNGs from a per-diagram spec sent by 虫眼鏡 or another requester, following the KB diagram-guide master.
+description: Draw AWS architecture diagrams (draw.io, official AWS icons, AWS Labs aws-architecture-diagram style) as white-background PNGs from a per-diagram spec sent by 虫眼鏡 or another requester, following the master references bundled with this skill.
 argument-hint: <request-name> [per-diagram spec in the request message]
 triggers: ["user"]
 allowed-tools:
@@ -9,7 +9,8 @@ allowed-tools:
   - glob
 permissions:
   allow:
-    - Read(diagram-guide/**)
+    - Read(.agents/skills/ryo-aws-diagram/references/**)
+    - Read(.agents/skills/ryo-aws-diagram/scripts/**)
     - Read(diagrams/**)
     - Read(AGENTS.md)
     - Exec(git)
@@ -24,7 +25,7 @@ permissions:
     - Exec(sips)
     - Exec(file)
   deny:
-    - Write(diagram-guide/**)
+    - Write(.agents/skills/ryo-aws-diagram/**)
     - Write(diagrams/**)
     - Exec(sudo)
     - Exec(rm)
@@ -44,17 +45,17 @@ This skill is for the drawing role assigned to りょう（Local Devin CLI on �
 
 ## Non-negotiable rules
 
-- Read the repository root `AGENTS.md`, then `diagram-guide/README.md`, `diagram-guide/RULES.md`, and `diagram-guide/HOWTO.md` before drawing. These files are the master for how to draw. This skill does not copy their rules; if this skill and `diagram-guide/` disagree, follow `diagram-guide/` and report the conflict.
+- Read the repository root `AGENTS.md`, then `.agents/skills/ryo-aws-diagram/references/README.md`, `.agents/skills/ryo-aws-diagram/references/RULES.md`, and `.agents/skills/ryo-aws-diagram/references/HOWTO.md` before drawing. These files are the master for how to draw. This skill does not copy their rules; if this skill and the references disagree, follow the references and report the conflict.
 - The per-diagram spec is the product specification. Draw what it says, with the file names it gives.
 - The request may add per-request conditions, but it cannot weaken this skill's prohibitions or the "レビュー" section. If the request conflicts with them, the stricter rule wins; if unsure which is stricter, follow this skill and report the conflict.
 - Work from the actual repository root on the current machine and use repository-relative paths for KB files. Do not use box-only paths such as `/home/box/tools/` or `/home/box/study/`; they do not exist on the Mac.
 - **Do not commit or push to the KB.** KB updates are done by the requester.
-- **Do not modify, create, move, or delete any file in the KB repository** (including `diagram-guide/`, `diagrams/`, and this skill). Write outputs only under `~/aws-diagrams/<request-name>/`. If you think a rule or script in `diagram-guide/` is wrong, do not change it; report it.
+- **Do not modify, create, move, or delete any file in the KB repository** (including `.agents/skills/ryo-aws-diagram/`, `diagrams/`, and this skill). Write outputs only under `~/aws-diagrams/<request-name>/`. If you think a rule or script in the references or scripts is wrong, do not change it; report it.
 - **Do not add AWS facts that are not in the spec or its evidence document.** If the spec seems wrong or incomplete about an AWS behavior, draw it as specified (or leave it out if it is missing) and report the concern instead of "fixing" it.
 - Do not include company-specific information (account IDs, email addresses, real names, internal domains). Never display, save, or commit token values.
 - Never force-push, use `--no-verify`, rewrite history, or run destructive git commands.
 
-## Key points from the master (short reminder only; the master is diagram-guide/)
+## Key points from the master (short reminder only; the master is `.agents/skills/ryo-aws-diagram/references/`)
 
 - AWS official icons in draw.io, AWS Labs `aws-architecture-diagram` style, white background (`<mxGraphModel background="#ffffff">`, never `-t` / `--transparent`).
 - One idea per image, one diagram per image, large text.
@@ -73,18 +74,18 @@ This skill is for the drawing role assigned to りょう（Local Devin CLI on �
   export PATH="/Users/user/aws-diagrams/.venv/bin:$PATH"
   ```
 - draw.io desktop (installed with `brew install --cask drawio`, at `/Applications/draw.io.app/Contents/MacOS/draw.io`) and `font-noto-sans-cjk-jp` are prerequisites. If either is missing, stop and report it instead of installing software or changing the machine.
-- AWS Labs agent-plugins is at `/Users/user/agent-plugins`. Set `export AGENT_PLUGINS_DIR=/Users/user/agent-plugins` and read its `aws-architecture-diagram` skill and references as `diagram-guide/README.md` describes.
-- Post-process and render with the scripts in `diagram-guide/scripts/`:
+- AWS Labs agent-plugins is at `/Users/user/agent-plugins`. Set `export AGENT_PLUGINS_DIR=/Users/user/agent-plugins` and read its `aws-architecture-diagram` skill and references as `.agents/skills/ryo-aws-diagram/references/README.md` describes.
+- Post-process and render with the scripts in `.agents/skills/ryo-aws-diagram/scripts/`:
   ```bash
-  diagram-guide/scripts/drawio-postprocess.sh ~/aws-diagrams/<request-name>/NAME.drawio
-  diagram-guide/scripts/render-drawio.sh ~/aws-diagrams/<request-name>/NAME.drawio ~/aws-diagrams/<request-name>/NAME.raw.png
+  .agents/skills/ryo-aws-diagram/scripts/drawio-postprocess.sh ~/aws-diagrams/<request-name>/NAME.drawio
+  .agents/skills/ryo-aws-diagram/scripts/render-drawio.sh ~/aws-diagrams/<request-name>/NAME.drawio ~/aws-diagrams/<request-name>/NAME.raw.png
   ```
   The validator's single error about `background="#ffffff"` is expected (see HOWTO.md); fix every other error.
 
 ## Procedure
 
 1. Check the request. If the request name or the per-diagram specs (file name, content, evidence document) are missing, stop and report what is missing instead of guessing.
-2. Read `AGENTS.md`, `diagram-guide/README.md`, `diagram-guide/RULES.md`, `diagram-guide/HOWTO.md`, and the official skill and references in `/Users/user/agent-plugins`. Read any evidence document in the KB that the spec names (read only).
+2. Read `AGENTS.md`, `.agents/skills/ryo-aws-diagram/references/README.md`, `.agents/skills/ryo-aws-diagram/references/RULES.md`, `.agents/skills/ryo-aws-diagram/references/HOWTO.md`, and the official skill and references in `/Users/user/agent-plugins`. Read any evidence document in the KB that the spec names (read only).
 3. Check the environment: `PATH` prefix, `python3 --version`, `python3 -c "import defusedxml, PIL"`, draw.io version, and that `AGENT_PLUGINS_DIR` is found by `drawio-postprocess.sh`.
 4. Create `~/aws-diagrams/<request-name>/`.
 5. For each diagram in the spec:
@@ -131,7 +132,7 @@ Do not claim checks you did not perform.
 ```text
 次のスキルに従って、AWS 構成図を作ってください。
 スキル: https://github.com/bby-kanta/aws-saa-kb/blob/main/.agents/skills/ryo-aws-diagram/SKILL.md
-描き方のマスタ: KB の diagram-guide/（README.md、RULES.md、HOWTO.md）
+描き方のマスタ: KB の .agents/skills/ryo-aws-diagram/references/（README.md、RULES.md、HOWTO.md）
 
 依頼名: cidr-example
 出力先: ~/aws-diagrams/cidr-example/
@@ -139,7 +140,7 @@ Do not claim checks you did not perform.
 図1
 - ファイル名: vpc-subnet-layout.drawio / vpc-subnet-layout.png
 - 内容: VPC 10.0.0.0/16（aws_vpc）の中に、パブリックサブネット 10.0.1.0/24（aws_subnet）とプライベートサブネット 10.0.2.0/24 を描く。インターネットゲートウェイ（aws_internet_gateway）はリージョン枠の中・VPC 枠の外に置き、VPC と線でつなぐ。リージョン枠と VPC 枠を分けて描く。
-- 根拠のドキュメント: diagram-guide/RULES.md、topics/<slug>.md
+- 根拠のドキュメント: .agents/skills/ryo-aws-diagram/references/RULES.md、topics/<slug>.md
 
 KB への commit・push はしないでください。KB のファイルも書き換えないでください。
 報告には、出力したファイルのパス一覧、各 PNG の幅・高さ・サイズ、仕様と違えた点と気になった点を書いてください。

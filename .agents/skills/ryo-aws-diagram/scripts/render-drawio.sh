@@ -36,8 +36,8 @@ while [[ -L "$SELF" ]]; do
   if [[ "$LINK" == /* ]]; then SELF="$LINK"; else SELF="$(dirname "$SELF")/$LINK"; fi
 done
 REAL_DIR="$(cd -P "$(dirname "$SELF")" && pwd)"
-# REAL_DIR = <kb>/diagram-guide/scripts ; KB_ROOT = <kb>
-KB_ROOT="$(cd -P "$REAL_DIR/../.." && pwd)"
+# REAL_DIR = <kb>/.agents/skills/ryo-aws-diagram/scripts ; KB_ROOT = <kb>
+KB_ROOT="$(cd -P "$REAL_DIR/../../../.." && pwd)"
 
 OS="$(uname -s)"
 

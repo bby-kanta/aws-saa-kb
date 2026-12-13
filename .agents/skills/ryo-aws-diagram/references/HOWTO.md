@@ -3,7 +3,7 @@
 Generate official-style AWS diagrams as draw.io XML (\`mxgraph.aws4.*\` icons), then export PNG for chat.
 図の決まりは同じフォルダの [RULES.md](RULES.md)、環境の準備は [README.md](README.md) を見ます。
 
-Paths below are relative to the KB repository root. \`diagram-guide/scripts/\` holds the helper scripts.
+Paths below are relative to the KB repository root. \`.agents/skills/ryo-aws-diagram/scripts/\` holds the helper scripts.
 \`AGENT_PLUGINS_DIR\` is the clone of awslabs/agent-plugins (see README.md).
 
 ## Skill and references
@@ -29,7 +29,7 @@ Python dep: \`python3 -m pip install 'defusedxml>=0.7.1'\` (add \`--break-system
 draw.io desktop CLI: macOS \`/Applications/draw.io.app/Contents/MacOS/draw.io\` (\`brew install --cask drawio\`); Linux: the desktop AppImage. \`render-drawio.sh\` finds either automatically, or uses \`DRAWIO=/path/to/binary\`.
 Japanese fonts: \`Noto Sans CJK JP\` (macOS \`brew install --cask font-noto-sans-cjk-jp\`, Debian/Ubuntu \`fonts-noto-cjk\`).
 
-On the Grok Bot box (example only): agent-plugins is at \`/home/box/tools/agent-plugins\`, draw.io desktop 32.7.4 AppImage at \`/home/box/tools/drawio/drawio.AppImage\`, and the scripts are reachable as \`/home/box/tools/render-drawio.sh\` and \`/home/box/tools/drawio-postprocess.sh\` (symlinks to this folder).
+On the Grok Bot box (example only): agent-plugins is at \`/home/box/tools/agent-plugins\`, draw.io desktop 32.7.4 AppImage at \`/home/box/tools/drawio/drawio.AppImage\`, and the scripts are reachable as \`/home/box/tools/render-drawio.sh\` and \`/home/box/tools/drawio-postprocess.sh\` (symlinks to the files in this skill).
 
 ## How to author the XML
 
@@ -51,7 +51,7 @@ Save sources in the requested output folder (on the Grok Bot box: \`/workspace/d
 The hook \`scripts/validate-drawio.sh\` is meant for editor PostToolUse (JSON on stdin). Use the wrapper, which also patches a defusedxml import issue (see Limitations):
 
 \`\`\`bash
-diagram-guide/scripts/drawio-postprocess.sh OUTDIR/NAME.drawio
+.agents/skills/ryo-aws-diagram/scripts/drawio-postprocess.sh OUTDIR/NAME.drawio
 \`\`\`
 
 Equivalent pieces:
@@ -75,11 +75,11 @@ Prefer the wrapper, which forces a white background even if the source omitted \
 
 \`\`\`bash
 # PNG (2x, 10px border, white background)
-diagram-guide/scripts/render-drawio.sh OUTDIR/NAME.drawio
-diagram-guide/scripts/render-drawio.sh OUTDIR/NAME.drawio OUTDIR/NAME.raw.png
+.agents/skills/ryo-aws-diagram/scripts/render-drawio.sh OUTDIR/NAME.drawio
+.agents/skills/ryo-aws-diagram/scripts/render-drawio.sh OUTDIR/NAME.drawio OUTDIR/NAME.raw.png
 
 # Editable SVG for the knowledge base (embedded diagram XML, white background)
-diagram-guide/scripts/render-drawio.sh OUTDIR/NAME.drawio OUTDIR/NAME.drawio.svg
+.agents/skills/ryo-aws-diagram/scripts/render-drawio.sh OUTDIR/NAME.drawio OUTDIR/NAME.drawio.svg
 \`\`\`
 
 The 2x PNG is often wider than 1600px. Resize the delivered PNG to the width in RULES.md (≤1600px and ≤1MB; video diagrams 1920px), e.g.:
@@ -123,7 +123,7 @@ Finished diagrams are kept in this repository under \`diagrams/\` (\`.drawio.svg
 
 ## Limitations
 
-- **Post-process import:** official \`fix_*.py\` type-hint \`defusedxml.ElementTree.Element\` / \`ElementTree\`. defusedxml 0.7.1 does not export those names, and Python 3.13 evaluates annotations at import, so a direct \`python3 post_process_drawio.py\` crashes. Use \`diagram-guide/scripts/drawio-postprocess.sh\` (it aliases those types). Do not edit the cloned repo to work around this. \`validate_drawio.py\` is unaffected.
+- **Post-process import:** official \`fix_*.py\` type-hint \`defusedxml.ElementTree.Element\` / \`ElementTree\`. defusedxml 0.7.1 does not export those names, and Python 3.13 evaluates annotations at import, so a direct \`python3 post_process_drawio.py\` crashes. Use \`.agents/skills/ryo-aws-diagram/scripts/drawio-postprocess.sh\` (it aliases those types). Do not edit the cloned repo to work around this. \`validate_drawio.py\` is unaffected.
 - **Validator vs white background:** \`validate_drawio.py\` fails on \`background="#ffffff"\`. This is expected (see above).
 - **Japanese vs Helvetica:** must set \`Noto Sans CJK JP\` or CJK will be missing/tofu. This is a deliberate deviation from the skill’s Helvetica rule.
 - **White background:** always set \`mxGraphModel background="#ffffff"\` and never pass \`--transparent\`. The official skill says not to hardcode a background (dark-mode contrast), but GitHub (especially dark mode) makes a transparent SVG hard to read, so teaching diagrams in this setup use a white canvas.

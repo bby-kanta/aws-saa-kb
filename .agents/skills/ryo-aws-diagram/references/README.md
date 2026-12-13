@@ -1,7 +1,9 @@
-# diagram-guide — AWS 構成図の描き方のマスタ
+# AWS 構成図の描き方のマスタ（ryo-aws-diagram references）
 
 AWS 公式アイコン入りの draw.io 構成図（AWS Labs \`aws-architecture-diagram\` スタイル）を、白背景の画像にして作るための決まり・手順・スクリプトをまとめた **唯一の正本（マスタ）** です。
 別のマシン（例：macOS の Devin CLI）でも、このリポジトリを clone すれば同じやり方で図を描けます。
+
+このディレクトリは `ryo-aws-diagram` スキルの参照知識（references）です。実行用スクリプトは兄弟ディレクトリの `../scripts/` にあります。
 
 公式スキル本体（awslabs/agent-plugins）はここには入れていません。下の手順で clone して参照します。
 
@@ -11,8 +13,8 @@ AWS 公式アイコン入りの draw.io 構成図（AWS Labs \`aws-architecture-
 |---|---|
 | [RULES.md](RULES.md) | 勘太さんの図の決まり（何を描くか、リージョン枠と VPC 枠、確認、納品サイズ、KB への反映）。**最初に読む。** |
 | [HOWTO.md](HOWTO.md) | 公式スキルとの違い（白背景、日本語フォント）、XML の書き方、後処理、描画コマンド、よくあるミス |
-| [scripts/render-drawio.sh](scripts/render-drawio.sh) | \`.drawio\` を白背景の PNG / 編集できる \`.drawio.svg\` にする |
-| [scripts/drawio-postprocess.sh](scripts/drawio-postprocess.sh) | 公式スキルの後処理（post_process_drawio.py）と検証（validate_drawio.py）を続けて実行する |
+| [scripts/render-drawio.sh](../scripts/render-drawio.sh) | \`.drawio\` を白背景の PNG / 編集できる \`.drawio.svg\` にする |
+| [scripts/drawio-postprocess.sh](../scripts/drawio-postprocess.sh) | 公式スキルの後処理（post_process_drawio.py）と検証（validate_drawio.py）を続けて実行する |
 
 ## 読む順番
 1. [RULES.md](RULES.md)
@@ -67,16 +69,16 @@ python3 -m pip install 'defusedxml>=0.7.1'
 ### 6. 動作確認
 \`\`\`bash
 cp "$AGENT_PLUGINS_DIR/plugins/deploy-on-aws/skills/aws-architecture-diagram/references/"example-*.drawio /tmp/
-diagram-guide/scripts/drawio-postprocess.sh /tmp/example-*.drawio || true   # 白背景の ERROR だけなら想定どおり（HOWTO 参照）
-diagram-guide/scripts/render-drawio.sh /tmp/example-*.drawio /tmp/example-check.png
+.agents/skills/ryo-aws-diagram/scripts/drawio-postprocess.sh /tmp/example-*.drawio || true   # 白背景の ERROR だけなら想定どおり（HOWTO 参照）
+.agents/skills/ryo-aws-diagram/scripts/render-drawio.sh /tmp/example-*.drawio /tmp/example-check.png
 \`\`\`
 PNG を開いて、アイコンが白い四角になっていないか、文字が読めるかを見ます。
 
 ## Grok Bot の box での使い方（参考）
-Grok Bot の box では、\`/home/box/tools/\` の次のファイルがこのフォルダへのシンボリックリンクになっています。以前からの呼び出し方（\`/home/box/tools/render-drawio.sh\` など）はそのまま使えます。
-- \`/home/box/tools/DIAGRAM_RULES.md\` → \`diagram-guide/RULES.md\`
-- \`/home/box/tools/aws-diagram-HOWTO.md\` → \`diagram-guide/HOWTO.md\`
-- \`/home/box/tools/render-drawio.sh\` → \`diagram-guide/scripts/render-drawio.sh\`
-- \`/home/box/tools/drawio-postprocess.sh\` → \`diagram-guide/scripts/drawio-postprocess.sh\`
+Grok Bot の box では、\`/home/box/tools/\` の次のファイルを、このリポジトリ内の対応ファイルへのシンボリックリンクにします。以前からの呼び出し方（\`/home/box/tools/render-drawio.sh\` など）はそのまま使えます。`diagram-guide/` から移動したあとは、リンク先を次のパスに張り直してください。
+- \`/home/box/tools/DIAGRAM_RULES.md\` → \`.agents/skills/ryo-aws-diagram/references/RULES.md\`
+- \`/home/box/tools/aws-diagram-HOWTO.md\` → \`.agents/skills/ryo-aws-diagram/references/HOWTO.md\`
+- \`/home/box/tools/render-drawio.sh\` → \`.agents/skills/ryo-aws-diagram/scripts/render-drawio.sh\`
+- \`/home/box/tools/drawio-postprocess.sh\` → \`.agents/skills/ryo-aws-diagram/scripts/drawio-postprocess.sh\`
 
-決まりやスクリプトを直すときは、このフォルダのファイルを直して KB に push します。box のファイルを直接書き換えると、この正本が書き換わります。
+決まり（この `references/`）やスクリプト（`../scripts/`）を直すときは、このリポジトリ側のファイルを直して KB に push します。

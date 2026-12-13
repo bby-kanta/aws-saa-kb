@@ -1,6 +1,6 @@
 # 図の決まり（図を描く作業役向け・これだけ読めばよい）
 
-このファイルが図の決まりの正本です（KB の \`diagram-guide/RULES.md\`）。
+このファイルが図の決まりの正本です（KB の \`.agents/skills/ryo-aws-diagram/references/RULES.md\`）。
 
 ## 何を描くか
 - AWS 公式アイコン入りの draw.io 構成図（AWS Labs aws-architecture-diagram スタイル）。白背景の PNG にする。
@@ -17,8 +17,8 @@
 - \`<mxGraphModel background="#ffffff">\`、非圧縮の XML。日本語のテキストには \`fontFamily=Noto Sans CJK JP\` を指定する。
 - アイコン名はレジストリにあるものだけ使う（IAM ロールは \`mxgraph.aws4.role\`）。
 - Region は \`container=0\`、VPC とサブネットは \`container=1\`。矢印はアイコンにつなぐ。番号バッジは何にも重ねない。
-- 後処理：\`diagram-guide/scripts/drawio-postprocess.sh FILE.drawio\`（Grok Bot の box では \`/home/box/tools/drawio-postprocess.sh FILE.drawio\` でも同じ）
-- 描画：\`diagram-guide/scripts/render-drawio.sh FILE.drawio [OUT.png|OUT.drawio.svg]\`（box では \`/home/box/tools/render-drawio.sh ...\`）。3分以上止まったら、その自分のプロセスを止めて描き直す。
+- 後処理：\`.agents/skills/ryo-aws-diagram/scripts/drawio-postprocess.sh FILE.drawio\`（Grok Bot の box では \`/home/box/tools/drawio-postprocess.sh FILE.drawio\` でも同じ）
+- 描画：\`.agents/skills/ryo-aws-diagram/scripts/render-drawio.sh FILE.drawio [OUT.png|OUT.drawio.svg]\`（box では \`/home/box/tools/render-drawio.sh ...\`）。3分以上止まったら、その自分のプロセスを止めて描き直す。
 - 置き場所：依頼で指定された保存先。指定がなければ作業フォルダ。Grok Bot の box では /workspace/diagrams/（引き継ぎに使うファイルもここに置く）。
 - \`.drawio\` のソースは消さずに残す。
 
@@ -33,7 +33,7 @@
 - 見るのは：文字の重なり、はみ出し、矢印がラベルを横切っていないか、単語の途中で改行していないか、アイコンが白い四角になっていないか、日本語が豆腐（□）になっていないか。リージョン枠と VPC 枠が分かれているか、ENI の位置も見る。
 
 ## ナレッジ（KB：このリポジトリ aws-saa-kb）
-- まず [AGENTS.md](../AGENTS.md) の決まりに従う。sets/、自動生成の log/、data/due.json、data/stats.json、AUTO セクションは手で直さない。
+- まず [AGENTS.md](../../../../AGENTS.md) の決まりに従う。sets/、自動生成の log/、data/due.json、data/stats.json、AUTO セクションは手で直さない。
 - 反映と push は、質問のひとまとまり（またはほかの Bot からの1依頼）ごとに1回。Grok Bot の box では \`bash /home/box/study/kb_push.sh "msg"\`。push が拒否されたら pull --rebase してからやり直す。\`--no-verify\` は使わない。
 - diagrams/index.md などの大きいファイルは全文を読まない。追記する箇所だけを rg や tail で見て、そこに追記する。
 - 図は KB では \`diagrams/\` に \`.drawio.svg\`（編集できる SVG）で置き、\`diagrams/index.md\` に追記する。
