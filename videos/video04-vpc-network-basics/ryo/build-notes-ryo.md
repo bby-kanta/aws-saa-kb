@@ -21,17 +21,16 @@ npm run check
 
 ## 音声・BGM・レンダーの前提（重要）
 
-- いま入っている `project/audio_meta.json` は **仮** です。`voice/dur_all.json` の推定秒 285 行分をそのまま入れ、`path` はなく `words` も空です。
-- そのため HyperFrames 上では音声は鳴りません。box 側で VOICEVOX 音声を作り、実測秒・`path`・`words` を持つ本物の `audio_meta.json` に差し替えてください。
+- v1 作成時の `project/audio_meta.json` は仮でしたが、v2 では main にある本物の `audio_meta.json`（285行、word timing 入り）をそのまま使っています。ただし Mac 側の音声 wav は gitignore 対象で無音プレースホルダーなので、音声同期そのものは確認していません。
 - 画面内の時刻は秒数直書きではなく `{{行id}}` / `{{行id.end}}` / `{{@dur}}` から生成しているので、実尺差し替え後は build し直せば追従します。
 - BGM 配置、START!! の差し込み、音声合成、フルレンダーは Mac 側ではやっていません。box 側で行ってください。
-- `crd` の曲名・作曲者名は `scenes-src/crd.html` 内の `CREDIT_ITEMS` 配列を差し替える形にしてあります。現在は仮文です。
+- `crd` の曲名・作曲者名は `bgm_playlist.json` の実データから一意化したものに更新済みです。Regu『START!!』と VOICEVOX:ずんだもんも出ています。
 
 ## 尺と構成の確認
 
 - シーン数: config / built / design とも 102、順序一致。
 - 行数: 285、字幕は `script_gen` の表示用テキストと一致確認。
-- 総尺: built 2789.4 秒、design 2789.7 秒。差は -0.3 秒。シーンごとの差はフレーム丸めによる ±0.067 秒以内。
+- v1 時点の総尺メモ: built 2789.4 秒、design 2789.7 秒。v2 の値は末尾のセクションを参照。
 - `qNNa` は `extra: 2.5` を tail 側に入れ、`qNNt` に `extend_under` / `overlay` / `z:40` を付けた。
 - `qNNt` は固定 5 秒、`qNNb` は 11 件とも `answer_reveal: true`、`ttl` / `crd` は `chrome: false`。
 - 問題文と選択肢 A〜D は design.json の原文が生成 HTML に入っていることをスクリプトで確認した。
@@ -57,7 +56,7 @@ warning について: 音声なしの仮タイムラインで長い説明行を�
 
 ## 図・ズームについて
 
-- すべての図は最初から全体表示で、カメラの pan/zoom は使わなかった。したがって 1.2 倍超のズーム中に `.v-hl` が見える条件、0.8 秒以上のカメラ移動、終了前に全体へ戻す条件には違反しない構成。
+- v1 ではカメラの pan/zoom を使わなかった。v2 では末尾のセクションに書いたシーンで camP を使う。
 - 小さい文字は PNG 内の文字をズームで読ませるのではなく、右レールまたは表カードに台本の要点を出す方針。
 - D14 は HyperFrames の表カード、q06d3/q09d3/q10d3/q11d4 も指定どおり表カード。
 - D8/D16/D17 は PNG 内で Before/After が 1 枚に並んだものをそのまま表示。
@@ -68,3 +67,55 @@ warning について: 音声なしの仮タイムラインで長い説明行を�
 - つまずきシーンは選択肢カードと図を出しているが、一部は下半分に余白が大きい。意味上の要件は満たしているが、box で時間があれば Q4/Q6 などのカード配置を詰めてよい。
 - `npm run check` は error 0・終了コード 0 だが、上記 warning は残る。実音声入りで再チェックし、必要なら長い行の途中に補助カードや軽いハイライト遷移を足すと `dead_stretch` を減らせる。
 - 現在は無音プロジェクトなので、音声同期・BGM ダッキング・START!! の確認は box 側の実尺差し替え後に必要。
+
+## 2026-12-14 作り直し（v2）
+
+### 実装した内容
+
+- 台本・シーン id・順序・尺・`timeline.config.json`・`audio_meta.json` は変えず、画面側だけを作り直した。
+- 要約スライド化対象 47 シーンすべてで、右レールの要約カードを廃止し、図を全幅（x=40, w=1840）で表示したあと、design.json の指定行・指定割合で図をフェードアウトして全面要約スライドに切り替えた。切り替え時刻は `{{行id}}+0.3` または `{{行id}}+({{行id.end}}-{{行id}})*0.60` の式で入っている。
+- 要約スライドのカード文面は、v1 の右レールカードと同じ文字列を使う。47シーンについて v1 の `scenes-src/*.html` から抽出したカード文が、新しい生成物でもすべて残っていることをスクリプトで確認した。
+- 要約カードは x=80, w=1760, 30px 以上で縦方向中央に積む。カード数は design の指定枚数と一致することを確認した。
+- `.src`（図の出典ラベル）以外の 23px 未満の文字をなくした。生成済み compositions を走査し、`.src` を除く `font-size: 23px` 未満は 0 件。`.src` だけは依頼どおり 22px のまま。
+- q05d7/q06d3/q09d3/q10d3/q11d4 の表カードは HyperFrames 表のまま維持し、要約スライド化対象外として図と併置した。
+- Mac 側には `/workspace/tools/hyperframes-media-use/scripts/audio-duck.mjs` がないため、`tools/build.py` に同じ音量レーンを作る fallback を入れた。`index.html` の `<audio id="bgm">` は `timeline.config.json` の src / speech_volume / idle_volume / license と一致している。
+
+### ズームを使ったシーンと倍率
+
+倍率は「全体表示の scale」を 1 とした相対倍率。camP の移動はすべて 0.9 秒（0.8 秒以上）で、要約スライド切り替え前に `full` へ戻す。最大は 1.97 倍で 2 倍以内。
+
+| シーン | 対象 | 倍率 |
+|---|---|---:|
+| p02 | cidr-fixed-digits row8 → row16 | 1.46 |
+| q01d1 | cidr-fixed-digits row8 → row16 → row24 | 1.46 |
+| q05d1 | cidr-fixed-digits row8 → row16 → row24 | 1.46 |
+| q02d1 | vpc-network-map eni | 1.83 |
+| q03d2 | eni-owners private | 1.97 |
+| q04d4 | route-tables-per-subnet tables | 1.67 |
+| q07d2 | client-vpn-two-az right | 1.49 |
+| q08d1 | nat-per-az right → left | 1.48 |
+| q10d1 | s3-gateway-endpoint-routes focus | 1.95 |
+| q11d1 | interface-endpoint-ssm focus | 1.95 |
+
+レビュー中に q04d4 のズーム順序（戻る時刻が寄る時刻より早い）を修正し、q06d2 は前半の図が切り替わるため無効なズームをやめた。cidr-fixed-digits の row ズームで左右の文字が欠けたため、row target を全幅に広げ、focus の枠線が `/16` や個数の文字に掛からないよう広げ直した。
+
+### 尺・構成の再確認
+
+- シーン数: config / built / design とも 102、順序一致。
+- 行数: 285。
+- 総尺: `timeline.built.json` で 2812.467 秒。design 合計との差は浮動小数点表示だけで 0、シーンごとの差も 0。
+- `qNNt` は 11 件とも 5.0 秒、`qNNb` は 11 件とも `answer_reveal: true`。
+- 問題文・選択肢・字幕・クレジット・BGM メタは `content_check.py` で 0 error。
+
+### チェックと画面確認
+
+- `npm run check`（hyperframes@0.10.15）: exit 0、error 0。lint warning 4、craft warning 215、audio warning 286。audio warning は Mac 側で無音プレースホルダー wav を使っているためで、実音声ではない。craft warning は `.src` の 22px、長い静止区間、既存の密な構成に伴うもの。layout error / contrast error / runtime error は 0。
+- `node .agents/skills/ryo-hyperframes/scripts/overflow_check.mjs videos/video04-vpc-network-basics/project`: `overflow_check: 102 scenes, 204 samples, 0 errors (hyperframes@0.10.15)`。
+- `python3 .agents/skills/ryo-hyperframes/scripts/content_check.py videos/video04-vpc-network-basics`: `content_check: 0 error(s)`。`--review` は review.md 作成後に再実行する。
+- 依頼文の `tools/hyperframes-checks/` はこのリポジトリに存在しないため、スキル本文どおり `.agents/skills/ryo-hyperframes/scripts/` の写しではない正本を使った。
+- 全 102 シーンについて `snapshot --composition <id> --frames 5` のコンタクトシートを確認し、修正した p02/q01d1/q05d1 は再撮影して確認した。詳細は `ryo/review.md`。
+
+### box 側に残す作業
+
+- 実音声 wav の配置、音声同期、BGM ミックス、START!!、全体レンダリング、サムネイル、YouTube アップロード。Mac 側では未確認。
+- `project/assets/fonts/NotoSansJP-VF.ttf` はローカル確認用にコピーしたが、ルールどおりコミットしない。`assets/voice/*.wav` と `assets/bgm/bed.wav` もローカルの無音プレースホルダーで、コミットしない。

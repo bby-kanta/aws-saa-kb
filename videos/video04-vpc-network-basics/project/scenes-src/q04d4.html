@@ -10,9 +10,9 @@
 
     </svg>
     <div id="q04d4-e1" class="v-title" style="left:80px;top:98px">ローカルルートと、いちばん細かい行が優先</div>
-    <div class="v-panel" id="q04d4-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q04d4-e2c"><img src="assets/diagrams/route-tables-per-subnet.png" width="1920" height="1071" alt=""><div class="v-hl " id="q04d4-e2h0" style="left:1210px;top:175px;width:690px;height:640px"></div></div><div class="src">図：route-tables-per-subnet</div></div>
-    <div id="q04d4-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:172px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>ルートは、いちばん細かい範囲が優先です。10.0.10.5宛ては、ローカルと、0.0.0.0/0の両方に当てはまりますが、細かいローカルが使われます。</div></div>
-    <div id="q04d4-e4" class="k-card" style="left:1300px;top:358px;width:580px;height:103px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>ローカルルートは、消せません。これは、5問目の重複の話でも、効いてきます。</div></div>
+    <div class="v-panel" id="q04d4-e2" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q04d4-e2c"><img src="assets/diagrams/route-tables-per-subnet.png" width="1920" height="1071" alt=""><div class="v-hl " id="q04d4-e2h0" style="left:1210px;top:175px;width:690px;height:640px"></div></div><div class="src">図：route-tables-per-subnet</div></div>
+    <div id="q04d4-e3" class="k-card" style="left:80px;top:427px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>ルートは、いちばん細かい範囲が優先です。10.0.10.5宛ては、ローカルと、0.0.0.0/0の両方に当てはまりますが、細かいローカルが使われます。</div></div>
+    <div id="q04d4-e4" class="k-card" style="left:80px;top:559px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>ローカルルートは、消せません。これは、5問目の重複の話でも、効いてきます。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -26,11 +26,14 @@
       if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
       return { x: x, y: y, scale: s }; };
         fi("#q04d4-e1", 0.15);
-    tl.set("#q04d4-e2c", camP([0, 0, 1920, 1071], 1220, 790, 1920, 1071), 0);
+    tl.set("#q04d4-e2c", camP([0, 0, 1920, 1071], 1840, 790, 1920, 1071), 0);
     fi("#q04d4-e2", 0.15);
+    tl.to("#q04d4-e2c", { ...camP([1210, 175, 690, 640], 1840, 790, 1920, 1071), duration: 0.9, ease: "power2.inOut" }, {{q04d4-01}} + ({{q04d4-01.end}} - {{q04d4-01}}) * 0.45);
+    tl.to("#q04d4-e2c", { ...camP([0, 0, 1920, 1071], 1840, 790, 1920, 1071), duration: 0.9, ease: "power2.inOut" }, ({{q04d4-02}}+0.3)+-1.20);
     tl.fromTo("#q04d4-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q04d4-01}}+0.5);
-    fi("#q04d4-e3", {{q04d4-01}}+0.35);
-    fi("#q04d4-e4", {{q04d4-02}}+0.35);
+    fo("#q04d4-e2", {{q04d4-02}}+0.3);
+    fi("#q04d4-e3", {{q04d4-02}}+0.3);
+    fi("#q04d4-e4", ({{q04d4-02}}+0.3)+0.34);
     tl.to({}, { duration: {{@dur}} }, 0);
     window.__timelines["q04d4"] = tl;
   </script>

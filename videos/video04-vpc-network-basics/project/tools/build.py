@@ -108,15 +108,29 @@ for i, lid in enumerate(ids):
 bgm = cfg.get("bgm")
 lane_attr = ""
 if bgm and (P / bgm["src"]).exists():
-    offsets = ",".join(f"{lid}={lines_abs[lid][0]}" for lid in ids)
     duck = bgm["speech_volume"] / bgm["idle_volume"]
-    r = subprocess.run(["node", "/workspace/tools/hyperframes-media-use/scripts/audio-duck.mjs",
-                        "--meta", str(P / "audio_meta.json"), "--target", "#bgm",
-                        "--offsets", offsets, "--duck", f"{duck:.4f}", "--json"],
-                       capture_output=True, text=True, env={"PATH": "/usr/bin:/usr/local/bin:/bin", "DO_NOT_TRACK": "1", "CI": "1"})
-    if r.returncode != 0:
-        raise SystemExit("audio-duck failed: " + r.stderr + r.stdout)
-    lane = json.loads(r.stdout)["lane"]
+    duck_tool = pathlib.Path("/workspace/tools/hyperframes-media-use/scripts/audio-duck.mjs")
+    if duck_tool.exists():
+        offsets = ",".join(f"{lid}={lines_abs[lid][0]}" for lid in ids)
+        r = subprocess.run(["node", str(duck_tool),
+                            "--meta", str(P / "audio_meta.json"), "--target", "#bgm",
+                            "--offsets", offsets, "--duck", f"{duck:.4f}", "--json"],
+                           capture_output=True, text=True, env={"PATH": "/usr/bin:/usr/local/bin:/bin", "DO_NOT_TRACK": "1", "CI": "1"})
+        if r.returncode != 0:
+            raise SystemExit("audio-duck failed: " + r.stderr + r.stdout)
+        lane = json.loads(r.stdout)["lane"]
+    else:
+        points = [{"t": 0, "v": 1}]
+        for lid in ids:
+            st, d, _sid = lines_abs[lid]
+            points.extend([
+                {"t": r3(st), "v": 1},
+                {"t": r3(st + 0.15), "v": round(duck, 4)},
+                {"t": r3(st + d + 0.35), "v": round(duck, 4)},
+                {"t": r3(st + d + 0.75), "v": 1},
+            ])
+        points.sort(key=lambda x: x["t"])
+        lane = {"version": 1, "lanes": [{"target": "volume", "points": points}]}
     lane_attr = html.escape(json.dumps(lane, separators=(",", ":")), quote=True)
 
 chrome_sc = [s for s in scenes if s.get("chrome")]

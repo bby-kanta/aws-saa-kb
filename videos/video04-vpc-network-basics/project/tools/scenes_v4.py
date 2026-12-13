@@ -93,11 +93,11 @@ class Scene(_Scene):
         srclab = f'<div class="src">{lab}</div>' if label else ""
         self.els.append(f'<div class="v-panel" id="{eid}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><div class="cam" id="{cid}"><img src="{src}" width="{iw}" height="{ih}" alt="">{hl_html}</div>{srclab}</div>')
         steps = steps or [(0, FULL(key))]
-        r0 = steps[0][1]
+        r0 = rect_for(key, steps[0][1])
         self.js.append(f'tl.set("#{cid}", camP({list(r0)}, {w}, {h}, {iw}, {ih}), 0);')
         if at is not None: self.js.append(f'fi("#{eid}", {at});')
         for (t, r) in steps[1:]:
-            self.js.append(f'tl.to("#{cid}", {{ ...camP({list(r)}, {w}, {h}, {iw}, {ih}), duration: 0.8, ease: "power2.inOut" }}, {t});')
+            self.js.append(f'tl.to("#{cid}", {{ ...camP({list(rect_for(key, r))}, {w}, {h}, {iw}, {ih}), duration: 0.9, ease: "power2.inOut" }}, {t});')
         for k, (ha, ho, r, cls) in enumerate(norm):
             self.js.append(f'tl.fromTo("#{eid}h{k}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {ha});')
             if ho is not None: self.js.append(f'tl.to("#{eid}h{k}", {{ opacity: 0, duration: 0.3 }}, {ho});')
@@ -134,23 +134,53 @@ def default_hls(key, sid):
     if name == "full": return []
     return [(T(lids[0], 0.5), None, name, "")]
 
-def fig_panel(S, sid, keys, x=40, y=160, w=1220, h=790, hls_map=None, switch_at=None):
+def expr_mix(a, b, frac):
+    """位置式 a から b までの frac 倍の地点を返す（build.py 展開後の JS 式）。"""
+    return f"(({a}) + (({b}) - ({a})) * {frac:.3f})"
+
+def expr_offset(a, off):
+    return f"({a})+{off:.2f}" if off else a
+
+def line_at_frac(lid, frac):
+    return "{{" + lid + "}} + ({{" + lid + ".end}} - {{" + lid + "}}) * %.2f" % frac
+
+def summary_spec(sid):
+    """design.json v2 のメモから、図→要約スライドの切り替え行と式を読む。"""
+    note = DSCENES.get(sid, {}).get("notes", "")
+    if "【要約スライド化】" not in note: return None
+    cm = re.search(r"要約カード\s*(\d+)\s*枚", note)
+    m = re.search(r"切り替えは\s+([a-z0-9-]+)\s+の頭", note)
+    if m:
+        lid = m.group(1); at = "{{" + lid + "}}+0.3"; frac = False
+    else:
+        m = re.search(r"その行（([a-z0-9-]+)）の後半", note)
+        if not m: raise SystemExit(f"{sid}: summary transition not found in design notes")
+        lid = m.group(1); at = line_at_frac(lid, 0.6); frac = True
+    return {"count": int(cm.group(1)) if cm else None, "line": lid, "at": at, "frac": frac}
+
+def fig_panel(S, sid, keys, x=40, y=160, w=1220, h=790, hls_map=None, switch_at=None, end_at=None, distribute_end=None, zoom_map=None):
     """図を同じ枠に全体表示し、複数枚は台本の進行に合わせて順に切り替える。"""
     if not keys: return None
     lids = [l[0] for l in content_lines(sid)] or [l[0] for l in scene_lines(sid)]
     cues = [0.15]
     if len(keys) > 1:
-        for i in range(1, len(keys)):
-            if switch_at is not None and i == 1:
-                cues.append(switch_at)
-            else:
-                idx = max(1, min(len(lids) - 1, int(len(lids) * i / len(keys))))
-                cues.append(T(lids[idx], 0.25) if lids else 1.0)
+        if distribute_end is not None:
+            base = T(lids[0], 0.15) if lids else 0.15
+            for i in range(1, len(keys)):
+                cues.append(expr_mix(base, distribute_end, i / len(keys)))
+        else:
+            for i in range(1, len(keys)):
+                if switch_at is not None and i == 1:
+                    cues.append(switch_at)
+                else:
+                    idx = max(1, min(len(lids) - 1, int(len(lids) * i / len(keys))))
+                    cues.append(T(lids[idx], 0.25) if lids else 1.0)
     for i, key in enumerate(keys):
         at = cues[i]
-        out = cues[i + 1] if i + 1 < len(keys) else None
+        out = cues[i + 1] if i + 1 < len(keys) else end_at
         hm = (hls_map or {}).get(key, default_hls(key, sid))
-        S.fig(key, [(0, FULL(key))], x=x, y=y, w=w, h=h, hls=hm, at=at, out=out)
+        steps = [(0, FULL(key))] + list((zoom_map or {}).get(key, []))
+        S.fig(key, steps, x=x, y=y, w=w, h=h, hls=hm, at=at, out=out)
 
 def est_card_h(txt, fs=25):
     n = len(strip_tags(txt))
@@ -173,7 +203,7 @@ def rail_cards(S, cards, x=1300, y=170, w=580, bottom=930):
     高さは文字数と折り返しから出し、入らなければ文字を小さくする（はみ出し・重なりを出さない）。"""
     if not cards: return
     avail = bottom - y
-    for fs in (25, 24, 23, 22, 21, 20, 19):
+    for fs in (25, 24, 23):
         hs = [max(c[3] if len(c) > 3 and c[3] else 0, int(card_lines(c[1], fs, w) * fs * 1.38 + 34)) for c in cards]
         total = sum(hs) + 16 * (len(cards) - 1)
         if total <= avail: break
@@ -182,6 +212,72 @@ def rail_cards(S, cards, x=1300, y=170, w=580, bottom=930):
         at, body, border = c[0], c[1], c[2] if len(c) > 2 else "#232F3E"
         S.note(x, cy, w, hs[i], body, at=at, border=border, fs=fs)
         cy += hs[i] + 16
+
+def summary_cards(S, sid, cards, spec, x=80, y=160, w=1760, bottom=930):
+    """図のあとの要約スライド。文面は従来の右レールカードのまま、30px以上で縦に積む。"""
+    if not cards: return
+    fs = 30
+    gap = 22
+    hs = [max(104, int(card_lines(c[1], fs, w) * fs * 1.34 + 30)) for c in cards]
+    total = sum(hs) + gap * (len(cards) - 1)
+    avail = bottom - y
+    if total > avail:
+        raise SystemExit(f"{sid}: summary cards do not fit ({total}px > {avail}px)")
+    cy = y + max(0, (avail - total) // 2)
+    ids = [l[0] for l in scene_lines(sid)]
+    try:
+        start_i = ids.index(spec["line"])
+    except ValueError:
+        start_i = 0
+    after = ids[start_i:] or [spec["line"]]
+    # 残っている行があるシーンでは行頭に分け、行が足りないときは同じ行の頭から短い間隔で順に出す。
+    assigned = []
+    if len(after) >= len(cards):
+        for i in range(len(cards)): assigned.append((after[i], i, 0, i == 0))
+    else:
+        counts = [0] * len(after)
+        for i in range(len(cards)):
+            li = min(len(after) - 1, (i * len(after)) // len(cards))
+            assigned.append((after[li], i, counts[li], li == 0))
+            counts[li] += 1
+    positions = []
+    for i, c in enumerate(cards):
+        lid, _ci, occurrence, first_line = assigned[i]
+        base = spec["at"] if first_line and occurrence == 0 else (expr_offset(spec["at"], occurrence * 0.34) if first_line else expr_offset(T(lid, 0.2), occurrence * 0.34))
+        body, border = c[1], c[2] if len(c) > 2 else "#232F3E"
+        positions.append(S.note(x, cy, w, hs[i], body, at=base, border=border, fs=fs))
+        cy += hs[i] + gap
+    return positions
+
+def zoom_steps(sid):
+    """要約スライド化シーンでだけ使う、控えめな camP ズーム。必ず切り替え前に full へ戻す。"""
+    spec = summary_spec(sid)
+    if not spec: return {}
+    back = expr_offset(spec["at"], -1.2)
+    z = {}
+    def frac(lid, f): return line_at_frac(lid, f)
+    if sid == "p02":
+        z["cidr-fixed-digits"] = [(T("p02-04", 0.35), "row8"), (T("p02-05", 0.35), "row16"), (back, "full")]
+    elif sid == "q01d1":
+        z["cidr-fixed-digits"] = [(frac("q01d1-02", 0.18), "row8"), (frac("q01d1-02", 0.48), "row16"), (frac("q01d1-02", 0.76), "row24"), (back, "full")]
+    elif sid == "q05d1":
+        lid = sid + "-02"
+        z["cidr-fixed-digits"] = [(frac(lid, 0.2), "row8"), (frac(lid, 0.52), "row16"), (frac(lid, 0.8), "row24"), (back, "full")]
+    elif sid == "q02d1":
+        z["vpc-network-map"] = [(frac("q02d1-01", 0.28), "eni"), (back, "full")]
+    elif sid == "q03d2":
+        z["eni-owners"] = [(frac("q03d2-01", 0.28), "private"), (back, "full")]
+    elif sid == "q04d4":
+        z["route-tables-per-subnet"] = [(frac("q04d4-01", 0.45), "tables"), (back, "full")]
+    elif sid == "q07d2":
+        z["client-vpn-two-az"] = [(frac("q07d2-01", 0.3), "right"), (back, "full")]
+    elif sid == "q08d1":
+        z["nat-per-az"] = [(T("q08d1-01", 0.45), "right"), (T("q08d1-02", 0.3), "left"), (back, "full")]
+    elif sid == "q10d1":
+        z["s3-gateway-endpoint-routes"] = [(T("q10d1-02", 0.4), "focus"), (back, "full")]
+    elif sid == "q11d1":
+        z["interface-endpoint-ssm"] = [(T("q11d1-02", 0.4), "focus"), (back, "full")]
+    return z
 
 def auto_cards(sid, max_cards=3):
     cards = []
@@ -204,9 +300,15 @@ def generic_scene(sid, title=None, chip=None, cards=None, hls_map=None, full=Fal
     S = Scene(sid, chip, title, "dark" if qn else "warn")
     keys = fig_keys(sid)
     if keys:
-        w = 1840 if full else 1220
-        fig_panel(S, sid, keys, w=w, hls_map=hls_map)
-        if not full: rail_cards(S, cards if cards is not None else auto_cards(sid))
+        cs = cards if cards is not None else auto_cards(sid)
+        spec = summary_spec(sid)
+        if spec:
+            fig_panel(S, sid, keys, w=1840, hls_map=hls_map, end_at=spec["at"], distribute_end=spec["at"], zoom_map=zoom_steps(sid))
+            summary_cards(S, sid, cs, spec)
+        else:
+            w = 1840 if full else 1220
+            fig_panel(S, sid, keys, w=w, hls_map=hls_map)
+            if not full: rail_cards(S, cs)
     else:
         cs = cards if cards is not None else auto_cards(sid, 4)
         y = 180
@@ -338,7 +440,7 @@ def question(n):
     q = QS[n]; sid = q["sid"]
     maxopt = max(len(x) for x in q["choices"].values())
     fq = 24 if len(q["stem"]) > 250 else (25 if len(q["stem"]) > 180 else 27)
-    fo = 20 if maxopt > 145 else (22 if maxopt > 95 else (24 if maxopt > 62 else 26))
+    fo = 23 if maxopt > 95 else (24 if maxopt > 62 else 26)
     opts = "".join(f'<div class="{sid}-qo" id="{sid}-o{k.lower()}"><span class="k">{k}</span>{esc(q["choices"][k])}</div>' for k in "ABCD")
     cues = choice_cues(sid)
     cue_js = "{" + ",".join(f'"{k}":{v}' for k, v in cues.items()) + "}"
@@ -390,20 +492,19 @@ def answer(n):
     S = Scene(sid, f"Q{n}", "正解と理由", "ok")
     S.card(60, 160, 540, 385, None, at=T(first), border="#2E8B57")
     S.chip(84, 180, f"正解 {letter}", "ok", at=T(first, 0.1), fs=34)
-    fs = 21 if len(q["choices"][letter]) > 88 else (23 if len(q["choices"][letter]) > 65 else 26)
+    fs = 23 if len(q["choices"][letter]) > 88 else (24 if len(q["choices"][letter]) > 65 else 26)
     S.add(f'<div class="k-t" style="left:84px;top:252px;width:500px;font-size:{fs}px;font-weight:800;color:#1F4E8C;line-height:1.35">{esc(q["choices"][letter])}</div>', T(first, 0.35))
     wrong = [x for x in "ABCD" if x != letter]
     for i, L in enumerate(wrong):
-        y = 575 + i * 115
+        y = 585 + i * 112
         short = q["choices"][L]
-        if len(short) > 42: short = short[:41] + "…"
-        S.add(f'<div class="k-card" style="left:60px;top:{y}px;width:540px;height:100px;display:flex;align-items:center;padding:0 60px 0 88px;font-size:21px;font-weight:700;line-height:1.25">{esc(short)}</div>', T(first, 0.5))
+        S.add(f'<div class="k-card" style="left:60px;top:{y}px;width:1800px;height:100px;display:flex;align-items:center;padding:0 64px 0 88px;font-size:23px;font-weight:700;line-height:1.25">{esc(short)}</div>', T(first, 0.5))
         S.add(f'<div class="k-box" style="left:74px;top:{y + 22}px;width:56px;height:56px;background:#232F3E;font-size:30px">{L}</div>', T(first, 0.5))
-        S.xm(525, y + 24, at=T(first, 0.85 + i * 0.12))
+        S.xm(1810, y + 24, at=T(first, 0.85 + i * 0.12))
     keys = fig_keys(sid)
     if keys:
         hm = default_hls(keys[0], sid)
-        S.fig(keys[0], [(0, FULL(keys[0]))], x=630, y=160, w=1250, h=790, hls=hm, at=T(first, 0.55))
+        S.fig(keys[0], [(0, FULL(keys[0]))], x=630, y=160, w=1250, h=390, hls=hm, at=T(first, 0.55))
     S.write()
 
 TRAP_LETTERS = {1:"B",2:"AD",3:"CD",4:"A",5:"AB",6:"B",7:"A",8:"C",9:"B",10:"C",11:"B"}
@@ -412,7 +513,7 @@ def trap(n):
     S = Scene(sid, f"Q{n}", "陥りやすいポイント", "warn")
     base = scene_lines(sid)[0][0]
     for i, L in enumerate(letters[:2]):
-        S.opt(60, 165 + i * 168, 1100, L, q["choices"][L], at=T(base, 0.25 + i * 0.12), fs=21 if len(q["choices"][L]) > 90 else 24, border="#E8772E")
+        S.opt(60, 165 + i * 168, 1100, L, q["choices"][L], at=T(base, 0.25 + i * 0.12), fs=23 if len(q["choices"][L]) > 90 else 24, border="#E8772E")
     keys = fig_keys(sid)
     if keys:
         S.fig(keys[0], [(0, FULL(keys[0]))], x=1200, y=165, w=660, h=430, hls=default_hls(keys[0], sid), at=T(base, 0.35))
@@ -439,7 +540,7 @@ def pre_scenes():
     generic_scene("p04", title="3. VPCの範囲をサブネットに切り分ける", cards=[
         (T("p04-02",0.4), "条件3つ<br>① VPCの範囲の中<br>② ほかと重ならない<br>③ 1つのAZだけ", "#2F6FB5"),
         (T("p04-04",0.3), "IGW宛てがある<br>→ <b>パブリック</b><br>ない → <b>プライベート</b>", "#E8772E"),
-        (T("p04-05",0.3), "0番台 パブリック<br>10番台 アプリ<br>20番台 DB<br><span style='font-size:22px'>3つ目の数字で用途を分ける</span>", "#2E8B57")])
+        (T("p04-05",0.3), "0番台 パブリック<br>10番台 アプリ<br>20番台 DB<br>3つ目の数字で用途を分ける", "#2E8B57")])
     generic_scene("p05", title="4. IPアドレスを持つのはENI", cards=[
         (T("p05-02",0.4), "<b>ENI ＝ VPCの中のネットワークカード</b><br>1つのサブネットに作られ、範囲からIPをもらう<br>SGはENIに付く", "#E8772E"),
         (T("p05-03",0.3), "EC2／RDS／ALB・NLB<br>NAT／VPC内Lambda<br>インターフェイス型／Client VPN", "#2E8B57"),
@@ -484,7 +585,7 @@ def special_tables():
       ["サブネット同士","10.0.10.0/24 と 10.0.20.0/24","同じ 10.0.10.0/24／/16 と /24 の入れ子"],
       ["VPC 同士","10.0.0.0/16 と 10.1.0.0/16","10.0.0.0/16 同士"],
       ["VPC と本社","VPC 10.0.0.0/16・本社 192.168.0.0/16","本社 10.0.0.0/8 が VPC を含む"],
-      ["クライアント CIDR","172.16.0.0/22","VPC や本社と重なる／/22より小さい"]],".9fr 1.35fr 1.55fr",22,None,"まとめの表と、実際の会社だと",
+      ["クライアント CIDR","172.16.0.0/22","VPC や本社と重なる／/22より小さい"]],".9fr 1.35fr 1.55fr",23,None,"まとめの表と、実際の会社だと",
       extra=lambda S:S.note(60,770,1800,145,"実際の会社だと：本番 <span class='k-mono'>10.0.0.0/16</span>・dev <span class='k-mono'>10.1.0.0/16</span>・本社 <span class='k-mono'>192.168.0.0/16</span>・Client VPN <span class='k-mono'>172.16.0.0/22</span>。IPAM で割り当てを管理する",at=T("q05d7-04",0.4),border="#2F6FB5",fs=25))
     table_scene("q06d3",[
       ["選択肢","判定","数値の見方"],
@@ -512,7 +613,7 @@ def special_tables():
       ["セキュリティグループ","付けられない","ENIに付く"],
       ["料金","追加料金なし","時間とデータ処理"],
       ["対象","S3・DynamoDB","多くのサービス"]]
-    table_scene("q11d4",rows2,".9fr 1.25fr 1.35fr",22,"gateway-vs-interface-endpoint","ゲートウェイ型との比較表")
+    table_scene("q11d4",rows2,".9fr 1.25fr 1.35fr",23,"gateway-vs-interface-endpoint","ゲートウェイ型との比較表")
 
 # ---------------- まとめ ----------------
 def sum_scene():
