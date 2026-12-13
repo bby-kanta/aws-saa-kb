@@ -1,7 +1,7 @@
 ---
 name: ryo-hyperframes
-description: Implement a HyperFrames composition project from a videos/*/ryo_request.md request in the aws-saa-kb repository.
-argument-hint: <path-to-ryo_request.md>
+description: aws-saa-kb リポジトリの videos/*/ryo_request.md の依頼から HyperFrames コンポジションプロジェクトを実装する。
+argument-hint: <ryo_request.md へのパス>
 triggers: ["user"]
 allowed-tools:
   - read
@@ -35,53 +35,53 @@ permissions:
 
 # ryo-hyperframes
 
-`$1` is the repository-relative path to the request file, usually `videos/<video-slug>/ryo_request.md`. Implement the HyperFrames composition project requested there.
+`$1` は依頼ファイルへのリポジトリ相対パスで、通常は `videos/<video-slug>/ryo_request.md` です。そこに書かれた HyperFrames コンポジションプロジェクトを実装します。
 
-This skill is for the implementation role normally assigned to りょう: scene HTML, timeline generation, project tools, build validation, and visual review. Do not synthesize voice, mix BGM, place START!!, render the full MP4, create thumbnails, or upload to YouTube unless the request explicitly assigns that work to you.
+このスキルは、通常りょうに割り当てられる実装担当のためのものです。対象はシーン HTML、タイムライン生成、プロジェクトのツール、ビルド検証、見た目のレビューです。依頼で明示的に作業を割り当てられないかぎり、音声合成、BGM のミックス、START!! の配置、MP4 全体のレンダリング、サムネイル作成、YouTube へのアップロードは行いません。
 
-## Non-negotiable rules
+## 絶対に守るルール
 
-- Read the repository root `AGENTS.md`, `videos/README.md`, and the request file before editing.
-- The request file is the product specification. Follow its branch, scope, inputs, acceptance criteria, and reporting instructions exactly.
-- The request file may add per-video conditions on top of this skill (for example, rules for that video's diagrams), but it cannot weaken this skill. If the request conflicts with the "レビュー" section below, the stricter rule wins; if you are unsure which is stricter, follow this skill and report the conflict.
-- Do not assume the machine-specific path `/Users/user/aws-saa-kb`. Work from the actual repository root on the current machine; use repository-relative paths.
-- Do not use box-only paths or scripts such as `/home/box/study/kb_push.sh` unless the request explicitly says they exist on this machine.
-- Treat `ryo_request.md`, `script.md`, `plan.md`, and `ryo/design.json` as records. Do not rewrite or delete them.
-- Write only inside the target video directory, usually `videos/<video-slug>/`, unless the request explicitly allows another path.
-- Do not commit mp4, wav, mp3, BGM sources, fonts, `node_modules`, caches, logs, or other binaries prohibited by the request.
-- Never force-push, use `--no-verify`, rewrite history, or run destructive git commands. Push only the branch named by the request.
+- 編集前に、リポジトリルートの `AGENTS.md`、`videos/README.md`、依頼ファイルを読みます。
+- 依頼ファイルは成果物の仕様書です。そこに書かれたブランチ、範囲、入力、受け入れ条件、報告方法に厳密に従います。
+- 依頼ファイルでは、このスキルに動画ごとの条件（たとえばその動画の図のルール）を追加できますが、このスキルを弱めることはできません。依頼が下の「レビュー」セクションと矛盾する場合は厳しいほうに従います。どちらが厳しいか分からない場合は、このスキルに従い、矛盾していることを報告します。
+- マシン固有のパス `/Users/user/aws-saa-kb` を前提にしないでください。現在のマシン上にある実際のリポジトリルートで作業し、リポジトリ相対パスを使います。
+- `/home/box/study/kb_push.sh` のような box 専用のパスやスクリプトは、依頼でこのマシンに存在すると明示されないかぎり使いません。
+- `ryo_request.md`、`script.md`、`plan.md`、`ryo/design.json` は記録として扱います。書き換えたり削除したりしません。
+- 依頼で別のパスが明示的に許可されないかぎり、対象の動画ディレクトリ（通常は `videos/<video-slug>/`）の中だけに書き込みます。
+- mp4、wav、mp3、BGM の音源、フォント、`node_modules`、キャッシュ、ログ、その他依頼で禁止されているバイナリはコミットしません。
+- force-push、`--no-verify`、履歴の書き換え、破壊的な git コマンドは絶対に実行しません。依頼で指定されたブランチだけを push します。
 
-## Procedure
+## 手順
 
-1. Validate `$1`. If it is empty, is not a `ryo_request.md` path, or the file does not exist, stop and report the problem instead of guessing.
-2. Let the target video directory be the parent directory of `$1` (for example, `videos/video05-example/`).
-3. Read the request first. If it has appendix copies of the script or design and says they duplicate files, skim only the operational sections and read the actual files instead.
-4. Read the inputs named by the request, normally including:
+1. `$1` を検証します。空である、`ryo_request.md` へのパスではない、またはファイルが存在しない場合は、推測せずに止まって問題を報告します。
+2. 対象の動画ディレクトリは `$1` の親ディレクトリとします（例：`videos/video05-example/`）。
+3. 最初に依頼を読みます。台本や設計の写しが付録にあり、ファイルの複製だと書かれている場合は、運用に関係する部分だけを流し読みし、実際のファイルを読みます。
+4. 依頼で指定された入力を読みます。通常は次のものを含みます。
    - `script.md`
    - `plan.md`
    - `ryo/design.json`
    - `script_gen/`
-   - `voice/scenes_meta.json`, `voice/dur_all.json`, `voice/new_lines.json`, and `voice/lines_order.json` when present
-5. Use `videos/video03-cloudfront/project/` as the baseline reference unless the request names another reference. Read its `AGENTS.md` or `CLAUDE.md`, `tools/build.py`, `tools/make_config.py`, `timeline.config.json`, and representative `scenes-src/*.html`. Also inspect the newest completed video project when it is a closer match.
-6. Before writing or modifying HyperFrames compositions, invoke the `/hyperframes` and `/hyperframes-cli` skills if they are available. If they are not available, follow the target/reference project's `AGENTS.md` rules directly.
-7. Set up the exact branch named in the request:
-   - run `git fetch origin`
-   - check `git status --short`; do not overwrite unrelated local changes
-   - switch to the named branch when it exists
-   - create it only if the request explicitly tells you to create it, and use the exact requested name and base
-   - if the branch is missing or the worktree state prevents a safe switch, stop and report
-8. Implement the project in the target video directory:
-   - copy or adapt the reference `project/` structure rather than inventing a new layout
-   - preserve the reference project's pinned HyperFrames version unless the request says otherwise
-   - implement or adapt `tools/make_config.py`, `tools/make_provisional_meta.py`, scene generators, `scenes-src/*.html`, shared CSS, and `timeline.config.json` as required
-   - generate `index.html` and `compositions/*.html` with `tools/build.py`; do not hand-edit generated files
-   - when real audio will be substituted later, write timing with placeholders such as `{{line-id}}`, `{{line-id.end}}`, and `{{@dur}}`; do not hard-code narration-dependent seconds
-   - create provisional `audio_meta.json` only as instructed, and mark it clearly as provisional in the build notes
-9. Use diagram assets according to the request:
-   - use provided PNGs as-is; do not redraw, crop, or otherwise alter them unless explicitly requested
-   - show each diagram as a whole first, use highlight rectangles as the main emphasis, and use enlarged cards for small text instead of relying on zoom when the request says so
-   - if coordinates are needed, measure the PNGs and centralize them in the requested file such as `project/assets/diagrams/targets.json`
-10. Validate the implementation from the target `project/` directory. The exact generation commands depend on the project tools, but normally include the applicable subset of:
+   - 存在する場合は `voice/scenes_meta.json`、`voice/dur_all.json`、`voice/new_lines.json`、`voice/lines_order.json`
+5. 依頼で別の参照先が指定されないかぎり、基準となる参照プロジェクトとして `videos/video03-cloudfront/project/` を使います。その `AGENTS.md` または `CLAUDE.md`、`tools/build.py`、`tools/make_config.py`、`timeline.config.json`、代表的な `scenes-src/*.html` を読みます。また、より近い参考になる場合は、最新の完成済み動画プロジェクトも確認します。
+6. HyperFrames コンポジションを作成または変更する前に、`/hyperframes` と `/hyperframes-cli` のスキルが利用できる場合は呼び出します。利用できない場合は、対象または参照プロジェクトの `AGENTS.md` のルールに直接従います。
+7. 依頼で指定されたブランチを正確に用意します。
+   - `git fetch origin` を実行する
+   - `git status --short` を確認し、関係ないローカル変更を上書きしない
+   - 指定されたブランチが存在する場合はそのブランチに切り替える
+   - 依頼で明示的に作成するよう指示された場合だけ、指定された正確な名前と基点でブランチを作成する
+   - ブランチが存在しない、またはワークツリーの状態で安全に切り替えられない場合は、止まって報告する
+8. 対象の動画ディレクトリでプロジェクトを実装します。
+   - 新しいレイアウトを考案するのではなく、参照プロジェクトの `project/` 構造をコピーまたは適応させる
+   - 依頼で指定されないかぎり、参照プロジェクトで固定されている HyperFrames のバージョンを維持する
+   - 必要に応じて `tools/make_config.py`、`tools/make_provisional_meta.py`、シーンジェネレータ、`scenes-src/*.html`、共通 CSS、`timeline.config.json` を実装または適応させる
+   - `index.html` と `compositions/*.html` は `tools/build.py` で生成し、生成物を手で編集しない
+   - 実際の音声を後で差し替える場合は、`{{line-id}}`、`{{line-id.end}}`、`{{@dur}}` のようなプレースホルダーでタイミングを書き、ナレーションに依存する秒数をハードコードしない
+   - 仮の `audio_meta.json` は指示された場合だけ作成し、ビルドノートで仮のものであることを明確に記す
+9. 図のアセットは依頼に従って使います。
+   - 提供された PNG はそのまま使い、明示的に求められないかぎり描き直し、切り抜き、その他の変更をしない
+   - 各図は最初に全体を表示し、強調には矩形のハイライトを主として使い、依頼で指示されている場合は小さい文字をズームに頼らず拡大カードで見せる
+   - 座標が必要な場合は PNG を計測し、`project/assets/diagrams/targets.json` など依頼で指定されたファイルに集約する
+10. 対象の `project/` ディレクトリで実装を検証します。実際の生成コマンドはプロジェクトのツールによって変わりますが、通常は該当するもののうち必要な部分を実行します。
 
     ```bash
     python3 tools/make_config.py
@@ -91,24 +91,24 @@ This skill is for the implementation role normally assigned to りょう: scene 
     npm run check
     ```
 
-    - `npm run check` must finish with exit code 0 and zero errors before delivery.
-    - Review warnings and explain intentional ones in the build notes; fix unintended warnings when practical.
-    - Verify scene count, scene order, line count, total duration, countdown overlays, answer reveal flags, and exact question/choice text against the request or design data.
-11. Inspect the visuals, not just the checker output:
-    - use HyperFrames snapshots or review images at representative scenes, including the title, pre-learning, question, countdown, answer, deep-dive, table/card, summary, and credit scenes
-    - use contact sheets when available and open individual frames only where needed
-    - record how many contact sheets and individual images were inspected
-    - The full review of every scene is defined in the "レビュー" section below; follow it, and treat this step as its summary.
-12. Write the implementation report required by the request, normally `ryo/build-notes-ryo.md` inside the target video directory. Include:
-    - what was implemented
-    - regeneration commands
-    - whether `audio_meta.json` is provisional
-    - scene/line/duration verification results
-    - `npm run check` result, warning counts, and why remaining warnings are acceptable
-    - snapshot/contact-sheet inspection counts
-    - deviations, concerns, and work intentionally left for the box side
-13. Before committing, inspect `git status` and the diff. Remove no files destructively; if generated junk appears, leave it uncommitted and report it. Commit only relevant source files under the target video directory.
-14. Push only the requested branch with a normal non-forced `git push`. If push is rejected, stop and report rather than force-pushing.
+    - 引き渡し前に `npm run check` が終了コード 0、エラー 0 件で完了しなければなりません。
+    - 警告を確認し、意図したものはビルドノートで説明します。意図しない警告は、実現可能な場合は修正します。
+    - シーン数、シーン順、行数、総尺、カウントダウンのオーバーレイ、正解表示フラグ、問題文と選択肢の完全一致を、依頼または設計データと照合します。
+11. チェッカーの出力だけでなく、見た目を確認します。
+    - タイトル、事前学習、問題、カウントダウン、正解、深掘り、表やカード、まとめ、クレジットのシーンを含む代表的なシーンで、HyperFrames のスナップショットまたはレビュー画像を使う
+    - コンタクトシートが利用できる場合は使い、必要な箇所だけ個別のコマを開く
+    - 確認したコンタクトシートと個別画像の枚数を記録する
+    - 全シーンの完全なレビューは下の「レビュー」セクションで定義します。それに従い、この手順はその要約として扱います。
+12. 依頼で求められた実装報告（通常は対象の動画ディレクトリ内の `ryo/build-notes-ryo.md`）を書きます。次を含めます。
+    - 実装した内容
+    - 再生成コマンド
+    - `audio_meta.json` が仮のものかどうか
+    - シーン、行、尺の検証結果
+    - `npm run check` の結果、警告件数、残っている警告を許容できる理由
+    - スナップショットとコンタクトシートの確認枚数
+    - 逸脱、懸念、box 側に意図的に残した作業
+13. コミット前に `git status` と diff を確認します。破壊的にファイルを削除しません。生成された不要なファイルがあればコミットせずに残し、報告します。対象の動画ディレクトリ内の関連するソースファイルだけをコミットします。
+14. 依頼で指定されたブランチだけを、通常の非強制 `git push` で push します。push が拒否された場合は、force-push せずに止まって報告します。
 
 ## レビュー（実装のあと、push の前に自分で行う。時間はいくらかけてもよい）
 
@@ -133,13 +133,13 @@ Devin の実行時間はいくらかけてもよい。急がず、下の項目�
 6. **F. クレジット・メタデータ・BGM**: クレジット（crd）が bgm_playlist.json の曲、VOICEVOX:ずんだもん、Regu『START!!』を全部出している。timeline.config.json の bgm と index.html の <audio id="bgm"> が合っている。meta.json・timeline.config.json の題名・topbar・chapters が台本のタイトルと章立てに合っている。仮文（TODO・ダミー・差し替え待ち）が1つもない。
 7. **G. 尺と音声のずれ**: 各シーンの尺がナレーションの尺より短くない。音声に合わせて出す要素の出る時刻が、その行の発話の範囲にある。音声の実尺が分かっていないときは、そのこと自体を報告に書く。
 8. **H. 直したら見直す**: 修正したシーンは、A のスクリプトを最初からやり直し、B・C もそのシーンで撮り直して見直す。見直していない修正を OK にしない。
-9. **I. レビュー記録を書く**: `videos/<video-slug>/ryo/review.md`（commit する）。`content_check.py --review` がこの形式を確かめる。
+9. **I. レビュー記録を書く**: `videos/<video-slug>/ryo/review.md`（コミットする）。`content_check.py --review` がこの形式を確かめる。
    - 先頭にコンタクトシートの枚数と、個別に開いたコマの枚数。
    - 次に全シーンの表（1シーン1行）: `| シーンid | OK または 直した | メモ（見たこと、直した内容） |`（各行の先頭の列はシーンid、2列目は **OK** か **直した** のどちらか1語）。
    - 表の下に、直せなかったこと・迷ったこと・勘太さんに伝えたい懸念の一覧（無ければ「なし」）。
    - 最後に次の3行を、実際に実行した結果の言葉で、そのまま書く: `content_check: exit 0` / `overflow_check: exit 0` / `hyperframes check: エラー 0 件`。
    - 書いたら `python3 tools/hyperframes-checks/content_check.py videos/<video-slug> --review` をもう一度実行し、エラー0件を確かめる。
 
-## Final response
+## 最終レスポンス
 
-Report only the operational facts the requester needs: branch, commit or push status, build/check result, important warnings, visual inspection counts, known gaps, and exactly what remains for the box side. Do not claim audio synchronization, BGM, START!!, full rendering, or upload verification unless you actually performed it.
+依頼者が必要とする作業上の事実だけを報告します。対象はブランチ、コミットまたは push の状態、ビルドとチェックの結果、重要な警告、見た目を確認した枚数、既知の欠落、box 側に残っている作業の正確な内容です。音声同期、BGM、START!!、全体レンダリング、アップロード確認を実際に行っていない場合は、それらを完了したと主張しません。
