@@ -109,7 +109,7 @@ warning について: 音声なしの仮タイムラインで長い説明行を�
 
 ### チェックと画面確認
 
-- `npm run check`（hyperframes@0.10.15）: exit 0、error 0。lint warning 4、craft warning 215、audio warning 286。audio warning は Mac 側で無音プレースホルダー wav を使っているためで、実音声ではない。craft warning は `.src` の 22px、長い静止区間、既存の密な構成に伴うもの。layout error / contrast error / runtime error は 0。
+- `npm run check`（hyperframes@0.10.15）: exit 0、error 0。report 内訳は lint warning 4、runtime warning 286、craft warning 215、audio warning 286、layout info 5。runtime/audio warning は Mac 側で 0.25 秒の無音プレースホルダー wav を使っているためで、実音声ではない。craft warning は先頭フレーム、長い静止区間、`.src` の 22px、既存の密な構成に伴うもの。layout error / contrast error / runtime error は 0。
 - `node .agents/skills/ryo-hyperframes/scripts/overflow_check.mjs videos/video04-vpc-network-basics/project`: `overflow_check: 102 scenes, 204 samples, 0 errors (hyperframes@0.10.15)`。
 - `python3 .agents/skills/ryo-hyperframes/scripts/content_check.py videos/video04-vpc-network-basics`: `content_check: 0 error(s)`。`--review` は review.md 作成後に再実行する。
 - 依頼文の `tools/hyperframes-checks/` はこのリポジトリに存在しないため、スキル本文どおり `.agents/skills/ryo-hyperframes/scripts/` の写しではない正本を使った。
