@@ -37,8 +37,34 @@ domain: ネットワークセキュリティ
 
 ## 図
 
-- 作るなら：インターネットゲートウェイ → GWLB エンドポイント → ALB の受信経路と、3 つのルートテーブル（IGW 用・GWLB エンドポイントのサブネット用・ALB のサブネット用）の中身を書いた図
-- 作るなら：Transit Gateway と 2 AZ の検査用 VPC で、アプライアンスモードなし（行きと戻りが別 AZ）とありの比較（別々の画像に分ける）
+事前学習用の図です（正解を示す図ではなく、仕組みの説明です）。
+
+### インターネットからの受信：IGW → GWLB エンドポイント → ALB → ECS と 3 つのルートテーブル
+
+![インターネットからの受信と 3 つのルートテーブル（事前学習）](../diagrams/set32-pre-gwlb-ingress-routing.drawio.svg)
+
+- ルートテーブル①（IGW に関連付け）：ALB のサブネットの CIDR → GWLB エンドポイント。ルートテーブル②（GWLB エンドポイントのサブネット）：0.0.0.0/0 → IGW。ルートテーブル③（ALB のサブネット）：0.0.0.0/0 → GWLB エンドポイント。どれも VPC の CIDR は local。
+- IGW に関連付けたルートテーブルは「ゲートウェイルートテーブル」で、送信先に使えるのは local、GWLB エンドポイント、ミドルボックス用の ENI です。GWLB エンドポイントとアプリのサーバーは別のサブネットに置きます（ALB のサブネットのルートで、次のホップを GWLB エンドポイントにするため）。
+- GWLB エンドポイントは、サブネットに ENI（requester-managed）を作ります。GWLB とアプライアンスは別の VPC（サービス提供側）にあり、PrivateLink（aws_vpc_endpoint_service）でつながります。エンドポイントサービスは VPC の外（リージョンのサービス）です。
+- 出典：[Gateway route tables](https://docs.aws.amazon.com/vpc/latest/userguide/gateway-route-tables.html)、[Routing to a Gateway Load Balancer endpoint](https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html)、[What is a Gateway Load Balancer?](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html)
+
+### GWLB の後ろのアプライアンス：GENEVE（UDP 6081）で渡し、元の IP は変えない
+
+![GENEVE でアプライアンスに渡す仕組み（事前学習）](../diagrams/set32-pre-gwlb-geneve-appliances.drawio.svg)
+
+- GWLB はレイヤー 3 で動き、すべての IP パケットを GENEVE（ポート 6081）でカプセル化してアプライアンスに渡します。ターゲットグループは protocol = "GENEVE"、port = 6081。内側の元のパケットの送信元・宛先 IP は変わりません（ALB のように接続を終端して張り直しません）。
+- ヘルスチェックで正常なターゲットにだけ流します。フローの固定は 5 タプル（既定）、3 タプル、2 タプルから選べます。
+- 出典：[Target groups for Gateway Load Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-groups.html)
+
+### Transit Gateway と検査用 VPC：アプライアンスモードなし／あり（別の図）
+
+![アプライアンスモードなし（事前学習）](../diagrams/set32-pre-tgw-inspection-no-appliance-mode.drawio.svg)
+
+![アプライアンスモードあり（事前学習）](../diagrams/set32-pre-tgw-inspection-appliance-mode.drawio.svg)
+
+- アプライアンスモードなしでは、TGW は送信元と同じ AZ のアタッチメントの ENI に流すので、A（1a）→ B（1c）の行きは 1a のアプライアンス、B → A の戻りは 1c のアプライアンスに入ります。1c のアプライアンスは行きの通信を知らないため、ステートフルなアプライアンスは戻りを破棄します（公式ドキュメントの例：戻りの通信がアプライアンスに届いて破棄される）。
+- アプライアンスモードあり（aws_ec2_transit_gateway_vpc_attachment の appliance_mode_support = "enable"、検査用 VPC のアタッチメントに設定）では、TGW がフローごとに 1 つのネットワークインターフェイスを選び、戻りにも同じものを使います。TGW は VPC の外（リージョンのサービス）で、VPC 内にはアタッチメントの ENI だけがあります。
+- 出典：[Example: Appliance in a shared services VPC](https://docs.aws.amazon.com/vpc/latest/tgw/transit-gateway-appliance-scenario.html)
 
 ## 関連トピック
 

@@ -32,7 +32,10 @@ domain: ネットワークセキュリティ
 
 ## 図
 
-- まだありません。
+- 検査用 VPC と TGW（事前学習の図）：
+  - ![アプライアンスモードなし（事前学習）](../diagrams/set32-pre-tgw-inspection-no-appliance-mode.drawio.svg)
+  - ![アプライアンスモードあり（事前学習）](../diagrams/set32-pre-tgw-inspection-appliance-mode.drawio.svg)
+  - 解説は [Gateway Load Balancer と検査用 VPC](gateway-load-balancer.md) の「図」を参照
 - 作るなら：Transit Gateway を中心に、各アカウントの VPC・本社の VPN（ECMP の複数トンネル）・DX をつないだ図
 
 ## 関連トピック
