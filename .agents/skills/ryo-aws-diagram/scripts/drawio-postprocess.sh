@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Run the aws-architecture-diagram post-process pipeline, then validate.
-# Usage: drawio-postprocess.sh file.drawio
+# aws-architecture-diagram の後処理パイプラインを実行し、そのあと検証する。
+# 使い方: drawio-postprocess.sh file.drawio
 #
-# Environment:
-#   PLUGIN_LIB          path to <agent-plugins>/plugins/deploy-on-aws/scripts/lib (highest priority)
-#   AGENT_PLUGINS_DIR   path to a clone of https://github.com/awslabs/agent-plugins
-# If neither is set, these locations are tried (first existing wins):
-#   <dir the script was invoked from>/agent-plugins   (on the Grok Bot box: /home/box/tools/agent-plugins)
-#   <kb>/agent-plugins, <kb>/../agent-plugins, <kb>/../../agent-plugins,
-#   <kb>/../../tools/agent-plugins (on the Grok Bot box: /home/box/tools/agent-plugins), ~/tools/agent-plugins
+# 環境変数:
+#   PLUGIN_LIB          <agent-plugins>/plugins/deploy-on-aws/scripts/lib へのパス（最優先）
+#   AGENT_PLUGINS_DIR   https://github.com/awslabs/agent-plugins の clone へのパス
+# どちらも設定されていないときは、次の場所を順に試す（最初に存在したものを使う）:
+#   <スクリプトの呼び出し元ディレクトリ>/agent-plugins（Grok Bot box では /home/box/tools/agent-plugins）
+#   <kb>/agent-plugins、<kb>/../agent-plugins、<kb>/../../agent-plugins、
+#   <kb>/../../tools/agent-plugins（Grok Bot box では /home/box/tools/agent-plugins）、~/tools/agent-plugins、
 #   ~/agent-plugins
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then
-  echo "Usage: $0 file.drawio" >&2
+  echo "使い方: $0 file.drawio" >&2
   exit 2
 fi
 
@@ -39,13 +39,13 @@ if [[ -z "${PLUGIN_LIB:-}" ]]; then
   done
 fi
 if [[ -z "${PLUGIN_LIB:-}" || ! -f "$PLUGIN_LIB/post_process_drawio.py" ]]; then
-  echo "agent-plugins not found. Clone https://github.com/awslabs/agent-plugins and set AGENT_PLUGINS_DIR=/path/to/agent-plugins" >&2
+  echo "agent-plugins が見つかりません。https://github.com/awslabs/agent-plugins を clone して AGENT_PLUGINS_DIR=/path/to/agent-plugins を設定してください" >&2
   exit 1
 fi
 
-# defusedxml 0.7.1 does not export Element / ElementTree. The official
-# fixers annotate with those names, which Python 3.13 evaluates at import.
-# Patch the aliases before loading the scripts (do not edit the upstream repo).
+# defusedxml 0.7.1 は Element / ElementTree を export しない。公式の
+# fixer はこれらの名前で型注釈を付けており、Python 3.13 は import 時に注釈を評価する。
+# スクリプトを読み込む前に alias を入れて回避する（upstream リポジトリは編集しない）。
 python3 - "$PLUGIN_LIB" "$FILE" << 'PY'
 import sys
 import xml.etree.ElementTree as XET

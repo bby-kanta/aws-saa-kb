@@ -1,7 +1,7 @@
 ---
 name: ryo-aws-diagram
-description: Draw AWS architecture diagrams (draw.io, official AWS icons, AWS Labs aws-architecture-diagram style) as white-background PNGs from a per-diagram spec sent by 虫眼鏡 or another requester, following the master references bundled with this skill.
-argument-hint: <request-name> [per-diagram spec in the request message]
+description: 虫眼鏡または別の依頼者から送られた図ごとの仕様に従い、このスキルに同梱された正本リファレンスに沿って、AWS 構成図（draw.io、AWS 公式アイコン、AWS Labs aws-architecture-diagram スタイル）を白背景 PNG として描く。
+argument-hint: <依頼名> [依頼メッセージ内の図ごとの仕様]
 triggers: ["user"]
 allowed-tools:
   - read
@@ -39,68 +39,68 @@ permissions:
 
 # ryo-aws-diagram
 
-Use this skill when a request message contains the URL of this file and asks for AWS architecture diagrams. The requester is normally 虫眼鏡（AWSの質問受付&図作成）. The request gives a **request name** and a **per-diagram spec** for each diagram: file name, content (what to draw, labels, frames, arrows, notes), and the document used as evidence (KB topic, question set, or AWS documentation URL).
+このスキルは、このファイルの URL を含む依頼メッセージで AWS 構成図を求められたときに使います。通常の依頼者は虫眼鏡（AWSの質問受付&図作成）です。依頼には **依頼名** と、図ごとの **個別仕様** が含まれます。個別仕様には、ファイル名、描く内容（対象、ラベル、枠、矢印、注記）、根拠に使うドキュメント（KB のトピック、問題セット、AWS ドキュメント URL）が書かれています。
 
-This skill is for the drawing role assigned to りょう（Local Devin CLI on 勘太さんの Mac）: authoring the `.drawio` sources, post-processing, rendering, resizing, and the visual self-check. Copying the finished files to the requester's box, the final review, delivery to 勘太さん, and adding the diagrams to the KB are done by the requester, not by you.
+このスキルは、りょう（勘太さんの Mac 上の Local Devin CLI）に割り当てられた作図役のためのものです。対象は `.drawio` ソースの作成、後処理、描画、縮小、見た目のセルフチェックです。完成ファイルを依頼者の box にコピーすること、最終レビュー、勘太さんへの納品、KB への登録は依頼者が行います。あなたの作業ではありません。
 
-## Non-negotiable rules
+## 絶対に守るルール
 
-- Read the repository root `AGENTS.md`, then `.agents/skills/ryo-aws-diagram/references/README.md`, `.agents/skills/ryo-aws-diagram/references/RULES.md`, and `.agents/skills/ryo-aws-diagram/references/HOWTO.md` before drawing. These files are the master for how to draw. This skill does not copy their rules; if this skill and the references disagree, follow the references and report the conflict.
-- The per-diagram spec is the product specification. Draw what it says, with the file names it gives.
-- The request may add per-request conditions, but it cannot weaken this skill's prohibitions or the "レビュー" section. If the request conflicts with them, the stricter rule wins; if unsure which is stricter, follow this skill and report the conflict.
-- Work from the actual repository root on the current machine and use repository-relative paths for KB files. Do not use box-only paths such as `/home/box/tools/` or `/home/box/study/`; they do not exist on the Mac.
-- **Do not commit or push to the KB.** KB updates are done by the requester.
-- **Do not modify, create, move, or delete any file in the KB repository** (including `.agents/skills/ryo-aws-diagram/`, `diagrams/`, and this skill). Write outputs only under `~/aws-diagrams/<request-name>/`. If you think a rule or script in the references or scripts is wrong, do not change it; report it.
-- **Do not add AWS facts that are not in the spec or its evidence document.** If the spec seems wrong or incomplete about an AWS behavior, draw it as specified (or leave it out if it is missing) and report the concern instead of "fixing" it.
-- Do not include company-specific information (account IDs, email addresses, real names, internal domains). Never display, save, or commit token values.
-- Never force-push, use `--no-verify`, rewrite history, or run destructive git commands.
+- 描く前に、リポジトリルートの `AGENTS.md`、次に `.agents/skills/ryo-aws-diagram/references/README.md`、`.agents/skills/ryo-aws-diagram/references/RULES.md`、`.agents/skills/ryo-aws-diagram/references/HOWTO.md` を読みます。これらが作図方法の正本です。このスキルは正本のルールを複写したものではありません。このスキルと references が矛盾するときは references に従い、その矛盾を報告します。
+- 図ごとの仕様は製品仕様です。指定どおりの内容を、指定どおりのファイル名で描きます。
+- 依頼には個別条件を追加できますが、このスキルの禁止事項や「レビュー」セクションを弱めることはできません。依頼がそれらと矛盾するときは厳しいほうに従います。どちらが厳しいか判断できなければ、このスキルに従い、その矛盾を報告します。
+- 現在のマシン上にある実際のリポジトリルートから作業し、KB のファイルにはリポジトリ相対パスを使います。`/home/box/tools/` や `/home/box/study/` のような box 専用パスは Mac に存在しないので使いません。
+- **KB に commit も push もしません。** KB の更新は依頼者が行います。
+- **KB リポジトリ内のファイルを変更、作成、移動、削除しません**（`.agents/skills/ryo-aws-diagram/`、`diagrams/`、このスキルを含みます）。出力は `~/aws-diagrams/<依頼名>/` の下だけに書きます。references や scripts のルール・スクリプトが誤っていると思っても変更せず、報告します。
+- **仕様または根拠ドキュメントにない AWS の事実を追加しません。** AWS の挙動について仕様が誤っている、または不足しているように見えても、指定どおりに描き（情報が足りない要素は描かず）、自分で「修正」せずに懸念として報告します。
+- 会社固有の情報（アカウント ID、メールアドレス、実名、社内ドメイン）を入れません。トークンの値は表示、保存、commit しません。
+- force-push、`--no-verify`、履歴の書き換え、破壊的な git コマンドを使いません。
 
-## Key points from the master (short reminder only; the master is `.agents/skills/ryo-aws-diagram/references/`)
+## 正本の要点（簡単な確認用。正本は `.agents/skills/ryo-aws-diagram/references/`）
 
-- AWS official icons in draw.io, AWS Labs `aws-architecture-diagram` style, white background (`<mxGraphModel background="#ffffff">`, never `-t` / `--transparent`).
-- One idea per image, one diagram per image, large text.
-- Labels are 「IaC名（日本語の説明）」, for example aws_lb（ALB）. No metaphors; include a 「実際の会社だと」 example when the spec asks for one.
-- Draw the VPC and subnets, and ENIs when relevant. A Gateway endpoint has no ENI; an Interface endpoint has an ENI.
-- Keep the AWS region area and the VPC area as clearly separate frames. Regional services outside the VPC (Client VPN endpoint, S3, DynamoDB, Transit Gateway, SSM, and similar) go inside the region frame and outside the VPC frame. Inside the VPC, draw only the ENI that such a service creates in a subnet (small badge), with a line from the service to the ENI. Where this distinction matters, add the note 「VPC の外（リージョンのサービス）」.
-- Japanese text uses `fontFamily=Noto Sans CJK JP`.
-- Delivered PNGs are **at most 1600px wide and at most 1MB**. Video diagrams are the exception: 1920px wide, only when the request says so.
-- Keep the `.drawio` sources; do not delete them.
+- draw.io の AWS 公式アイコン、AWS Labs `aws-architecture-diagram` スタイル、白背景（`<mxGraphModel background="#ffffff">`。`-t` / `--transparent` は使わない）。
+- 1枚に1つの考え方。1画像に1図。文字は大きく。
+- ラベルは「IaC名（日本語の説明）」。例：aws_lb（ALB）。たとえ話は使いません。仕様で求められたときは「実際の会社だと」の例を入れます。
+- VPC とサブネットを描き、関係するときは ENI も描きます。Gateway エンドポイントには ENI がなく、Interface エンドポイントには ENI があります。
+- AWS リージョンの領域と VPC の領域は、はっきり分かれた枠にします。VPC の外にあるリージョン単位のサービス（Client VPN エンドポイント、S3、DynamoDB、Transit Gateway、SSM など）は、リージョン枠の中・VPC 枠の外に置きます。VPC の中には、そのサービスがサブネットに作る ENI（小さなバッジ）だけを描き、サービスから ENI へ線を引きます。この区別が重要な図では「VPC の外（リージョンのサービス）」という注記を入れます。
+- 日本語テキストには `fontFamily=Noto Sans CJK JP` を使います。
+- 納品する PNG は **幅 1600px 以下、1MB 以下** です。動画用の図だけ例外で、依頼に指定があるときは幅 1920px にします。
+- `.drawio` ソースは残します。削除しません。
 
-## Environment (勘太さんの Mac)
+## 環境（勘太さんの Mac）
 
-- Output folder: `~/aws-diagrams/<request-name>/`. Put both the `.drawio` and the `.png` of every diagram there. Create the folder if it does not exist. The request name is given in the request.
-- Python: use the uv venv (Python 3.13, with defusedxml and pillow) by prefixing commands:
+- 出力フォルダは `~/aws-diagrams/<依頼名>/` です。すべての図について `.drawio` と `.png` の両方をここに置きます。フォルダがなければ作成します。依頼名は依頼に書かれています。
+- Python は uv venv（Python 3.13、defusedxml と pillow 入り）を使うため、コマンドの前に次を設定します。
   ```bash
   export PATH="/Users/user/aws-diagrams/.venv/bin:$PATH"
   ```
-- draw.io desktop (installed with `brew install --cask drawio`, at `/Applications/draw.io.app/Contents/MacOS/draw.io`) and `font-noto-sans-cjk-jp` are prerequisites. If either is missing, stop and report it instead of installing software or changing the machine.
-- AWS Labs agent-plugins is at `/Users/user/agent-plugins`. Set `export AGENT_PLUGINS_DIR=/Users/user/agent-plugins` and read its `aws-architecture-diagram` skill and references as `.agents/skills/ryo-aws-diagram/references/README.md` describes.
-- Post-process and render with the scripts in `.agents/skills/ryo-aws-diagram/scripts/`:
+- draw.io desktop（`brew install --cask drawio` でインストールされ、`/Applications/draw.io.app/Contents/MacOS/draw.io` にあるもの）と `font-noto-sans-cjk-jp` が前提です。どちらかがなければ、ソフトウェアをインストールしたりマシンを変更したりせず、停止して報告します。
+- AWS Labs agent-plugins は `/Users/user/agent-plugins` にあります。`export AGENT_PLUGINS_DIR=/Users/user/agent-plugins` を設定し、`.agents/skills/ryo-aws-diagram/references/README.md` の説明どおりに `aws-architecture-diagram` スキルと references を読みます。
+- 後処理と描画には `.agents/skills/ryo-aws-diagram/scripts/` のスクリプトを使います。
   ```bash
-  .agents/skills/ryo-aws-diagram/scripts/drawio-postprocess.sh ~/aws-diagrams/<request-name>/NAME.drawio
-  .agents/skills/ryo-aws-diagram/scripts/render-drawio.sh ~/aws-diagrams/<request-name>/NAME.drawio ~/aws-diagrams/<request-name>/NAME.raw.png
+  .agents/skills/ryo-aws-diagram/scripts/drawio-postprocess.sh ~/aws-diagrams/<依頼名>/NAME.drawio
+  .agents/skills/ryo-aws-diagram/scripts/render-drawio.sh ~/aws-diagrams/<依頼名>/NAME.drawio ~/aws-diagrams/<依頼名>/NAME.raw.png
   ```
-  The validator's single error about `background="#ffffff"` is expected (see HOWTO.md); fix every other error.
+  validator が `background="#ffffff"` について出す1件のエラーは想定どおりです（HOWTO.md 参照）。それ以外のエラーはすべて直します。
 
-## Procedure
+## 手順
 
-1. Check the request. If the request name or the per-diagram specs (file name, content, evidence document) are missing, stop and report what is missing instead of guessing.
-2. Read `AGENTS.md`, `.agents/skills/ryo-aws-diagram/references/README.md`, `.agents/skills/ryo-aws-diagram/references/RULES.md`, `.agents/skills/ryo-aws-diagram/references/HOWTO.md`, and the official skill and references in `/Users/user/agent-plugins`. Read any evidence document in the KB that the spec names (read only).
-3. Check the environment: `PATH` prefix, `python3 --version`, `python3 -c "import defusedxml, PIL"`, draw.io version, and that `AGENT_PLUGINS_DIR` is found by `drawio-postprocess.sh`.
-4. Create `~/aws-diagrams/<request-name>/`.
-5. For each diagram in the spec:
-   1. Write `NAME.drawio` as uncompressed XML, following HOWTO.md and the official skill.
-   2. Run `drawio-postprocess.sh` and fix every error except the expected white-background one.
-   3. Render the 2x PNG with `render-drawio.sh` to `NAME.raw.png`. If it runs for more than 3 minutes, stop that process and render again.
-   4. If `NAME.raw.png` is wider than 1600px, resize it to 1600px wide (keep the aspect ratio) and save it as `NAME.png`; otherwise copy it to `NAME.png`. Use pillow from the venv. If `NAME.png` is over 1MB, report it (do not reduce quality by palette tricks that change colors).
-   5. Also export `NAME.drawio.svg` (editable SVG for the KB) with `render-drawio.sh NAME.drawio NAME.drawio.svg`, unless the request says not to.
-6. Do the self-check in the "レビュー" section.
-7. Write the report (see "Final response"). Put a copy at `~/aws-diagrams/<request-name>/report.md` as well.
-8. Confirm with `git status --short` in the KB repository that no KB file changed. Do not commit or push.
+1. 依頼を確認します。依頼名または図ごとの仕様（ファイル名、内容、根拠ドキュメント）が欠けていれば、推測せず停止して不足しているものを報告します。
+2. `AGENTS.md`、`.agents/skills/ryo-aws-diagram/references/README.md`、`.agents/skills/ryo-aws-diagram/references/RULES.md`、`.agents/skills/ryo-aws-diagram/references/HOWTO.md`、`/Users/user/agent-plugins` の公式スキルと references を読みます。仕様が名前を挙げた KB 内の根拠ドキュメントも読みます（読み取りだけ）。
+3. 環境を確認します。`PATH` prefix、`python3 --version`、`python3 -c "import defusedxml, PIL"`、draw.io のバージョン、`drawio-postprocess.sh` から `AGENT_PLUGINS_DIR` が見つかることを確かめます。
+4. `~/aws-diagrams/<依頼名>/` を作成します。
+5. 仕様内の各図について次を行います。
+   1. HOWTO.md と公式スキルに従い、非圧縮 XML で `NAME.drawio` を書きます。
+   2. `drawio-postprocess.sh` を実行し、想定されている白背景のエラー以外をすべて直します。
+   3. `render-drawio.sh` で 2倍 PNG を `NAME.raw.png` として描画します。3分を超えて止まったら、そのプロセスを停止して描き直します。
+   4. `NAME.raw.png` が 1600px より広ければ、1600px 幅に縮小し（アスペクト比は維持）、`NAME.png` として保存します。それ以下なら `NAME.png` にコピーします。venv の pillow を使います。`NAME.png` が 1MB を超える場合は報告します（色が変わるパレット化のような品質低下でごまかしません）。
+   5. 依頼で不要と言われていない限り、`render-drawio.sh NAME.drawio NAME.drawio.svg` で `NAME.drawio.svg`（KB 用の編集できる SVG）も出力します。
+6. 「レビュー」セクションのセルフチェックを行います。
+7. レポートを書きます（「最終応答」参照）。同じものを `~/aws-diagrams/<依頼名>/report.md` にも置きます。
+8. KB リポジトリで `git status --short` を実行し、KB のファイルが1つも変わっていないことを確かめます。commit も push もしません。
 
 ## レビュー（描いたあと、報告の前に自分で行う）
 
-依頼元は PNG を box に取り込んでから最終確認をしますが、それより前に、ここで PNG を自分で見て直します。見たものだけを OK にします。
+依頼者は PNG を box に取り込んでから最終確認をしますが、その前に、ここで PNG を自分で見て直します。実際に見たものだけを OK にします。
 
 1. 図ごとに PNG を開き、次を確かめます。
    - 文字が切れていない、はみ出していない、重なっていない。矢印がラベルを横切っていない。単語の途中で改行していない。
@@ -110,24 +110,24 @@ This skill is for the drawing role assigned to りょう（Local Devin CLI on �
    - ラベルが「IaC名（日本語の説明）」になっている。
    - 背景が白。
 2. 仕様と照らし合わせ、仕様の項目（描く要素、ラベルの文言、矢印の向き、番号、注記、ファイル名）を1つずつ満たしているか確かめます。
-3. 文字が小さいところや重なりが怪しいところは、切り出して拡大して確かめます。切り出しや一覧画像（コンタクトシート）は `~/aws-diagrams/<request-name>/check/` に置き、納品物と混ぜません。
+3. 文字が小さいところや重なりが怪しいところは、切り出して拡大して確かめます。切り出しや一覧画像（コンタクトシート）は `~/aws-diagrams/<依頼名>/check/` に置き、納品物と混ぜません。
 4. 直したら、もう一度描画・縮小し、その図を見直します。
 5. `python3` と pillow で各 PNG の幅・高さ・ファイルサイズを測り、幅1600px以下・1MB以下（動画用は1920px幅）であることを確かめます。
 
-## Final response
+## 最終応答
 
-Report only operational facts:
+作業上の事実だけを報告します。
 
-- the output folder path
-- a list of every output file (`.drawio`, `.png`, `.drawio.svg`) with its full path, and for each PNG its width, height, and file size
-- for each diagram, the self-check result (OK or 直した) and what was checked or fixed
-- any point where the output differs from the spec, and why
-- any concerns (spec unclear, spec possibly wrong about AWS, master unclear, environment problems)
-- confirmation that nothing in the KB repository was changed, committed, or pushed
+- 出力フォルダのパス
+- すべての出力ファイル（`.drawio`、`.png`、`.drawio.svg`）のフルパス一覧。各 PNG について幅、高さ、ファイルサイズも書く
+- 図ごとのセルフチェック結果（OK または 直した）と、確認・修正した内容
+- 仕様と違えた点があれば、その内容と理由
+- 懸念点（仕様が不明確、AWS について仕様が誤っている可能性、正本が不明確、環境の問題）
+- KB リポジトリ内のファイルを変更・commit・pushしていないことの確認
 
-Do not claim checks you did not perform.
+実行していない確認を、実行したかのように書きません。
 
-## 依頼文の例（依頼元がりょうに送る文）
+## 依頼文の例（依頼者がりょうに送る文）
 
 ```text
 次のスキルに従って、AWS 構成図を作ってください。

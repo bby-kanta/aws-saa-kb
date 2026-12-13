@@ -1,8 +1,9 @@
 # 図の決まり（図を描く作業役向け・これだけ読めばよい）
 
-このファイルが図の決まりの正本です（KB の \`.agents/skills/ryo-aws-diagram/references/RULES.md\`）。
+このファイルが図の決まりの正本です（KB の `.agents/skills/ryo-aws-diagram/references/RULES.md`）。
 
 ## 何を描くか
+
 - AWS 公式アイコン入りの draw.io 構成図（AWS Labs aws-architecture-diagram スタイル）。白背景の PNG にする。
 - 1枚に1つの考え方。文字は大きく。1画像に1図。
 - ラベルは「IaC名（日本語の説明）」。例：aws_lb（ALB）。
@@ -14,26 +15,30 @@
 - 勉強Bot向けの事前学習の図には、クイズの答えが分かる要素を入れない。答えが分かる図はファイル名に explain- を付ける。
 
 ## 描き方（詳しくは必要な所だけ同じフォルダの [HOWTO.md](HOWTO.md) を見る）
-- \`<mxGraphModel background="#ffffff">\`、非圧縮の XML。日本語のテキストには \`fontFamily=Noto Sans CJK JP\` を指定する。
-- アイコン名はレジストリにあるものだけ使う（IAM ロールは \`mxgraph.aws4.role\`）。
-- Region は \`container=0\`、VPC とサブネットは \`container=1\`。矢印はアイコンにつなぐ。番号バッジは何にも重ねない。
-- 後処理：\`.agents/skills/ryo-aws-diagram/scripts/drawio-postprocess.sh FILE.drawio\`（Grok Bot の box では \`/home/box/tools/drawio-postprocess.sh FILE.drawio\` でも同じ）
-- 描画：\`.agents/skills/ryo-aws-diagram/scripts/render-drawio.sh FILE.drawio [OUT.png|OUT.drawio.svg]\`（box では \`/home/box/tools/render-drawio.sh ...\`）。3分以上止まったら、その自分のプロセスを止めて描き直す。
-- 置き場所：依頼で指定された保存先。指定がなければ作業フォルダ。Grok Bot の box では /workspace/diagrams/（引き継ぎに使うファイルもここに置く）。
-- \`.drawio\` のソースは消さずに残す。
+
+- `<mxGraphModel background="#ffffff">`、非圧縮の XML。日本語のテキストには `fontFamily=Noto Sans CJK JP` を指定する。
+- アイコン名はレジストリにあるものだけ使う（IAM ロールは `mxgraph.aws4.role`）。
+- Region は `container=0`、VPC とサブネットは `container=1`。矢印はアイコンにつなぐ。番号バッジは何にも重ねない。
+- 後処理：`.agents/skills/ryo-aws-diagram/scripts/drawio-postprocess.sh FILE.drawio`（Grok Bot の box では `/home/box/tools/drawio-postprocess.sh FILE.drawio` でも同じ）
+- 描画：`.agents/skills/ryo-aws-diagram/scripts/render-drawio.sh FILE.drawio [OUT.png|OUT.drawio.svg]`（box では `/home/box/tools/render-drawio.sh ...`）。3分以上止まったら、その自分のプロセスを止めて描き直す。
+- 置き場所：依頼で指定された保存先。指定がなければ作業フォルダ。Grok Bot の box では `/workspace/diagrams/`（引き継ぎに使うファイルもここに置く）。
+- `.drawio` のソースは消さずに残す。
 
 ## 納品する画像のサイズ
-- 納品する PNG は **横 1600px 以下**（2026-12-07 からの基準）、**1MB 以下**。描画した 2 倍の PNG（\`.raw.png\`）がそれより大きければ、1600px 幅に縮小して納品する。
+
+- 納品する PNG は **横 1600px 以下**（2026-12-07 からの基準）、**1MB 以下**。描画した 2 倍の PNG（`.raw.png`）がそれより大きければ、1600px 幅に縮小して納品する。
 - 動画用の図は例外で、**横 1920px** で作る。
-- 確認用の切り出し画像（crop-*、zoom-*、cN.png、t-*.png）と一覧画像（コンタクトシート）は納品物ではない。チェックを回す前に、\*-src フォルダなど図の作業フォルダの外へ移す。
+- 確認用の切り出し画像（crop-*、zoom-*、cN.png、t-*.png）と一覧画像（コンタクトシート）は納品物ではない。チェックを回す前に、*-src フォルダなど図の作業フォルダの外へ移す。
 
 ## 確認（数は減らさない）
+
 - 確認したい箇所を切り出し、一覧画像（コンタクトシート）1枚にまとめて見る。切り出し画像を1枚ずつ開かない。
 - 文字が小さいところや重なりが怪しいところだけ、個別に拡大して確かめる（切り出しは 2 枚まで）。
 - 見るのは：文字の重なり、はみ出し、矢印がラベルを横切っていないか、単語の途中で改行していないか、アイコンが白い四角になっていないか、日本語が豆腐（□）になっていないか。リージョン枠と VPC 枠が分かれているか、ENI の位置も見る。
 
 ## ナレッジ（KB：このリポジトリ aws-saa-kb）
+
 - まず [AGENTS.md](../../../../AGENTS.md) の決まりに従う。sets/、自動生成の log/、data/due.json、data/stats.json、AUTO セクションは手で直さない。
-- 反映と push は、質問のひとまとまり（またはほかの Bot からの1依頼）ごとに1回。Grok Bot の box では \`bash /home/box/study/kb_push.sh "msg"\`。push が拒否されたら pull --rebase してからやり直す。\`--no-verify\` は使わない。
+- 反映と push は、質問のひとまとまり（またはほかの Bot からの1依頼）ごとに1回。Grok Bot の box では `bash /home/box/study/kb_push.sh "msg"`。push が拒否されたら pull --rebase してからやり直す。`--no-verify` は使わない。
 - diagrams/index.md などの大きいファイルは全文を読まない。追記する箇所だけを rg や tail で見て、そこに追記する。
-- 図は KB では \`diagrams/\` に \`.drawio.svg\`（編集できる SVG）で置き、\`diagrams/index.md\` に追記する。
+- 図は KB では `diagrams/` に `.drawio.svg`（編集できる SVG）で置き、`diagrams/index.md` に追記する。
