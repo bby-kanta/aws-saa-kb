@@ -154,6 +154,7 @@ def main(argv=None) -> int:
         "idle_volume": args.idle_volume,
         "items": items,
         "credits": credits,
+        "credits_text": "\n".join(row["credit"] for row in credits),
     }
     if args.picked_at:
         doc["picked_at"] = args.picked_at
