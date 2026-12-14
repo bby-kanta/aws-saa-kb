@@ -56,13 +56,10 @@
 <div id="p06-e13" class="v-rt" style="left:1010px;top:500px;width:360px"><div class="h">プライベートRT 1a</div><div class="r">10.0.0.0/16 → local</div><div class="r">0.0.0.0/0 → NAT 1a</div></div>
 <div id="p06-e14" class="v-rt" style="left:1010px;top:725px;width:360px"><div class="h">プライベートRT 1c</div><div class="r">10.0.0.0/16 → local</div><div class="r">0.0.0.0/0 → NAT 1c</div></div>
 <div id="p06-e15" class="v-rt" style="left:1450px;top:410px;width:340px"><div class="h">メインRT</div><div class="r">10.0.0.0/16 → local</div></div>
-<svg id="p06-e16" class="proto-line" style="left:805px;top:320px;width:205px;height:12px"><line x1="0" y1="12" x2="205" y2="0" stroke="#6A9A0E" stroke-width="5" stroke-linecap="round" /><circle cx="205" cy="0" r="8" fill="#6A9A0E"/></svg>
-<svg id="p06-e17" class="proto-line" style="left:805px;top:320px;width:205px;height:162px"><line x1="0" y1="162" x2="205" y2="0" stroke="#6A9A0E" stroke-width="5" stroke-linecap="round" /><circle cx="205" cy="0" r="8" fill="#6A9A0E"/></svg>
-<svg id="p06-e18" class="proto-line" style="left:805px;top:575px;width:205px;height:57px"><line x1="0" y1="57" x2="205" y2="0" stroke="#147EBA" stroke-width="5" stroke-linecap="round" /><circle cx="205" cy="0" r="8" fill="#147EBA"/></svg>
-<svg id="p06-e19" class="proto-line" style="left:805px;top:782px;width:205px;height:18px"><line x1="0" y1="0" x2="205" y2="18" stroke="#147EBA" stroke-width="5" stroke-linecap="round" /><circle cx="205" cy="18" r="8" fill="#147EBA"/></svg>
-<div id="p06-e20" class="k-card" style="left:200px;top:880px;width:480px;height:78px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#2F6FB5;border-width:4px;background:#fff;"><div>① サブネットは同時に1つだけ</div></div>
-<div id="p06-e21" class="k-card" style="left:720px;top:880px;width:480px;height:78px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#2E8B57;border-width:4px;background:#fff;"><div>② 1つのRTは共有できる</div></div>
-<div id="p06-e22" class="k-card" style="left:1240px;top:880px;width:480px;height:78px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#E8772E;border-width:4px;background:#fff;"><div>③ 紐づけなし ＝ メイン</div></div>
+<svg id="p06-e16" class="proto-line" style="left:805px;top:320px;width:205px;height:12px"><line x1="0" y1="12" x2="205" y2="12" stroke="#6A9A0E" stroke-width="5" stroke-linecap="round" /><circle cx="205" cy="12" r="8" fill="#6A9A0E"/></svg>
+<svg id="p06-e17" class="proto-line" style="left:805px;top:320px;width:205px;height:162px"><polyline points="0,162 100,162 100,0 205,0" fill="none" stroke="#6A9A0E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="205" cy="0" r="8" fill="#6A9A0E"/></svg>
+<svg id="p06-e18" class="proto-line" style="left:805px;top:575px;width:205px;height:57px"><polyline points="0,57 100,57 100,0 205,0" fill="none" stroke="#147EBA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="205" cy="0" r="8" fill="#147EBA"/></svg>
+<svg id="p06-e19" class="proto-line" style="left:805px;top:782px;width:205px;height:18px"><polyline points="0,0 100,0 100,18 205,18" fill="none" stroke="#147EBA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="205" cy="18" r="8" fill="#147EBA"/></svg>
 <div id="p06-e23" class="proto-hl green" style="left:1010px;top:245px;width:360px;height:120px"></div>
 <div id="p06-e24" class="proto-hl green" style="left:1010px;top:245px;width:360px;height:180px"></div>
 <div id="p06-e25" class="proto-hl orange" style="left:1010px;top:500px;width:360px;height:180px"></div>
@@ -93,9 +90,6 @@
     fa("#p06-e17", 1.0);
     fa("#p06-e18", 1.1);
     fa("#p06-e19", 1.2);
-    fi("#p06-e20", {{p06-02}}+3.00);
-    fi("#p06-e21", {{p06-02}}+6.50);
-    fi("#p06-e22", {{p06-02}}+10.00);
     fa("#p06-e23", {{p06-03}}+0.50);
     fo("#p06-e23", {{p06-03}}+5.30);
     fa("#p06-e24", {{p06-04}}+0.60);

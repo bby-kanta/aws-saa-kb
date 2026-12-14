@@ -95,10 +95,9 @@
     </svg>
     <div id="q03c-e1" class="k-chip warn" style="left:80px;top:96px">Q3</div>
     <div id="q03c-e2" class="v-title" style="left:210px;top:98px">陥りやすいポイント</div>
-    <div id="q03c-e3" class="v-opt" style="left:60px;top:165px;width:1100px;font-size:24px;border-color:#E8772E;"><span class="k">C</span>S3 用のゲートウェイ型 VPC エンドポイント（aws_vpc_endpoint、vpc_endpoint_type = Gateway）</div>
-    <div id="q03c-e4" class="v-opt" style="left:60px;top:333px;width:1100px;font-size:24px;border-color:#E8772E;"><span class="k">D</span>Systems Manager 用のインターフェイス型 VPC エンドポイント（aws_vpc_endpoint、vpc_endpoint_type = Interface）</div>
-    <div class="v-panel" id="q03c-e5" style="left:1200px;top:165px;width:660px;height:430px"><div class="cam" id="q03c-e5c"><img src="assets/diagrams/gateway-vs-interface-endpoint.png" width="1920" height="1056" alt=""><div class="v-hl " id="q03c-e5h0" style="left:15px;top:125px;width:930px;height:765px"></div><div class="v-hl g" id="q03c-e5h1" style="left:965px;top:125px;width:940px;height:765px"></div></div><div class="src">図：gateway-vs-interface-endpoint</div></div>
-    <div id="q03c-e6" class="k-card" style="left:60px;top:680px;width:1800px;height:240px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:27px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>つまずきやすいのは、エンドポイントという名前が、同じことです。</div></div>
+    <div id="q03c-e3" class="v-opt" style="left:60px;top:165px;width:1800px;font-size:24px;border-color:#E8772E;"><span class="k">C</span>S3 用のゲートウェイ型 VPC エンドポイント（aws_vpc_endpoint、vpc_endpoint_type = Gateway）</div>
+    <div id="q03c-e4" class="v-opt" style="left:60px;top:365px;width:1800px;font-size:24px;border-color:#E8772E;"><span class="k">D</span>Systems Manager 用のインターフェイス型 VPC エンドポイント（aws_vpc_endpoint、vpc_endpoint_type = Interface）</div>
+    <div class="v-panel" id="q03c-e5" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q03c-e5c"><img src="assets/diagrams/gateway-vs-interface-endpoint.png" width="1920" height="817" alt=""><div class="v-hl " id="q03c-e5h0" style="left:15px;top:125px;width:930px;height:680px"></div></div><div class="src">図：gateway-vs-interface-endpoint</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -115,12 +114,13 @@
     fi("#q03c-e2", 0.15);
     fi("#q03c-e3", 0.8+0.25);
     fi("#q03c-e4", 0.8+0.37);
-    tl.set("#q03c-e5c", camP([0, 0, 1920, 1056], 660, 430, 1920, 1056), 0);
-    fi("#q03c-e5", 0.8+0.35);
-    tl.fromTo("#q03c-e5h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.4);
-    tl.to("#q03c-e5h0", { opacity: 0, duration: 0.3 }, 5.328+0.4);
-    tl.fromTo("#q03c-e5h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.328+0.4);
-    fi("#q03c-e6", 0.8+0.35);
+    fo("#q03c-e3", 5.328+0.12);
+    fo("#q03c-e4", 5.328+0.12);
+    tl.set("#q03c-e5c", camP([0, 0, 1920, 817], 1840, 730, 1920, 817), 0);
+    fi("#q03c-e5", 5.328+0.2);
+    tl.to("#q03c-e5c", { ...camP([15, 125, 930, 680], 1840, 730, 1920, 817), duration: 0.9, ease: "power2.inOut" }, 5.328 + (18.096 - 5.328) * 0.25);
+    tl.to("#q03c-e5c", { ...camP([0, 0, 1920, 817], 1840, 730, 1920, 817), duration: 0.9, ease: "power2.inOut" }, 5.328 + (18.096 - 5.328) * 0.82);
+    tl.fromTo("#q03c-e5h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.328+0.4);
     tl.to({}, { duration: 18.9 }, 0);
     window.__timelines["q03c"] = tl;
   </script>

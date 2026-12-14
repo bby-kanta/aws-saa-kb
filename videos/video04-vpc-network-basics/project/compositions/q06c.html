@@ -95,9 +95,8 @@
     </svg>
     <div id="q06c-e1" class="k-chip warn" style="left:80px;top:96px">Q6</div>
     <div id="q06c-e2" class="v-title" style="left:210px;top:98px">陥りやすいポイント</div>
-    <div id="q06c-e3" class="v-opt" style="left:60px;top:165px;width:1100px;font-size:24px;border-color:#E8772E;"><span class="k">B</span>172.16.0.0/28（VPC とも本社とも重ならない、小さめの範囲）</div>
-    <div class="v-panel" id="q06c-e4" style="left:1200px;top:165px;width:660px;height:430px"><div class="cam" id="q06c-e4c"><img src="assets/diagrams/client-cidr-ng-cases.png" width="1920" height="1021" alt=""><div class="v-hl " id="q06c-e4h0" style="left:1035px;top:125px;width:875px;height:650px"></div></div><div class="src">図：client-cidr-ng-cases</div></div>
-    <div id="q06c-e5" class="k-card" style="left:60px;top:540px;width:1800px;height:240px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:27px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>つまずきやすいのは、Aです。</div></div>
+    <div id="q06c-e3" class="v-opt" style="left:60px;top:165px;width:1800px;font-size:24px;border-color:#E8772E;"><span class="k">B</span>172.16.0.0/28（VPC とも本社とも重ならない、小さめの範囲）</div>
+    <div class="v-panel" id="q06c-e4" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q06c-e4c"><img src="assets/diagrams/client-cidr-ng-cases.png" width="1920" height="797" alt=""><div class="v-hl " id="q06c-e4h0" style="left:1035px;top:125px;width:875px;height:650px"></div></div><div class="src">図：client-cidr-ng-cases</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -113,10 +112,12 @@
         fi("#q06c-e1", 0.1);
     fi("#q06c-e2", 0.15);
     fi("#q06c-e3", 0.8+0.25);
-    tl.set("#q06c-e4c", camP([0, 0, 1920, 1021], 660, 430, 1920, 1021), 0);
-    fi("#q06c-e4", 0.8+0.35);
-    tl.fromTo("#q06c-e4h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fi("#q06c-e5", 0.8+0.35);
+    fo("#q06c-e3", 3.259+0.12);
+    tl.set("#q06c-e4c", camP([0, 0, 1920, 797], 1840, 730, 1920, 797), 0);
+    fi("#q06c-e4", 3.259+0.2);
+    tl.to("#q06c-e4c", { ...camP([1035, 125, 875, 650], 1840, 730, 1920, 797), duration: 0.9, ease: "power2.inOut" }, 3.259 + (13.648 - 3.259) * 0.25);
+    tl.to("#q06c-e4c", { ...camP([0, 0, 1920, 797], 1840, 730, 1920, 797), duration: 0.9, ease: "power2.inOut" }, 3.259 + (13.648 - 3.259) * 0.82);
+    tl.fromTo("#q06c-e4h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.259+0.4);
     tl.to({}, { duration: 14.433 }, 0);
     window.__timelines["q06c"] = tl;
   </script>

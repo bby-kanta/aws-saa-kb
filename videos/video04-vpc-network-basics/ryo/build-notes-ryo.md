@@ -157,3 +157,35 @@ warning について: 音声なしの仮タイムラインで長い説明行を�
 - 映像抽出: 30秒間隔など96コマを抽出して4枚の contact sheet で確認し、タイトル・事前学習・問題・カウントダウン・正解・深掘り・まとめ・クレジット・切り替わりを別途5コマで確認した。真っ暗なまま残る箇所、前シーンの残り、字幕帯との重なりは見つからなかった。切り替え地点の一コマが白/黒に近いのはフェード中の見た目だった。
 - START!!: 参照音源との相関で11/11か所を確認した。ナレーションにかき消されるため全長相関は0.0826〜0.1336だが、0.5秒窓では0.8907〜0.9988だった。後半ナレーションも sum-08/sum-09/q11d5-01 で参照wavとの相関0.9876〜0.9902を確認した。
 - 耳での最終試聴はしていない。聴感の自然さ、BGMの好み、読みの微妙な違和感は人間側の確認に残す。
+
+## 2026-12-15 台本監査と draw.io ルール適合
+
+### 台本監査
+
+- `script.md` は記録として変更していない。`ryo_request.md`、`plan.md`、`ryo/design.json` も変更していない。
+- ナレーション285行にセット番号・個人名・TODOはなかった。
+- 現行スキルとの主な差分は3つだった。Q2以降の正解/陥りやすいポイントが図の右側小パネル前提であること、表比較5シーンが表と図の横並びであること、video04用 draw.io 16件のうち15件に説明専用ブロックまたは説明だけの独立注記が残っていたこと。
+- CIDR概念図4件は draw.io ソースがない既存PNGのため、今回は承認済み資産として維持した。
+
+### draw.io 図の修正
+
+- `project/tools/clean_drawio_assets.py` を追加し、canonical な `diagrams/video04-*.drawio.svg` の埋め込み draw.io XML を編集してから、draw.io desktop で SVG/PNG を再書き出しするようにした。
+- 15件の図から「実際の会社だと」「公式の決まり」などの説明専用カードを取り除いた。後半の監査では、Transit Gateway のルート伝播説明、ルート優先順位の説明、`IP を持つのは ENI` だけの独立カードも取り除いた。
+- CIDR、リソース名、ENI、ルート、通信方向、OK/NG、結果など、構造を読むために必要な短い注記は残した。`subnet-rules-q2` は説明専用ブロックがなかったため canonical ソースを変更していない。
+- 書き出した SVG は白背景を保持し、埋め込み draw.io XML も残る。プロジェクト側 PNG も同じ内容で更新した。
+
+### HyperFrames 実装の修正
+
+- Q2〜Q11の正解/陥りやすいポイント18シーンについて、最初に選択肢カードを全幅で見せ、理由の行で draw.io 図を 1840×730 の全幅パネルに切り替える構成へ変えた。
+- 図は全体表示から対象へ0.9秒で寄り、シーン終了前に全体へ戻す。最終的な最大ズームは q03b/q03d2 の 1.835倍で、2倍以内。Q2 は個別選択肢へ寄ると2倍を超えるため、カメラは行全体、ハイライトは選択肢に分けた。
+- q05d7/q06d3/q09d3/q10d3/q11d4 の表比較は、小さい参照図を横に置かず HTML 表を全幅にした。
+- p02/p04/p05/p06/q01c/q01d3/sum の主要UIを y=890 のセーフエリア内へ移した。p06 の斜線矢印は水平/垂直の elbow 線へ変えた。
+- draw.io PNG の高さが短くなったことで古くなった `targets.json` を修正し、削除した説明カード用の `notes` / `company` / `note` / `tgw` target を取り除いた。最終生成物ではカメラ矩形128件と v-hl 矩形82件のうち、画像外へ出るものは0件。最大ズームが2倍を超えるシーンも0件。
+
+### チェック
+
+- `npm run check`（hyperframes@0.10.15）: exit 0、error 0、warning 211。
+- `node .agents/skills/ryo-hyperframes/scripts/overflow_check.mjs videos/video04-vpc-network-basics/project`: 102 scenes、204 samples、0 errors。
+- `python3 .agents/skills/ryo-hyperframes/scripts/layout_check.py videos/video04-vpc-network-basics/project`: 103 scenes、68 diagram panels、4 connectors、0 errors。
+- `python3 .agents/skills/ryo-hyperframes/scripts/content_check.py videos/video04-vpc-network-basics --review`: exit 0、0 errors。
+- 見た目レビュー: `snapshot --review` の beats/phone/seam と、修正確認用シーンシートを合わせて contact sheet 139枚を確認した。個別コマ4枚と拡大crop3枚も確認した。詳細は `ryo/review.md`。

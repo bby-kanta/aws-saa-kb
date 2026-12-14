@@ -15,7 +15,6 @@ import pathlib
 import re
 import subprocess
 import sys
-import tempfile
 
 
 def load_json(path: pathlib.Path):
@@ -225,27 +224,21 @@ def main(argv=None) -> int:
         print(f"inputs={len(inputs)} total={total_s:.3f}s playlist_needed={needed_playlist_s:.3f}s")
         return 0
 
-    with tempfile.NamedTemporaryFile("w", suffix=".ffmpegraph", delete=False, encoding="utf-8") as fp:
-        fp.write(filter_text)
-        filter_file = pathlib.Path(fp.name)
-    try:
-        cmd = ["ffmpeg", "-v", "error", "-y"]
-        for path in inputs:
-            cmd += ["-i", path]
-        cmd += [
-            "-filter_complex_script",
-            str(filter_file),
-            "-map",
-            "[out]",
-            "-ar",
-            str(sr),
-            "-ac",
-            "2",
-            str(out),
-        ]
-        subprocess.run(cmd, check=True)
-    finally:
-        filter_file.unlink(missing_ok=True)
+    cmd = ["ffmpeg", "-v", "error", "-y"]
+    for path in inputs:
+        cmd += ["-i", path]
+    cmd += [
+        "-filter_complex",
+        filter_text,
+        "-map",
+        "[out]",
+        "-ar",
+        str(sr),
+        "-ac",
+        "2",
+        str(out),
+    ]
+    subprocess.run(cmd, check=True)
 
     print(f"wrote {out} ({total_s:.3f}s)")
     return 0

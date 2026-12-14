@@ -10,9 +10,9 @@
 
     </svg>
     <div id="q04d2-e1" class="v-title" style="left:80px;top:98px">ルートテーブルは、サブネットごとにあるの？</div>
-    <div class="v-panel" id="q04d2-e2" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q04d2-e2c"><img src="assets/diagrams/route-tables-per-subnet.png" width="1920" height="1071" alt=""><div class="v-hl " id="q04d2-e2h0" style="left:1210px;top:175px;width:690px;height:640px"></div></div><div class="src">図：route-tables-per-subnet</div></div>
-    <div id="q04d2-e3" class="k-card" style="left:80px;top:430px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>よくある疑問、<b>ルートテーブル</b>は、<b>サブネット</b>ごとにあるの、です。</div></div>
-    <div id="q04d2-e4" class="k-card" style="left:80px;top:556px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>答えは、<b>サブネット</b>の数だけ、作らなくてよい、です。行き先が同じなら、共有します。</div></div>
+    <div class="v-panel" id="q04d2-e2" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q04d2-e2c"><img src="assets/diagrams/route-tables-per-subnet.png" width="1920" height="962" alt=""><div class="v-hl " id="q04d2-e2h0" style="left:1210px;top:175px;width:690px;height:640px"></div></div><div class="src">図：route-tables-per-subnet</div></div>
+    <div id="q04d2-e3" class="k-card" style="left:80px;top:400px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>よくある疑問、<b>ルートテーブル</b>は、<b>サブネット</b>ごとにあるの、です。</div></div>
+    <div id="q04d2-e4" class="k-card" style="left:80px;top:526px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>答えは、<b>サブネット</b>の数だけ、作らなくてよい、です。行き先が同じなら、共有します。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -26,7 +26,7 @@
       if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
       return { x: x, y: y, scale: s }; };
         fi("#q04d2-e1", 0.15);
-    tl.set("#q04d2-e2c", camP([0, 0, 1920, 1071], 1840, 790, 1920, 1071), 0);
+    tl.set("#q04d2-e2c", camP([0, 0, 1920, 962], 1840, 730, 1920, 962), 0);
     fi("#q04d2-e2", 0.15);
     tl.fromTo("#q04d2-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q04d2-01}}+0.5);
     fo("#q04d2-e2", {{q04d2-02}}+0.3);

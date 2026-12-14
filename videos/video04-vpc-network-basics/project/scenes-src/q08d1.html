@@ -10,9 +10,9 @@
 
     </svg>
     <div id="q08d1-e1" class="v-title" style="left:80px;top:98px">NATゲートウェイはパブリックサブネットのENI</div>
-    <div class="v-panel" id="q08d1-e2" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q08d1-e2c"><img src="assets/diagrams/nat-per-az.png" width="1920" height="1067" alt=""><div class="v-hl " id="q08d1-e2h0" style="left:0px;top:120px;width:940px;height:720px"></div><div class="v-hl g" id="q08d1-e2h1" style="left:980px;top:120px;width:940px;height:720px"></div></div><div class="src">図：nat-per-az</div></div>
-    <div id="q08d1-e3" class="k-card" style="left:80px;top:427px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>NATゲートウェイは、パブリック<b>サブネット</b>に置きます。その<b>サブネット</b>に、<b>ENI</b>が作られて、プライベートIPアドレスを持ちます。外へ出るためのElastic IPも、持ちます。</div></div>
-    <div id="q08d1-e4" class="k-card" style="left:80px;top:559px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>外向きの通信だけを、可能にして、インターネット側からの接続は、受け付けません。</div></div>
+    <div class="v-panel" id="q08d1-e2" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q08d1-e2c"><img src="assets/diagrams/nat-per-az.png" width="1920" height="877" alt=""><div class="v-hl " id="q08d1-e2h0" style="left:0px;top:120px;width:940px;height:720px"></div><div class="v-hl g" id="q08d1-e2h1" style="left:980px;top:120px;width:940px;height:720px"></div></div><div class="src">図：nat-per-az</div></div>
+    <div id="q08d1-e3" class="k-card" style="left:80px;top:397px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>NATゲートウェイは、パブリック<b>サブネット</b>に置きます。その<b>サブネット</b>に、<b>ENI</b>が作られて、プライベートIPアドレスを持ちます。外へ出るためのElastic IPも、持ちます。</div></div>
+    <div id="q08d1-e4" class="k-card" style="left:80px;top:529px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>外向きの通信だけを、可能にして、インターネット側からの接続は、受け付けません。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -26,11 +26,11 @@
       if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
       return { x: x, y: y, scale: s }; };
         fi("#q08d1-e1", 0.15);
-    tl.set("#q08d1-e2c", camP([0, 0, 1920, 1067], 1840, 790, 1920, 1067), 0);
+    tl.set("#q08d1-e2c", camP([0, 0, 1920, 877], 1840, 730, 1920, 877), 0);
     fi("#q08d1-e2", 0.15);
-    tl.to("#q08d1-e2c", { ...camP([980, 120, 940, 720], 1840, 790, 1920, 1067), duration: 0.9, ease: "power2.inOut" }, {{q08d1-01}}+0.45);
-    tl.to("#q08d1-e2c", { ...camP([0, 120, 940, 720], 1840, 790, 1920, 1067), duration: 0.9, ease: "power2.inOut" }, {{q08d1-02}}+0.3);
-    tl.to("#q08d1-e2c", { ...camP([0, 0, 1920, 1067], 1840, 790, 1920, 1067), duration: 0.9, ease: "power2.inOut" }, ({{q08d1-03}}+0.3)+-1.20);
+    tl.to("#q08d1-e2c", { ...camP([980, 120, 940, 720], 1840, 730, 1920, 877), duration: 0.9, ease: "power2.inOut" }, {{q08d1-01}}+0.45);
+    tl.to("#q08d1-e2c", { ...camP([0, 120, 940, 720], 1840, 730, 1920, 877), duration: 0.9, ease: "power2.inOut" }, {{q08d1-02}}+0.3);
+    tl.to("#q08d1-e2c", { ...camP([0, 0, 1920, 877], 1840, 730, 1920, 877), duration: 0.9, ease: "power2.inOut" }, ({{q08d1-03}}+0.3)+-1.20);
     tl.fromTo("#q08d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q08d1-02}}+0.1);
     tl.to("#q08d1-e2h0", { opacity: 0, duration: 0.3 }, {{q08d1-03}}+0.3);
     tl.fromTo("#q08d1-e2h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q08d1-01}});

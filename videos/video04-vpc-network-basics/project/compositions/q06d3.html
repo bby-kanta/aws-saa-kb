@@ -94,8 +94,7 @@
 
     </svg>
     <div id="q06d3-e1" class="v-title" style="left:80px;top:98px">NGの選択肢を数値で見る</div>
-    <div class="v-panel" id="q06d3-e2" style="left:1290px;top:170px;width:570px;height:390px"><div class="cam" id="q06d3-e2c"><img src="assets/diagrams/client-cidr-ng-cases.png" width="1920" height="1021" alt=""><div class="v-hl " id="q06d3-e2h0" style="left:1035px;top:125px;width:875px;height:650px"></div></div><div class="src">図：client-cidr-ng-cases</div></div>
-    <div class="v-tbl" id="q06d3-e3" style="left:60px;top:170px;width:1190px"><div class="tr th" id="q06d3-e3-r0" style="grid-template-columns:1.05fr .45fr 1.65fr;min-height:54px"><div style="font-size:23px"><div>選択肢</div></div><div style="font-size:23px"><div>判定</div></div><div style="font-size:23px"><div>数値の見方</div></div></div><div class="tr" id="q06d3-e3-r1" style="grid-template-columns:1.05fr .45fr 1.65fr;min-height:130px"><div style="font-size:23px"><div>A 10.0.252.0/22</div></div><div style="font-size:23px"><div><b style='color:#C0392B'>NG</b></div></div><div style="font-size:23px"><div>前から 10・0 が VPC と同じ（VPCの中）</div></div></div><div class="tr" id="q06d3-e3-r2" style="grid-template-columns:1.05fr .45fr 1.65fr;min-height:130px"><div style="font-size:23px"><div>D 192.168.252.0/22</div></div><div style="font-size:23px"><div><b style='color:#C0392B'>NG</b></div></div><div style="font-size:23px"><div>192・168 が本社と同じ（本社の中）</div></div></div><div class="tr" id="q06d3-e3-r3" style="grid-template-columns:1.05fr .45fr 1.65fr;min-height:130px"><div style="font-size:23px"><div>B 172.16.0.0/28</div></div><div style="font-size:23px"><div><b style='color:#C0392B'>NG</b></div></div><div style="font-size:23px"><div>かぶらないが /22 より小さい</div></div></div><div class="tr" id="q06d3-e3-r4" style="grid-template-columns:1.05fr .45fr 1.65fr;min-height:130px"><div style="font-size:23px"><div>C 172.16.0.0/22</div></div><div style="font-size:23px"><div><b style='color:#2E8B57'>正解</b></div></div><div style="font-size:23px"><div>VPCとも本社とも重ならない</div></div></div></div>
+    <div class="v-tbl" id="q06d3-e2" style="left:60px;top:165px;width:1800px"><div class="tr th" id="q06d3-e2-r0" style="grid-template-columns:1.05fr .45fr 1.65fr;min-height:54px"><div style="font-size:23px"><div>選択肢</div></div><div style="font-size:23px"><div>判定</div></div><div style="font-size:23px"><div>数値の見方</div></div></div><div class="tr" id="q06d3-e2-r1" style="grid-template-columns:1.05fr .45fr 1.65fr;min-height:130px"><div style="font-size:23px"><div>A 10.0.252.0/22</div></div><div style="font-size:23px"><div><b style='color:#C0392B'>NG</b></div></div><div style="font-size:23px"><div>前から 10・0 が VPC と同じ（VPCの中）</div></div></div><div class="tr" id="q06d3-e2-r2" style="grid-template-columns:1.05fr .45fr 1.65fr;min-height:130px"><div style="font-size:23px"><div>D 192.168.252.0/22</div></div><div style="font-size:23px"><div><b style='color:#C0392B'>NG</b></div></div><div style="font-size:23px"><div>192・168 が本社と同じ（本社の中）</div></div></div><div class="tr" id="q06d3-e2-r3" style="grid-template-columns:1.05fr .45fr 1.65fr;min-height:130px"><div style="font-size:23px"><div>B 172.16.0.0/28</div></div><div style="font-size:23px"><div><b style='color:#C0392B'>NG</b></div></div><div style="font-size:23px"><div>かぶらないが /22 より小さい</div></div></div><div class="tr" id="q06d3-e2-r4" style="grid-template-columns:1.05fr .45fr 1.65fr;min-height:130px"><div style="font-size:23px"><div>C 172.16.0.0/22</div></div><div style="font-size:23px"><div><b style='color:#2E8B57'>正解</b></div></div><div style="font-size:23px"><div>VPCとも本社とも重ならない</div></div></div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -109,15 +108,12 @@
       if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
       return { x: x, y: y, scale: s }; };
         fi("#q06d3-e1", 0.15);
-    tl.set("#q06d3-e2c", camP([0, 0, 1920, 1021], 570, 390, 1920, 1021), 0);
-    fi("#q06d3-e2", 0.15);
-    tl.fromTo("#q06d3-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fi("#q06d3-e3", 0.8+0.1);
-    tl.set("#q06d3-e3 .tr:not(.th)", { opacity: 0.28 }, 0);
-    tl.to("#q06d3-e3-r1", { opacity: 1, duration: 0.3 }, (0.8+0.35)+0.18);
-    tl.to("#q06d3-e3-r2", { opacity: 1, duration: 0.3 }, (0.8+0.35)+0.36);
-    tl.to("#q06d3-e3-r3", { opacity: 1, duration: 0.3 }, (0.8+0.35)+0.54);
-    tl.to("#q06d3-e3-r4", { opacity: 1, duration: 0.3 }, (0.8+0.35)+0.72);
+    fi("#q06d3-e2", 0.8+0.1);
+    tl.set("#q06d3-e2 .tr:not(.th)", { opacity: 0.28 }, 0);
+    tl.to("#q06d3-e2-r1", { opacity: 1, duration: 0.3 }, (0.8+0.35)+0.18);
+    tl.to("#q06d3-e2-r2", { opacity: 1, duration: 0.3 }, (0.8+0.35)+0.36);
+    tl.to("#q06d3-e2-r3", { opacity: 1, duration: 0.3 }, (0.8+0.35)+0.54);
+    tl.to("#q06d3-e2-r4", { opacity: 1, duration: 0.3 }, (0.8+0.35)+0.72);
     tl.to({}, { duration: 30.567 }, 0);
     window.__timelines["q06d3"] = tl;
   </script>
