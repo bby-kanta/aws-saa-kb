@@ -104,7 +104,7 @@
 
 1. [OpenTracks 2591](https://opentracks.com/bgm/detail/2591) のトラック2と [OpenTracks 2355](https://opentracks.com/bgm/detail/2355) のトラック1を正規ダウンロードし、`<BGMルート>/opentracks/2591/track2.mp3` と `<BGMルート>/opentracks/2355/track1.mp3` に置く。`AWS_SAA_BGM_DIR` に `<BGMルート>` を設定する。
 2. ローカルの VOICEVOX ENGINE 0.26.2 を起動する（speaker 3 = ずんだもん、speedScale 1.32）。ユーザー辞書は `voice/user_dict.json` をインポートする。
-3. リポジトリのルートで `python3 videos/tools/run_audio_pipeline.py videos/video01-set27-session-manager` を実行する。行ごとの wav、`audio_meta.json`、START!!の配置、BGMプレイリスト、`project/assets/bgm/bed.wav` が作られる。
+3. リポジトリのルートで `python3 videos/tools/run_audio_pipeline.py videos/video01-set27-session-manager` を実行する。行ごとの wav、`audio_meta.json`、最新の `timeline.built.json`、START!!の配置、BGMプレイリスト、`project/assets/bgm/bed.wav` が作られる。
 4. `cd videos/video01-set27-session-manager/project && python3 tools/build.py` で `compositions/`・`index.html`・`timeline.built.json` を生成する。シーンの元ファイルを変える場合は、その前に `python3 tools/scenes_v2.py` を実行する。
 5. `npx --yes hyperframes@0.10.15 check` のあと `render`。
 

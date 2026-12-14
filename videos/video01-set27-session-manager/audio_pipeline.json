@@ -7,7 +7,6 @@
   },
   "bgm": {
     "enabled": true,
-    "output_total_s": 1432.2,
     "catalog": "{video_dir}/bgm_catalog.json",
     "seed": "video01-legacy-2591",
     "audio_root": "${AWS_SAA_BGM_DIR}",
@@ -32,5 +31,6 @@
     "sting_reference": "${AWS_SAA_BGM_DIR}/opentracks/2355/track1.mp3",
     "json_out": "/tmp/aws-saa-kb-video01-render-review.json",
     "fail_on_warning": false
-  }
+  },
+  "build_project_after_audio_meta": true
 }

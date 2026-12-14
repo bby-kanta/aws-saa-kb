@@ -44,7 +44,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("video_dir", type=pathlib.Path)
     ap.add_argument("--config", default="audio_pipeline.json")
-    ap.add_argument("--only", choices=["voice", "audio-meta", "plan-bgm", "plan-stings", "make-bed", "review-mp4"], action="append")
+    ap.add_argument("--only", choices=["voice", "audio-meta", "build-project", "plan-bgm", "plan-stings", "make-bed", "review-mp4"], action="append")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
 
@@ -52,7 +52,7 @@ def main(argv=None) -> int:
     config_path = video_dir / args.config
     with config_path.open(encoding="utf-8") as f:
         config = expand(json.load(f), video_dir)
-    wanted = set(args.only or ["voice", "audio-meta", "plan-bgm", "plan-stings", "make-bed", "review-mp4"])
+    wanted = set(args.only or ["voice", "audio-meta", "build-project", "plan-bgm", "plan-stings", "make-bed", "review-mp4"])
 
     voice = config.get("voice", {})
     if voice.get("enabled") and "voice" in wanted:
@@ -70,6 +70,9 @@ def main(argv=None) -> int:
                 cmd += [flag, voice[key]]
         run_step("audio-meta", cmd, args.dry_run)
 
+    if config.get("build_project_after_audio_meta") and "build-project" in wanted:
+        run_step("build-project", [sys.executable, video_dir / "project" / "tools" / "build.py"], args.dry_run)
+
     bgm = config.get("bgm", {})
     if bgm.get("enabled") and "plan-stings" in wanted and bgm.get("plan_stings", False):
         cmd = [sys.executable, TOOLS / "plan_stings.py", video_dir, "--out", video_dir / bgm.get("stings", "sting_plan.json")]
@@ -86,6 +89,11 @@ def main(argv=None) -> int:
         sting_total = sum(float(p.get("play_s", p["end_s"] - p["start_s"])) for p in sting_doc.get("placements", []))
 
     output_total = bgm.get("output_total_s", bgm.get("video_total_s", bgm.get("total_s")))
+    if output_total is None:
+        built_path = video_dir / "project" / "timeline.built.json"
+        if built_path.exists():
+            with built_path.open(encoding="utf-8") as f:
+                output_total = json.load(f).get("total_s")
     if bgm.get("enabled") and "plan-bgm" in wanted and bgm.get("catalog"):
         if output_total is None and not bgm.get("playlist_total_s"):
             raise ValueError("bgm.output_total_s or bgm.playlist_total_s is required when catalog is used")
