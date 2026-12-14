@@ -139,17 +139,77 @@ def normalized_xcorr(segment, reference) -> tuple[float, int]:
     return float(normalized[idx]), idx
 
 
-def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib.Path, threshold: float) -> dict:
+def zero_lag_correlation(left, right) -> float:
+    n = min(len(left), len(right))
+    if n == 0:
+        return 0.0
+    left = left[:n]
+    right = right[:n]
+    denom = float(np.sqrt(np.dot(left, left) * np.dot(right, right)))
+    if denom <= 1e-12:
+        return 0.0
+    return float(np.dot(left, right) / denom)
+
+
+def speech_gap_bed_score(mp4: pathlib.Path, bed: pathlib.Path, timeline_built: pathlib.Path, scene_id: str, start: float, end: float) -> tuple[float, list[dict]]:
+    timeline = json.loads(timeline_built.read_text(encoding="utf-8"))
+    prefix = scene_id + "-"
+    lines = sorted(
+        (float(row["start"]), float(row["start"]) + float(row["dur"]))
+        for line_id, row in timeline.get("lines", {}).items()
+        if line_id.startswith(prefix)
+    )
+    gaps = []
+    cur = start
+    for line_start, line_end in lines:
+        if line_start > cur:
+            gaps.append((cur, min(line_start, end)))
+        cur = max(cur, line_end)
+        if cur >= end:
+            break
+    if cur < end:
+        gaps.append((cur, end))
+
+    duration = end - start
+    mp4_audio = decode_pcm_f32(mp4, start=start, duration=duration)
+    bed_audio = decode_pcm_f32(bed, start=start, duration=duration)
+    details = []
+    for gap_start, gap_end in gaps:
+        gap_start += 0.05
+        gap_end -= 0.05
+        if gap_end - gap_start < 0.18:
+            continue
+        a = int((gap_start - start) * 8000)
+        b = int((gap_end - start) * 8000)
+        score = zero_lag_correlation(mp4_audio[a:b], bed_audio[a:b])
+        details.append({"offset_s": round(gap_start - start, 3), "duration_s": round(gap_end - gap_start, 3), "correlation": round(score, 4)})
+    total = sum(row["duration_s"] for row in details)
+    weighted = sum(row["duration_s"] * row["correlation"] for row in details) / total if total else 0.0
+    return weighted, details
+
+
+def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib.Path, threshold: float, bed: pathlib.Path | None = None, timeline_built: pathlib.Path | None = None) -> dict:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     ref = decode_pcm_f32(reference)
     rows = []
     for placement in sorted(plan.get("placements", []), key=lambda row: row["start_s"]):
         start = float(placement["start_s"])
         play = float(placement.get("play_s", float(placement["end_s"]) - start))
+        end = start + play
         pad = 0.35
         segment = decode_pcm_f32(mp4, start=max(0.0, start - pad), duration=play + pad * 2)
         ref_part = ref[: int(play * 8000)]
         score, lag = normalized_xcorr(segment, ref_part)
+        direct_ok = abs(score) >= threshold
+        bed_ref_score = None
+        gap_score = None
+        gap_details = []
+        chain_ok = False
+        if bed and timeline_built and bed.exists() and timeline_built.exists():
+            bed_segment = decode_pcm_f32(bed, start=max(0.0, start - pad), duration=play + pad * 2)
+            bed_ref_score, _bed_lag = normalized_xcorr(bed_segment, ref_part)
+            gap_score, gap_details = speech_gap_bed_score(mp4, bed, timeline_built, placement.get("scene_id", ""), start, end)
+            chain_ok = abs(bed_ref_score) >= threshold and gap_score >= threshold
         rows.append(
             {
                 "scene_id": placement.get("scene_id"),
@@ -158,7 +218,10 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
                 "correlation": round(score, 4),
                 "abs_correlation": round(abs(score), 4),
                 "offset_ms": round((lag / 8000 - pad) * 1000, 1),
-                "ok": abs(score) >= threshold,
+                "bed_reference_correlation": None if bed_ref_score is None else round(bed_ref_score, 4),
+                "speech_gap_bed_correlation": None if gap_score is None else round(gap_score, 4),
+                "speech_gaps": gap_details,
+                "ok": direct_ok or chain_ok,
             }
         )
     return {
@@ -166,7 +229,7 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
         "threshold": threshold,
         "placements": rows,
         "ok": bool(rows) and all(row["ok"] for row in rows),
-        "note": "correlation verifies the reference audio is present; listenability still needs human review",
+        "note": "direct correlation verifies the reference in the mix; when narration masks it, speech-gap correlation with bed.wav plus bed.wav/reference correlation verifies the placement chain; listenability still needs human review",
     }
 
 
@@ -180,6 +243,8 @@ def main(argv=None) -> int:
     ap.add_argument("--frame-times", default="", help="comma-separated extra frame times in seconds")
     ap.add_argument("--sting-plan", type=pathlib.Path)
     ap.add_argument("--sting-reference", type=pathlib.Path)
+    ap.add_argument("--bed", type=pathlib.Path)
+    ap.add_argument("--timeline-built", type=pathlib.Path)
     ap.add_argument("--sting-threshold", type=float, default=0.35)
     ap.add_argument("--json-out", type=pathlib.Path)
     ap.add_argument("--fail-on-warning", action="store_true")
@@ -231,7 +296,7 @@ def main(argv=None) -> int:
             errors.append("START!! verification impossible because the MP4 has no audio stream")
         else:
             try:
-                sting_report = verify_stings(args.mp4, args.sting_plan, args.sting_reference, args.sting_threshold)
+                sting_report = verify_stings(args.mp4, args.sting_plan, args.sting_reference, args.sting_threshold, bed=args.bed, timeline_built=args.timeline_built)
             except (subprocess.CalledProcessError, RuntimeError) as exc:
                 sting_report = {"ok": False, "error": str(exc), "placements": []}
             if not sting_report["ok"]:

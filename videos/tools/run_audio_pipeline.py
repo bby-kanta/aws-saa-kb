@@ -154,6 +154,8 @@ def main(argv=None) -> int:
             ("frame_times", "--frame-times"),
             ("sting_plan", "--sting-plan"),
             ("sting_reference", "--sting-reference"),
+            ("bed", "--bed"),
+            ("timeline_built", "--timeline-built"),
             ("json_out", "--json-out"),
         ]
         for key, flag in mapping:

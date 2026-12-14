@@ -30,7 +30,9 @@
     "sting_plan": "{video_dir}/sting_plan.json",
     "sting_reference": "${AWS_SAA_BGM_DIR}/opentracks/2355/track1.mp3",
     "json_out": "/tmp/aws-saa-kb-video01-render-review.json",
-    "fail_on_warning": false
+    "fail_on_warning": false,
+    "bed": "{video_dir}/project/assets/bgm/bed.wav",
+    "timeline_built": "{video_dir}/project/timeline.built.json"
   },
   "build_project_after_audio_meta": true
 }
