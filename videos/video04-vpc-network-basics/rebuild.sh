@@ -11,6 +11,9 @@ export AWS_SAA_BGM_DIR="${AWS_SAA_BGM_DIR:-/opt/aws-saa-assets/bgm}"
 if ! command -v npx >/dev/null 2>&1 && [ -x "$HOME/.local/node22latest/bin/npx" ]; then
   export PATH="$HOME/.local/node22latest/bin:$PATH"
 fi
+if [ -x "$HOME/.local/ffmpeg9/bin/ffmpeg" ]; then
+  export PATH="$HOME/.local/ffmpeg9/bin:$PATH"
+fi
 
 cd "$REPO_ROOT"
 if [ "${SKIP_VOICE:-0}" != "1" ]; then
@@ -38,5 +41,7 @@ npx --yes hyperframes@0.10.15 check
 
 if [ "${RENDER:-0}" = "1" ]; then
   mkdir -p "$VIDEO_DIR/renders"
-  npx --yes hyperframes@0.10.15 render --output "$VIDEO_DIR/renders/video04_full.mp4"
+  HF_SEGMENTED_CAPTURE=true npx --yes hyperframes@0.10.15 render --output "$VIDEO_DIR/renders/video04_full.mp4"
+  cd "$REPO_ROOT"
+  python3 videos/tools/run_audio_pipeline.py videos/video04-vpc-network-basics --only review-mp4
 fi

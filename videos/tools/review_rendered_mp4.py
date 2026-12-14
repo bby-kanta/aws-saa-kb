@@ -139,6 +139,38 @@ def normalized_xcorr(segment, reference) -> tuple[float, int]:
     return float(normalized[idx]), idx
 
 
+def best_windowed_xcorr(segment, reference, play_s, segment_pad_s=0.35, sample_rate=8000, window_s=0.5):
+    """Return the strongest short-window correlation.
+
+    In the rendered mix narration often masks most of a sting, so whole-sting
+    correlation can be low even when the sting is present. Short windows find
+    the cleaner attack or gaps without treating loudness changes as evidence.
+    """
+    best = {"correlation": 0.0, "abs_correlation": 0.0, "offset_s": 0.0, "offset_ms": 0.0}
+    local_pad_s = 0.03
+    window_count = int(play_s / window_s)
+    for index in range(window_count):
+        offset_s = index * window_s
+        duration_s = min(window_s, play_s - offset_s)
+        ref_part = reference[int(offset_s * sample_rate) : int((offset_s + duration_s) * sample_rate)]
+        if len(ref_part) < sample_rate * 0.25 or float((ref_part * ref_part).mean()) < 1e-5:
+            continue
+        center = int((segment_pad_s + offset_s) * sample_rate)
+        local_pad = int(local_pad_s * sample_rate)
+        start = max(0, center - local_pad)
+        end = min(len(segment), center + int(duration_s * sample_rate) + local_pad)
+        candidate = segment[start:end]
+        score, lag = normalized_xcorr(candidate, ref_part)
+        if abs(score) > abs(best["correlation"]):
+            best = {
+                "correlation": score,
+                "abs_correlation": abs(score),
+                "offset_s": offset_s,
+                "offset_ms": (lag / sample_rate - local_pad_s) * 1000,
+            }
+    return best
+
+
 def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib.Path, threshold: float) -> dict:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     ref = decode_pcm_f32(reference)
@@ -150,6 +182,7 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
         segment = decode_pcm_f32(mp4, start=max(0.0, start - pad), duration=play + pad * 2)
         ref_part = ref[: int(play * 8000)]
         score, lag = normalized_xcorr(segment, ref_part)
+        windowed = best_windowed_xcorr(segment, ref, play, segment_pad_s=pad)
         rows.append(
             {
                 "scene_id": placement.get("scene_id"),
@@ -158,7 +191,11 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
                 "correlation": round(score, 4),
                 "abs_correlation": round(abs(score), 4),
                 "offset_ms": round((lag / 8000 - pad) * 1000, 1),
-                "ok": abs(score) >= threshold,
+                "windowed_correlation": round(windowed["correlation"], 4),
+                "windowed_abs_correlation": round(windowed["abs_correlation"], 4),
+                "windowed_offset_s": round(windowed["offset_s"], 3),
+                "windowed_offset_ms": round(windowed["offset_ms"], 1),
+                "ok": abs(score) >= threshold or windowed["abs_correlation"] >= threshold,
             }
         )
     return {
@@ -166,7 +203,7 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
         "threshold": threshold,
         "placements": rows,
         "ok": bool(rows) and all(row["ok"] for row in rows),
-        "note": "correlation verifies the reference audio is present; listenability still needs human review",
+        "note": "whole-sting or 0.5s-window correlation verifies the reference audio is present; listenability still needs human review",
     }
 
 

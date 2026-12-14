@@ -131,3 +131,29 @@ warning について: 音声なしの仮タイムラインで長い説明行を�
 - `timeline.built.json` は 102 シーン・合計 2812.467 秒のまま。シーン尺と順序は変わっていない。
 - 確認: `npm run check` exit 0 / error 0（warning は lint 4、runtime 286、craft 215、audio 286、layout info 5。無音プレースホルダーと既知の構成警告）、`overflow_check` 0 errors、`content_check --review` 0 errors。
 - 目視: R13修正後の4シーンの contact sheet 4枚と、ズーム中・ズームアウト中の個別コマ9枚（645.5, 647.5, 2030.5, 2034.2, 2044.2, 2436.5, 2449.8, 2623.0, 2633.8秒）を確認し、各コマで v-hl と図が残っていることを見た。
+
+## 2026-12-14 全編再構築（最終）
+
+### 実装と生成
+
+- 事前学習と Q1 は v3 系の HTML/CSS ネイティブ図、Q2 以降は既存実装の PNG 図を参照する構成で、102シーンを再生成した。
+- VOICEVOX で285行を合成し、`project/audio_meta.json` を実尺で再生成した。音声合計は2497.564秒、タイムライン総尺は2812.5秒。
+- START!! は11か所の正解シーンに配置し、BGM bed は `bgm_catalog.json` と seed `video04-v3-2026-12-14` から2812.5秒ちょうどで生成した。
+- `rebuild.sh` は音声合成、audio_meta、シーン/タイムライン、START!!/BGM計画、bed生成、build、check までを通す。`RENDER=1 ./rebuild.sh` では `HF_SEGMENTED_CAPTURE=true` で MP4 を作り、続けて rendered MP4 review を実行する。
+- 生成した MP4 は `videos/video04-vpc-network-basics/renders/video04_full.mp4`。ルールどおり mp4/wav/bed.wav/フォントはコミットしていない。
+
+### 最終チェック
+
+- `npx hyperframes@0.10.15 check`: exit 0、error 0。
+- `node .agents/skills/ryo-hyperframes/scripts/overflow_check.mjs videos/video04-vpc-network-basics/project`: 102 scenes、204 samples、0 errors。
+- `python3 .agents/skills/ryo-hyperframes/scripts/content_check.py videos/video04-vpc-network-basics --review`: exit 0、0 errors。
+- 見た目レビュー: `snapshot --review` の contact sheet 127枚と全102シーンの contact sheet 102枚、計229枚を確認し、個別コマ11枚を開いた。詳細は `ryo/review.md`。
+
+### rendered MP4 review
+
+- 対象: `renders/video04_full.mp4`（183,188,677 bytes）。
+- コンテナ/映像/音声: 2812.500秒、h264 1920×1080 30fps、AAC 48kHz stereo。`ffmpeg -v error -i ... -f null -` のデコードエラーは0件。
+- 音量: integrated -13.0 LUFS、LRA 3.7 LU、true peak -1.1 dBFS。-45dB基準では1610.547〜1611.557秒に1.01秒の低音量区間が1か所あったが、全編無音ではない。
+- 映像抽出: 30秒間隔など96コマを抽出して4枚の contact sheet で確認し、タイトル・事前学習・問題・カウントダウン・正解・深掘り・まとめ・クレジット・切り替わりを別途5コマで確認した。真っ暗なまま残る箇所、前シーンの残り、字幕帯との重なりは見つからなかった。切り替え地点の一コマが白/黒に近いのはフェード中の見た目だった。
+- START!!: 参照音源との相関で11/11か所を確認した。ナレーションにかき消されるため全長相関は0.0826〜0.1336だが、0.5秒窓では0.8907〜0.9988だった。後半ナレーションも sum-08/sum-09/q11d5-01 で参照wavとの相関0.9876〜0.9902を確認した。
+- 耳での最終試聴はしていない。聴感の自然さ、BGMの好み、読みの微妙な違和感は人間側の確認に残す。
