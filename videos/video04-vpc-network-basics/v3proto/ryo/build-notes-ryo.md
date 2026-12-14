@@ -45,7 +45,7 @@ python3 .agents/skills/ryo-hyperframes/scripts/content_check.py videos/video04-v
 
 ## 見た目確認
 
-- 確認したコンタクトシート: 37枚。
+- 確認したコンタクトシート: 42枚。
 - 個別に開いたコマ: 3枚。
 - 詳細は `ryo/review.md`。
 

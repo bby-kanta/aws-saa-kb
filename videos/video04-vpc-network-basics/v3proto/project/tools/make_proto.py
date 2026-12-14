@@ -181,7 +181,7 @@ def scene_ttl():
     S.eni(735, 720, at=2.3)
     S.subnet(990, 665, 250, 105, "subnet", True, at=2.2)
     S.eni(1055, 720, at=2.5)
-    S.txt(1640, 990, "AWS 解説 第4弾", fs=24, color="#6B7C93", weight=700, at=2.8)
+    S.txt(1640, 870, "AWS 解説 第4弾", fs=24, color="#6B7C93", weight=700, at=2.8)
     return S
 
 def scene_p01():
@@ -206,10 +206,10 @@ def scene_p02():
         if i < 3: S.txt(640+i*270, 232, ".", fs=48, color="#6B7C93", weight=900, at=T("p02-02", 1.0+i*0.35))
     S.card(310, 355, 1300, 92, "IP アドレスは <b>0〜255 の数字を4つ</b>並べたもの", at=T("p02-02", 4.0), border="#2F6FB5", fs=34, align="center")
     S.card(310, 475, 1300, 92, "<b>/ の数字</b> ＝ 前から何個目の数字までを固定するか", at=T("p02-03", 0.8), border="#E8772E", fs=34, align="center")
-    cidr_row(S, 230, 620, "/8", ["10"], ["○", "○", "○"], "約1677万個", T("p02-04", 0.4))
-    cidr_row(S, 230, 715, "/16", ["10", "0"], ["○", "○"], "6万5536個", T("p02-05", 0.4))
-    cidr_row(S, 230, 810, "/24", ["10", "0", "10"], ["○"], "256個", T("p02-06", 0.4))
-    S.card(430, 925, 1060, 70, "固定する数字が多いほど、範囲は小さい", at=T("p02-07", 0.5), border="#232F3E", fs=30, align="center")
+    cidr_row(S, 230, 590, "/8", ["10"], ["○", "○", "○"], "約1677万個", T("p02-04", 0.4))
+    cidr_row(S, 230, 685, "/16", ["10", "0"], ["○", "○"], "6万5536個", T("p02-05", 0.4))
+    cidr_row(S, 230, 780, "/24", ["10", "0", "10"], ["○"], "256個", T("p02-06", 0.4))
+    S.card(430, 870, 1060, 66, "固定する数字が多いほど、範囲は小さい", at=T("p02-07", 0.5), border="#232F3E", fs=28, align="center")
     return S
 
 def scene_p03():
@@ -218,7 +218,7 @@ def scene_p03():
     # sequential emphasis during the long explanation
     for i in range(4):
         S.hl(160+i*(108+8)-8, 337, 124, 166, T("p03-02", 1.0+i*3.0), T("p03-02", 3.4+i*3.0), "red")
-    S.hl(1600-8, 337, 124, 166, T("p03-02", 13.0), T("p03-02", 16.2), "red")
+    S.hl(1644, 337, 124, 166, T("p03-02", 13.0), T("p03-02", 16.2), "red")
     S.card(480, 585, 960, 110, "<span class='mono'>256 − 5 ＝ <b style='color:#2E8B57'>251</b></span>", at=T("p03-03", 0.5), border="#2E8B57", fs=48, align="center")
     S.card(260, 745, 1400, 135, "VPC もサブネットも<br><b>/16 より大きい範囲（/8 など）は使えない</b>", at=T("p03-04", 0.5), border="#C0392B", fs=34, align="center")
     return S
@@ -274,7 +274,7 @@ def scene_p05():
 
 def scene_p06():
     S = Scene("p06", "事前学習", "5. ルートテーブル")
-    S.vpc(80, 180, 820, 640, at=0.2)
+    S.vpc(80, 180, 820, 680, at=0.2)
     subs = []
     for i, (lab, pub, y) in enumerate([("パブリック 1a", True, 275), ("パブリック 1c", True, 425), ("プライベート 1a", False, 575), ("プライベート 1c", False, 725)]):
         subs.append(S.subnet(145, y, 660, 115, lab, pub, at=0.3+i*0.08))
@@ -400,7 +400,7 @@ def scene_q01d1():
     for e in rowids: S.js.append(f'fo("#{e}", {out});')
     # 16x16 grid for third octet inside a VPC /16
     S.vpc(180, 200, 900, 680, "VPC 10.0.0.0/16", at=T("q01d1-04", 0.15))
-    gx, gy, cell = 300, 340, 35
+    gx, gy, cell = 300, 340, 32
     cells=[]
     for r in range(16):
         for c in range(16):
