@@ -33,6 +33,7 @@ cases = []   # (name, mutate(d), args, expected rule set (subset must appear), m
 cases.append(("untouched", lambda d: None, [], set(), 0))
 cases.append(("credits placeholder (video04's real wording)", lambda d: edit(d, "project/compositions/crd.html", lambda t: t.replace("</template>", "<div>BGM: （曲名・作曲者名は box が確定後に差し替え）</div></template>")), [], {"placeholder"}, 1))
 cases.append(("TODO in a scene", lambda d: edit(d, f"project/compositions/{sid}.html", lambda t: t.replace("<div", "<div data-x='TODO'>TODO 文言", 1)), [], {"placeholder"}, 1))
+cases.append(("set number in a scene", lambda d: edit(d, f"project/compositions/{sid}.html", lambda t: t.replace("</template>", "<div>セット27</div></template>")), [], {"set_number"}, 1))
 cases.append(("BGM config removed", lambda d: jedit(d, "project/timeline.config.json", lambda j: j.pop("bgm")), [], {"bgm_config"}, 1))
 cases.append(("BGM volume out of range", lambda d: jedit(d, "project/timeline.config.json", lambda j: j["bgm"].update(speech_volume=0)), [], {"bgm_config"}, 1))
 cases.append(("<audio id=bgm> removed from index.html", lambda d: edit(d, "project/index.html", lambda t: re.sub(r'<audio id="bgm"[^>]*>(</audio>)?', "", t)), [], {"bgm_config"}, 1))
@@ -45,7 +46,7 @@ cases.append(("review log missing", lambda d: None, ["--review"], {"review"}, 1)
 def good_review(d):
     (d / "ryo").mkdir(exist_ok=True)
     rows = "\n".join(f"| {s['id']} | OK | 見た |" for s in cfg["scenes"])
-    (d / "ryo" / "review.md").write_text("# review\n\n| シーン | 結果 | メモ |\n|---|---|---|\n" + rows + "\n\ncontent_check: exit 0\noverflow_check: exit 0\nhyperframes check: エラー 0 件\n", encoding="utf-8")
+    (d / "ryo" / "review.md").write_text("# review\n\n| シーン | 結果 | メモ |\n|---|---|---|\n" + rows + "\n\ncontent_check: exit 0\noverflow_check: exit 0\nlayout_check: exit 0\nhyperframes check: エラー 0 件\n", encoding="utf-8")
     (d / "retrospective.md").write_text("# 振り返り\n\n## 時間がかかった作業\n- なし\n\n## 台本・設計へのフィードバック\n- なし\n\n## ルール・手順へのフィードバック\n- なし\n\n## 実装・レビューで詰まった点\n- なし\n\n## box 側の気づき（音声・BGM・レンダー・公開）\n- 未実施\n", encoding="utf-8")
 cases.append(("review log complete", good_review, ["--review"], set(), 0))
 def no_retrospective(d):

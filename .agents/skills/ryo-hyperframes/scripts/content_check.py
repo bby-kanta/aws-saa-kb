@@ -23,6 +23,7 @@ PLACEHOLDER = re.compile(
     r"TODO|TBD|FIXME|XXX|lorem ipsum|(?i:placeholder|dummy)|ダミー|プレースホルダ|サンプルテキスト|(?:あと|後)で差し替|差し替え(?:待ち|予定)|確定後|"
     r"[（(\[【]仮[）)\]】]|仮文|仮テキスト|仮タイトル|仮の(?:曲|文|テキスト|タイトル)|[○〇□■]{2,}|\?\?\?|ここに.{0,12}(?:入れる|入る|書く)|依頼予定|作成予定|未作成")
 STALE_SCRIPT = re.compile(r"依頼予定|作成予定|未作成|作成中")  # script.md only: a work-in-progress status left in the script (video04: 「虫眼鏡に依頼予定」)
+SET_NUMBER = re.compile(r"セット\s*[0-9０-９]+|\bset\s*[0-9０-９]+\b", re.IGNORECASE)  # rendered/published text only: quiz-set ids are internal bookkeeping
 
 def jload(p, rule="load"):
     try:
@@ -69,6 +70,8 @@ def main():
         for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             for m in PLACEHOLDER.finditer(line):
                 err("placeholder", f"{f.relative_to(V)}:{i}", f"「{m.group(0)}」 … {line.strip()[max(0, m.start() - 20):m.end() + 20]}")
+            for m in SET_NUMBER.finditer(line):
+                err("set_number", f"{f.relative_to(V)}:{i}", f"「{m.group(0)}」 … quiz-set numbers are internal and must not appear in rendered or published text")
     if (V / "script.md").exists():
         for i, line in enumerate((V / "script.md").read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             for m in STALE_SCRIPT.finditer(line):
@@ -202,7 +205,7 @@ def main():
             rows = {m.group(1): m.group(2) for m in re.finditer(r"^\|\s*([A-Za-z0-9_-]+)\s*\|\s*(OK|直した)\s*\|(.*)$", t, re.M)}
             miss = [i for i in cfg_ids if i not in rows]
             if miss: err("review", "ryo/review.md", f"{len(miss)} scene(s) without a row ( | id | OK または 直した | メモ | ): {', '.join(miss[:8])}{' …' if len(miss) > 8 else ''}")
-            for key in ("content_check: exit 0", "overflow_check: exit 0", "hyperframes check: エラー 0 件"):
+            for key in ("content_check: exit 0", "overflow_check: exit 0", "layout_check: exit 0", "hyperframes check: エラー 0 件"):
                 if key not in t: err("review", "ryo/review.md", f"line 「{key}」 missing")
         checks.append("review")
 
