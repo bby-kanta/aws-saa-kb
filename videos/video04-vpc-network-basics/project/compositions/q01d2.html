@@ -48,7 +48,7 @@
     .v-eni.ep { background: #4B5B70; box-shadow: 0 0 0 2px #4B5B70; }
     .c-gw { background: #fff; color: #3F8624; border: 4px dashed #3F8624; }
     .c-gw small { color: #3F8624; }
-    .c-ep small { font-size: 22px; }
+    .c-ep small { font-size: 23px; }
     .v-rt { position: absolute; background: #fff; border: 2px solid #8C99AA; border-radius: 12px; overflow: hidden; font-size: 24px; font-weight: 700; color: #3B4B5F; }
     .v-rt .h { background: #EEF1F5; padding: 4px 14px; font-weight: 800; color: #232F3E; }
     .v-rt .r { padding: 4px 14px; border-top: 1px solid #E4E7EC; font-family: "DejaVu Sans Mono", "Noto Sans JP", monospace; white-space: nowrap; }
@@ -94,10 +94,10 @@
 
     </svg>
     <div id="q01d2-e1" class="v-title" style="left:80px;top:98px">予約の5つを1つずつ</div>
-    <div class="v-panel" id="q01d2-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q01d2-e2c"><img src="assets/diagrams/subnet-reserved-5.png" width="1920" height="980" alt=""><div class="v-hl " id="q01d2-e2h0" style="left:55px;top:200px;width:1810px;height:180px"></div></div><div class="src">図：subnet-reserved-5</div></div>
-    <div id="q01d2-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:103px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>次に、予約の5つを、10.0.10.0/24で、1つずつ見ます。</div></div>
-    <div id="q01d2-e4" class="k-card" style="left:1300px;top:289px;width:580px;height:206px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>10.0.10.0はネットワークアドレス、10.0.10.1は<b>VPC</b>のルーター、10.0.10.2はDNSサーバー、10.0.10.3は将来のための予約です。DNSサーバーは、正確には、<b>VPC</b>のサイダーの先頭に2を足したアドレスです。</div></div>
-    <div id="q01d2-e5" class="k-card" style="left:1300px;top:511px;width:580px;height:103px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>末尾の10.0.10.255は、ブロードキャスト用です。最初に使えるのは、10.0.10.4です。</div></div>
+    <div class="v-panel" id="q01d2-e2" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q01d2-e2c"><img src="assets/diagrams/subnet-reserved-5.png" width="1920" height="980" alt=""><div class="v-hl " id="q01d2-e2h0" style="left:55px;top:200px;width:1810px;height:180px"></div></div><div class="src">図：subnet-reserved-5</div></div>
+    <div id="q01d2-e3" class="k-card" style="left:80px;top:364px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>次に、予約の5つを、10.0.10.0/24で、1つずつ見ます。</div></div>
+    <div id="q01d2-e4" class="k-card" style="left:80px;top:490px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>10.0.10.0はネットワークアドレス、10.0.10.1は<b>VPC</b>のルーター、10.0.10.2はDNSサーバー、10.0.10.3は将来のための予約です。DNSサーバーは、正確には、<b>VPC</b>のサイダーの先頭に2を足したアドレスです。</div></div>
+    <div id="q01d2-e5" class="k-card" style="left:80px;top:622px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>末尾の10.0.10.255は、ブロードキャスト用です。最初に使えるのは、10.0.10.4です。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -111,12 +111,13 @@
       if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
       return { x: x, y: y, scale: s }; };
         fi("#q01d2-e1", 0.15);
-    tl.set("#q01d2-e2c", camP([0, 0, 1920, 980], 1220, 790, 1920, 980), 0);
+    tl.set("#q01d2-e2c", camP([0, 0, 1920, 980], 1840, 790, 1920, 980), 0);
     fi("#q01d2-e2", 0.15);
     tl.fromTo("#q01d2-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fi("#q01d2-e3", 0.8+0.35);
-    fi("#q01d2-e4", 7.355+0.35);
-    fi("#q01d2-e5", 25.28+0.35);
+    fo("#q01d2-e2", 25.28+0.3);
+    fi("#q01d2-e3", 25.28+0.3);
+    fi("#q01d2-e4", (25.28+0.3)+0.34);
+    fi("#q01d2-e5", (25.28+0.3)+0.68);
     tl.to({}, { duration: 33.7 }, 0);
     window.__timelines["q01d2"] = tl;
   </script>

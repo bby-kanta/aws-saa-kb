@@ -10,9 +10,9 @@
 
     </svg>
     <div id="q01d3-e1" class="v-title" style="left:80px;top:98px">実際の会社だと：余白を残して切る</div>
-    <div class="v-panel" id="q01d3-e2" style="left:40px;top:160px;width:1220px;height:790px"><div class="cam" id="q01d3-e2c"><img src="assets/diagrams/subnet-reserved-5.png" width="1920" height="980" alt=""><div class="v-hl " id="q01d3-e2h0" style="left:55px;top:200px;width:1810px;height:180px"></div></div><div class="src">図：subnet-reserved-5</div></div>
-    <div id="q01d3-e3" class="k-card" style="left:1300px;top:170px;width:580px;height:172px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>実際の会社だと、アプリ用や、DB用の<b>サブネット</b>は、スラッシュ24くらいで切って、余白を残します。ALBやLambdaは、増えると<b>サブネット</b>のIPアドレスを使うからです。</div></div>
-    <div id="q01d3-e4" class="k-card" style="left:1300px;top:358px;width:580px;height:137px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:25px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div><b>VPC</b>は、スラッシュ16くらいで作って、その中を、スラッシュ24などに切る形が、一般的です。</div></div>
+    <div class="v-panel" id="q01d3-e2" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q01d3-e2c"><img src="assets/diagrams/subnet-reserved-5.png" width="1920" height="980" alt=""><div class="v-hl " id="q01d3-e2h0" style="left:55px;top:200px;width:1810px;height:180px"></div></div><div class="src">図：subnet-reserved-5</div></div>
+    <div id="q01d3-e3" class="k-card" style="left:80px;top:427px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>実際の会社だと、アプリ用や、DB用の<b>サブネット</b>は、スラッシュ24くらいで切って、余白を残します。ALBやLambdaは、増えると<b>サブネット</b>のIPアドレスを使うからです。</div></div>
+    <div id="q01d3-e4" class="k-card" style="left:80px;top:559px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div><b>VPC</b>は、スラッシュ16くらいで作って、その中を、スラッシュ24などに切る形が、一般的です。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -26,11 +26,12 @@
       if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
       return { x: x, y: y, scale: s }; };
         fi("#q01d3-e1", 0.15);
-    tl.set("#q01d3-e2c", camP([0, 0, 1920, 980], 1220, 790, 1920, 980), 0);
+    tl.set("#q01d3-e2c", camP([0, 0, 1920, 980], 1840, 790, 1920, 980), 0);
     fi("#q01d3-e2", 0.15);
     tl.fromTo("#q01d3-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q01d3-01}}+0.5);
-    fi("#q01d3-e3", {{q01d3-01}}+0.35);
-    fi("#q01d3-e4", {{q01d3-03}}+0.35);
+    fo("#q01d3-e2", {{q01d3-03}}+0.3);
+    fi("#q01d3-e3", {{q01d3-03}}+0.3);
+    fi("#q01d3-e4", ({{q01d3-03}}+0.3)+0.34);
     tl.to({}, { duration: {{@dur}} }, 0);
     window.__timelines["q01d3"] = tl;
   </script>
