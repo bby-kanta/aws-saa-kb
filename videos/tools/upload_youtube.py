@@ -332,7 +332,16 @@ def _initiate_resumable_upload(
     return upload_url
 
 
-def _query_upload_offset(upload_url: str, access_token: str, file_size: int) -> int:
+def _parse_range_next_offset(range_hdr: str) -> Optional[int]:
+    m = re.match(r"bytes=0-(\d+)", range_hdr)
+    return int(m.group(1)) + 1 if m else None
+
+
+def _query_upload_offset(
+    upload_url: str,
+    access_token: str,
+    file_size: int,
+) -> tuple[int, Optional[dict]]:
     resp = requests.put(
         upload_url,
         headers={
@@ -343,11 +352,10 @@ def _query_upload_offset(upload_url: str, access_token: str, file_size: int) -> 
         timeout=30,
     )
     if resp.status_code == 308:
-        range_hdr = resp.headers.get("Range", "")
-        m = re.match(r"bytes=0-(\d+)", range_hdr)
-        return int(m.group(1)) + 1 if m else 0
+        next_offset = _parse_range_next_offset(resp.headers.get("Range", ""))
+        return (next_offset if next_offset is not None else 0), None
     if resp.status_code in {200, 201}:
-        return file_size
+        return file_size, resp.json()
     raise RuntimeError(f"再開位置の確認に失敗しました (HTTP {resp.status_code}): {resp.text}")
 
 
@@ -372,6 +380,7 @@ def upload_video_resumable(
     )
 
     offset = 0
+    consecutive_retries = 0
     with meta.video_path.open("rb") as f:
         while offset < file_size:
             f.seek(offset)
@@ -386,44 +395,82 @@ def upload_video_resumable(
                 "Content-Range": f"bytes {offset}-{end}/{file_size}",
             }
 
-            attempt = 0
-            while True:
-                attempt += 1
+            try:
+                resp = requests.put(upload_url, headers=headers, data=chunk, timeout=300)
+            except requests.RequestException as exc:
+                consecutive_retries += 1
+                if consecutive_retries >= max_retries:
+                    raise SystemExit(f"アップロード中に通信エラーが続きました: {exc}") from exc
+                wait_s = min(2 ** consecutive_retries, 30)
+                print(
+                    f"[retry {consecutive_retries}/{max_retries}] 通信エラー ({exc})。{wait_s} 秒後に再開します。",
+                    file=sys.stderr,
+                )
+                time.sleep(wait_s)
                 try:
-                    resp = requests.put(upload_url, headers=headers, data=chunk, timeout=300)
-                except requests.RequestException as exc:
-                    if attempt >= max_retries:
-                        raise SystemExit(f"アップロード中に通信エラーが続きました: {exc}") from exc
-                    wait_s = min(2 ** attempt, 30)
-                    print(f"[retry {attempt}/{max_retries}] 通信エラー ({exc})。{wait_s} 秒後に再開します。", file=sys.stderr)
-                    time.sleep(wait_s)
-                    offset = _query_upload_offset(upload_url, access_token, file_size)
-                    break
+                    new_offset, completed = _query_upload_offset(upload_url, access_token, file_size)
+                except (requests.RequestException, RuntimeError) as query_exc:
+                    print(f"[retry {consecutive_retries}/{max_retries}] 再開位置の確認失敗: {query_exc}", file=sys.stderr)
+                    continue
+                if completed is not None:
+                    print(f"[upload] {file_size}/{file_size} bytes (100.0%) 完了（状態確認で取得）", file=sys.stderr)
+                    return completed
+                if new_offset > offset:
+                    consecutive_retries = 0
+                offset = new_offset
+                continue
 
-                if resp.status_code in {200, 201}:
-                    pct = 100.0
-                    print(f"[upload] {file_size}/{file_size} bytes ({pct:.1f}%) 完了", file=sys.stderr)
-                    return resp.json()
+            if resp.status_code in {200, 201}:
+                print(f"[upload] {file_size}/{file_size} bytes (100.0%) 完了", file=sys.stderr)
+                return resp.json()
 
-                if resp.status_code == 308:
-                    range_hdr = resp.headers.get("Range", "")
-                    m = re.match(r"bytes=0-(\d+)", range_hdr)
-                    offset = int(m.group(1)) + 1 if m else end + 1
+            if resp.status_code == 308:
+                parsed = _parse_range_next_offset(resp.headers.get("Range", ""))
+                new_offset = parsed if parsed is not None else 0
+                if new_offset > offset:
+                    consecutive_retries = 0
+                    offset = new_offset
                     pct = (offset / file_size) * 100.0
                     print(f"[upload] {offset}/{file_size} bytes ({pct:.1f}%)", file=sys.stderr)
-                    break
-
-                if resp.status_code in RETRYABLE_STATUS_CODES and attempt < max_retries:
-                    wait_s = min(2 ** attempt, 30)
-                    print(
-                        f"[retry {attempt}/{max_retries}] HTTP {resp.status_code}。{wait_s} 秒後に再開します。",
-                        file=sys.stderr,
+                    continue
+                consecutive_retries += 1
+                if consecutive_retries >= max_retries:
+                    raise SystemExit(
+                        f"HTTP 308 の応答でアップロード位置が進みませんでした (offset={offset}, Range={resp.headers.get('Range', '')!r})。"
                     )
-                    time.sleep(wait_s)
-                    offset = _query_upload_offset(upload_url, access_token, file_size)
-                    break
+                wait_s = min(2 ** consecutive_retries, 30)
+                print(
+                    f"[retry {consecutive_retries}/{max_retries}] HTTP 308 で未受領のため offset={new_offset} から再送します（{wait_s} 秒後）。",
+                    file=sys.stderr,
+                )
+                time.sleep(wait_s)
+                offset = new_offset
+                continue
 
-                raise SystemExit(f"動画アップロードに失敗しました (HTTP {resp.status_code}): {resp.text}")
+            if resp.status_code in RETRYABLE_STATUS_CODES:
+                consecutive_retries += 1
+                if consecutive_retries >= max_retries:
+                    raise SystemExit(f"動画アップロードに失敗しました (HTTP {resp.status_code}): {resp.text}")
+                wait_s = min(2 ** consecutive_retries, 30)
+                print(
+                    f"[retry {consecutive_retries}/{max_retries}] HTTP {resp.status_code}。{wait_s} 秒後に再開します。",
+                    file=sys.stderr,
+                )
+                time.sleep(wait_s)
+                try:
+                    new_offset, completed = _query_upload_offset(upload_url, access_token, file_size)
+                except (requests.RequestException, RuntimeError) as query_exc:
+                    print(f"[retry {consecutive_retries}/{max_retries}] 再開位置の確認失敗: {query_exc}", file=sys.stderr)
+                    continue
+                if completed is not None:
+                    print(f"[upload] {file_size}/{file_size} bytes (100.0%) 完了（状態確認で取得）", file=sys.stderr)
+                    return completed
+                if new_offset > offset:
+                    consecutive_retries = 0
+                offset = new_offset
+                continue
+
+            raise SystemExit(f"動画アップロードに失敗しました (HTTP {resp.status_code}): {resp.text}")
 
     raise SystemExit("動画アップロードが完了応答を受け取らずに終了しました。")
 
