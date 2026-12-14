@@ -22,7 +22,7 @@ def err(rule, where, msg):
 PLACEHOLDER = re.compile(
     r"TODO|TBD|FIXME|XXX|lorem ipsum|(?i:placeholder|dummy)|ダミー|プレースホルダ|サンプルテキスト|(?:あと|後)で差し替|差し替え(?:待ち|予定)|確定後|"
     r"[（(\[【]仮[）)\]】]|仮文|仮テキスト|仮タイトル|仮の(?:曲|文|テキスト|タイトル)|[○〇□■]{2,}|\?\?\?|ここに.{0,12}(?:入れる|入る|書く)|依頼予定|作成予定|未作成")
-STALE_SCRIPT = re.compile(r"依頼予定|作成予定|未作成|作成中")  # script.md only: a work-in-progress status left in the script (video04: 「虫眼鏡に依頼予定」)
+STALE_SCRIPT = re.compile(r"依頼予定|作成予定|未作成|作成中")  # script.md only: a work-in-progress status left in the script (video04: 「draw.io に依頼予定」)
 SET_NUMBER = re.compile(r"セット\s*[0-9０-９]+|\bset\s*[0-9０-９]+\b", re.IGNORECASE)  # rendered/published text only: quiz-set ids are internal bookkeeping
 
 def jload(p, rule="load"):
