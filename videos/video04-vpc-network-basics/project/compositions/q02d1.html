@@ -94,7 +94,7 @@
 
     </svg>
     <div id="q02d1-e1" class="v-title" style="left:80px;top:98px">VPCはIPを持たない、持つのはENI</div>
-    <div class="v-panel" id="q02d1-e2" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q02d1-e2c"><img src="assets/diagrams/vpc-network-map.png" width="1920" height="1069" alt=""><div class="v-hl " id="q02d1-e2h0" style="left:55px;top:190px;width:1360px;height:620px"></div></div><div class="src">図：vpc-network-map</div></div>
+    <div class="v-panel" id="q02d1-e2" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q02d1-e2c"><img src="assets/diagrams/vpc-network-map.png" width="1920" height="1069" alt=""><div class="v-hl " id="q02d1-e2h0" style="left:70px;top:465px;width:1360px;height:300px"></div></div><div class="src">図：vpc-network-map</div></div>
     <div id="q02d1-e3" class="k-card" style="left:80px;top:490px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>まず、よくある疑問、<b>VPC</b>にIPはあるのか、です。答えは、<b>VPC</b>自体はIPアドレスを持たない、です。<b>VPC</b>が持つのは、使ってよい範囲、<b>CIDR</b>だけです。</div></div>
   </div>
   <script>
@@ -113,7 +113,8 @@
     fi("#q02d1-e2", 0.15);
     tl.to("#q02d1-e2c", { ...camP([70, 465, 1360, 300], 1840, 790, 1920, 1069), duration: 0.9, ease: "power2.inOut" }, 0.8 + (4.288 - 0.8) * 0.28);
     tl.to("#q02d1-e2c", { ...camP([0, 0, 1920, 1069], 1840, 790, 1920, 1069), duration: 0.9, ease: "power2.inOut" }, (4.688+0.3)+-1.20);
-    tl.fromTo("#q02d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.688+0.5);
+    tl.fromTo("#q02d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.45);
+    tl.to("#q02d1-e2h0", { opacity: 0, duration: 0.3 }, 4.688+0.3);
     fo("#q02d1-e2", 4.688+0.3);
     fi("#q02d1-e3", 4.688+0.3);
     tl.to({}, { duration: 23.933 }, 0);

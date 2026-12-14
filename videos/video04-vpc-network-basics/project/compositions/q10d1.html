@@ -114,7 +114,8 @@
     fi("#q10d1-e2", 0.15);
     tl.to("#q10d1-e2c", { ...camP([35, 170, 980, 520], 1840, 790, 1920, 1016), duration: 0.9, ease: "power2.inOut" }, 4.688+0.4);
     tl.to("#q10d1-e2c", { ...camP([0, 0, 1920, 1016], 1840, 790, 1920, 1016), duration: 0.9, ease: "power2.inOut" }, (20.043+0.3)+-1.20);
-    tl.fromTo("#q10d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.688+0.5);
+    tl.fromTo("#q10d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.688);
+    tl.to("#q10d1-e2h0", { opacity: 0, duration: 0.3 }, 20.043+0.3);
     fo("#q10d1-e2", 20.043+0.3);
     fi("#q10d1-e3", 20.043+0.3);
     fi("#q10d1-e4", (20.043+0.3)+0.34);

@@ -279,6 +279,24 @@ def zoom_steps(sid):
         z["interface-endpoint-ssm"] = [(T("q11d1-02", 0.4), "focus"), (back, "full")]
     return z
 
+def zoom_aligned_hls(sid):
+    """R13 修正対象では、ズームインの前からズームアウト後まで v-hl を残す。"""
+    spec = summary_spec(sid)
+    if not spec: return {}
+    end = spec["at"]
+    if sid == "q02d1":
+        return {"vpc-network-map": [(T("q02d1-01", 0.45), end, "eni", "")]}
+    if sid == "q08d1":
+        return {"nat-per-az": [
+            (T("q08d1-02", 0.1), end, "left", ""),
+            (T("q08d1-01"), T("q08d1-02", 0.8), "right", "g"),
+        ]}
+    if sid == "q10d1":
+        return {"s3-gateway-endpoint-routes": [(T("q10d1-02"), end, "focus", "")]}
+    if sid == "q11d1":
+        return {"interface-endpoint-ssm": [(T("q11d1-02"), end, "focus", "")]}
+    return {}
+
 def auto_cards(sid, max_cards=3):
     cards = []
     for lid, txt, _ in content_lines(sid)[:max_cards]:
@@ -303,7 +321,7 @@ def generic_scene(sid, title=None, chip=None, cards=None, hls_map=None, full=Fal
         cs = cards if cards is not None else auto_cards(sid)
         spec = summary_spec(sid)
         if spec:
-            fig_panel(S, sid, keys, w=1840, hls_map=hls_map, end_at=spec["at"], distribute_end=spec["at"], zoom_map=zoom_steps(sid))
+            fig_panel(S, sid, keys, w=1840, hls_map=hls_map or zoom_aligned_hls(sid), end_at=spec["at"], distribute_end=spec["at"], zoom_map=zoom_steps(sid))
             summary_cards(S, sid, cs, spec)
         else:
             w = 1840 if full else 1220
