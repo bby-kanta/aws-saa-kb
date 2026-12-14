@@ -47,6 +47,7 @@ AWS SAA レベルの 5 問（勉強用の「セット27」）を解きながら�
 ▼ クレジット
 VOICEVOX:ずんだもん
 BGM：鷹尾まさき『ちょっと忘れ物をしちゃった的なBGM』（OpenTracks） https://opentracks.com/bgm/detail/2591
+BGM（正解パート）：Regu『START!!』（OpenTracks） https://opentracks.com/bgm/detail/2355
 
 ▼ 参考（AWS 公式ドキュメント）
 ・Session Manager: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html

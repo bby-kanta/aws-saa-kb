@@ -44,7 +44,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("video_dir", type=pathlib.Path)
     ap.add_argument("--config", default="audio_pipeline.json")
-    ap.add_argument("--only", choices=["voice", "audio-meta", "bgm", "plan-bgm", "plan-stings", "make-bed", "review-mp4"], action="append")
+    ap.add_argument("--only", choices=["voice", "audio-meta", "build-project", "bgm", "plan-bgm", "plan-stings", "make-bed", "review-mp4"], action="append")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
 
@@ -52,7 +52,7 @@ def main(argv=None) -> int:
     config_path = video_dir / args.config
     with config_path.open(encoding="utf-8") as f:
         config = expand(json.load(f), video_dir)
-    wanted = set(args.only or ["voice", "audio-meta", "plan-bgm", "plan-stings", "make-bed", "review-mp4"])
+    wanted = set(args.only or ["voice", "audio-meta", "build-project", "plan-bgm", "plan-stings", "make-bed", "review-mp4"])
     if "bgm" in wanted:
         wanted.remove("bgm")
         wanted.update(["plan-stings", "plan-bgm", "make-bed"])
@@ -72,6 +72,9 @@ def main(argv=None) -> int:
             if key in voice:
                 cmd += [flag, voice[key]]
         run_step("audio-meta", cmd, args.dry_run)
+
+    if config.get("build_project_after_audio_meta") and "build-project" in wanted:
+        run_step("build-project", [sys.executable, video_dir / "project" / "tools" / "build.py"], args.dry_run)
 
     bgm = config.get("bgm", {})
     if bgm.get("enabled") and "plan-stings" in wanted and bgm.get("plan_stings", False):
@@ -93,6 +96,11 @@ def main(argv=None) -> int:
         timeline_path = video_dir / bgm.get("timeline_built", "project/timeline.built.json")
         with timeline_path.open(encoding="utf-8") as f:
             output_total = json.load(f)["total_s"]
+    elif output_total is None:
+        built_path = video_dir / "project" / "timeline.built.json"
+        if built_path.exists():
+            with built_path.open(encoding="utf-8") as f:
+                output_total = json.load(f).get("total_s")
     if bgm.get("enabled") and "plan-bgm" in wanted and bgm.get("catalog"):
         if output_total is None and not bgm.get("playlist_total_s"):
             raise ValueError("bgm.output_total_s or bgm.playlist_total_s is required when catalog is used")
@@ -162,6 +170,8 @@ def main(argv=None) -> int:
             ("frame_times", "--frame-times"),
             ("sting_plan", "--sting-plan"),
             ("sting_reference", "--sting-reference"),
+            ("bed", "--bed"),
+            ("timeline_built", "--timeline-built"),
             ("json_out", "--json-out"),
         ]
         for key, flag in mapping:

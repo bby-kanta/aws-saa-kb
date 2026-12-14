@@ -28,6 +28,8 @@
   "interval_s": 30,
   "sting_plan": "{video_dir}/sting_plan.json",
   "sting_reference": "${AWS_SAA_BGM_DIR}/opentracks/2355/track1.mp3",
+  "bed": "{video_dir}/project/assets/bgm/bed.wav",
+  "timeline_built": "{video_dir}/project/timeline.built.json",
   "json_out": "/tmp/aws-saa-kb-video04-render-review.json",
   "fail_on_warning": false,
   "expected_duration_from_timeline": true
