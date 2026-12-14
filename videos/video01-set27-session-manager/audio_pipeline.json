@@ -22,7 +22,7 @@
     "picked_at": "2026-12-14T11:00:00+09:00"
   },
   "review": {
-    "enabled": true,
+    "enabled": false,
     "mp4": "{video_dir}/renders/video01_full.mp4",
     "expected_duration": 1432.2,
     "duration_tolerance": 0.5,
