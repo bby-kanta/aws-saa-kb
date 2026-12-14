@@ -78,7 +78,7 @@ Q1・Q4 の構成図で、S3 のゲートウェイ型（ENI なし、ルート�
 
 Q10（S3 のゲートウェイ型）と Q11（SSM のインターフェイス型）の深掘りで扱っています。
 
-- [CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問](../videos/video04-vpc-network-basics/README.md)（[YouTube](https://youtu.be/HuEUIFI-ukQ)、非公開、46:52）
+- [CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問](../videos/video04-vpc-network-basics/README.md)（[YouTube 旧公開版](https://youtu.be/xxKSO-Z9ggE)、公開、46:52。[再構築版](https://youtu.be/HuEUIFI-ukQ)は非公開）
 
 ## 関連トピック
 
