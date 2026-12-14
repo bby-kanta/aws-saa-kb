@@ -62,7 +62,7 @@ def main():
 
     # R-PH placeholders / unfinished text in everything that is rendered or published
     files = [P / "index.html", P / "timeline.config.json", P / "timeline.built.json", P / "meta.json", V / "youtube.md", V / "thumbnail.json", V / "bgm_playlist.json"]
-    files += sorted((P / "compositions").glob("*.html")) + sorted((P / "scenes-src").glob("*.html")) + sorted(V.glob("youtube_description*.txt"))
+    files += sorted((P / "compositions").glob("*.html")) + sorted((P / "scenes-src").glob("*.html")) + sorted(V.glob("youtube_description*.txt")) + sorted((V / "thumbnail-src").glob("*.html"))
     n = 0
     for f in files:
         if not f.exists(): continue

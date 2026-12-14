@@ -34,6 +34,11 @@ cases.append(("untouched", lambda d: None, [], set(), 0))
 cases.append(("credits placeholder (video04's real wording)", lambda d: edit(d, "project/compositions/crd.html", lambda t: t.replace("</template>", "<div>BGM: （曲名・作曲者名は box が確定後に差し替え）</div></template>")), [], {"placeholder"}, 1))
 cases.append(("TODO in a scene", lambda d: edit(d, f"project/compositions/{sid}.html", lambda t: t.replace("<div", "<div data-x='TODO'>TODO 文言", 1)), [], {"placeholder"}, 1))
 cases.append(("set number in a scene", lambda d: edit(d, f"project/compositions/{sid}.html", lambda t: t.replace("</template>", "<div>セット27</div></template>")), [], {"set_number"}, 1))
+
+def thumbnail_set_number(d):
+    (d / "thumbnail-src").mkdir(exist_ok=True)
+    (d / "thumbnail-src" / "thumb.html").write_text("<html><body>セット27</body></html>", encoding="utf-8")
+cases.append(("set number in thumbnail HTML", thumbnail_set_number, [], {"set_number"}, 1))
 cases.append(("BGM config removed", lambda d: jedit(d, "project/timeline.config.json", lambda j: j.pop("bgm")), [], {"bgm_config"}, 1))
 cases.append(("BGM volume out of range", lambda d: jedit(d, "project/timeline.config.json", lambda j: j["bgm"].update(speech_volume=0)), [], {"bgm_config"}, 1))
 cases.append(("<audio id=bgm> removed from index.html", lambda d: edit(d, "project/index.html", lambda t: re.sub(r'<audio id="bgm"[^>]*>(</audio>)?', "", t)), [], {"bgm_config"}, 1))
