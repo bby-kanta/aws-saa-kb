@@ -4,6 +4,8 @@
 Catalog input is a JSON list. Each item needs id/title/composer/opentracks_url,
 a path (`pool_relative` or `path`), and duration (`duration_s` or `trimmed_s`).
 The generated schema matches the existing videos' bgm_playlist.json files.
+For compatibility, `trimmed_s` is the source track duration; `used_s` plus
+`start_s`/`end_s` describe the portion actually present in the playlist.
 """
 
 from __future__ import annotations
@@ -111,7 +113,8 @@ def main(argv=None) -> int:
             "credit": credit,
             "pool_relative": rel,
             "track": src.get("track", 1),
-            "trimmed_s": round(use_duration, 3),
+            "trimmed_s": round(duration, 3),
+            "used_s": round(use_duration, 3),
             "start_s": round(start, 3),
             "end_s": round(end, 3),
             "reshuffle": reshuffle,

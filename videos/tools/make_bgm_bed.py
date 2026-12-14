@@ -52,6 +52,14 @@ def fmt_ms(seconds: float) -> int:
     return max(0, int(round(seconds * 1000)))
 
 
+def used_duration(row: dict) -> float:
+    if row.get("used_s") is not None:
+        return float(row["used_s"])
+    if row.get("start_s") is not None and row.get("end_s") is not None:
+        return float(row["end_s"]) - float(row["start_s"])
+    return float(row["trimmed_s"])
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("video_dir", type=pathlib.Path)
@@ -113,7 +121,7 @@ def main(argv=None) -> int:
     total_s = args.output_total_s or playlist.get("output_total_s") or (playlist_stream_s + sting_total if placements else playlist_stream_s)
     total_s = float(total_s)
     needed_playlist_s = max(0.0, total_s - sting_total)
-    continuous_len = sum(float(row.get("trimmed_s", row["end_s"] - row["start_s"])) for row in items) - xfade * max(0, len(items) - 1)
+    continuous_len = sum(used_duration(row) for row in items) - xfade * max(0, len(items) - 1)
     if continuous_len + 0.05 < needed_playlist_s:
         raise ValueError(f"playlist is too short: continuous={continuous_len:.3f}s needed={needed_playlist_s:.3f}s")
     if continuous_len - needed_playlist_s > 1.0:
@@ -128,7 +136,7 @@ def main(argv=None) -> int:
     base_labels = []
     for index, (row, path) in enumerate(zip(items, resolved)):
         gain = target_lufs - measure_lufs(path)
-        duration = float(row.get("trimmed_s", row["end_s"] - row["start_s"]))
+        duration = used_duration(row)
         label = f"p{index}"
         filters.append(
             f"[{index}:a]aformat=sample_rates={sr}:channel_layouts=stereo,"
