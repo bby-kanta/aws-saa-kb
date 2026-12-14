@@ -14,12 +14,14 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
+import hmac
 import http.server
 import json
 import mimetypes
 import os
 import pathlib
 import re
+import secrets
 import sys
 import time
 import urllib.parse
@@ -213,7 +215,12 @@ def extract_auth_code(raw: str) -> str:
     return value
 
 
-def build_auth_url(client_id: str, redirect_uri: str, scopes: list[str]) -> str:
+def build_auth_url(
+    client_id: str,
+    redirect_uri: str,
+    scopes: list[str],
+    state: Optional[str] = None,
+) -> str:
     params = {
         "client_id": client_id,
         "redirect_uri": redirect_uri,
@@ -222,6 +229,8 @@ def build_auth_url(client_id: str, redirect_uri: str, scopes: list[str]) -> str:
         "access_type": "offline",
         "prompt": "consent",
     }
+    if state is not None:
+        params["state"] = state
     return f"{OAUTH_AUTH_URL}?{urllib.parse.urlencode(params)}"
 
 
@@ -477,13 +486,19 @@ def cmd_auth_local(args: argparse.Namespace) -> int:
     client_secret = require_env("YOUTUBE_OAUTH_CLIENT_SECRET", args.client_secret)
     scopes = args.scope or DEFAULT_SCOPES
     redirect_uri = f"http://127.0.0.1:{args.port}"
+    expected_state = secrets.token_urlsafe(32)
     received: dict[str, str] = {}
 
     class Handler(http.server.BaseHTTPRequestHandler):
         def do_GET(self):  # noqa: N802
             parsed = urllib.parse.urlparse(self.path)
             params = urllib.parse.parse_qs(parsed.query)
-            if "code" in params:
+            cb_state = params.get("state", [""])[0]
+            if not cb_state or not hmac.compare_digest(cb_state, expected_state):
+                received["error"] = "state_mismatch"
+                body = "Authorization failed: state mismatch."
+                self.send_response(400)
+            elif "code" in params:
                 received["code"] = params["code"][0]
                 body = "Authorization received. You can close this tab."
                 self.send_response(200)
@@ -500,7 +515,7 @@ def cmd_auth_local(args: argparse.Namespace) -> int:
 
     server = http.server.HTTPServer(("127.0.0.1", args.port), Handler)
     print("次の URL をブラウザで開いて認可してください:")
-    print(build_auth_url(client_id, redirect_uri, scopes))
+    print(build_auth_url(client_id, redirect_uri, scopes, state=expected_state))
     server.handle_request()
     server.server_close()
 
