@@ -8,6 +8,9 @@ VIDEO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$VIDEO_DIR/../.." && pwd)"
 PROJECT_DIR="$VIDEO_DIR/project"
 export AWS_SAA_BGM_DIR="${AWS_SAA_BGM_DIR:-/opt/aws-saa-assets/bgm}"
+if ! command -v npx >/dev/null 2>&1 && [ -x "$HOME/.local/node22latest/bin/npx" ]; then
+  export PATH="$HOME/.local/node22latest/bin:$PATH"
+fi
 
 cd "$REPO_ROOT"
 if [ "${SKIP_VOICE:-0}" != "1" ]; then
