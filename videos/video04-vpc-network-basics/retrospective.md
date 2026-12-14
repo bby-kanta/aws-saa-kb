@@ -60,3 +60,4 @@
 - mp4/wav/mp3/BGM 音源/フォント/node_modules はコミット対象外。push 後に box 側で実音を置いた場合は、hyperframes check / overflow_check / content_check --stage box を再実行してほしい。
 - VOICEVOX engine は合成後もCPUを使い続けることがある。パイプライン側で停止まで面倒を見るか、少なくとも合成後にプロセス確認する手順が必要。
 - OpenTracks の音源は `AWS_SAA_BGM_DIR=/opt/aws-saa-assets/bgm` を前提に解決した。 blueprint 側でこの環境変数と ffmpeg 9系、Node 22系をそろえると再現しやすい。
+- 2026-12-15 に再構築版を YouTube Data API でアップロードした（https://youtu.be/HuEUIFI-ukQ）。未審査の OAuth アプリから送信した動画は非公開に固定されるため、公開切替は YouTube Studio で行う。
