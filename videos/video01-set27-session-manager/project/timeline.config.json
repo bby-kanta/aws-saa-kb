@@ -172,7 +172,8 @@
     "q1b-03",
     "q1b-04",
     "q1b-05"
-   ]
+   ],
+   "answer_reveal": true
   },
   {
    "id": "q1c",
@@ -256,7 +257,8 @@
     "q2b-04",
     "q2b-05",
     "q2b-06"
-   ]
+   ],
+   "answer_reveal": true
   },
   {
    "id": "q2c",
@@ -352,7 +354,8 @@
     "s05-07",
     "s05-08",
     "s05-09"
-   ]
+   ],
+   "answer_reveal": true
   },
   {
    "id": "s06",
@@ -519,7 +522,8 @@
     "q4b-03",
     "q4b-04",
     "q4b-05"
-   ]
+   ],
+   "answer_reveal": true
   },
   {
    "id": "q4c",
@@ -600,7 +604,8 @@
     "q5b-03",
     "q5b-04",
     "q5b-05"
-   ]
+   ],
+   "answer_reveal": true
   },
   {
    "id": "q5c",
@@ -655,8 +660,8 @@
    }
   },
   {
-   "id": "s17",
-   "src": "scenes-src/s17.html",
+   "id": "crd",
+   "src": "scenes-src/crd.html",
    "fixed": 6.0,
    "chrome": false,
    "lines": []

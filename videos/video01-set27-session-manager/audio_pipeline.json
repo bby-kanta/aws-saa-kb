@@ -1,0 +1,38 @@
+{
+  "voice": {
+    "enabled": true,
+    "lines": "voice/all_lines.json",
+    "settings": "voice/synth_settings.json",
+    "build_audio_meta": true
+  },
+  "bgm": {
+    "enabled": true,
+    "catalog": "{video_dir}/bgm_catalog.json",
+    "seed": "video01-legacy-2591",
+    "audio_root": "${AWS_SAA_BGM_DIR}",
+    "sting_path": "${AWS_SAA_BGM_DIR}/opentracks/2355/track1.mp3",
+    "playlist": "bgm_playlist.json",
+    "stings": "sting_plan.json",
+    "out": "project/assets/bgm/bed.wav",
+    "plan_stings": true,
+    "sting_play_s": 16.118,
+    "playlist_fade_s": 0.4,
+    "sting_created_at": "2026-12-14T11:00:00+09:00",
+    "picked_at": "2026-12-14T11:00:00+09:00"
+  },
+  "review": {
+    "enabled": false,
+    "mp4": "{video_dir}/renders/video01_full.mp4",
+    "expected_duration": 1432.2,
+    "duration_tolerance": 0.5,
+    "frames_dir": "/tmp/aws-saa-kb-video01-render-frames",
+    "interval_s": 30,
+    "sting_plan": "{video_dir}/sting_plan.json",
+    "sting_reference": "${AWS_SAA_BGM_DIR}/opentracks/2355/track1.mp3",
+    "json_out": "/tmp/aws-saa-kb-video01-render-review.json",
+    "fail_on_warning": false,
+    "bed": "{video_dir}/project/assets/bgm/bed.wav",
+    "timeline_built": "{video_dir}/project/timeline.built.json"
+  },
+  "build_project_after_audio_meta": true
+}

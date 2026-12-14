@@ -81,15 +81,56 @@ for i, lid in enumerate(ids):
 bgm = cfg.get("bgm")
 lane_attr = ""
 if bgm and (P / bgm["src"]).exists():
-    offsets = ",".join(f"{lid}={lines_abs[lid][0]}" for lid in ids)
     duck = bgm["speech_volume"] / bgm["idle_volume"]
-    r = subprocess.run(["node", "/workspace/tools/hyperframes-media-use/scripts/audio-duck.mjs",
-                        "--meta", str(P / "audio_meta.json"), "--target", "#bgm",
-                        "--offsets", offsets, "--duck", f"{duck:.4f}", "--json"],
-                       capture_output=True, text=True, env={"PATH": "/usr/bin:/usr/local/bin:/bin", "DO_NOT_TRACK": "1", "CI": "1"})
-    if r.returncode != 0:
-        raise SystemExit("audio-duck failed: " + r.stderr + r.stdout)
-    lane = json.loads(r.stdout)["lane"]
+    duck_tool = pathlib.Path("/workspace/tools/hyperframes-media-use/scripts/audio-duck.mjs")
+    if duck_tool.exists():
+        offsets = ",".join(f"{lid}={lines_abs[lid][0]}" for lid in ids)
+        r = subprocess.run(["node", str(duck_tool),
+                            "--meta", str(P / "audio_meta.json"), "--target", "#bgm",
+                            "--offsets", offsets, "--duck", f"{duck:.4f}", "--json"],
+                           capture_output=True, text=True, env={"PATH": "/usr/bin:/usr/local/bin:/bin", "DO_NOT_TRACK": "1", "CI": "1"})
+        if r.returncode != 0:
+            raise SystemExit("audio-duck failed: " + r.stderr + r.stdout)
+        lane = json.loads(r.stdout)["lane"]
+    else:
+        spans = []
+        for lid in ids:
+            st, _d, _sid = lines_abs[lid]
+            words = voices[lid].get("words") or []
+            if not words:
+                continue
+            speech_start = st + words[0]["start"]
+            speech_end = st + words[-1]["end"]
+            spans.append({
+                "lead": speech_start,
+                "down": speech_start + 0.15,
+                "end": speech_end,
+                "up": speech_end + 0.4,
+            })
+        spans.sort(key=lambda x: x["down"])
+        merged = []
+        for span in spans:
+            if merged and span["lead"] - merged[-1]["end"] <= 0.6:
+                merged[-1]["end"] = max(merged[-1]["end"], span["end"])
+                merged[-1]["up"] = max(merged[-1]["up"], span["up"])
+            else:
+                merged.append(dict(span))
+        points = [{"t": 0, "v": 1}]
+        for span in merged:
+            points.extend([
+                {"t": r3(span["lead"]), "v": 1},
+                {"t": r3(span["down"]), "v": round(duck, 4)},
+                {"t": r3(span["end"]), "v": round(duck, 4)},
+                {"t": r3(span["up"]), "v": 1},
+            ])
+        points.sort(key=lambda x: x["t"])
+        deduped = []
+        for point in points:
+            if deduped and deduped[-1]["t"] == point["t"]:
+                deduped[-1] = point
+            else:
+                deduped.append(point)
+        lane = {"version": 1, "lanes": [{"target": "volume", "points": deduped}]}
     lane_attr = html.escape(json.dumps(lane, separators=(",", ":")), quote=True)
 
 chrome_sc = [s for s in scenes if s.get("chrome")]
