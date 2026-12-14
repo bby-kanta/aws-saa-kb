@@ -226,8 +226,14 @@ def main(argv=None) -> int:
     if args.sting_plan or args.sting_reference:
         if not args.sting_plan or not args.sting_reference:
             errors.append("--sting-plan and --sting-reference must be used together")
+        elif not audio:
+            sting_report = {"ok": False, "error": "missing audio stream", "placements": []}
+            errors.append("START!! verification impossible because the MP4 has no audio stream")
         else:
-            sting_report = verify_stings(args.mp4, args.sting_plan, args.sting_reference, args.sting_threshold)
+            try:
+                sting_report = verify_stings(args.mp4, args.sting_plan, args.sting_reference, args.sting_threshold)
+            except (subprocess.CalledProcessError, RuntimeError) as exc:
+                sting_report = {"ok": False, "error": str(exc), "placements": []}
             if not sting_report["ok"]:
                 errors.append("START!! verification failed or was inconclusive")
 
