@@ -575,10 +575,32 @@ def answer(n):
     keys = fig_keys(sid)
     if keys:
         detail_lids = [l[0] for l in lines[1:]] or [first]
-        zt = detail_zoom_target(keys[0], letter.lower())
-        hm = [(T(detail_lids[0], 0.4), None, zt, "g")] if zt else default_hls(keys[0], sid, detail_lids)
-        steps = detail_zoom_steps(keys[0], detail_lids[0], detail_lids[-1], zt)
-        S.fig(keys[0], steps, x=40, y=150, w=1840, h=730, hls=hm, at=T(reason, 0.2))
+        if n == 3 and "eni-owners" in keys and "gateway-vs-interface-endpoint" in keys and len(detail_lids) >= 2:
+            # q03b-02 はゲートウェイ型、q03b-03 は ENI を持つ側の説明なので、
+            # 比較図の左側から ENI 一覧図へ切り替える。
+            gateway_key = "gateway-vs-interface-endpoint"
+            owners_key = "eni-owners"
+            gateway_lid = detail_lids[0]
+            eni_lid = detail_lids[1]
+            gateway_steps = [
+                (0, FULL(gateway_key)),
+                (line_at_frac(gateway_lid, 0.25), "left"),
+                (line_at_frac(gateway_lid, 0.9), "full"),
+            ]
+            gateway_hls = [(T(gateway_lid, 0.4), line_at_frac(gateway_lid, 0.88), "left", "g")]
+            S.fig(gateway_key, gateway_steps, x=40, y=150, w=1840, h=730, hls=gateway_hls, at=T(reason, 0.2), out=T(eni_lid, 0.2))
+            owners_steps = [
+                (0, FULL(owners_key)),
+                (T(eni_lid, 1.0), "eni_items"),
+                (line_at_frac(detail_lids[-1], 0.82), "full"),
+            ]
+            owners_hls = [(T(eni_lid, 1.0), None, "eni_items", "r")]
+            S.fig(owners_key, owners_steps, x=40, y=150, w=1840, h=730, hls=owners_hls, at=T(eni_lid, 0.2))
+        else:
+            zt = detail_zoom_target(keys[0], letter.lower())
+            hm = [(T(detail_lids[0], 0.4), None, zt, "g")] if zt else default_hls(keys[0], sid, detail_lids)
+            steps = detail_zoom_steps(keys[0], detail_lids[0], detail_lids[-1], zt)
+            S.fig(keys[0], steps, x=40, y=150, w=1840, h=730, hls=hm, at=T(reason, 0.2))
     S.write()
 
 TRAP_LETTERS = {1:"B",2:"AD",3:"CD",4:"A",5:"AB",6:"B",7:"A",8:"C",9:"B",10:"C",11:"B"}
