@@ -43,7 +43,7 @@ DEFAULT_REDIRECT_URI = "http://127.0.0.1:8085"
 DEFAULT_CATEGORY_ID = "27"  # Education
 DEFAULT_CHUNK_SIZE = 16 * 1024 * 1024  # 16 MiB (multiple of 256 KiB)
 MAX_TITLE_CHARS = 100
-MAX_DESCRIPTION_CHARS = 5000
+MAX_DESCRIPTION_BYTES = 5000
 MAX_THUMBNAIL_BYTES = 2 * 1024 * 1024
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
@@ -168,9 +168,10 @@ def validate_metadata(meta: VideoMetadata, require_video: bool = True) -> list[s
     if "<" in meta.title or ">" in meta.title:
         errors.append("タイトルに YouTube API が拒否する '<' または '>' が含まれています。")
 
-    if len(meta.description) > MAX_DESCRIPTION_CHARS:
+    desc_bytes = len(meta.description.encode("utf-8"))
+    if desc_bytes > MAX_DESCRIPTION_BYTES:
         errors.append(
-            f"説明文が {len(meta.description)} 文字あり、上限 {MAX_DESCRIPTION_CHARS} 文字を超えています。"
+            f"説明文が {desc_bytes} バイト（{len(meta.description)} 文字）あり、YouTube の上限 {MAX_DESCRIPTION_BYTES} バイトを超えています。"
         )
     if "<" in meta.description or ">" in meta.description:
         errors.append("説明文に YouTube API が拒否する '<' または '>' が含まれています。")
@@ -579,6 +580,7 @@ def cmd_upload(args: argparse.Namespace) -> int:
         "title": meta.title,
         "title_chars": len(meta.title),
         "description_chars": len(meta.description),
+        "description_bytes": len(meta.description.encode("utf-8")),
         "privacy_status": meta.privacy_status,
         "made_for_kids": meta.made_for_kids,
         "category_id": args.category_id,
