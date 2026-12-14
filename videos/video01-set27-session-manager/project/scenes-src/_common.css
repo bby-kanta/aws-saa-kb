@@ -38,7 +38,7 @@
     .v-vpc { position: absolute; border: 4px solid #8C4FFF; border-radius: 16px; background: rgba(140,79,255,0.035); }
     .v-sub { position: absolute; border: 3px dashed #147EBA; border-radius: 12px; background: rgba(20,126,186,0.05); }
     .v-sub.pub { border-color: #6A9A0E; background: rgba(122,161,22,0.06); }
-    .v-tag { position: absolute; left: 14px; top: -17px; background: #fff; padding: 0 10px; font-size: 24px; font-weight: 800; line-height: 30px; color: #6A3CC9; border-radius: 8px; white-space: nowrap; }
+    .v-tag { position: absolute; left: 20px; top: 20px; padding: 0 10px; font-size: 24px; font-weight: 800; line-height: 30px; color: #6A3CC9; border-radius: 8px; white-space: nowrap; }
     .v-sub .v-tag { color: #0F5E8C; }
     .v-sub.pub .v-tag { color: #4D7209; }
     .v-eni { position: absolute; width: 84px; height: 48px; border-radius: 10px; background: #232F3E; color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 0 0 2px #232F3E; }
