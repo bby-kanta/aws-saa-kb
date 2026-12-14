@@ -22,7 +22,7 @@
     <div id="q03b-e11" class="k-card" style="left:60px;top:680px;width:1800px;height:104px;display:flex;align-items:center;padding:0 64px 0 88px;font-size:23px;font-weight:700;line-height:1.25">Systems Manager 用のインターフェイス型 VPC エンドポイント（aws_vpc_endpoint、vpc_endpoint_type = Interface）</div>
     <div id="q03b-e12" class="k-box" style="left:74px;top:704px;width:56px;height:56px;background:#232F3E;font-size:30px">D</div>
     <div id="q03b-e13" class="k-x" style="left:1810px;top:706px">✕</div>
-    <div class="v-panel" id="q03b-e14" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q03b-e14c"><img src="assets/diagrams/gateway-vs-interface-endpoint.png" width="1920" height="817" alt=""><div class="v-hl g" id="q03b-e14h0" style="left:15px;top:125px;width:930px;height:680px"></div></div><div class="src">図：gateway-vs-interface-endpoint</div></div>
+    <div class="v-panel" id="q03b-e14" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q03b-e14c"><img src="assets/diagrams/gateway-vs-interface-endpoint.png" width="1920" height="817" alt=""><div class="v-hl g" id="q03b-e14h0" style="left:0px;top:95px;width:945px;height:625px"></div></div><div class="src">図：gateway-vs-interface-endpoint</div></div>
     <div class="v-panel" id="q03b-e15" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q03b-e15c"><img src="assets/diagrams/eni-owners.png" width="1920" height="932" alt=""><div class="v-hl r" id="q03b-e15h0" style="left:60px;top:430px;width:1230px;height:300px"></div></div><div class="src">図：eni-owners</div></div>
   </div>
   <script>
@@ -61,7 +61,7 @@
     fo("#q03b-e13", {{q03b-02}}+0.12);
     tl.set("#q03b-e14c", camP([0, 0, 1920, 817], 1840, 730, 1920, 817), 0);
     fi("#q03b-e14", {{q03b-02}}+0.2);
-    tl.to("#q03b-e14c", { ...camP([15, 125, 930, 680], 1840, 730, 1920, 817), duration: 0.9, ease: "power2.inOut" }, {{q03b-02}} + ({{q03b-02.end}} - {{q03b-02}}) * 0.25);
+    tl.to("#q03b-e14c", { ...camP([0, 95, 945, 625], 1840, 730, 1920, 817), duration: 0.9, ease: "power2.inOut" }, {{q03b-02}} + ({{q03b-02.end}} - {{q03b-02}}) * 0.25);
     tl.to("#q03b-e14c", { ...camP([0, 0, 1920, 817], 1840, 730, 1920, 817), duration: 0.9, ease: "power2.inOut" }, {{q03b-02}} + ({{q03b-02.end}} - {{q03b-02}}) * 0.90);
     tl.fromTo("#q03b-e14h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q03b-02}}+0.4);
     tl.to("#q03b-e14h0", { opacity: 0, duration: 0.3 }, {{q03b-02}} + ({{q03b-02.end}} - {{q03b-02}}) * 0.88);
