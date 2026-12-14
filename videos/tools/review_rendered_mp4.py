@@ -139,14 +139,17 @@ def normalized_xcorr(segment, reference) -> tuple[float, int]:
     return float(normalized[idx]), idx
 
 
-def best_windowed_xcorr(segment, reference, play_s, segment_pad_s=0.35, sample_rate=8000, window_s=0.5):
-    """Return the strongest short-window correlation.
+def windowed_xcorr_stats(segment, reference, play_s, segment_pad_s=0.35, sample_rate=8000, window_s=0.5):
+    """Return short-window correlation and coverage statistics.
 
     In the rendered mix narration often masks most of a sting, so whole-sting
     correlation can be low even when the sting is present. Short windows find
     the cleaner attack or gaps without treating loudness changes as evidence.
+    The signed mean and positive-window ratio then check that evidence is spread
+    across the sting instead of coming only from its first fraction.
     """
     best = {"correlation": 0.0, "abs_correlation": 0.0, "offset_s": 0.0, "offset_ms": 0.0}
+    correlations = []
     local_pad_s = 0.03
     window_count = int(play_s / window_s)
     for index in range(window_count):
@@ -161,6 +164,7 @@ def best_windowed_xcorr(segment, reference, play_s, segment_pad_s=0.35, sample_r
         end = min(len(segment), center + int(duration_s * sample_rate) + local_pad)
         candidate = segment[start:end]
         score, lag = normalized_xcorr(candidate, ref_part)
+        correlations.append(score)
         if abs(score) > abs(best["correlation"]):
             best = {
                 "correlation": score,
@@ -168,10 +172,33 @@ def best_windowed_xcorr(segment, reference, play_s, segment_pad_s=0.35, sample_r
                 "offset_s": offset_s,
                 "offset_ms": (lag / sample_rate - local_pad_s) * 1000,
             }
-    return best
+    if not correlations:
+        return {
+            **best,
+            "mean_correlation": 0.0,
+            "second_half_mean_correlation": 0.0,
+            "positive_window_ratio": 0.0,
+            "window_count": 0,
+        }
+    midpoint = len(correlations) // 2
+    second_half = correlations[midpoint:] or correlations
+    return {
+        **best,
+        "mean_correlation": sum(correlations) / len(correlations),
+        "second_half_mean_correlation": sum(second_half) / len(second_half),
+        "positive_window_ratio": sum(1 for score in correlations if score > 0) / len(correlations),
+        "window_count": len(correlations),
+    }
 
 
-def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib.Path, threshold: float) -> dict:
+def verify_stings(
+    mp4: pathlib.Path,
+    plan_path: pathlib.Path,
+    reference: pathlib.Path,
+    threshold: float,
+    coverage_threshold: float = 0.025,
+    min_positive_ratio: float = 0.75,
+) -> dict:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     ref = decode_pcm_f32(reference)
     rows = []
@@ -182,7 +209,13 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
         segment = decode_pcm_f32(mp4, start=max(0.0, start - pad), duration=play + pad * 2)
         ref_part = ref[: int(play * 8000)]
         score, lag = normalized_xcorr(segment, ref_part)
-        windowed = best_windowed_xcorr(segment, ref, play, segment_pad_s=pad)
+        windowed = windowed_xcorr_stats(segment, ref, play, segment_pad_s=pad)
+        presence_ok = abs(score) >= threshold or windowed["abs_correlation"] >= threshold
+        coverage_ok = (
+            windowed["mean_correlation"] >= coverage_threshold
+            and windowed["second_half_mean_correlation"] >= coverage_threshold
+            and windowed["positive_window_ratio"] >= min_positive_ratio
+        )
         rows.append(
             {
                 "scene_id": placement.get("scene_id"),
@@ -195,15 +228,22 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
                 "windowed_abs_correlation": round(windowed["abs_correlation"], 4),
                 "windowed_offset_s": round(windowed["offset_s"], 3),
                 "windowed_offset_ms": round(windowed["offset_ms"], 1),
-                "ok": abs(score) >= threshold or windowed["abs_correlation"] >= threshold,
+                "windowed_mean_correlation": round(windowed["mean_correlation"], 4),
+                "windowed_second_half_mean_correlation": round(windowed["second_half_mean_correlation"], 4),
+                "windowed_positive_ratio": round(windowed["positive_window_ratio"], 4),
+                "window_count": windowed["window_count"],
+                "coverage_ok": coverage_ok,
+                "ok": presence_ok and coverage_ok,
             }
         )
     return {
         "reference": str(reference),
         "threshold": threshold,
+        "coverage_threshold": coverage_threshold,
+        "min_positive_ratio": min_positive_ratio,
         "placements": rows,
         "ok": bool(rows) and all(row["ok"] for row in rows),
-        "note": "whole-sting or 0.5s-window correlation verifies the reference audio is present; listenability still needs human review",
+        "note": "a strong 0.5s window proves presence; signed window coverage across both halves checks that the sting was not truncated. Listenability still needs human review",
     }
 
 
