@@ -127,7 +127,11 @@ def _eval_node(node):
 
 
 def _check_placeholder_adjacency(expr):
-    for match in PLACEHOLDER.finditer(expr):
+    matches = list(PLACEHOLDER.finditer(expr))
+    for left, right in zip(matches, matches[1:]):
+        if right.start() == left.end():
+            raise ValueError(f"missing operator between {left.group(0)} and {right.group(0)}")
+    for match in matches:
         key = match.group(0)
         before = expr[match.start() - 1] if match.start() else ""
         after = expr[match.end()] if match.end() < len(expr) else ""
@@ -204,6 +208,11 @@ def validate_text(text):
     bad = []
     for start, end, expr in scan_time_exprs(text):
         try:
+            _check_placeholder_adjacency(expr)
+        except ValueError as e:
+            bad.append((expr, str(e)))
+            continue
+        try:
             validate_time_expr(expr)
         except ValueError as e:
             # `{{cue}} + 2.2 + i * 0.55` のように JS のループ変数を含む式は、変数名が
@@ -232,12 +241,15 @@ def _selftest():
     loop_src = 'x.forEach((p, i) => { const st = {{p02-06}} + 2.2 + i * 0.55; });'
     if validate_text(loop_src):
         bad.append(f"loop-variable expression was falsely rejected: {validate_text(loop_src)!r}")
-    for expr in ("{{p02-06}}0.5", "0.5{{p02-06}}"):
+    for expr in ("{{p02-06}}0.5", "0.5{{p02-06}}", "{{p02-06}}{{p02-06.end}}"):
         try:
             validate_time_expr(expr)
             bad.append(f"missing operator was accepted: {expr}")
         except ValueError:
             pass
+    loop_missing_op = 'x.forEach((p, i) => { const st = {{p02-06}}0.5 + i * 0.55; });'
+    if not validate_text(loop_missing_op):
+        bad.append("missing operator before a loop variable was not reported")
     try:
         validate_time_expr("1/({{p02-06}} - {{p02-06}})")
     except ValueError as e:
