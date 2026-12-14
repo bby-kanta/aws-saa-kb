@@ -35,10 +35,10 @@
     .v-ct { position: absolute; left: 24px; top: 14px; font-size: 30px; font-weight: 800; white-space: nowrap; }
     .v-code { position: absolute; background: #1E2733; color: #E6EDF3; border-radius: 14px; padding: 18px 24px; font-family: "DejaVu Sans Mono", monospace; font-weight: 700; line-height: 1.55; white-space: pre; }
     .v-code .y { color: #FFE27A; } .v-code .g { color: #9FE3B4; } .v-code .c { color: #8FA3B8; }
-    .v-vpc { position: absolute; border: 4px solid #8C4FFF; border-radius: 16px; background: rgba(140,79,255,0.035); }
-    .v-sub { position: absolute; border: 3px dashed #147EBA; border-radius: 12px; background: rgba(20,126,186,0.05); }
-    .v-sub.pub { border-color: #6A9A0E; background: rgba(122,161,22,0.06); }
-    .v-tag { position: absolute; left: 20px; top: 20px; padding: 0 10px; font-size: 24px; font-weight: 800; line-height: 30px; color: #6A3CC9; border-radius: 8px; white-space: nowrap; }
+    .v-vpc { position: absolute; border: 4px solid #8C4FFF; border-radius: 16px; background: transparent; }
+    .v-sub { position: absolute; border: 3px dashed #147EBA; border-radius: 12px; background: transparent; }
+    .v-sub.pub { border-color: #6A9A0E; background: transparent; }
+    .v-tag { position: absolute; left: 20px; top: 4px; z-index: 8; padding: 0 10px; font-size: 24px; font-weight: 800; line-height: 30px; color: #6A3CC9; border-radius: 8px; white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 7px #fff; }
     .v-sub .v-tag { color: #0F5E8C; }
     .v-sub.pub .v-tag { color: #4D7209; }
     .v-eni { position: absolute; width: 84px; height: 48px; border-radius: 10px; background: #232F3E; color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 0 0 2px #232F3E; }
@@ -57,7 +57,9 @@
     .v-panel .cam img { display: block; }
     .v-panel .src { position: absolute; right: 12px; top: 10px; z-index: 2; font-size: 22px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 10px; padding: 2px 12px; }
     .k-svg .ln.p { stroke: #5B3FA0; } .k-svg .ln.b { stroke: #2F6FB5; }
-    #root > .k-card, #root > .v-vpc, #root > .v-sub, #root > .v-panel { z-index: 1; }
+    #root > .k-card, #root > .v-panel { z-index: 1; }
+    #root > .v-vpc { z-index: 5; }
+    #root > .v-sub { z-index: 6; }
     #root > .k-box, #root > .k-chip, #root > .v-eni, #root > .k-x, #root > .k-v, #root > .k-t, #root > .v-rt, #root > .v-code, #root > .v-title { z-index: 4; }
     .v-ec2f { position: absolute; border: 4px solid #ED7100; border-radius: 18px; background: #FFF6EE; }
     .v-ec2f > span { position: absolute; left: 16px; top: 6px; font-size: 28px; font-weight: 800; color: #B85400; }
