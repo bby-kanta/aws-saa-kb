@@ -179,7 +179,7 @@ warning について: 音声なしの仮タイムラインで長い説明行を�
 - Q2〜Q11の正解/陥りやすいポイント18シーンについて、最初に選択肢カードを全幅で見せ、理由の行で draw.io 図を 1840×730 の全幅パネルに切り替える構成へ変えた。
 - 図は全体表示から対象へ0.9秒で寄り、シーン終了前に全体へ戻す。最終的な最大ズームは q03b の 1.910倍で、2倍以内。Q2 は個別選択肢へ寄ると2倍を超えるため、カメラは行全体、ハイライトは選択肢に分けた。
 - q05d7/q06d3/q09d3/q10d3/q11d4 の表比較は、小さい参照図を横に置かず HTML 表を全幅にした。
-- Devin Review で指摘された q03b の対象ずれは、ゲートウェイ型の説明中は `gateway-vs-interface-endpoint` の左側、ENIを持つ側の説明では `eni-owners` のENI一覧へ切り替える形へ修正した。
+- Devin Review で指摘された q03b の対象ずれは、ゲートウェイ型の説明中は `gateway-vs-interface-endpoint` の左側、ENIを持つ側の説明では `eni-owners` のENI一覧へ切り替える形へ修正した。さらに比較図の左右 target に見出しと枠線の余白を含め、拡大時に「ルートテーブルに行を足す」が欠けないようにした。
 - p02/p04/p05/p06/q01c/q01d3/sum の主要UIを y=890 のセーフエリア内へ移した。p06 の斜線矢印は水平/垂直の elbow 線へ変えた。
 - draw.io PNG の高さが短くなったことで古くなった `targets.json` を修正し、削除した説明カード用の `notes` / `company` / `note` target と、使っていない `tgw` target を取り除いた。最終生成物ではカメラ矩形131件と v-hl 矩形83件のうち、画像外へ出るものは0件。最大ズームが2倍を超えるシーンも0件。
 
@@ -189,11 +189,11 @@ warning について: 音声なしの仮タイムラインで長い説明行を�
 - `node .agents/skills/ryo-hyperframes/scripts/overflow_check.mjs videos/video04-vpc-network-basics/project`: 102 scenes、204 samples、0 errors。
 - `python3 .agents/skills/ryo-hyperframes/scripts/layout_check.py videos/video04-vpc-network-basics/project`: 103 scenes、69 diagram panels、4 connectors、0 errors。
 - `python3 .agents/skills/ryo-hyperframes/scripts/content_check.py videos/video04-vpc-network-basics --review`: exit 0、0 errors。
-- 見た目レビュー: `snapshot --review` の beats/phone/seam と、修正確認用シーンシートを合わせて contact sheet 141枚を確認した。個別コマ5枚と拡大crop3枚も確認した。詳細は `ryo/review.md`。
+- 見た目レビュー: `snapshot --review` の beats/phone/seam と、修正確認用シーンシートを合わせて contact sheet 145枚を確認した。個別コマ7枚と拡大crop3枚も確認した。詳細は `ryo/review.md`。
 
 ### 再レンダリング後レビュー（2026-12-15）
 
-- MP4: `videos/video04-vpc-network-basics/renders/video04_full.mp4`、2812.500秒、219,479,739 bytes（209.3 MiB）、h264 1920×1080 30fps、AAC 48kHz stereo。
+- MP4: `videos/video04-vpc-network-basics/renders/video04_full.mp4`、2812.500秒、219,988,476 bytes（209.8 MiB）、h264 1920×1080 30fps、AAC 48kHz stereo。
 - `ffmpeg -v error -i ... -f null -` 相当の decode 確認でエラー0件。
 - 音量: integrated -13.0 LUFS、LRA 3.7 LU、true peak -1.1 dBFS。-45dB・1秒以上の無音は1610.55〜1611.56秒の1か所（1.01秒）。
 - START!!: 11/11か所で `windowed_coverage_ok=true`。0.5秒窓の最大相関は0.8907〜0.9988、窓の符号付き平均は0.1551〜0.2451、後半平均は0.0599〜0.1375、正相関窓の割合は0.8667〜1.0。bed との参照相関は0.9387〜1.0。warnings/errorsはともに0件。
