@@ -151,26 +151,46 @@ def zero_lag_correlation(left, right) -> float:
     return float(np.dot(left, right) / denom)
 
 
-def speech_gap_bed_score(mp4: pathlib.Path, bed: pathlib.Path, timeline_built: pathlib.Path, scene_id: str, start: float, end: float) -> tuple[float, list[dict]]:
+def aligned_chunk_correlations(segment, reference, lag: int, chunk_s: float = 1.0) -> list[dict]:
+    chunk_len = int(chunk_s * 8000)
+    rows = []
+    for index, start in enumerate(range(0, len(reference), chunk_len)):
+        end = min(start + chunk_len, len(reference))
+        if end - start < 400:
+            continue
+        left = segment[lag + start : lag + end]
+        right = reference[start:end]
+        rows.append(
+            {
+                "chunk": index,
+                "offset_s": round(start / 8000, 3),
+                "duration_s": round((end - start) / 8000, 3),
+                "correlation": round(zero_lag_correlation(left, right), 4),
+            }
+        )
+    return rows
+
+
+def speech_gap_bed_score(mp4: pathlib.Path, bed: pathlib.Path, timeline_built: pathlib.Path, start: float, end: float) -> tuple[float, list[dict]]:
     timeline = json.loads(timeline_built.read_text(encoding="utf-8"))
-    prefix = scene_id + "-"
-    lines = sorted(
-        (float(row["start"]), float(row["start"]) + float(row["dur"]))
-        for line_id, row in timeline.get("lines", {}).items()
-        if line_id.startswith(prefix)
-    )
+    lines = sorted((float(row["start"]), float(row["start"]) + float(row["dur"])) for row in timeline.get("lines", {}).values())
+    verify_end = end + 5.0
     gaps = []
     cur = start
     for line_start, line_end in lines:
+        if line_end <= start or line_start >= verify_end:
+            continue
+        line_start = max(line_start, start)
+        line_end = min(line_end, verify_end)
         if line_start > cur:
-            gaps.append((cur, min(line_start, end)))
+            gaps.append((cur, line_start))
         cur = max(cur, line_end)
-        if cur >= end:
+        if cur >= verify_end:
             break
-    if cur < end:
-        gaps.append((cur, end))
+    if cur < verify_end:
+        gaps.append((cur, verify_end))
 
-    duration = end - start
+    duration = verify_end - start
     mp4_audio = decode_pcm_f32(mp4, start=start, duration=duration)
     bed_audio = decode_pcm_f32(bed, start=start, duration=duration)
     details = []
@@ -182,7 +202,7 @@ def speech_gap_bed_score(mp4: pathlib.Path, bed: pathlib.Path, timeline_built: p
         a = int((gap_start - start) * 8000)
         b = int((gap_end - start) * 8000)
         score = zero_lag_correlation(mp4_audio[a:b], bed_audio[a:b])
-        details.append({"offset_s": round(gap_start - start, 3), "duration_s": round(gap_end - gap_start, 3), "correlation": round(score, 4)})
+        details.append({"offset_s": round(gap_start - start, 3), "duration_s": round(gap_end - gap_start, 3), "correlation": round(score, 4), "after_end": gap_start >= end})
     total = sum(row["duration_s"] for row in details)
     weighted = sum(row["duration_s"] * row["correlation"] for row in details) / total if total else 0.0
     return weighted, details
@@ -200,16 +220,33 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
         segment = decode_pcm_f32(mp4, start=max(0.0, start - pad), duration=play + pad * 2)
         ref_part = ref[: int(play * 8000)]
         score, lag = normalized_xcorr(segment, ref_part)
-        direct_ok = abs(score) >= threshold
+        direct_chunks = aligned_chunk_correlations(segment, ref_part, lag)
+        direct_chunk_passes = sum(1 for row in direct_chunks if row["correlation"] >= threshold)
+        direct_coverage = direct_chunk_passes / len(direct_chunks) if direct_chunks else 0.0
+        direct_ok = abs(score) >= threshold and direct_coverage >= 0.8
         bed_ref_score = None
+        bed_chunk_min = None
         gap_score = None
+        gap_min = None
+        late_gap_coverage = False
         gap_details = []
         chain_ok = False
         if bed and timeline_built and bed.exists() and timeline_built.exists():
             bed_segment = decode_pcm_f32(bed, start=max(0.0, start - pad), duration=play + pad * 2)
-            bed_ref_score, _bed_lag = normalized_xcorr(bed_segment, ref_part)
-            gap_score, gap_details = speech_gap_bed_score(mp4, bed, timeline_built, placement.get("scene_id", ""), start, end)
-            chain_ok = abs(bed_ref_score) >= threshold and gap_score >= threshold
+            bed_ref_score, bed_lag = normalized_xcorr(bed_segment, ref_part)
+            bed_chunks = aligned_chunk_correlations(bed_segment, ref_part, bed_lag)
+            bed_chunk_min = min((row["correlation"] for row in bed_chunks), default=0.0)
+            gap_score, gap_details = speech_gap_bed_score(mp4, bed, timeline_built, start, end)
+            gap_min = min((row["correlation"] for row in gap_details), default=0.0)
+            late_cutoff = play * 0.75
+            late_gap_coverage = any(row["offset_s"] + row["duration_s"] / 2 >= late_cutoff and row["correlation"] >= threshold for row in gap_details)
+            chain_ok = (
+                abs(bed_ref_score) >= threshold
+                and bed_chunk_min >= threshold
+                and bool(gap_details)
+                and gap_min >= threshold
+                and late_gap_coverage
+            )
         rows.append(
             {
                 "scene_id": placement.get("scene_id"),
@@ -218,8 +255,12 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
                 "correlation": round(score, 4),
                 "abs_correlation": round(abs(score), 4),
                 "offset_ms": round((lag / 8000 - pad) * 1000, 1),
+                "direct_chunk_coverage": round(direct_coverage, 4),
                 "bed_reference_correlation": None if bed_ref_score is None else round(bed_ref_score, 4),
+                "bed_chunk_min_correlation": None if bed_chunk_min is None else round(bed_chunk_min, 4),
                 "speech_gap_bed_correlation": None if gap_score is None else round(gap_score, 4),
+                "speech_gap_min_correlation": None if gap_min is None else round(gap_min, 4),
+                "late_gap_coverage": late_gap_coverage,
                 "speech_gaps": gap_details,
                 "ok": direct_ok or chain_ok,
             }
@@ -229,7 +270,7 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
         "threshold": threshold,
         "placements": rows,
         "ok": bool(rows) and all(row["ok"] for row in rows),
-        "note": "direct correlation verifies the reference in the mix; when narration masks it, speech-gap correlation with bed.wav plus bed.wav/reference correlation verifies the placement chain; listenability still needs human review",
+        "note": "direct correlation requires coverage across most one-second chunks; the bed chain also requires full-bed chunk coverage, every speech gap to match, and late or post-end continuity evidence; listenability still needs human review",
     }
 
 
