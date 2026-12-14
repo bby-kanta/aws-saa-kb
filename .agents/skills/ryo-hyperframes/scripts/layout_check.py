@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""HyperFrames layout rule check: magnifier diagrams use the full canvas and connector arrows are orthogonal by default.
-Why: detailed drawio diagrams become unreadable when compressed into a split panel, and diagonal connector arrows are harder to follow
+"""HyperFrames layout rule check: draw.io diagrams use the full canvas and connector arrows are orthogonal by default.
+Why: detailed draw.io diagrams become unreadable when compressed into a split panel, and diagonal connector arrows are harder to follow
 than horizontal/vertical elbow connectors. A diagonal segment is allowed only when the connector explicitly carries data-allow-diagonal and data-diagonal-reason. These are static source checks, so they run quickly before snapshot review.
 Usage: python3 layout_check.py [projectDir]   (projectDir = folder with scenes-src/; default: cwd)
 Exit: 0 = no findings, 1 = findings, 2 = could not run. Read-only. stdlib only.

@@ -44,7 +44,7 @@ cases.append(("BGM volume out of range", lambda d: jedit(d, "project/timeline.co
 cases.append(("<audio id=bgm> removed from index.html", lambda d: edit(d, "project/index.html", lambda t: re.sub(r'<audio id="bgm"[^>]*>(</audio>)?', "", t)), [], {"bgm_config"}, 1))
 cases.append(("credits lose a track", lambda d: edit(d, "project/compositions/crd.html", lambda t: t.replace("ハヤシユウ", "", 1)), [], {"credits"}, 1) if (src / "bgm_playlist.json").exists() else None)
 cases.append(("caption differs from script.md", lambda d: jedit(d, "project/timeline.config.json", lambda j: j["captions"].__setitem__(lid, j["captions"][lid] + "追加")), [], {"narration"}, 1))
-cases.append(("stale 依頼予定 in script.md", lambda d: edit(d, "script.md", lambda t: t + "\n- 構成図は虫眼鏡に依頼予定\n"), [], {"stale_script"}, 1))
+cases.append(("stale 依頼予定 in script.md", lambda d: edit(d, "script.md", lambda t: t + "\n- 構成図はdraw.ioに依頼予定\n"), [], {"stale_script"}, 1))
 cases.append(("audio_meta duration changed", lambda d: jedit(d, "project/audio_meta.json", lambda j: j["voices"][0].update(duration_s=j["voices"][0]["duration_s"] + 1)), [], {"timeline"}, 1))
 cases.append(("scene start in index.html shifted", lambda d: edit(d, "project/index.html", lambda t: re.sub(r'(data-composition-id="%s"[^>]*?data-start=")([\d.]+)' % sid, lambda m: m.group(1) + str(float(m.group(2)) + 1), t, count=1) if re.search(r'data-composition-id="%s"[^>]*?data-start="' % sid, t) else re.sub(r'(data-start=")([\d.]+)("[^>]*data-composition-id="%s")' % sid, lambda m: m.group(1) + str(float(m.group(2)) + 1) + m.group(3), t, count=1)), [], {"timeline"}, 1))
 cases.append(("review log missing", lambda d: None, ["--review"], {"review"}, 1))
