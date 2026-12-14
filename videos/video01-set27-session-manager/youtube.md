@@ -1,6 +1,6 @@
 # YouTube 説明文（v5・制作済み）— video01
 
-- 動画の URL: https://youtu.be/P4zVW7v3yrU（公開前。チャンネル「燕プログラマー」に非公開でアップ済み）
+- 動画の URL: https://youtu.be/rrklHyVG0Fk（非公開。チャンネル「燕プログラマー」にアップ済み）
 - 動画ファイル: `renders/video01_full.mp4`
 - 尺: 23:52（1920×1080、30 fps）
 - サムネイル: `thumbnail.png`
