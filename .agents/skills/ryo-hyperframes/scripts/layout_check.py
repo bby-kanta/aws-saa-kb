@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""HyperFrames layout rule check: magnifier diagrams use the full canvas and connector arrows are orthogonal.
+"""HyperFrames layout rule check: magnifier diagrams use the full canvas and connector arrows are orthogonal by default.
 Why: detailed drawio diagrams become unreadable when compressed into a split panel, and diagonal connector arrows are harder to follow
-than horizontal/vertical elbow connectors. These are static source checks, so they run quickly before snapshot review.
+than horizontal/vertical elbow connectors. A diagonal segment is allowed only when the connector explicitly carries data-allow-diagonal and data-diagonal-reason. These are static source checks, so they run quickly before snapshot review.
 Usage: python3 layout_check.py [projectDir]   (projectDir = folder with scenes-src/; default: cwd)
 Exit: 0 = no findings, 1 = findings, 2 = could not run. Read-only. stdlib only.
 """
@@ -21,6 +21,10 @@ connector_count = 0
 
 def err(rule, where, msg):
     errors.append(f"ERROR {rule} {where}: {msg}")
+
+
+def diagonal_allowed(attrs):
+    return attrs.get("data-allow-diagonal", "").lower() in {"1", "true", "yes"} and bool(attrs.get("data-diagonal-reason", "").strip())
 
 
 def style_px(style, key):
@@ -144,21 +148,21 @@ def check_connector(scene, connector):
         if curved:
             err("curved_arrow", where, f"{label} uses a curve; use horizontal/vertical elbow segments")
         for (x1, y1), (x2, y2) in segments:
-            if abs(x2 - x1) > ORTHOGONAL_TOLERANCE_PX and abs(y2 - y1) > ORTHOGONAL_TOLERANCE_PX:
-                err("diagonal_arrow", where, f"{label} has diagonal segment ({x1:g},{y1:g}) → ({x2:g},{y2:g}); use a right-angle elbow")
+            if abs(x2 - x1) > ORTHOGONAL_TOLERANCE_PX and abs(y2 - y1) > ORTHOGONAL_TOLERANCE_PX and not diagonal_allowed(attrs):
+                err("diagonal_arrow", where, f"{label} has diagonal segment ({x1:g},{y1:g}) → ({x2:g},{y2:g}); use a right-angle elbow or annotate the exception with data-allow-diagonal and data-diagonal-reason")
     elif connector["tag"] == "line":
         try:
             x1, y1, x2, y2 = (float(attrs.get(k, 0)) for k in ("x1", "y1", "x2", "y2"))
         except ValueError:
             return
-        if abs(x2 - x1) > ORTHOGONAL_TOLERANCE_PX and abs(y2 - y1) > ORTHOGONAL_TOLERANCE_PX:
-            err("diagonal_arrow", where, f"{label} is diagonal; use a right-angle elbow")
+        if abs(x2 - x1) > ORTHOGONAL_TOLERANCE_PX and abs(y2 - y1) > ORTHOGONAL_TOLERANCE_PX and not diagonal_allowed(attrs):
+            err("diagonal_arrow", where, f"{label} is diagonal; use a right-angle elbow or annotate the exception with data-allow-diagonal and data-diagonal-reason")
     elif connector["tag"] == "polyline":
         nums = [float(x) for x in re.findall(r"-?(?:\d+\.\d+|\.\d+|\d+)", attrs.get("points", ""))]
         points = list(zip(nums[0::2], nums[1::2]))
         for (x1, y1), (x2, y2) in zip(points, points[1:]):
-            if abs(x2 - x1) > ORTHOGONAL_TOLERANCE_PX and abs(y2 - y1) > ORTHOGONAL_TOLERANCE_PX:
-                err("diagonal_arrow", where, f"{label} has diagonal segment ({x1:g},{y1:g}) → ({x2:g},{y2:g}); use a right-angle elbow")
+            if abs(x2 - x1) > ORTHOGONAL_TOLERANCE_PX and abs(y2 - y1) > ORTHOGONAL_TOLERANCE_PX and not diagonal_allowed(attrs):
+                err("diagonal_arrow", where, f"{label} has diagonal segment ({x1:g},{y1:g}) → ({x2:g},{y2:g}); use a right-angle elbow or annotate the exception with data-allow-diagonal and data-diagonal-reason")
 
 
 def main():
