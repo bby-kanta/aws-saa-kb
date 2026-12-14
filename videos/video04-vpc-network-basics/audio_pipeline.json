@@ -2,7 +2,8 @@
  "voice": {
   "enabled": true,
   "lines": "voice/all_lines.json",
-  "settings": "voice/synth_settings.json"
+  "settings": "voice/synth_settings.json",
+  "build_audio_meta": true
  },
  "bgm": {
   "enabled": true,

@@ -131,7 +131,7 @@ def main(argv=None) -> int:
     ap.add_argument("--speed", type=float)
     ap.add_argument("--target-lufs", type=float)
     ap.add_argument("--dry-run", action="store_true")
-    args = ap.parse_args(argv)
+    args = ap.parse_intermixed_args(argv)
 
     video_dir = args.video_dir.resolve()
     settings = dict(DEFAULTS)
