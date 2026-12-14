@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q01a" data-width="1920" data-height="1080">
+    <div id="q01a-e1" class="k-chip dark" style="left:80px;top:96px">Q1</div>
+<div id="q01a-e2" class="v-title" style="left:270px;top:98px">問題</div>
+<div id="q01a-e3" class="k-card" style="left:90px;top:165px;width:1740px;height:300px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:28px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;background:#fff;"><div>AWS::EC2::VPC / aws_vpc（VPC）は 10.0.0.0/16 です。この VPC に、AWS::EC2::Subnet / aws_subnet（サブネット）として、プライベートサブネット 10.0.10.0/24 を新しく作りました。このサブネットには、まだほかのリソースはありません。AWS::EC2::Instance / aws_instance（EC2）は、それぞれプライマリのネットワークインターフェイスだけを持ち、プライベート IPv4 アドレスを 1 つずつ使います。このサブネットに、最大で何台の EC2 を起動できますか。</div></div>
+<div id="q01a-e4" class="v-opt" style="left:150px;top:520px;width:760px;min-height:140px;font-size:38px;border-color:#D0D5DD"><span class="k">A</span>256 台</div>
+<div id="q01a-e5" class="v-opt" style="left:1010px;top:520px;width:760px;min-height:140px;font-size:38px;border-color:#D0D5DD"><span class="k">B</span>254 台</div>
+<div id="q01a-e6" class="v-opt" style="left:150px;top:720px;width:760px;min-height:140px;font-size:38px;border-color:#D0D5DD"><span class="k">C</span>251 台</div>
+<div id="q01a-e7" class="v-opt" style="left:1010px;top:720px;width:760px;min-height:140px;font-size:38px;border-color:#D0D5DD"><span class="k">D</span>252 台</div>
+<div id="q01a-e8" class="k-chip warn" style="left:760px;top:910px;font-size:32px">5秒考えてみてください</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+        fi("#q01a-e1", 0.1);
+    fi("#q01a-e2", 0.15);
+    fi("#q01a-e3", {{q01a-02}}+0.30);
+    fi("#q01a-e4", {{q01a-04}}+0.30);
+    fi("#q01a-e5", {{q01a-04}}+0.55);
+    fi("#q01a-e6", {{q01a-04}}+0.80);
+    fi("#q01a-e7", {{q01a-04}}+1.05);
+    pop("#q01a-e8", {{q01a-05}}+0.20);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q01a"] = tl;
+  </script>
+</template>

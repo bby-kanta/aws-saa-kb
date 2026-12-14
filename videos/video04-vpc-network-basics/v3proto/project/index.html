@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ja" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans JP"; src: url("assets/fonts/NotoSansJP-VF.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F5F7FA; }
+      #root { width: 100%; height: 100%; position: relative; font-family: "Noto Sans JP", sans-serif; }
+      #bg { position: absolute; inset: 0; background: #F5F7FA; z-index: 0; }
+      #topbar { z-index: 30; }
+      #topbar .bar { position: absolute; left: 0; right: 0; top: 0; height: 72px; background: #232F3E; color: #fff; display: flex; align-items: center; padding: 0 40px; font-size: 28px; font-weight: 700; letter-spacing: 0.02em; }
+      #topbar .bar b { color: #F5A15F; font-weight: 800; margin-right: 18px; }
+      #capband { z-index: 30; }
+      #capband .band { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: rgba(255,255,255,0.97); border-top: 2px solid #232F3E; }
+      .cap { z-index: 31; text-wrap: balance; }
+      .cap span { position: absolute; left: 80px; right: 80px; bottom: 0; height: 120px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 36px; font-weight: 700; color: #232F3E; line-height: 1.35; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="518.667" data-width="1920" data-height="1080">
+      <div id="bg"></div>
+      <div id="ttl" data-composition-id="ttl" data-composition-src="compositions/ttl.html"
+        data-start="0.0" data-duration="11.867" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="p01" data-composition-id="p01" data-composition-src="compositions/p01.html"
+        data-start="11.867" data-duration="36.267" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="p02" data-composition-id="p02" data-composition-src="compositions/p02.html"
+        data-start="48.133" data-duration="52.267" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="p03" data-composition-id="p03" data-composition-src="compositions/p03.html"
+        data-start="100.4" data-duration="35.233" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="p04" data-composition-id="p04" data-composition-src="compositions/p04.html"
+        data-start="135.633" data-duration="52.433" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="p05" data-composition-id="p05" data-composition-src="compositions/p05.html"
+        data-start="188.067" data-duration="43.167" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="p06" data-composition-id="p06" data-composition-src="compositions/p06.html"
+        data-start="231.233" data-duration="42.9" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="p07" data-composition-id="p07" data-composition-src="compositions/p07.html"
+        data-start="274.133" data-duration="33.767" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="p08" data-composition-id="p08" data-composition-src="compositions/p08.html"
+        data-start="307.9" data-duration="29.233" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="brg" data-composition-id="brg" data-composition-src="compositions/brg.html"
+        data-start="337.133" data-duration="4.367" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q01a" data-composition-id="q01a" data-composition-src="compositions/q01a.html"
+        data-start="341.5" data-duration="48.8" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q01t" data-composition-id="q01t" data-composition-src="compositions/q01t.html"
+        data-start="385.3" data-duration="5.0" data-track-index="2"
+        data-width="1920" data-height="1080" style="z-index:40"></div>
+      <div id="q01b" data-composition-id="q01b" data-composition-src="compositions/q01b.html"
+        data-start="390.3" data-duration="21.667" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q01c" data-composition-id="q01c" data-composition-src="compositions/q01c.html"
+        data-start="411.967" data-duration="21.433" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q01d1" data-composition-id="q01d1" data-composition-src="compositions/q01d1.html"
+        data-start="433.4" data-duration="31.0" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q01d2" data-composition-id="q01d2" data-composition-src="compositions/q01d2.html"
+        data-start="464.4" data-duration="33.7" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="q01d3" data-composition-id="q01d3" data-composition-src="compositions/q01d3.html"
+        data-start="498.1" data-duration="20.567" data-track-index="1"
+        data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="topbar" class="clip" data-start="11.867" data-duration="506.8" data-track-index="3"><div class="bar"><b>AWS解説</b>CIDRは重ねない、IPを持つのはENI</div></div>
+      <div id="capband" class="clip" data-start="0" data-duration="518.667" data-track-index="5"><div class="band"></div></div>
+      <div id="cap-ttl-01-0" class="clip cap" data-start="1.0" data-duration="3.191" data-track-index="4" data-track-kind="captions"><span>サイダーは重ねない、IPを持つのはENI。</span></div>
+      <div id="cap-ttl-01-1" class="clip cap" data-start="4.191" data-duration="6.478" data-track-index="4" data-track-kind="captions"><span>VPCのCIDR、サブネット、ルートテーブルの基礎を、11個の問題で整理します。</span></div>
+      <div id="cap-p01-01" class="clip cap" data-start="13.067" data-duration="2.299" data-track-index="4" data-track-kind="captions"><span>まず、事前学習です。</span></div>
+      <div id="cap-p01-02-0" class="clip cap" data-start="15.366" data-duration="6.844" data-track-index="4" data-track-kind="captions"><span>この動画では、1つの地図を、最後まで使い回します。VPCは、10.0.0.0/16。</span></div>
+      <div id="cap-p01-02-1" class="clip cap" data-start="22.21" data-duration="8.873" data-track-index="4" data-track-kind="captions"><span>東京リージョンの、AZ、1aと1cに、それぞれパブリックサブネットと、プライベートサブネットを置きます。</span></div>
+      <div id="cap-p01-03-0" class="clip cap" data-start="31.083" data-duration="6.303" data-track-index="4" data-track-kind="captions"><span>ここで、いちばん大事なことが1つあります。VPCそのものは、IPアドレスを持ちません。</span></div>
+      <div id="cap-p01-03-1" class="clip cap" data-start="37.386" data-duration="5.864" data-track-index="4" data-track-kind="captions"><span>VPCが持っているのは、使ってよいIPアドレスの範囲、つまり、CIDRだけです。</span></div>
+      <div id="cap-p01-03-2" class="clip cap" data-start="43.25" data-duration="4.798" data-track-index="4" data-track-kind="captions"><span>IPアドレスを実際に持つのは、サブネットの中の、ENIです。</span></div>
+      <div id="cap-p02-01" class="clip cap" data-start="48.933" data-duration="3.899" data-track-index="4" data-track-kind="captions"><span>1つ目は、IPアドレスと、サイダーの読み方です。</span></div>
+      <div id="cap-p02-02-0" class="clip cap" data-start="52.832" data-duration="5.471" data-track-index="4" data-track-kind="captions"><span>IPアドレスは、0から255までの数字を、4つ並べたものです。</span></div>
+      <div id="cap-p02-02-1" class="clip cap" data-start="58.303" data-duration="6.577" data-track-index="4" data-track-kind="captions"><span>たとえば、10.0.10.5は、10、0、10、5の、4つの数字です。</span></div>
+      <div id="cap-p02-03" class="clip cap" data-start="64.88" data-duration="6.715" data-track-index="4" data-track-kind="captions"><span>サイダーの、スラッシュのあとの数字は、前から何個目の数字までを、固定するか、を表します。</span></div>
+      <div id="cap-p02-04" class="clip cap" data-start="71.595" data-duration="7.472" data-track-index="4" data-track-kind="captions"><span>スラッシュ8は、1つ目の数字だけを固定します。後ろの3つが動くので、約1677万個です。</span></div>
+      <div id="cap-p02-05" class="clip cap" data-start="79.067" data-duration="7.589" data-track-index="4" data-track-kind="captions"><span>スラッシュ16は、2つ目の数字まで固定します。後ろの2つが動くので、6万5536個です。</span></div>
+      <div id="cap-p02-06" class="clip cap" data-start="86.656" data-duration="7.013" data-track-index="4" data-track-kind="captions"><span>スラッシュ24は、3つ目の数字まで固定します。最後の1つだけが動くので、256個です。</span></div>
+      <div id="cap-p02-07" class="clip cap" data-start="93.669" data-duration="6.32" data-track-index="4" data-track-kind="captions"><span>固定する数字が多いほど、範囲は小さくなります。この動画では、この3つだけを使います。</span></div>
+      <div id="cap-p03-01" class="clip cap" data-start="101.2" data-duration="2.843" data-track-index="4" data-track-kind="captions"><span>次は、サブネットで使える数です。</span></div>
+      <div id="cap-p03-02-0" class="clip cap" data-start="104.043" data-duration="8.545" data-track-index="4" data-track-kind="captions"><span>AWSは、サブネットごとに、先頭の4つと、末尾の1つ、合わせて5つのアドレスを予約していて、使えません。</span></div>
+      <div id="cap-p03-02-1" class="clip cap" data-start="112.588" data-duration="6.902" data-track-index="4" data-track-kind="captions"><span>10.0.10.0/24なら、10.0.10.0から10.0.10.3までの4つと、</span></div>
+      <div id="cap-p03-02-2" class="clip cap" data-start="119.489" data-duration="3.194" data-track-index="4" data-track-kind="captions"><span>末尾の10.0.10.255です。</span></div>
+      <div id="cap-p03-03" class="clip cap" data-start="122.683" data-duration="6.576" data-track-index="4" data-track-kind="captions"><span>なので、スラッシュ24のサブネットで使えるのは、256引く5で、251個です。</span></div>
+      <div id="cap-p03-04" class="clip cap" data-start="129.259" data-duration="5.979" data-track-index="4" data-track-kind="captions"><span>なお、VPCにもサブネットにも、スラッシュ16より大きい範囲は、使えません。</span></div>
+      <div id="cap-p04-01" class="clip cap" data-start="136.433" data-duration="4.645" data-track-index="4" data-track-kind="captions"><span>3つ目は、VPCの範囲を、サブネットに切り分けることです。</span></div>
+      <div id="cap-p04-02-0" class="clip cap" data-start="141.078" data-duration="4.39" data-track-index="4" data-track-kind="captions"><span>VPCの範囲の一部を切り出したものが、サブネットです。</span></div>
+      <div id="cap-p04-02-1" class="clip cap" data-start="145.468" data-duration="7.153" data-track-index="4" data-track-kind="captions"><span>10.0.0.0/16のVPCから、10.0.10.0/24を切り出します。条件は3つ。</span></div>
+      <div id="cap-p04-02-2" class="clip cap" data-start="152.621" data-duration="8.366" data-track-index="4" data-track-kind="captions"><span>VPCの範囲の中に収まること。ほかのサブネットと、重ならないこと。1つのAZにだけ属することです。</span></div>
+      <div id="cap-p04-03" class="clip cap" data-start="160.987" data-duration="4.72" data-track-index="4" data-track-kind="captions"><span>AZをまたげないので、AZごとに別のサブネットを作ります。</span></div>
+      <div id="cap-p04-04-0" class="clip cap" data-start="165.707" data-duration="7.079" data-track-index="4" data-track-kind="captions"><span>パブリックか、プライベートかは、ルートテーブルで決まります。IGWへのルートがあるのが、パブリックサブネット。</span></div>
+      <div id="cap-p04-04-1" class="clip cap" data-start="172.786" data-duration="2.846" data-track-index="4" data-track-kind="captions"><span>ないのが、プライベートサブネットです。</span></div>
+      <div id="cap-p04-05-0" class="clip cap" data-start="175.632" data-duration="1.326" data-track-index="4" data-track-kind="captions"><span>切り分けの例です。</span></div>
+      <div id="cap-p04-05-1" class="clip cap" data-start="176.958" data-duration="5.156" data-track-index="4" data-track-kind="captions"><span>3つ目の数字で、0番台はパブリック、10番台はアプリ、20番台はDB、</span></div>
+      <div id="cap-p04-05-2" class="clip cap" data-start="182.113" data-duration="5.556" data-track-index="4" data-track-kind="captions"><span>と決めておくと、IPアドレスを見るだけで、どのサブネットか分かります。</span></div>
+      <div id="cap-p05-01" class="clip cap" data-start="188.867" data-duration="2.384" data-track-index="4" data-track-kind="captions"><span>4つ目は、ENIです。</span></div>
+      <div id="cap-p05-02-0" class="clip cap" data-start="191.251" data-duration="4.342" data-track-index="4" data-track-kind="captions"><span>ENIは、VPCの中で、ネットワークカードのように働く部品です。</span></div>
+      <div id="cap-p05-02-1" class="clip cap" data-start="195.593" data-duration="6.377" data-track-index="4" data-track-kind="captions"><span>1つのサブネットに作られて、そのサブネットの範囲から、プライベートIPアドレスを受け取ります。</span></div>
+      <div id="cap-p05-02-2" class="clip cap" data-start="201.97" data-duration="3.249" data-track-index="4" data-track-kind="captions"><span>セキュリティグループも、ENIに付きます。</span></div>
+      <div id="cap-p05-03-0" class="clip cap" data-start="205.219" data-duration="7.964" data-track-index="4" data-track-kind="captions"><span>ENIを持つ主なものは、EC2、RDS、ALBとNLB、NATゲートウェイ、VPCの中のLambda、</span></div>
+      <div id="cap-p05-03-1" class="clip cap" data-start="213.183" data-duration="8.052" data-track-index="4" data-track-kind="captions"><span>インターフェイス型のVPCエンドポイント、そして、Client VPNに関連付けたサブネットです。</span></div>
+      <div id="cap-p05-04-0" class="clip cap" data-start="221.235" data-duration="4.804" data-track-index="4" data-track-kind="captions"><span>ただし、ゲートウェイ型のVPCエンドポイントは、ENIを持ちません。</span></div>
+      <div id="cap-p05-04-1" class="clip cap" data-start="226.039" data-duration="4.78" data-track-index="4" data-track-kind="captions"><span>S3とDynamoDB専用で、ルートテーブルに行が足されます。</span></div>
+      <div id="cap-p06-01" class="clip cap" data-start="232.033" data-duration="2.427" data-track-index="4" data-track-kind="captions"><span>5つ目は、ルートテーブルです。</span></div>
+      <div id="cap-p06-02-0" class="clip cap" data-start="234.46" data-duration="5.564" data-track-index="4" data-track-kind="captions"><span>ルートテーブルは、サブネットから出る通信を、宛先に応じて、どこへ送るか決める表です。</span></div>
+      <div id="cap-p06-02-1" class="clip cap" data-start="240.024" data-duration="7.286" data-track-index="4" data-track-kind="captions"><span>サブネットは、同時に1つのルートテーブルにだけ紐づき、1つのルートテーブルは、複数のサブネットで共有できます。</span></div>
+      <div id="cap-p06-02-2" class="clip cap" data-start="247.309" data-duration="4.639" data-track-index="4" data-track-kind="captions"><span>何も紐づけていないサブネットは、メインルートテーブルを使います。</span></div>
+      <div id="cap-p06-03" class="clip cap" data-start="251.948" data-duration="6.608" data-track-index="4" data-track-kind="captions"><span>どのルートテーブルにも、VPCの中の通信のための、ローカルルートが、最初から入っています。</span></div>
+      <div id="cap-p06-04-0" class="clip cap" data-start="258.556" data-duration="4.599" data-track-index="4" data-track-kind="captions"><span>パブリックサブネットは、0.0.0.0/0がIGW宛て。</span></div>
+      <div id="cap-p06-04-1" class="clip cap" data-start="263.155" data-duration="4.928" data-track-index="4" data-track-kind="captions"><span>プライベートサブネットは、AZごとにルートテーブルを分けて、</span></div>
+      <div id="cap-p06-04-2" class="clip cap" data-start="268.083" data-duration="5.657" data-track-index="4" data-track-kind="captions"><span>0.0.0.0/0を、同じAZのNATゲートウェイ宛てにします。</span></div>
+      <div id="cap-p07-01" class="clip cap" data-start="274.933" data-duration="4.912" data-track-index="4" data-track-kind="captions"><span>最後は、サイダーの重複です。細かい数値は、5問目で見ます。</span></div>
+      <div id="cap-p07-02" class="clip cap" data-start="279.845" data-duration="6.619" data-track-index="4" data-track-kind="captions"><span>重なっているかどうかは、固定された数字を、前から比べて、1つでも違えば、かぶりません。</span></div>
+      <div id="cap-p07-03-0" class="clip cap" data-start="286.464" data-duration="2.256" data-track-index="4" data-track-kind="captions"><span>中に入っているのは、OKです。</span></div>
+      <div id="cap-p07-03-1" class="clip cap" data-start="288.72" data-duration="6.869" data-track-index="4" data-track-kind="captions"><span>サブネットは、VPCから切り出すものなので、VPCの中に入っているのは、正しい形です。</span></div>
+      <div id="cap-p07-04-0" class="clip cap" data-start="295.589" data-duration="4.851" data-track-index="4" data-track-kind="captions"><span>ダメなのは、区別しなければいけない2つの範囲が、かぶることです。</span></div>
+      <div id="cap-p07-04-1" class="clip cap" data-start="300.44" data-duration="7.069" data-track-index="4" data-track-kind="captions"><span>サブネット同士、VPC同士、VPCと本社、Client VPNのクライアントの範囲です。</span></div>
+      <div id="cap-p08-01" class="clip cap" data-start="308.7" data-duration="8.272" data-track-index="4" data-track-kind="captions"><span>事前学習のまとめです。1つ目。VPCは、IPアドレスを持たず、持つのは、サブネットの中のENIです。</span></div>
+      <div id="cap-p08-02-0" class="clip cap" data-start="316.972" data-duration="0.63" data-track-index="4" data-track-kind="captions"><span>2つ目。</span></div>
+      <div id="cap-p08-02-1" class="clip cap" data-start="317.602" data-duration="8.901" data-track-index="4" data-track-kind="captions"><span>サブネットは、VPCの範囲を、重ならないように切ったもので、1つのAZに属し、使える数は、5つ引いた数です。</span></div>
+      <div id="cap-p08-03-0" class="clip cap" data-start="326.503" data-duration="6.563" data-track-index="4" data-track-kind="captions"><span>3つ目。ルートテーブルは、サブネットに1つ紐づき、共有できて、紐づけがなければ、メインです。</span></div>
+      <div id="cap-p08-03-1" class="clip cap" data-start="333.066" data-duration="3.682" data-track-index="4" data-track-kind="captions"><span>そして、つなぐ相手とは、サイダーを重ねません。</span></div>
+      <div id="cap-brg-01" class="clip cap" data-start="337.533" data-duration="3.963" data-track-index="4" data-track-kind="captions"><span>では、この内容で、11問、出していきます。</span></div>
+      <div id="cap-q01a-01" class="clip cap" data-start="342.3" data-duration="2.053" data-track-index="4" data-track-kind="captions"><span>では、1問目です。</span></div>
+      <div id="cap-q01a-02-0" class="clip cap" data-start="344.353" data-duration="4.737" data-track-index="4" data-track-kind="captions"><span>devアカウントのVPCは、10.0.0.0/16です。</span></div>
+      <div id="cap-q01a-02-1" class="clip cap" data-start="349.09" data-duration="7.106" data-track-index="4" data-track-kind="captions"><span>このVPCに、プライベートサブネット、10.0.10.0/24を、新しく作りました。</span></div>
+      <div id="cap-q01a-02-2" class="clip cap" data-start="356.197" data-duration="3.276" data-track-index="4" data-track-kind="captions"><span>まだ、ほかのリソースはありません。</span></div>
+      <div id="cap-q01a-03-0" class="clip cap" data-start="359.473" data-duration="7.268" data-track-index="4" data-track-kind="captions"><span>EC2は、それぞれ、プライマリのENIだけを持っていて、プライベートIPアドレスを、1つずつ使います。</span></div>
+      <div id="cap-q01a-03-1" class="clip cap" data-start="366.741" data-duration="4.248" data-track-index="4" data-track-kind="captions"><span>このサブネットに、最大で何台のEC2を起動できますか。</span></div>
+      <div id="cap-q01a-04" class="clip cap" data-start="370.988" data-duration="8.688" data-track-index="4" data-track-kind="captions"><span>Aは、256台。Bは、254台。Cは、251台。Dは、252台です。</span></div>
+      <div id="cap-q01a-05" class="clip cap" data-start="379.676" data-duration="2.715" data-track-index="4" data-track-kind="captions"><span>では、5秒考えてみてください。</span></div>
+      <div id="cap-q01b-01" class="clip cap" data-start="391.1" data-duration="3.515" data-track-index="4" data-track-kind="captions"><span>正解は、Cの、251台です。</span></div>
+      <div id="cap-q01b-02-0" class="clip cap" data-start="394.615" data-duration="6.689" data-track-index="4" data-track-kind="captions"><span>スラッシュ24は、3つ目の数字まで固定なので、動くのは最後の1つ、256個です。</span></div>
+      <div id="cap-q01b-02-1" class="clip cap" data-start="401.304" data-duration="4.181" data-track-index="4" data-track-kind="captions"><span>そこから、AWSが予約する5つを引いて、251個。</span></div>
+      <div id="cap-q01b-02-2" class="clip cap" data-start="405.484" data-duration="6.086" data-track-index="4" data-track-kind="captions"><span>使えるのは、10.0.10.4から、10.0.10.254までです。</span></div>
+      <div id="cap-q01c-01" class="clip cap" data-start="412.767" data-duration="2.405" data-track-index="4" data-track-kind="captions"><span>つまずきやすいのは、Bです。</span></div>
+      <div id="cap-q01c-02-0" class="clip cap" data-start="415.172" data-duration="5.835" data-track-index="4" data-track-kind="captions"><span>オンプレミスの感覚で、先頭と末尾の2つだけを引くと、254になります。</span></div>
+      <div id="cap-q01c-02-1" class="clip cap" data-start="421.007" data-duration="4.901" data-track-index="4" data-track-kind="captions"><span>AWSは5つ予約するので、251と、数字ごと覚えます。</span></div>
+      <div id="cap-q01c-03" class="clip cap" data-start="425.908" data-duration="7.077" data-track-index="4" data-track-kind="captions"><span>Aは、予約を引き忘れた数。Dは、先頭の4つだけを引いて、末尾の1つを忘れた数です。</span></div>
+      <div id="cap-q01d1-01" class="clip cap" data-start="434.2" data-duration="3.888" data-track-index="4" data-track-kind="captions"><span>ここからは、この問題を、もう少し深く見ていきます。</span></div>
+      <div id="cap-q01d1-02" class="clip cap" data-start="438.088" data-duration="10.256" data-track-index="4" data-track-kind="captions"><span>サイダーの大きさは、スラッシュ8が約1677万個、スラッシュ16が6万5536個、スラッシュ24が256個です。</span></div>
+      <div id="cap-q01d1-04-0" class="clip cap" data-start="448.344" data-duration="6.134" data-track-index="4" data-track-kind="captions"><span>VPCの10.0.0.0/16は、3つ目の数字が0から255まで動くので、</span></div>
+      <div id="cap-q01d1-04-1" class="clip cap" data-start="454.478" data-duration="4.311" data-track-index="4" data-track-kind="captions"><span>この中に、スラッシュ24の範囲が、256個入ります。</span></div>
+      <div id="cap-q01d1-04-2" class="clip cap" data-start="458.789" data-duration="5.208" data-track-index="4" data-track-kind="captions"><span>サブネットは、この大きな範囲を、切り分けた小さな範囲です。</span></div>
+      <div id="cap-q01d2-01" class="clip cap" data-start="465.2" data-duration="6.555" data-track-index="4" data-track-kind="captions"><span>次に、予約の5つを、10.0.10.0/24で、1つずつ見ます。</span></div>
+      <div id="cap-q01d2-02-0" class="clip cap" data-start="471.755" data-duration="5.991" data-track-index="4" data-track-kind="captions"><span>10.0.10.0はネットワークアドレス、10.0.10.1はVPCのルーター、</span></div>
+      <div id="cap-q01d2-02-1" class="clip cap" data-start="477.746" data-duration="5.842" data-track-index="4" data-track-kind="captions"><span>10.0.10.2はDNSサーバー、10.0.10.3は将来のための予約です。</span></div>
+      <div id="cap-q01d2-02-2" class="clip cap" data-start="483.588" data-duration="6.092" data-track-index="4" data-track-kind="captions"><span>DNSサーバーは、正確には、VPCのサイダーの先頭に2を足したアドレスです。</span></div>
+      <div id="cap-q01d2-03" class="clip cap" data-start="489.68" data-duration="8.027" data-track-index="4" data-track-kind="captions"><span>末尾の10.0.10.255は、ブロードキャスト用です。最初に使えるのは、10.0.10.4です。</span></div>
+      <div id="cap-q01d3-01-0" class="clip cap" data-start="498.9" data-duration="6.558" data-track-index="4" data-track-kind="captions"><span>実際の会社だと、アプリ用や、DB用のサブネットは、スラッシュ24くらいで切って、余白を残します。</span></div>
+      <div id="cap-q01d3-01-1" class="clip cap" data-start="505.458" data-duration="5.319" data-track-index="4" data-track-kind="captions"><span>ALBやLambdaは、増えるとサブネットのIPアドレスを使うからです。</span></div>
+      <div id="cap-q01d3-03" class="clip cap" data-start="510.777" data-duration="7.483" data-track-index="4" data-track-kind="captions"><span>VPCは、スラッシュ16くらいで作って、その中を、スラッシュ24などに切る形が、一般的です。</span></div>
+      <audio id="vo-ttl-01" src="assets/voice/ttl-01.wav" data-start="1.0" data-duration="9.269" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p01-01" src="assets/voice/p01-01.wav" data-start="13.067" data-duration="1.899" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p01-02" src="assets/voice/p01-02.wav" data-start="15.366" data-duration="15.317" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p01-03" src="assets/voice/p01-03.wav" data-start="31.083" data-duration="16.565" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p02-01" src="assets/voice/p02-01.wav" data-start="48.933" data-duration="3.499" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p02-02" src="assets/voice/p02-02.wav" data-start="52.832" data-duration="11.648" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p02-03" src="assets/voice/p02-03.wav" data-start="64.88" data-duration="6.315" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p02-04" src="assets/voice/p02-04.wav" data-start="71.595" data-duration="7.072" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p02-05" src="assets/voice/p02-05.wav" data-start="79.067" data-duration="7.189" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p02-06" src="assets/voice/p02-06.wav" data-start="86.656" data-duration="6.613" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p02-07" src="assets/voice/p02-07.wav" data-start="93.669" data-duration="5.92" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p03-01" src="assets/voice/p03-01.wav" data-start="101.2" data-duration="2.443" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p03-02" src="assets/voice/p03-02.wav" data-start="104.043" data-duration="18.24" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p03-03" src="assets/voice/p03-03.wav" data-start="122.683" data-duration="6.176" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p03-04" src="assets/voice/p03-04.wav" data-start="129.259" data-duration="5.579" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p04-01" src="assets/voice/p04-01.wav" data-start="136.433" data-duration="4.245" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p04-02" src="assets/voice/p04-02.wav" data-start="141.078" data-duration="19.509" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p04-03" src="assets/voice/p04-03.wav" data-start="160.987" data-duration="4.32" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p04-04" src="assets/voice/p04-04.wav" data-start="165.707" data-duration="9.525" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p04-05" src="assets/voice/p04-05.wav" data-start="175.632" data-duration="11.637" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p05-01" src="assets/voice/p05-01.wav" data-start="188.867" data-duration="1.984" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p05-02" src="assets/voice/p05-02.wav" data-start="191.251" data-duration="13.568" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p05-03" src="assets/voice/p05-03.wav" data-start="205.219" data-duration="15.616" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p05-04" src="assets/voice/p05-04.wav" data-start="221.235" data-duration="9.184" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p06-01" src="assets/voice/p06-01.wav" data-start="232.033" data-duration="2.027" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p06-02" src="assets/voice/p06-02.wav" data-start="234.46" data-duration="17.088" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p06-03" src="assets/voice/p06-03.wav" data-start="251.948" data-duration="6.208" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p06-04" src="assets/voice/p06-04.wav" data-start="258.556" data-duration="14.784" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p07-01" src="assets/voice/p07-01.wav" data-start="274.933" data-duration="4.512" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p07-02" src="assets/voice/p07-02.wav" data-start="279.845" data-duration="6.219" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p07-03" src="assets/voice/p07-03.wav" data-start="286.464" data-duration="8.725" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p07-04" src="assets/voice/p07-04.wav" data-start="295.589" data-duration="11.52" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p08-01" src="assets/voice/p08-01.wav" data-start="308.7" data-duration="7.872" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p08-02" src="assets/voice/p08-02.wav" data-start="316.972" data-duration="9.131" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p08-03" src="assets/voice/p08-03.wav" data-start="326.503" data-duration="9.845" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-brg-01" src="assets/voice/brg-01.wav" data-start="337.533" data-duration="3.563" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01a-01" src="assets/voice/q01a-01.wav" data-start="342.3" data-duration="1.653" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01a-02" src="assets/voice/q01a-02.wav" data-start="344.353" data-duration="14.72" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01a-03" src="assets/voice/q01a-03.wav" data-start="359.473" data-duration="11.115" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01a-04" src="assets/voice/q01a-04.wav" data-start="370.988" data-duration="8.288" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01a-05" src="assets/voice/q01a-05.wav" data-start="379.676" data-duration="2.315" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01b-01" src="assets/voice/q01b-01.wav" data-start="391.1" data-duration="3.115" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01b-02" src="assets/voice/q01b-02.wav" data-start="394.615" data-duration="16.555" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01c-01" src="assets/voice/q01c-01.wav" data-start="412.767" data-duration="2.005" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01c-02" src="assets/voice/q01c-02.wav" data-start="415.172" data-duration="10.336" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01c-03" src="assets/voice/q01c-03.wav" data-start="425.908" data-duration="6.677" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01d1-01" src="assets/voice/q01d1-01.wav" data-start="434.2" data-duration="3.488" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01d1-02" src="assets/voice/q01d1-02.wav" data-start="438.088" data-duration="9.856" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01d1-04" src="assets/voice/q01d1-04.wav" data-start="448.344" data-duration="15.253" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01d2-01" src="assets/voice/q01d2-01.wav" data-start="465.2" data-duration="6.155" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01d2-02" src="assets/voice/q01d2-02.wav" data-start="471.755" data-duration="17.525" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01d2-03" src="assets/voice/q01d2-03.wav" data-start="489.68" data-duration="7.627" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01d3-01" src="assets/voice/q01d3-01.wav" data-start="498.9" data-duration="11.477" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-q01d3-03" src="assets/voice/q01d3-03.wav" data-start="510.777" data-duration="7.083" data-track-index="6" data-volume="1"></audio>
+      <audio id="bgm" src="assets/bgm/bed.wav" data-start="0" data-duration="518.667" data-track-index="7" data-volume="0.2" data-fade-in="1.5" data-fade-out="2.5" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:1.0,&quot;v&quot;:1},{&quot;t&quot;:1.15,&quot;v&quot;:0.625},{&quot;t&quot;:10.619,&quot;v&quot;:0.625},{&quot;t&quot;:11.019,&quot;v&quot;:1},{&quot;t&quot;:13.067,&quot;v&quot;:1},{&quot;t&quot;:13.217,&quot;v&quot;:0.625},{&quot;t&quot;:15.316,&quot;v&quot;:0.625},{&quot;t&quot;:15.366,&quot;v&quot;:1},{&quot;t&quot;:15.516,&quot;v&quot;:0.625},{&quot;t&quot;:15.716,&quot;v&quot;:1},{&quot;t&quot;:31.033,&quot;v&quot;:0.625},{&quot;t&quot;:31.083,&quot;v&quot;:1},{&quot;t&quot;:31.233,&quot;v&quot;:0.625},{&quot;t&quot;:31.433,&quot;v&quot;:1},{&quot;t&quot;:47.998,&quot;v&quot;:0.625},{&quot;t&quot;:48.398,&quot;v&quot;:1},{&quot;t&quot;:48.933,&quot;v&quot;:1},{&quot;t&quot;:49.083,&quot;v&quot;:0.625},{&quot;t&quot;:52.782,&quot;v&quot;:0.625},{&quot;t&quot;:52.832,&quot;v&quot;:1},{&quot;t&quot;:52.982,&quot;v&quot;:0.625},{&quot;t&quot;:53.182,&quot;v&quot;:1},{&quot;t&quot;:64.83,&quot;v&quot;:0.625},{&quot;t&quot;:64.88,&quot;v&quot;:1},{&quot;t&quot;:65.03,&quot;v&quot;:0.625},{&quot;t&quot;:65.23,&quot;v&quot;:1},{&quot;t&quot;:71.545,&quot;v&quot;:0.625},{&quot;t&quot;:71.595,&quot;v&quot;:1},{&quot;t&quot;:71.745,&quot;v&quot;:0.625},{&quot;t&quot;:71.945,&quot;v&quot;:1},{&quot;t&quot;:79.017,&quot;v&quot;:0.625},{&quot;t&quot;:79.067,&quot;v&quot;:1},{&quot;t&quot;:79.217,&quot;v&quot;:0.625},{&quot;t&quot;:79.417,&quot;v&quot;:1},{&quot;t&quot;:86.606,&quot;v&quot;:0.625},{&quot;t&quot;:86.656,&quot;v&quot;:1},{&quot;t&quot;:86.806,&quot;v&quot;:0.625},{&quot;t&quot;:87.006,&quot;v&quot;:1},{&quot;t&quot;:93.619,&quot;v&quot;:0.625},{&quot;t&quot;:93.669,&quot;v&quot;:1},{&quot;t&quot;:93.819,&quot;v&quot;:0.625},{&quot;t&quot;:94.019,&quot;v&quot;:1},{&quot;t&quot;:99.939,&quot;v&quot;:0.625},{&quot;t&quot;:100.339,&quot;v&quot;:1},{&quot;t&quot;:101.2,&quot;v&quot;:1},{&quot;t&quot;:101.35,&quot;v&quot;:0.625},{&quot;t&quot;:103.993,&quot;v&quot;:0.625},{&quot;t&quot;:104.043,&quot;v&quot;:1},{&quot;t&quot;:104.193,&quot;v&quot;:0.625},{&quot;t&quot;:104.393,&quot;v&quot;:1},{&quot;t&quot;:122.633,&quot;v&quot;:0.625},{&quot;t&quot;:122.683,&quot;v&quot;:1},{&quot;t&quot;:122.833,&quot;v&quot;:0.625},{&quot;t&quot;:123.033,&quot;v&quot;:1},{&quot;t&quot;:129.209,&quot;v&quot;:0.625},{&quot;t&quot;:129.259,&quot;v&quot;:1},{&quot;t&quot;:129.409,&quot;v&quot;:0.625},{&quot;t&quot;:129.609,&quot;v&quot;:1},{&quot;t&quot;:135.188,&quot;v&quot;:0.625},{&quot;t&quot;:135.588,&quot;v&quot;:1},{&quot;t&quot;:136.433,&quot;v&quot;:1},{&quot;t&quot;:136.583,&quot;v&quot;:0.625},{&quot;t&quot;:141.028,&quot;v&quot;:0.625},{&quot;t&quot;:141.078,&quot;v&quot;:1},{&quot;t&quot;:141.228,&quot;v&quot;:0.625},{&quot;t&quot;:141.428,&quot;v&quot;:1},{&quot;t&quot;:160.937,&quot;v&quot;:0.625},{&quot;t&quot;:160.987,&quot;v&quot;:1},{&quot;t&quot;:161.137,&quot;v&quot;:0.625},{&quot;t&quot;:161.337,&quot;v&quot;:1},{&quot;t&quot;:165.657,&quot;v&quot;:0.625},{&quot;t&quot;:165.707,&quot;v&quot;:1},{&quot;t&quot;:165.857,&quot;v&quot;:0.625},{&quot;t&quot;:166.057,&quot;v&quot;:1},{&quot;t&quot;:175.582,&quot;v&quot;:0.625},{&quot;t&quot;:175.632,&quot;v&quot;:1},{&quot;t&quot;:175.782,&quot;v&quot;:0.625},{&quot;t&quot;:175.982,&quot;v&quot;:1},{&quot;t&quot;:187.619,&quot;v&quot;:0.625},{&quot;t&quot;:188.019,&quot;v&quot;:1},{&quot;t&quot;:188.867,&quot;v&quot;:1},{&quot;t&quot;:189.017,&quot;v&quot;:0.625},{&quot;t&quot;:191.201,&quot;v&quot;:0.625},{&quot;t&quot;:191.251,&quot;v&quot;:1},{&quot;t&quot;:191.401,&quot;v&quot;:0.625},{&quot;t&quot;:191.601,&quot;v&quot;:1},{&quot;t&quot;:205.169,&quot;v&quot;:0.625},{&quot;t&quot;:205.219,&quot;v&quot;:1},{&quot;t&quot;:205.369,&quot;v&quot;:0.625},{&quot;t&quot;:205.569,&quot;v&quot;:1},{&quot;t&quot;:221.185,&quot;v&quot;:0.625},{&quot;t&quot;:221.235,&quot;v&quot;:1},{&quot;t&quot;:221.385,&quot;v&quot;:0.625},{&quot;t&quot;:221.585,&quot;v&quot;:1},{&quot;t&quot;:230.769,&quot;v&quot;:0.625},{&quot;t&quot;:231.169,&quot;v&quot;:1},{&quot;t&quot;:232.033,&quot;v&quot;:1},{&quot;t&quot;:232.183,&quot;v&quot;:0.625},{&quot;t&quot;:234.41,&quot;v&quot;:0.625},{&quot;t&quot;:234.46,&quot;v&quot;:1},{&quot;t&quot;:234.61,&quot;v&quot;:0.625},{&quot;t&quot;:234.81,&quot;v&quot;:1},{&quot;t&quot;:251.898,&quot;v&quot;:0.625},{&quot;t&quot;:251.948,&quot;v&quot;:1},{&quot;t&quot;:252.098,&quot;v&quot;:0.625},{&quot;t&quot;:252.298,&quot;v&quot;:1},{&quot;t&quot;:258.506,&quot;v&quot;:0.625},{&quot;t&quot;:258.556,&quot;v&quot;:1},{&quot;t&quot;:258.706,&quot;v&quot;:0.625},{&quot;t&quot;:258.906,&quot;v&quot;:1},{&quot;t&quot;:273.69,&quot;v&quot;:0.625},{&quot;t&quot;:274.09,&quot;v&quot;:1},{&quot;t&quot;:274.933,&quot;v&quot;:1},{&quot;t&quot;:275.083,&quot;v&quot;:0.625},{&quot;t&quot;:279.795,&quot;v&quot;:0.625},{&quot;t&quot;:279.845,&quot;v&quot;:1},{&quot;t&quot;:279.995,&quot;v&quot;:0.625},{&quot;t&quot;:280.195,&quot;v&quot;:1},{&quot;t&quot;:286.414,&quot;v&quot;:0.625},{&quot;t&quot;:286.464,&quot;v&quot;:1},{&quot;t&quot;:286.614,&quot;v&quot;:0.625},{&quot;t&quot;:286.814,&quot;v&quot;:1},{&quot;t&quot;:295.539,&quot;v&quot;:0.625},{&quot;t&quot;:295.589,&quot;v&quot;:1},{&quot;t&quot;:295.739,&quot;v&quot;:0.625},{&quot;t&quot;:295.939,&quot;v&quot;:1},{&quot;t&quot;:307.459,&quot;v&quot;:0.625},{&quot;t&quot;:307.859,&quot;v&quot;:1},{&quot;t&quot;:308.7,&quot;v&quot;:1},{&quot;t&quot;:308.85,&quot;v&quot;:0.625},{&quot;t&quot;:316.922,&quot;v&quot;:0.625},{&quot;t&quot;:316.972,&quot;v&quot;:1},{&quot;t&quot;:317.122,&quot;v&quot;:0.625},{&quot;t&quot;:317.322,&quot;v&quot;:1},{&quot;t&quot;:326.453,&quot;v&quot;:0.625},{&quot;t&quot;:326.503,&quot;v&quot;:1},{&quot;t&quot;:326.653,&quot;v&quot;:0.625},{&quot;t&quot;:326.853,&quot;v&quot;:1},{&quot;t&quot;:336.698,&quot;v&quot;:0.625},{&quot;t&quot;:337.098,&quot;v&quot;:1},{&quot;t&quot;:337.533,&quot;v&quot;:1},{&quot;t&quot;:337.683,&quot;v&quot;:0.625},{&quot;t&quot;:341.446,&quot;v&quot;:0.625},{&quot;t&quot;:341.846,&quot;v&quot;:1},{&quot;t&quot;:342.3,&quot;v&quot;:1},{&quot;t&quot;:342.45,&quot;v&quot;:0.625},{&quot;t&quot;:344.303,&quot;v&quot;:0.625},{&quot;t&quot;:344.353,&quot;v&quot;:1},{&quot;t&quot;:344.503,&quot;v&quot;:0.625},{&quot;t&quot;:344.703,&quot;v&quot;:1},{&quot;t&quot;:359.423,&quot;v&quot;:0.625},{&quot;t&quot;:359.473,&quot;v&quot;:1},{&quot;t&quot;:359.623,&quot;v&quot;:0.625},{&quot;t&quot;:359.823,&quot;v&quot;:1},{&quot;t&quot;:370.938,&quot;v&quot;:0.625},{&quot;t&quot;:370.988,&quot;v&quot;:1},{&quot;t&quot;:371.138,&quot;v&quot;:0.625},{&quot;t&quot;:371.338,&quot;v&quot;:1},{&quot;t&quot;:379.626,&quot;v&quot;:0.625},{&quot;t&quot;:379.676,&quot;v&quot;:1},{&quot;t&quot;:379.826,&quot;v&quot;:0.625},{&quot;t&quot;:380.026,&quot;v&quot;:1},{&quot;t&quot;:382.341,&quot;v&quot;:0.625},{&quot;t&quot;:382.741,&quot;v&quot;:1},{&quot;t&quot;:391.1,&quot;v&quot;:1},{&quot;t&quot;:391.25,&quot;v&quot;:0.625},{&quot;t&quot;:394.565,&quot;v&quot;:0.625},{&quot;t&quot;:394.615,&quot;v&quot;:1},{&quot;t&quot;:394.765,&quot;v&quot;:0.625},{&quot;t&quot;:394.965,&quot;v&quot;:1},{&quot;t&quot;:411.52,&quot;v&quot;:0.625},{&quot;t&quot;:411.92,&quot;v&quot;:1},{&quot;t&quot;:412.767,&quot;v&quot;:1},{&quot;t&quot;:412.917,&quot;v&quot;:0.625},{&quot;t&quot;:415.122,&quot;v&quot;:0.625},{&quot;t&quot;:415.172,&quot;v&quot;:1},{&quot;t&quot;:415.322,&quot;v&quot;:0.625},{&quot;t&quot;:415.522,&quot;v&quot;:1},{&quot;t&quot;:425.858,&quot;v&quot;:0.625},{&quot;t&quot;:425.908,&quot;v&quot;:1},{&quot;t&quot;:426.058,&quot;v&quot;:0.625},{&quot;t&quot;:426.258,&quot;v&quot;:1},{&quot;t&quot;:432.935,&quot;v&quot;:0.625},{&quot;t&quot;:433.335,&quot;v&quot;:1},{&quot;t&quot;:434.2,&quot;v&quot;:1},{&quot;t&quot;:434.35,&quot;v&quot;:0.625},{&quot;t&quot;:438.038,&quot;v&quot;:0.625},{&quot;t&quot;:438.088,&quot;v&quot;:1},{&quot;t&quot;:438.238,&quot;v&quot;:0.625},{&quot;t&quot;:438.438,&quot;v&quot;:1},{&quot;t&quot;:448.294,&quot;v&quot;:0.625},{&quot;t&quot;:448.344,&quot;v&quot;:1},{&quot;t&quot;:448.494,&quot;v&quot;:0.625},{&quot;t&quot;:448.694,&quot;v&quot;:1},{&quot;t&quot;:463.947,&quot;v&quot;:0.625},{&quot;t&quot;:464.347,&quot;v&quot;:1},{&quot;t&quot;:465.2,&quot;v&quot;:1},{&quot;t&quot;:465.35,&quot;v&quot;:0.625},{&quot;t&quot;:471.705,&quot;v&quot;:0.625},{&quot;t&quot;:471.755,&quot;v&quot;:1},{&quot;t&quot;:471.905,&quot;v&quot;:0.625},{&quot;t&quot;:472.105,&quot;v&quot;:1},{&quot;t&quot;:489.63,&quot;v&quot;:0.625},{&quot;t&quot;:489.68,&quot;v&quot;:1},{&quot;t&quot;:489.83,&quot;v&quot;:0.625},{&quot;t&quot;:490.03,&quot;v&quot;:1},{&quot;t&quot;:497.657,&quot;v&quot;:0.625},{&quot;t&quot;:498.057,&quot;v&quot;:1},{&quot;t&quot;:498.9,&quot;v&quot;:1},{&quot;t&quot;:499.05,&quot;v&quot;:0.625},{&quot;t&quot;:510.727,&quot;v&quot;:0.625},{&quot;t&quot;:510.777,&quot;v&quot;:1},{&quot;t&quot;:510.927,&quot;v&quot;:0.625},{&quot;t&quot;:511.127,&quot;v&quot;:1},{&quot;t&quot;:518.21,&quot;v&quot;:0.625},{&quot;t&quot;:518.61,&quot;v&quot;:1}]}]}"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 518.667 }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

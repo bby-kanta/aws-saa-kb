@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="ttl" data-width="1920" data-height="1080">
+    <div id="ttl-e1" class="k-t " style="left:80px;top:265px;font-size:64px;color:#232F3E;font-weight:900;text-align:center;line-height:1.42;width:1760px;"><span style="color:#E8772E">CIDR</span>は重ねない、IPを持つのは<span style="color:#E8772E">ENI</span></div>
+<div id="ttl-e2" class="proto-rule" style="left:620px;top:390px;width:680px"></div>
+<div id="ttl-e3" class="k-t " style="left:260px;top:440px;font-size:46px;color:#232F3E;font-weight:800;text-align:center;line-height:1.42;width:1400px;">VPCのCIDR・サブネット・ルートテーブル基礎の11問</div>
+<div id="ttl-e4" class="v-vpc" style="left:610px;top:570px;width:700px;height:250px"><span class="v-tag">VPC</span></div>
+<div id="ttl-e5" class="v-sub" style="left:670px;top:665px;width:250px;height:105px"><span class="v-tag">subnet</span></div>
+<div id="ttl-e6" class="v-eni" style="left:735px;top:720px">ENI</div>
+<div id="ttl-e7" class="v-sub pub" style="left:990px;top:665px;width:250px;height:105px"><span class="v-tag">subnet</span></div>
+<div id="ttl-e8" class="v-eni" style="left:1055px;top:720px">ENI</div>
+<div id="ttl-e9" class="k-t " style="left:1640px;top:870px;font-size:24px;color:#6B7C93;font-weight:700;text-align:left;line-height:1.42;white-space:nowrap;">AWS 解説 第4弾</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+        fi("#ttl-e2", 1.0);
+    fi("#ttl-e3", 1.25);
+    fi("#ttl-e4", 1.75);
+    fi("#ttl-e5", 2.0);
+    pop("#ttl-e6", 2.3);
+    fi("#ttl-e7", 2.2);
+    pop("#ttl-e8", 2.5);
+    fi("#ttl-e9", 2.8);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["ttl"] = tl;
+  </script>
+</template>

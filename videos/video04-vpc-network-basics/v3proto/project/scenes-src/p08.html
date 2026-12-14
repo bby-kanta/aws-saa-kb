@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="p08" data-width="1920" data-height="1080">
+    <div id="p08-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
+<div id="p08-e2" class="v-title" style="left:270px;top:98px">まとめ</div>
+<div id="p08-e3" class="sum-num" style="left:150px;top:240px;background:#8C4FFF">1</div>
+<div id="p08-e4" class="k-card" style="left:260px;top:205px;width:1500px;height:165px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#8C4FFF;border-width:4px;background:#fff;"><div>VPC は IP を持たない。<br>IP を持つのは、サブネットの中の <b>ENI</b></div></div>
+<div id="p08-e5" class="sum-num" style="left:150px;top:470px;background:#2F6FB5">2</div>
+<div id="p08-e6" class="k-card" style="left:260px;top:435px;width:1500px;height:165px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;background:#fff;"><div>サブネットは VPC の範囲を重ならないように切ったもの。<br>1つの AZ に属し、使える数は <b>5つ引いた数</b></div></div>
+<div id="p08-e7" class="sum-num" style="left:150px;top:700px;background:#E8772E">3</div>
+<div id="p08-e8" class="k-card" style="left:260px;top:665px;width:1500px;height:165px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;background:#fff;"><div>ルートテーブルはサブネットに1つ紐づく。共有できる。<br>紐づけがなければメイン。つなぐ相手とは <b>CIDR を重ねない</b></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+        fi("#p08-e1", 0.1);
+    fi("#p08-e2", 0.15);
+    pop("#p08-e3", {{p08-01}}+0.35);
+    fi("#p08-e4", {{p08-01}}+0.55);
+    pop("#p08-e5", {{p08-02}}+0.35);
+    fi("#p08-e6", {{p08-02}}+0.55);
+    pop("#p08-e7", {{p08-03}}+0.35);
+    fi("#p08-e8", {{p08-03}}+0.55);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["p08"] = tl;
+  </script>
+</template>
