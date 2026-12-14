@@ -23,6 +23,7 @@ import pathlib
 import re
 import secrets
 import sys
+import tempfile
 import time
 import urllib.parse
 from typing import Optional
@@ -510,16 +511,17 @@ def cmd_exchange_code(args: argparse.Namespace) -> int:
             "応答に refresh_token が含まれていません。認可 URL に prompt=consent&access_type=offline があるか確認してください。"
         )
     if args.out:
-        out_path = pathlib.Path(args.out)
+        out_path = pathlib.Path(args.out).resolve()
+        out_path.parent.mkdir(parents=True, exist_ok=True)
         payload = json.dumps(tokens, ensure_ascii=False, indent=2) + "\n"
-        fd = os.open(out_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        fd, tmp_name = tempfile.mkstemp(prefix=".yt_token_", dir=out_path.parent)
         try:
-            os.fchmod(fd, 0o600)
             with os.fdopen(fd, "w", encoding="utf-8") as f:
                 f.write(payload)
+            os.replace(tmp_name, out_path)
         except BaseException:
             try:
-                os.close(fd)
+                os.unlink(tmp_name)
             except OSError:
                 pass
             raise
