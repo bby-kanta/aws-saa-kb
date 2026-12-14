@@ -79,3 +79,20 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 | 曲 | 作曲 | OpenTracks | 備考 |
 |---|---|---|---|
 | START!! | Regu | [2355](https://opentracks.com/bgm/detail/2355) | 約 16.12 秒のジングルをフル再生。参考動画: [youtu.be/yPbs__l4aZM](https://youtu.be/yPbs__l4aZM) |
+
+## YouTube アップロード
+
+`videos/tools/upload_youtube.py` を使うと、各動画フォルダの `youtube.md`・レンダー済み MP4・サムネイルを YouTube Data API v3 の再開可能アップロードで送信できます。実行には OAuth 2.0 の環境変数（`YOUTUBE_OAUTH_CLIENT_ID`、`YOUTUBE_OAUTH_CLIENT_SECRET`、`YOUTUBE_OAUTH_REFRESH_TOKEN`）が必要です。
+
+```bash
+# 認証済みチャンネルの確認
+python3 videos/tools/upload_youtube.py whoami
+
+# アップロード前のメタデータ検証（送信しない）
+python3 videos/tools/upload_youtube.py upload videos/<slug> --dry-run
+
+# 非公開でアップロード（既定は private。変更する場合は --privacy を指定）
+python3 videos/tools/upload_youtube.py upload videos/<slug>
+```
+
+初回またはリフレッシュトークン再発行時は、`auth-url` で認可 URL を出力し、遷移後の URL を `exchange-code --code <URL>` に渡します。未審査の OAuth アプリから送信した動画は API の仕様で非公開に固定されるため、公開切替は YouTube Studio で行います。
