@@ -1,4 +1,4 @@
-# 踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限
+# 踏み台なしでEC2に入る｜Session Managerのつなぎ方・コマンド記録・権限
 
 - YouTube: https://youtu.be/P4zVW7v3yrU（公開前）
 - 尺: 23:52（1920×1080、30 fps）
@@ -7,7 +7,7 @@
 
 プライベートサブネットの EC2 に、踏み台も 22 番の受信ルールも SSH 鍵もなしで入る構成を、勉強 Bot の事前学習からセット27の全5問まで通して整理した動画です。
 
-![サムネイル](renders/thumbnail_v2.png)
+![サムネイル](thumbnail.png)
 
 ## 構成
 
