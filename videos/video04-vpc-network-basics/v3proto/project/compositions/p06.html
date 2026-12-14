@@ -1,0 +1,184 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    /* ---- 共通デザイン（S05以降）: 試作と同じ色・角丸・文字サイズ ---- */
+    .k-card { box-sizing: border-box; position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; overflow-wrap: anywhere; box-shadow: 0 6px 18px rgba(35,47,62,0.06); }
+    .k-box { position: absolute; border-radius: 16px; color: #fff; font-weight: 800; font-size: 28px; line-height: 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px 10px; }
+    .k-box small { font-size: 26px; font-weight: 700; opacity: 0.92; }
+    .c-op { background: #5A6B7F; } .c-ssm { background: #E7157B; } .c-ec2 { background: #ED7100; } .c-s3 { background: #3F8624; }
+    .c-cwl { background: #B0255E; } .c-ct { background: #2F6FB5; } .c-flow { background: #7A4FD8; } .c-tm { background: #5B3FA0; }
+    .c-alb { background: #8C4FFF; } .c-rds { background: #3B48CC; } .c-web { background: #5A6B7F; } .c-ep { background: #6B7C93; }
+    .c-ghost { background: #fff; color: #232F3E; border: 3px solid #232F3E; }
+    .k-chip { position: absolute; border-radius: 999px; padding: 6px 22px; font-size: 28px; font-weight: 800; white-space: nowrap; }
+    .ok { background: #E3F4EA; color: #1F6B41; border: 2px solid #2E8B57; }
+    .ng { background: #FBE7E5; color: #A93226; border: 2px solid #C0392B; }
+    .warn { background: #FDEBDC; color: #A4501A; border: 2px solid #E8772E; }
+    .dark { background: #232F3E; color: #fff; }
+    .k-band { position: absolute; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #fff; transform-origin: 0 50%; }
+    .b-tls { background: #E8772E; } .b-plain { background: #2E8B57; }
+    .k-h { position: absolute; font-size: 40px; font-weight: 800; color: #232F3E; }
+    .k-t { position: absolute; font-size: 30px; font-weight: 600; color: #3B4B5F; line-height: 1.45; }
+    .k-mono { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; }
+    .k-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+    .k-svg .ln { fill: none; stroke: #232F3E; stroke-width: 5; stroke-linecap: round; }
+    .k-svg .ln.g { stroke: #2E8B57; } .k-svg .ln.o { stroke: #E8772E; } .k-svg .ln.r { stroke: #C0392B; } .k-svg .ln.dash { stroke-dasharray: 14 12; }
+    .k-x { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #C0392B; color: #fff; font-size: 38px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-v { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #2E8B57; color: #fff; font-size: 34px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-mark { background-image: linear-gradient(transparent 58%, #FFE27A 58%); background-repeat: no-repeat; background-size: 0% 100%; }
+    .k-principle { position: absolute; left: 80px; right: 80px; height: 104px; border-radius: 20px; background: #232F3E; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; }
+    .k-principle .o { color: #F5A15F; }
+    /* 図ビューア（draw.io の SVG をズーム／パン） */
+    .k-dv { position: absolute; left: 0; top: 72px; width: 1920px; height: 888px; background: #F5F7FA; overflow: hidden; }
+    .k-dv .frame { position: absolute; left: 40px; top: 14px; right: 40px; bottom: 14px; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; overflow: hidden; }
+    .k-dv .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .k-dv .cam img { display: block; }
+    .k-dv .src { position: absolute; right: 60px; top: 24px; z-index: 2; font-size: 28px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 12px; padding: 4px 16px; }
+    /* ---- v2 追加（新規シーン用。既存シーンには影響しない v- 接頭辞） ---- */
+    .v-title { position: absolute; font-size: 38px; font-weight: 800; color: #232F3E; white-space: nowrap; line-height: 52px; }
+    .v-ct { position: absolute; left: 24px; top: 14px; font-size: 30px; font-weight: 800; white-space: nowrap; }
+    .v-code { position: absolute; background: #1E2733; color: #E6EDF3; border-radius: 14px; padding: 18px 24px; font-family: "DejaVu Sans Mono", monospace; font-weight: 700; line-height: 1.55; white-space: pre; }
+    .v-code .y { color: #FFE27A; } .v-code .g { color: #9FE3B4; } .v-code .c { color: #8FA3B8; }
+    .v-vpc { position: absolute; border: 4px solid #8C4FFF; border-radius: 16px; background: rgba(140,79,255,0.035); }
+    .v-sub { position: absolute; border: 3px dashed #147EBA; border-radius: 12px; background: rgba(20,126,186,0.05); }
+    .v-sub.pub { border-color: #6A9A0E; background: rgba(122,161,22,0.06); }
+    .v-tag { position: absolute; left: 14px; top: -17px; background: #fff; padding: 0 10px; font-size: 24px; font-weight: 800; line-height: 30px; color: #6A3CC9; border-radius: 8px; white-space: nowrap; }
+    .v-sub .v-tag { color: #0F5E8C; }
+    .v-sub.pub .v-tag { color: #4D7209; }
+    .v-eni { position: absolute; width: 84px; height: 48px; border-radius: 10px; background: #232F3E; color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 0 0 2px #232F3E; }
+    .v-eni.ep { background: #4B5B70; box-shadow: 0 0 0 2px #4B5B70; }
+    .c-gw { background: #fff; color: #3F8624; border: 4px dashed #3F8624; }
+    .c-gw small { color: #3F8624; }
+    .c-ep small { font-size: 23px; }
+    .v-rt { position: absolute; background: #fff; border: 2px solid #8C99AA; border-radius: 12px; overflow: hidden; font-size: 24px; font-weight: 700; color: #3B4B5F; }
+    .v-rt .h { background: #EEF1F5; padding: 4px 14px; font-weight: 800; color: #232F3E; }
+    .v-rt .r { padding: 4px 14px; border-top: 1px solid #E4E7EC; font-family: "DejaVu Sans Mono", "Noto Sans JP", monospace; white-space: nowrap; }
+    .v-rt .r.hl { background: #E3F4EA; color: #1F6B41; }
+    .v-rt .r.ng { background: #FBE7E5; color: #A93226; }
+    .v-cloud { border-radius: 60px; }
+    .v-panel { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; overflow: hidden; }
+    .v-panel .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .v-panel .cam img { display: block; }
+    .v-panel .src { position: absolute; right: 12px; top: 10px; z-index: 2; font-size: 22px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 10px; padding: 2px 12px; }
+    .k-svg .ln.p { stroke: #5B3FA0; } .k-svg .ln.b { stroke: #2F6FB5; }
+    #root > .k-card, #root > .v-vpc, #root > .v-sub, #root > .v-panel { z-index: 1; }
+    #root > .k-box, #root > .k-chip, #root > .v-eni, #root > .k-x, #root > .k-v, #root > .k-t, #root > .v-rt, #root > .v-code, #root > .v-title { z-index: 4; }
+    .v-ec2f { position: absolute; border: 4px solid #ED7100; border-radius: 18px; background: #FFF6EE; }
+    .v-ec2f > span { position: absolute; left: 16px; top: 6px; font-size: 28px; font-weight: 800; color: #B85400; }
+    #root > .v-ec2f { z-index: 1; }
+    /* ---- video03 追加：図の中のハイライト枠（カメラと一緒に動く。座標は画像の px） ---- */
+    .v-panel .cam .v-hl { position: absolute; border: 12px solid #E8772E; border-radius: 26px; box-shadow: 0 0 0 10px rgba(232,119,46,0.22); opacity: 0; }
+    .v-panel .cam .v-hl.r { border-color: #C0392B; box-shadow: 0 0 0 10px rgba(192,57,43,0.20); }
+    .v-panel .cam .v-hl.g { border-color: #2E8B57; box-shadow: 0 0 0 10px rgba(46,139,87,0.20); }
+    .v-opt { box-sizing: border-box; position: absolute; background: #fff; border: 3px solid #D0D5DD; border-radius: 18px; padding: 16px 26px 16px 100px; font-size: 27px; font-weight: 600; line-height: 1.45; color: #232F3E; }
+    .v-opt .k { position: absolute; left: 22px; top: 18px; width: 58px; height: 58px; border-radius: 12px; background: #232F3E; color: #fff; font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .v-tbl { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; overflow: hidden; }
+    .v-tbl .tr { display: grid; border-top: 1px solid #E4E7EC; }
+    .v-tbl .tr > div { padding: 12px 20px; font-size: 26px; font-weight: 600; line-height: 1.35; color: #232F3E; display: flex; align-items: center; }
+    .v-tbl .th > div { background: #232F3E; color: #fff; font-weight: 800; }
+    .v-tbl .tr > div:first-child { font-weight: 800; }
+    #root > .v-opt, #root > .v-tbl { z-index: 2; }
+
+    /* ---- v3 proto: HTML/CSS native diagrams ---- */
+    .v-tag { top:10px; padding:6px 10px 2px; }
+    .proto-hl { position:absolute; border:10px solid #E8772E; border-radius:22px; box-shadow:0 0 0 8px rgba(232,119,46,.20); opacity:0; z-index:6; pointer-events:none; }
+    .proto-hl.red { border-color:#C0392B; box-shadow:0 0 0 8px rgba(192,57,43,.18); }
+    .proto-hl.green { border-color:#2E8B57; box-shadow:0 0 0 8px rgba(46,139,87,.18); }
+    .proto-hl.blue { border-color:#2F6FB5; box-shadow:0 0 0 8px rgba(47,111,181,.18); }
+    .proto-hl.purple { border-color:#8C4FFF; box-shadow:0 0 0 8px rgba(140,79,255,.18); }
+    .proto-az { position:absolute; border:2px solid #B8C2CC; border-radius:14px; background:rgba(255,255,255,.45); }
+    .proto-az > span { position:absolute; right:12px; top:-16px; background:#fff; padding:0 10px; font-size:24px; font-weight:800; color:#5A6B7F; border-radius:8px; }
+    .proto-rule { position:absolute; height:6px; background:#E8772E; border-radius:4px; }
+    .proto-line { position:absolute; overflow:visible; z-index:3; opacity:0; }
+    .digit-card { position:absolute; width:190px; height:115px; border-radius:22px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:58px; font-weight:900; box-shadow:0 8px 22px rgba(35,47,62,.12); z-index:4; }
+    .cidr-row { position:absolute; height:76px; display:flex; align-items:center; gap:9px; z-index:4; }
+    .cidr-slash { width:125px; font-size:38px; font-weight:900; color:#232F3E; }
+    .cidr-cell { width:90px; height:68px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:900; }
+    .cidr-cell.fixed { color:#fff; background:#232F3E; }
+    .cidr-cell.free { color:#8C99AA; background:#E7EBF0; border:2px dashed #AAB5C0; }
+    .cidr-dot { font-size:36px; font-weight:900; color:#6B7C93; }
+    .cidr-count { margin-left:28px; font-size:32px; font-weight:900; color:#E8772E; white-space:nowrap; }
+    .ip-block { position:absolute; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px; z-index:4; }
+    .ip-block b { font-size:31px; line-height:1.15; }
+    .ip-block span { font-size:24px; font-weight:800; line-height:1.2; margin-top:5px; }
+    .ip-block.reserved { background:#FBE7E5; color:#A93226; border:3px solid #C0392B; }
+    .ip-block.usable { background:#E3F4EA; color:#1F6B41; border:3px solid #2E8B57; }
+    .mono { font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table { width:100%; display:grid; grid-template-columns:1fr; gap:0; font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table > div { display:grid; grid-template-columns:2fr 1.2fr .8fr; border-top:1px solid #D0D5DD; padding:9px 0; }
+    .slice-table > div:first-child { border-top:0; }
+    .slice-table .th { color:#fff; background:#232F3E; border-radius:10px; font-weight:900; }
+    .sum-num { position:absolute; width:76px; height:76px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:900; z-index:4; }
+    .q-chip { position:absolute; width:88px; height:64px; border-radius:16px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:29px; font-weight:900; }
+    .octet-grid { position:absolute; z-index:4; }
+    .octet-cell { position:absolute; border-radius:5px; background:#2F6FB5; opacity:.78; }
+    #root > .octet-grid, #root > .digit-card, #root > .cidr-row, #root > .ip-block, #root > .sum-num, #root > .q-chip, #root > .proto-az { z-index:4; }
+    .proto-az > span { top:10px; padding:6px 10px 2px; }
+
+
+  </style>
+  <div id="root" data-composition-id="p06" data-width="1920" data-height="1080">
+    <div id="p06-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
+<div id="p06-e2" class="v-title" style="left:270px;top:98px">5. ルートテーブル</div>
+<div id="p06-e3" class="v-vpc" style="left:80px;top:180px;width:820px;height:640px"><span class="v-tag">VPC 10.0.0.0/16</span></div>
+<div id="p06-e4" class="v-sub pub" style="left:145px;top:275px;width:660px;height:115px"><span class="v-tag">パブリック 1a</span></div>
+<div id="p06-e5" class="v-eni" style="left:705px;top:333px">ENI</div>
+<div id="p06-e6" class="v-sub pub" style="left:145px;top:425px;width:660px;height:115px"><span class="v-tag">パブリック 1c</span></div>
+<div id="p06-e7" class="v-eni" style="left:705px;top:483px">ENI</div>
+<div id="p06-e8" class="v-sub" style="left:145px;top:575px;width:660px;height:115px"><span class="v-tag">プライベート 1a</span></div>
+<div id="p06-e9" class="v-eni" style="left:705px;top:633px">ENI</div>
+<div id="p06-e10" class="v-sub" style="left:145px;top:725px;width:660px;height:115px"><span class="v-tag">プライベート 1c</span></div>
+<div id="p06-e11" class="v-eni" style="left:705px;top:783px">ENI</div>
+<div id="p06-e12" class="v-rt" style="left:1010px;top:245px;width:360px"><div class="h">パブリックRT（共有）</div><div class="r">10.0.0.0/16 → local</div><div class="r">0.0.0.0/0 → IGW</div></div>
+<div id="p06-e13" class="v-rt" style="left:1010px;top:500px;width:360px"><div class="h">プライベートRT 1a</div><div class="r">10.0.0.0/16 → local</div><div class="r">0.0.0.0/0 → NAT 1a</div></div>
+<div id="p06-e14" class="v-rt" style="left:1010px;top:725px;width:360px"><div class="h">プライベートRT 1c</div><div class="r">10.0.0.0/16 → local</div><div class="r">0.0.0.0/0 → NAT 1c</div></div>
+<div id="p06-e15" class="v-rt" style="left:1450px;top:410px;width:340px"><div class="h">メインRT</div><div class="r">10.0.0.0/16 → local</div></div>
+<svg id="p06-e16" class="proto-line" style="left:805px;top:320px;width:205px;height:12px"><line x1="0" y1="12" x2="205" y2="0" stroke="#6A9A0E" stroke-width="5" stroke-linecap="round" /><circle cx="205" cy="0" r="8" fill="#6A9A0E"/></svg>
+<svg id="p06-e17" class="proto-line" style="left:805px;top:320px;width:205px;height:162px"><line x1="0" y1="162" x2="205" y2="0" stroke="#6A9A0E" stroke-width="5" stroke-linecap="round" /><circle cx="205" cy="0" r="8" fill="#6A9A0E"/></svg>
+<svg id="p06-e18" class="proto-line" style="left:805px;top:575px;width:205px;height:57px"><line x1="0" y1="57" x2="205" y2="0" stroke="#147EBA" stroke-width="5" stroke-linecap="round" /><circle cx="205" cy="0" r="8" fill="#147EBA"/></svg>
+<svg id="p06-e19" class="proto-line" style="left:805px;top:782px;width:205px;height:18px"><line x1="0" y1="0" x2="205" y2="18" stroke="#147EBA" stroke-width="5" stroke-linecap="round" /><circle cx="205" cy="18" r="8" fill="#147EBA"/></svg>
+<div id="p06-e20" class="k-card" style="left:200px;top:880px;width:480px;height:78px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#2F6FB5;border-width:4px;background:#fff;"><div>① サブネットは同時に1つだけ</div></div>
+<div id="p06-e21" class="k-card" style="left:720px;top:880px;width:480px;height:78px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#2E8B57;border-width:4px;background:#fff;"><div>② 1つのRTは共有できる</div></div>
+<div id="p06-e22" class="k-card" style="left:1240px;top:880px;width:480px;height:78px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:26px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#E8772E;border-width:4px;background:#fff;"><div>③ 紐づけなし ＝ メイン</div></div>
+<div id="p06-e23" class="proto-hl green" style="left:1010px;top:245px;width:360px;height:120px"></div>
+<div id="p06-e24" class="proto-hl green" style="left:1010px;top:245px;width:360px;height:180px"></div>
+<div id="p06-e25" class="proto-hl orange" style="left:1010px;top:500px;width:360px;height:180px"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+        fi("#p06-e1", 0.1);
+    fi("#p06-e2", 0.15);
+    fi("#p06-e3", 0.2);
+    fi("#p06-e4", 0.3);
+    pop("#p06-e5", 0.4);
+    fi("#p06-e6", 0.38);
+    pop("#p06-e7", 0.48000000000000004);
+    fi("#p06-e8", 0.45999999999999996);
+    pop("#p06-e9", 0.56);
+    fi("#p06-e10", 0.54);
+    pop("#p06-e11", 0.64);
+    fi("#p06-e12", 0.7);
+    fi("#p06-e13", 0.85);
+    fi("#p06-e14", 1.0);
+    fi("#p06-e15", 1.15);
+    fa("#p06-e16", 1.0);
+    fa("#p06-e17", 1.0);
+    fa("#p06-e18", 1.1);
+    fa("#p06-e19", 1.2);
+    fi("#p06-e20", 3.227+3.00);
+    fi("#p06-e21", 3.227+6.50);
+    fi("#p06-e22", 3.227+10.00);
+    fa("#p06-e23", 20.715+0.50);
+    fo("#p06-e23", 20.715+5.30);
+    fa("#p06-e24", 27.323+0.60);
+    fo("#p06-e24", 27.323+5.00);
+    fa("#p06-e25", 27.323+5.20);
+    fo("#p06-e25", 42.107);
+    tl.to({}, { duration: 42.9 }, 0);
+    window.__timelines["p06"] = tl;
+  </script>
+</template>

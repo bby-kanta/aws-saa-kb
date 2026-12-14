@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q01d2" data-width="1920" data-height="1080">
+    <div id="q01d2-e1" class="k-chip dark" style="left:80px;top:96px">Q1</div>
+<div id="q01d2-e2" class="v-title" style="left:270px;top:98px">深掘り②：予約の5つ</div>
+<div id="q01d2-e3" class="ip-block reserved" style="left:150px;top:260px;width:108px;height:150px"><b>.0</b><span>ネットワーク</span></div>
+<div id="q01d2-e4" class="ip-block reserved" style="left:266px;top:260px;width:108px;height:150px"><b>.1</b><span>VPCルーター</span></div>
+<div id="q01d2-e5" class="ip-block reserved" style="left:382px;top:260px;width:108px;height:150px"><b>.2</b><span>DNS</span></div>
+<div id="q01d2-e6" class="ip-block reserved" style="left:498px;top:260px;width:108px;height:150px"><b>.3</b><span>将来用</span></div>
+<div id="q01d2-e7" class="ip-block usable" style="left:622px;top:260px;width:1032px;height:150px"><b>.4 〜 .254</b><span>使える 251個</span></div>
+<div id="q01d2-e8" class="ip-block reserved" style="left:1662px;top:260px;width:108px;height:150px"><b>.255</b><span>末尾</span></div>
+<div id="q01d2-e9" class="k-box c-ec2" style="left:650px;top:452px;width:220px;height:92px;font-size:28px">EC2<small>10.0.10.4</small></div>
+<div id="q01d2-e10" class="v-eni" style="left:798px;top:496px">ENI</div>
+<div id="q01d2-e11" class="k-card" style="left:1080px;top:500px;width:500px;height:82px;display:flex;align-items:center;justify-content:center;padding:10px;font-size:25px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#C0392B;border-width:4px;background:#fff;"><div><b>.0</b>　ネットワークアドレス</div></div>
+<div id="q01d2-e12" class="proto-hl red" style="left:142px;top:252px;width:124px;height:166px"></div>
+<div id="q01d2-e13" class="k-card" style="left:1080px;top:596px;width:500px;height:82px;display:flex;align-items:center;justify-content:center;padding:10px;font-size:25px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#C0392B;border-width:4px;background:#fff;"><div><b>.1</b>　VPCのルーター</div></div>
+<div id="q01d2-e14" class="proto-hl red" style="left:258px;top:252px;width:124px;height:166px"></div>
+<div id="q01d2-e15" class="k-card" style="left:1080px;top:692px;width:500px;height:82px;display:flex;align-items:center;justify-content:center;padding:10px;font-size:25px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#C0392B;border-width:4px;background:#fff;"><div><b>.2</b>　DNSサーバー</div></div>
+<div id="q01d2-e16" class="proto-hl red" style="left:374px;top:252px;width:124px;height:166px"></div>
+<div id="q01d2-e17" class="k-card" style="left:1080px;top:788px;width:500px;height:82px;display:flex;align-items:center;justify-content:center;padding:10px;font-size:25px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#C0392B;border-width:4px;background:#fff;"><div><b>.3</b>　将来のための予約</div></div>
+<div id="q01d2-e18" class="proto-hl red" style="left:490px;top:252px;width:124px;height:166px"></div>
+<div id="q01d2-e19" class="k-card" style="left:1472px;top:510px;width:340px;height:105px;display:flex;align-items:center;justify-content:center;padding:12px;font-size:25px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#C0392B;border-width:4px;background:#fff;"><div><b>.255</b><br>ブロードキャスト用</div></div>
+<div id="q01d2-e20" class="proto-hl red" style="left:1654px;top:252px;width:124px;height:166px"></div>
+<div id="q01d2-e21" class="k-card" style="left:530px;top:700px;width:860px;height:120px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:38px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#2E8B57;border-width:4px;background:#fff;"><div>最初に使えるのは <b style='color:#2E8B57'>10.0.10.4</b></div></div>
+<div id="q01d2-e22" class="k-t " style="left:290px;top:875px;font-size:28px;color:#5A6B7F;font-weight:700;text-align:center;line-height:1.42;width:1340px;">DNSサーバーは、正確には VPC の CIDR の先頭に 2 を足したアドレス</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+        fi("#q01d2-e1", 0.1);
+    fi("#q01d2-e2", 0.15);
+    pop("#q01d2-e3", ({{q01d2-01}}+0.60)+0.00);
+    pop("#q01d2-e4", ({{q01d2-01}}+0.60)+0.15);
+    pop("#q01d2-e5", ({{q01d2-01}}+0.60)+0.30);
+    pop("#q01d2-e6", ({{q01d2-01}}+0.60)+0.45);
+    pop("#q01d2-e7", ({{q01d2-01}}+0.60)+0.65);
+    pop("#q01d2-e8", ({{q01d2-01}}+0.60)+0.85);
+    fi("#q01d2-e9", ({{q01d2-01}}+0.60)+1.10);
+    pop("#q01d2-e10", ({{q01d2-01}}+0.60)+1.10);
+    fi("#q01d2-e11", {{q01d2-02}}+0.60);
+    fo("#q01d2-e11", {{q01d2-02.end}}+0.20);
+    fa("#q01d2-e12", {{q01d2-02}}+0.60);
+    fo("#q01d2-e12", {{q01d2-02}}+2.80);
+    fi("#q01d2-e13", {{q01d2-02}}+3.60);
+    fo("#q01d2-e13", {{q01d2-02.end}}+0.20);
+    fa("#q01d2-e14", {{q01d2-02}}+3.60);
+    fo("#q01d2-e14", {{q01d2-02}}+5.80);
+    fi("#q01d2-e15", {{q01d2-02}}+6.60);
+    fo("#q01d2-e15", {{q01d2-02.end}}+0.20);
+    fa("#q01d2-e16", {{q01d2-02}}+6.60);
+    fo("#q01d2-e16", {{q01d2-02}}+8.80);
+    fi("#q01d2-e17", {{q01d2-02}}+9.60);
+    fo("#q01d2-e17", {{q01d2-02.end}}+0.20);
+    fa("#q01d2-e18", {{q01d2-02}}+9.60);
+    fo("#q01d2-e18", {{q01d2-02}}+11.80);
+    fi("#q01d2-e19", {{q01d2-03}}+0.40);
+    fa("#q01d2-e20", {{q01d2-03}}+0.40);
+    fo("#q01d2-e20", {{q01d2-03.end}});
+    fi("#q01d2-e21", {{q01d2-03}}+3.20);
+    fi("#q01d2-e22", {{q01d2-02}}+12.00);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q01d2"] = tl;
+  </script>
+</template>

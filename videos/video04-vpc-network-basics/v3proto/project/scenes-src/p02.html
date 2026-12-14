@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="p02" data-width="1920" data-height="1080">
+    <div id="p02-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
+<div id="p02-e2" class="v-title" style="left:270px;top:98px">1. IP アドレスと CIDR の読み方</div>
+<div id="p02-e3" class="digit-card" style="left:430px;top:205px">10</div>
+<div id="p02-e4" class="k-t " style="left:640px;top:232px;font-size:48px;color:#6B7C93;font-weight:900;text-align:left;line-height:1.42;white-space:nowrap;">.</div>
+<div id="p02-e5" class="digit-card" style="left:700px;top:205px">0</div>
+<div id="p02-e6" class="k-t " style="left:910px;top:232px;font-size:48px;color:#6B7C93;font-weight:900;text-align:left;line-height:1.42;white-space:nowrap;">.</div>
+<div id="p02-e7" class="digit-card" style="left:970px;top:205px">10</div>
+<div id="p02-e8" class="k-t " style="left:1180px;top:232px;font-size:48px;color:#6B7C93;font-weight:900;text-align:left;line-height:1.42;white-space:nowrap;">.</div>
+<div id="p02-e9" class="digit-card" style="left:1240px;top:205px">5</div>
+<div id="p02-e10" class="k-card" style="left:310px;top:355px;width:1300px;height:92px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#2F6FB5;border-width:4px;background:#fff;"><div>IP アドレスは <b>0〜255 の数字を4つ</b>並べたもの</div></div>
+<div id="p02-e11" class="k-card" style="left:310px;top:475px;width:1300px;height:92px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#E8772E;border-width:4px;background:#fff;"><div><b>/ の数字</b> ＝ 前から何個目の数字までを固定するか</div></div>
+<div id="p02-e12" class="cidr-row" style="left:230px;top:620px;width:1500px;opacity:1"><div class="cidr-slash">/8</div><div class="cidr-cell fixed">10</div><div class="cidr-dot">.</div><div class="cidr-cell free">○</div><div class="cidr-dot">.</div><div class="cidr-cell free">○</div><div class="cidr-dot">.</div><div class="cidr-cell free">○</div><div class="cidr-count">約1677万個</div></div>
+<div id="p02-e13" class="cidr-row" style="left:230px;top:715px;width:1500px;opacity:1"><div class="cidr-slash">/16</div><div class="cidr-cell fixed">10</div><div class="cidr-dot">.</div><div class="cidr-cell fixed">0</div><div class="cidr-dot">.</div><div class="cidr-cell free">○</div><div class="cidr-dot">.</div><div class="cidr-cell free">○</div><div class="cidr-count">6万5536個</div></div>
+<div id="p02-e14" class="cidr-row" style="left:230px;top:810px;width:1500px;opacity:1"><div class="cidr-slash">/24</div><div class="cidr-cell fixed">10</div><div class="cidr-dot">.</div><div class="cidr-cell fixed">0</div><div class="cidr-dot">.</div><div class="cidr-cell fixed">10</div><div class="cidr-dot">.</div><div class="cidr-cell free">○</div><div class="cidr-count">256個</div></div>
+<div id="p02-e15" class="k-card" style="left:430px;top:925px;width:1060px;height:70px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:30px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#232F3E;border-width:4px;background:#fff;"><div>固定する数字が多いほど、範囲は小さい</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+        fi("#p02-e1", 0.1);
+    fi("#p02-e2", 0.15);
+    pop("#p02-e3", {{p02-02}}+1.00);
+    fi("#p02-e4", {{p02-02}}+1.00);
+    pop("#p02-e5", {{p02-02}}+1.35);
+    fi("#p02-e6", {{p02-02}}+1.35);
+    pop("#p02-e7", {{p02-02}}+1.70);
+    fi("#p02-e8", {{p02-02}}+1.70);
+    pop("#p02-e9", {{p02-02}}+2.05);
+    fi("#p02-e10", {{p02-02}}+4.00);
+    fi("#p02-e11", {{p02-03}}+0.80);
+    fi("#p02-e12", {{p02-04}}+0.40);
+    fi("#p02-e13", {{p02-05}}+0.40);
+    fi("#p02-e14", {{p02-06}}+0.40);
+    fi("#p02-e15", {{p02-07}}+0.50);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["p02"] = tl;
+  </script>
+</template>

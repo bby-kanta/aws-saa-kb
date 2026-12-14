@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q01b" data-width="1920" data-height="1080">
+    <div id="q01b-e1" class="k-chip dark" style="left:80px;top:96px">Q1</div>
+<div id="q01b-e2" class="v-title" style="left:270px;top:98px">正解</div>
+<div id="q01b-e3" class="v-opt" style="left:90px;top:220px;width:450px;min-height:105px;font-size:30px;border-color:#D0D5DD"><span class="k">A</span>256 台</div>
+<div id="q01b-e4" class="k-x" style="left:500px;top:245px">✕</div>
+<div id="q01b-e5" class="v-opt" style="left:90px;top:370px;width:450px;min-height:105px;font-size:30px;border-color:#D0D5DD"><span class="k">B</span>254 台</div>
+<div id="q01b-e6" class="k-x" style="left:500px;top:395px">✕</div>
+<div id="q01b-e7" class="v-opt" style="left:90px;top:520px;width:450px;min-height:105px;font-size:30px;border-color:#D0D5DD"><span class="k">D</span>252 台</div>
+<div id="q01b-e8" class="k-x" style="left:500px;top:545px">✕</div>
+<div id="q01b-e9" class="v-opt" style="left:650px;top:235px;width:620px;min-height:165px;font-size:54px;border-color:#2E8B57"><span class="k">C</span>251 台</div>
+<div id="q01b-e10" class="k-chip ok" style="left:865px;top:175px;font-size:38px">正解 C</div>
+<div id="q01b-e11" class="k-t " style="left:720px;top:470px;font-size:34px;color:#232F3E;font-weight:800;text-align:left;line-height:1.42;width:900px;">10.0.10.0/24 の中身</div>
+<div id="q01b-e12" class="ip-block reserved" style="left:650px;top:535px;width:108px;height:130px"><b>.0</b><span>ネットワーク</span></div>
+<div id="q01b-e13" class="ip-block reserved" style="left:766px;top:535px;width:108px;height:130px"><b>.1</b><span>VPCルーター</span></div>
+<div id="q01b-e14" class="ip-block reserved" style="left:882px;top:535px;width:108px;height:130px"><b>.2</b><span>DNS</span></div>
+<div id="q01b-e15" class="ip-block reserved" style="left:998px;top:535px;width:108px;height:130px"><b>.3</b><span>将来用</span></div>
+<div id="q01b-e16" class="ip-block usable" style="left:1122px;top:535px;width:442px;height:130px"><b>.4 〜 .254</b><span>使える 251個</span></div>
+<div id="q01b-e17" class="ip-block reserved" style="left:1572px;top:535px;width:108px;height:130px"><b>.255</b><span>末尾</span></div>
+<div id="q01b-e18" class="k-card" style="left:650px;top:760px;width:1030px;height:100px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:32px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#2E8B57;border-width:4px;background:#fff;"><div><span class='mono'>256 − 5 ＝ <b style='color:#2E8B57'>251</b></span>　使えるのは .4〜.254</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+        fi("#q01b-e1", 0.1);
+    fi("#q01b-e2", 0.15);
+    fi("#q01b-e3", 0.3);
+    pop("#q01b-e4", 0.45);
+    fi("#q01b-e5", 0.3);
+    pop("#q01b-e6", 0.53);
+    fi("#q01b-e7", 0.3);
+    pop("#q01b-e8", 0.61);
+    fi("#q01b-e9", 0.25);
+    pop("#q01b-e10", 0.4);
+    fi("#q01b-e11", {{q01b-02}}+0.40);
+    pop("#q01b-e12", ({{q01b-02}}+0.80)+0.00);
+    pop("#q01b-e13", ({{q01b-02}}+0.80)+0.15);
+    pop("#q01b-e14", ({{q01b-02}}+0.80)+0.30);
+    pop("#q01b-e15", ({{q01b-02}}+0.80)+0.45);
+    pop("#q01b-e16", ({{q01b-02}}+0.80)+0.65);
+    pop("#q01b-e17", ({{q01b-02}}+0.80)+0.85);
+    fi("#q01b-e18", {{q01b-02}}+7.20);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q01b"] = tl;
+  </script>
+</template>

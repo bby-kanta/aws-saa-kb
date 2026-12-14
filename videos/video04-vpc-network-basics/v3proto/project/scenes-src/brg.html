@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="brg" data-width="1920" data-height="1080">
+    <div id="brg-e1" class="k-t " style="left:480px;top:350px;font-size:76px;color:#232F3E;font-weight:900;text-align:center;line-height:1.42;width:960px;">では、11問です</div>
+<div id="brg-e2" class="q-chip" style="left:310px;top:540px">Q1</div>
+<div id="brg-e3" class="q-chip" style="left:428px;top:540px">Q2</div>
+<div id="brg-e4" class="q-chip" style="left:546px;top:540px">Q3</div>
+<div id="brg-e5" class="q-chip" style="left:664px;top:540px">Q4</div>
+<div id="brg-e6" class="q-chip" style="left:782px;top:540px">Q5</div>
+<div id="brg-e7" class="q-chip" style="left:900px;top:540px">Q6</div>
+<div id="brg-e8" class="q-chip" style="left:1018px;top:540px">Q7</div>
+<div id="brg-e9" class="q-chip" style="left:1136px;top:540px">Q8</div>
+<div id="brg-e10" class="q-chip" style="left:1254px;top:540px">Q9</div>
+<div id="brg-e11" class="q-chip" style="left:1372px;top:540px">Q10</div>
+<div id="brg-e12" class="q-chip" style="left:1490px;top:540px">Q11</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+        fi("#brg-e1", 0.35);
+    pop("#brg-e2", 0.85);
+    pop("#brg-e3", 0.9099999999999999);
+    pop("#brg-e4", 0.97);
+    pop("#brg-e5", 1.03);
+    pop("#brg-e6", 1.0899999999999999);
+    pop("#brg-e7", 1.15);
+    pop("#brg-e8", 1.21);
+    pop("#brg-e9", 1.27);
+    pop("#brg-e10", 1.33);
+    pop("#brg-e11", 1.3900000000000001);
+    pop("#brg-e12", 1.45);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["brg"] = tl;
+  </script>
+</template>
