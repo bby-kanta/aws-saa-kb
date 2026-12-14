@@ -1,6 +1,6 @@
 # CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問
 
-- YouTube: https://youtu.be/WllHDTQscvU（公開、チャンネル: 燕プログラマー）
+- YouTube: https://youtu.be/xxKSO-Z9ggE（公開、チャンネル: 燕プログラマー）
 - 尺: 46:52（1920×1080、30 fps）。VPC ネットワーク基礎の特別回（出題セットに紐づかない。オリジナル問題 Q1〜Q5 と、過去の出題から Q6〜Q11）
 - 元にした素材: 勉強 Bot（てつや）の特別レッスン「VPC ネットワーク基礎」（[topics/vpc-basics.md](../../topics/vpc-basics.md)）、図 Bot（虫眼鏡）の 2026-12-12〜13 の会話。出典の一覧は [sources.md](sources.md)
 - 制作日: 2026-12-13（JST）、アップ日時: 2026-12-13 10:52（JST）。サムネイルは [thumbnail.png](thumbnail.png)

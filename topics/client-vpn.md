@@ -87,7 +87,7 @@ video04「VPC ネットワーク基礎」解説動画用の図（D16）。aws_ec
 
 Q6（クライアント CIDR）と Q7（複数 AZ の関連付け）の深掘りで扱っています。
 
-- [CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問](../videos/video04-vpc-network-basics/README.md)（[YouTube](https://youtu.be/WllHDTQscvU)、公開、46:52）
+- [CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問](../videos/video04-vpc-network-basics/README.md)（[YouTube](https://youtu.be/xxKSO-Z9ggE)、公開、46:52）
 
 ## 関連トピック
 - [Site-to-Site VPN](site-to-site-vpn.md)：拠点のネットワークと VPC をつなぐのが Site-to-Site VPN、1 台ずつの PC をつなぐのが Client VPN

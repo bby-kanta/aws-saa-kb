@@ -3,7 +3,7 @@
 - 動画ファイル: renders/video04_full.mp4
 - サムネイル: thumbnail.png
 - 公開設定: **公開**でアップ。子ども向けではない。再生リストなし
-- YouTube: https://youtu.be/WllHDTQscvU（公開、2026-12-13 アップ。説明欄は youtube_description_upload.txt の版）
+- YouTube: https://youtu.be/xxKSO-Z9ggE（公開、2026-12-14 アップ（新ルールの v2）。説明欄は youtube_description_upload.txt の版）
 
 ## タイトル
 
