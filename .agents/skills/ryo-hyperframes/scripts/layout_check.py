@@ -24,7 +24,9 @@ def err(rule, where, msg):
 
 
 def diagonal_allowed(attrs):
-    return attrs.get("data-allow-diagonal", "").lower() in {"1", "true", "yes"} and bool(attrs.get("data-diagonal-reason", "").strip())
+    allow = attrs.get("data-allow-diagonal") or ""
+    reason = attrs.get("data-diagonal-reason") or ""
+    return allow == "true" and bool(reason.strip())
 
 
 def style_px(style, key):

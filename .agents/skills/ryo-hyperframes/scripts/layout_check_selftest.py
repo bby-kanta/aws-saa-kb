@@ -20,6 +20,8 @@ CURVED = OK.replace("M100 100 L300 100 L300 240 L500 240", "M100 100 C150 140 20
 UNMARKED_LINE = OK.replace('<path id="a1" d="M100 100 L300 100 L300 240 L500 240" marker-end="url(#a)"/>', '<line id="l1" x1="100" y1="100" x2="300" y2="140" />')
 ALLOWED_DIAGONAL = DIAGONAL.replace('marker-end="url(#a)"', 'marker-end="url(#a)" data-allow-diagonal="true" data-diagonal-reason="直角経路が接続先をまたぐため"')
 MISSING_REASON = DIAGONAL.replace('marker-end="url(#a)"', 'marker-end="url(#a)" data-allow-diagonal="true"')
+VALUELESS_ALLOW = DIAGONAL.replace('marker-end="url(#a)"', 'marker-end="url(#a)" data-allow-diagonal data-diagonal-reason="直角経路が接続先をまたぐため"')
+YES_ALLOW = DIAGONAL.replace('marker-end="url(#a)"', 'marker-end="url(#a)" data-allow-diagonal="yes" data-diagonal-reason="直角経路が接続先をまたぐため"')
 
 cases = [
     ("orthogonal connector and full-screen diagram", OK, 0, set()),
@@ -29,6 +31,8 @@ cases = [
     ("diagonal line without a marker", UNMARKED_LINE, 1, {"diagonal_arrow"}),
     ("annotated diagonal exception", ALLOWED_DIAGONAL, 0, set()),
     ("diagonal exception without a reason", MISSING_REASON, 1, {"diagonal_arrow"}),
+    ("valueless diagonal allowance", VALUELESS_ALLOW, 1, {"diagonal_arrow"}),
+    ("non-true diagonal allowance", YES_ALLOW, 1, {"diagonal_arrow"}),
 ]
 
 bad = 0
