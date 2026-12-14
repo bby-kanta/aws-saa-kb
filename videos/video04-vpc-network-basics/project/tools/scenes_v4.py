@@ -657,6 +657,14 @@ def generate():
         sid=sc["id"]
         if sid not in special:
             generic_scene(sid)
+    # HTML/CSS ネイティブ図の v3 シーンを、PNG ベースの生成結果へ上書きする。
+    # 概念・数値・包含関係の事前学習と Q1 は v3、実務構成中心の Q2 以降は PNG 図を使う。
+    import shutil
+    overrides = P / "scenes-v3-overrides"
+    if overrides.exists():
+        for src in overrides.glob("*.html"):
+            shutil.copy2(src, P / "scenes-src" / src.name)
+
     # 必須シーンが全部あるか、禁則語が画面ソースに入っていないかを確かめる
     missing=[sc["id"] for sc in SCENES if not (P/f"scenes-src/{sc['id']}.html").exists()]
     if missing: raise SystemExit("missing scenes: "+",".join(missing))

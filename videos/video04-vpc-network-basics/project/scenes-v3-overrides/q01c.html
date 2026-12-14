@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+    /* ---- v3 proto: HTML/CSS native diagrams ---- */
+    .v-tag { top:10px; padding:6px 10px 2px; }
+    .proto-hl { position:absolute; border:10px solid #E8772E; border-radius:22px; box-shadow:0 0 0 8px rgba(232,119,46,.20); opacity:0; z-index:6; pointer-events:none; }
+    .proto-hl.red { border-color:#C0392B; box-shadow:0 0 0 8px rgba(192,57,43,.18); }
+    .proto-hl.green { border-color:#2E8B57; box-shadow:0 0 0 8px rgba(46,139,87,.18); }
+    .proto-hl.blue { border-color:#2F6FB5; box-shadow:0 0 0 8px rgba(47,111,181,.18); }
+    .proto-hl.purple { border-color:#8C4FFF; box-shadow:0 0 0 8px rgba(140,79,255,.18); }
+    .proto-az { position:absolute; border:2px solid #B8C2CC; border-radius:14px; background:rgba(255,255,255,.45); }
+    .proto-az > span { position:absolute; right:12px; top:-16px; background:#fff; padding:0 10px; font-size:24px; font-weight:800; color:#5A6B7F; border-radius:8px; }
+    .proto-rule { position:absolute; height:6px; background:#E8772E; border-radius:4px; }
+    .proto-line { position:absolute; overflow:visible; z-index:3; opacity:0; }
+    .digit-card { position:absolute; width:190px; height:115px; border-radius:22px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:58px; font-weight:900; box-shadow:0 8px 22px rgba(35,47,62,.12); z-index:4; }
+    .cidr-row { position:absolute; height:76px; display:flex; align-items:center; gap:9px; z-index:4; }
+    .cidr-slash { width:125px; font-size:38px; font-weight:900; color:#232F3E; }
+    .cidr-cell { width:90px; height:68px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:900; }
+    .cidr-cell.fixed { color:#fff; background:#232F3E; }
+    .cidr-cell.free { color:#8C99AA; background:#E7EBF0; border:2px dashed #AAB5C0; }
+    .cidr-dot { font-size:36px; font-weight:900; color:#6B7C93; }
+    .cidr-count { margin-left:28px; font-size:32px; font-weight:900; color:#E8772E; white-space:nowrap; }
+    .ip-block { position:absolute; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px; z-index:4; }
+    .ip-block b { font-size:31px; line-height:1.15; }
+    .ip-block span { font-size:24px; font-weight:800; line-height:1.2; margin-top:5px; }
+    .ip-block.reserved { background:#FBE7E5; color:#A93226; border:3px solid #C0392B; }
+    .ip-block.usable { background:#E3F4EA; color:#1F6B41; border:3px solid #2E8B57; }
+    .mono { font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table { width:100%; display:grid; grid-template-columns:1fr; gap:0; font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table > div { display:grid; grid-template-columns:2fr 1.2fr .8fr; border-top:1px solid #D0D5DD; padding:9px 0; }
+    .slice-table > div:first-child { border-top:0; }
+    .slice-table .th { color:#fff; background:#232F3E; border-radius:10px; font-weight:900; }
+    .sum-num { position:absolute; width:76px; height:76px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:900; z-index:4; }
+    .q-chip { position:absolute; width:88px; height:64px; border-radius:16px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:29px; font-weight:900; }
+    .octet-grid { position:absolute; z-index:4; }
+    .octet-cell { position:absolute; border-radius:5px; background:#2F6FB5; opacity:.78; }
+    #root > .octet-grid, #root > .digit-card, #root > .cidr-row, #root > .ip-block, #root > .sum-num, #root > .q-chip, #root > .proto-az { z-index:4; }
+    .proto-az > span { top:10px; padding:6px 10px 2px; }
+
+
+  </style>
+  <div id="root" data-composition-id="q01c" data-width="1920" data-height="1080">
+    <div id="q01c-e1" class="k-chip dark" style="left:80px;top:96px">Q1</div>
+<div id="q01c-e2" class="v-title" style="left:270px;top:98px">陥りやすいポイント</div>
+<div id="q01c-e3" class="v-opt" style="left:130px;top:210px;width:700px;min-height:130px;font-size:42px;border-color:#E8B93E"><span class="k">B</span>254 台</div>
+<div id="q01c-e4" class="k-chip warn" style="left:870px;top:245px;font-size:32px">つまずきやすい</div>
+<div id="q01c-e5" class="k-card" style="left:130px;top:390px;width:900px;height:160px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#E8B93E;border-width:4px;background:#fff;"><div>オンプレミスの感覚で<br><b>先頭と末尾の2つだけ</b>を引くと 254</div></div>
+<div id="q01c-e6" class="k-card" style="left:1070px;top:390px;width:700px;height:160px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#2E8B57;border-width:4px;background:#fff;"><div>AWS は <b>5つ</b>予約する<br><b style='color:#2E8B57'>251</b> と数字ごと覚える</div></div>
+<div id="q01c-e7" class="v-opt" style="left:180px;top:650px;width:520px;min-height:105px;font-size:32px;border-color:#D0D5DD"><span class="k">A</span>256 台</div>
+<div id="q01c-e8" class="k-t " style="left:730px;top:675px;font-size:30px;color:#A93226;font-weight:800;text-align:left;line-height:1.42;white-space:nowrap;">予約を引き忘れ</div>
+<div id="q01c-e9" class="v-opt" style="left:180px;top:810px;width:520px;min-height:105px;font-size:32px;border-color:#D0D5DD"><span class="k">D</span>252 台</div>
+<div id="q01c-e10" class="k-t " style="left:730px;top:835px;font-size:30px;color:#A93226;font-weight:800;text-align:left;line-height:1.42;white-space:nowrap;">末尾の1つを忘れた数</div>
+<div id="q01c-e11" class="ip-block reserved" style="left:1050px;top:650px;width:82px;height:115px"><b>.0</b></div>
+<div id="q01c-e12" class="ip-block reserved" style="left:1138px;top:650px;width:82px;height:115px"><b>.1</b></div>
+<div id="q01c-e13" class="ip-block reserved" style="left:1226px;top:650px;width:82px;height:115px"><b>.2</b></div>
+<div id="q01c-e14" class="ip-block reserved" style="left:1314px;top:650px;width:82px;height:115px"><b>.3</b></div>
+<div id="q01c-e15" class="ip-block usable" style="left:1408px;top:650px;width:254px;height:115px"><b>.4 〜 .254</b><span>使える 251個</span></div>
+<div id="q01c-e16" class="ip-block reserved" style="left:1668px;top:650px;width:82px;height:115px"><b>.255</b><span>末尾</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+        fi("#q01c-e1", 0.1);
+    fi("#q01c-e2", 0.15);
+    fi("#q01c-e3", 0.3);
+    pop("#q01c-e4", 0.5);
+    fi("#q01c-e5", {{q01c-02}}+0.50);
+    fi("#q01c-e6", {{q01c-02}}+4.00);
+    fi("#q01c-e7", {{q01c-03}}+0.40);
+    fi("#q01c-e8", {{q01c-03}}+0.80);
+    fi("#q01c-e9", {{q01c-03}}+2.00);
+    fi("#q01c-e10", {{q01c-03}}+2.40);
+    pop("#q01c-e11", ({{q01c-02}}+6.00)+0.00);
+    pop("#q01c-e12", ({{q01c-02}}+6.00)+0.15);
+    pop("#q01c-e13", ({{q01c-02}}+6.00)+0.30);
+    pop("#q01c-e14", ({{q01c-02}}+6.00)+0.45);
+    pop("#q01c-e15", ({{q01c-02}}+6.00)+0.65);
+    pop("#q01c-e16", ({{q01c-02}}+6.00)+0.85);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q01c"] = tl;
+  </script>
+</template>

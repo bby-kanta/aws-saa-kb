@@ -2,28 +2,63 @@
   <style>
     #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
 /*@common*/
+    /* ---- v3 proto: HTML/CSS native diagrams ---- */
+    .v-tag { top:10px; padding:6px 10px 2px; }
+    .proto-hl { position:absolute; border:10px solid #E8772E; border-radius:22px; box-shadow:0 0 0 8px rgba(232,119,46,.20); opacity:0; z-index:6; pointer-events:none; }
+    .proto-hl.red { border-color:#C0392B; box-shadow:0 0 0 8px rgba(192,57,43,.18); }
+    .proto-hl.green { border-color:#2E8B57; box-shadow:0 0 0 8px rgba(46,139,87,.18); }
+    .proto-hl.blue { border-color:#2F6FB5; box-shadow:0 0 0 8px rgba(47,111,181,.18); }
+    .proto-hl.purple { border-color:#8C4FFF; box-shadow:0 0 0 8px rgba(140,79,255,.18); }
+    .proto-az { position:absolute; border:2px solid #B8C2CC; border-radius:14px; background:rgba(255,255,255,.45); }
+    .proto-az > span { position:absolute; right:12px; top:-16px; background:#fff; padding:0 10px; font-size:24px; font-weight:800; color:#5A6B7F; border-radius:8px; }
+    .proto-rule { position:absolute; height:6px; background:#E8772E; border-radius:4px; }
+    .proto-line { position:absolute; overflow:visible; z-index:3; opacity:0; }
+    .digit-card { position:absolute; width:190px; height:115px; border-radius:22px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:58px; font-weight:900; box-shadow:0 8px 22px rgba(35,47,62,.12); z-index:4; }
+    .cidr-row { position:absolute; height:76px; display:flex; align-items:center; gap:9px; z-index:4; }
+    .cidr-slash { width:125px; font-size:38px; font-weight:900; color:#232F3E; }
+    .cidr-cell { width:90px; height:68px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:900; }
+    .cidr-cell.fixed { color:#fff; background:#232F3E; }
+    .cidr-cell.free { color:#8C99AA; background:#E7EBF0; border:2px dashed #AAB5C0; }
+    .cidr-dot { font-size:36px; font-weight:900; color:#6B7C93; }
+    .cidr-count { margin-left:28px; font-size:32px; font-weight:900; color:#E8772E; white-space:nowrap; }
+    .ip-block { position:absolute; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px; z-index:4; }
+    .ip-block b { font-size:31px; line-height:1.15; }
+    .ip-block span { font-size:24px; font-weight:800; line-height:1.2; margin-top:5px; }
+    .ip-block.reserved { background:#FBE7E5; color:#A93226; border:3px solid #C0392B; }
+    .ip-block.usable { background:#E3F4EA; color:#1F6B41; border:3px solid #2E8B57; }
+    .mono { font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table { width:100%; display:grid; grid-template-columns:1fr; gap:0; font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table > div { display:grid; grid-template-columns:2fr 1.2fr .8fr; border-top:1px solid #D0D5DD; padding:9px 0; }
+    .slice-table > div:first-child { border-top:0; }
+    .slice-table .th { color:#fff; background:#232F3E; border-radius:10px; font-weight:900; }
+    .sum-num { position:absolute; width:76px; height:76px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:900; z-index:4; }
+    .q-chip { position:absolute; width:88px; height:64px; border-radius:16px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:29px; font-weight:900; }
+    .octet-grid { position:absolute; z-index:4; }
+    .octet-cell { position:absolute; border-radius:5px; background:#2F6FB5; opacity:.78; }
+    #root > .octet-grid, #root > .digit-card, #root > .cidr-row, #root > .ip-block, #root > .sum-num, #root > .q-chip, #root > .proto-az { z-index:4; }
+    .proto-az > span { top:10px; padding:6px 10px 2px; }
+
 
   </style>
   <div id="root" data-composition-id="q01b" data-width="1920" data-height="1080">
-    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
-{{>defs}}
-
-    </svg>
-    <div id="q01b-e1" class="k-chip ok" style="left:80px;top:96px">Q1</div>
-    <div id="q01b-e2" class="v-title" style="left:210px;top:98px">正解と理由</div>
-    <div id="q01b-e3" class="k-card" style="left:60px;top:160px;width:540px;height:385px;border-color:#2E8B57;border-width:4px;"></div>
-    <div id="q01b-e4" class="k-chip ok" style="left:84px;top:180px;font-size:34px;">正解 C</div>
-    <div id="q01b-e5" class="k-t" style="left:84px;top:252px;width:500px;font-size:26px;font-weight:800;color:#1F4E8C;line-height:1.35">251 台</div>
-    <div id="q01b-e6" class="k-card" style="left:60px;top:585px;width:1800px;height:100px;display:flex;align-items:center;padding:0 64px 0 88px;font-size:23px;font-weight:700;line-height:1.25">256 台</div>
-    <div id="q01b-e7" class="k-box" style="left:74px;top:607px;width:56px;height:56px;background:#232F3E;font-size:30px">A</div>
-    <div id="q01b-e8" class="k-x" style="left:1810px;top:609px">✕</div>
-    <div id="q01b-e9" class="k-card" style="left:60px;top:697px;width:1800px;height:100px;display:flex;align-items:center;padding:0 64px 0 88px;font-size:23px;font-weight:700;line-height:1.25">254 台</div>
-    <div id="q01b-e10" class="k-box" style="left:74px;top:719px;width:56px;height:56px;background:#232F3E;font-size:30px">B</div>
-    <div id="q01b-e11" class="k-x" style="left:1810px;top:721px">✕</div>
-    <div id="q01b-e12" class="k-card" style="left:60px;top:809px;width:1800px;height:100px;display:flex;align-items:center;padding:0 64px 0 88px;font-size:23px;font-weight:700;line-height:1.25">252 台</div>
-    <div id="q01b-e13" class="k-box" style="left:74px;top:831px;width:56px;height:56px;background:#232F3E;font-size:30px">D</div>
-    <div id="q01b-e14" class="k-x" style="left:1810px;top:833px">✕</div>
-    <div class="v-panel" id="q01b-e15" style="left:630px;top:160px;width:1250px;height:390px"><div class="cam" id="q01b-e15c"><img src="assets/diagrams/subnet-reserved-5.png" width="1920" height="980" alt=""><div class="v-hl " id="q01b-e15h0" style="left:55px;top:200px;width:1810px;height:180px"></div></div><div class="src">図：subnet-reserved-5</div></div>
+    <div id="q01b-e1" class="k-chip dark" style="left:80px;top:96px">Q1</div>
+<div id="q01b-e2" class="v-title" style="left:270px;top:98px">正解</div>
+<div id="q01b-e3" class="v-opt" style="left:90px;top:220px;width:450px;min-height:105px;font-size:30px;border-color:#D0D5DD"><span class="k">A</span>256 台</div>
+<div id="q01b-e4" class="k-x" style="left:500px;top:245px">✕</div>
+<div id="q01b-e5" class="v-opt" style="left:90px;top:370px;width:450px;min-height:105px;font-size:30px;border-color:#D0D5DD"><span class="k">B</span>254 台</div>
+<div id="q01b-e6" class="k-x" style="left:500px;top:395px">✕</div>
+<div id="q01b-e7" class="v-opt" style="left:90px;top:520px;width:450px;min-height:105px;font-size:30px;border-color:#D0D5DD"><span class="k">D</span>252 台</div>
+<div id="q01b-e8" class="k-x" style="left:500px;top:545px">✕</div>
+<div id="q01b-e9" class="v-opt" style="left:650px;top:235px;width:620px;min-height:165px;font-size:54px;border-color:#2E8B57"><span class="k">C</span>251 台</div>
+<div id="q01b-e10" class="k-chip ok" style="left:865px;top:175px;font-size:38px">正解 C</div>
+<div id="q01b-e11" class="k-t " style="left:720px;top:470px;font-size:34px;color:#232F3E;font-weight:800;text-align:left;line-height:1.42;width:900px;">10.0.10.0/24 の中身</div>
+<div id="q01b-e12" class="ip-block reserved" style="left:650px;top:535px;width:108px;height:130px"><b>.0</b><span>ネットワーク</span></div>
+<div id="q01b-e13" class="ip-block reserved" style="left:766px;top:535px;width:108px;height:130px"><b>.1</b><span>VPCルーター</span></div>
+<div id="q01b-e14" class="ip-block reserved" style="left:882px;top:535px;width:108px;height:130px"><b>.2</b><span>DNS</span></div>
+<div id="q01b-e15" class="ip-block reserved" style="left:998px;top:535px;width:108px;height:130px"><b>.3</b><span>将来用</span></div>
+<div id="q01b-e16" class="ip-block usable" style="left:1122px;top:535px;width:442px;height:130px"><b>.4 〜 .254</b><span>使える 251個</span></div>
+<div id="q01b-e17" class="ip-block reserved" style="left:1572px;top:535px;width:108px;height:130px"><b>.255</b><span>末尾</span></div>
+<div id="q01b-e18" class="k-card" style="left:650px;top:760px;width:1030px;height:100px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:32px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#2E8B57;border-width:4px;background:#fff;"><div><span class='mono'>256 − 5 ＝ <b style='color:#2E8B57'>251</b></span>　使えるのは .4〜.254</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -31,28 +66,25 @@
     const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
     const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
     const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
-    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
-    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
-    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
-      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
-      return { x: x, y: y, scale: s }; };
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
         fi("#q01b-e1", 0.1);
     fi("#q01b-e2", 0.15);
-    fi("#q01b-e3", {{q01b-01}});
-    pop("#q01b-e4", {{q01b-01}}+0.1);
-    fi("#q01b-e5", {{q01b-01}}+0.35);
-    fi("#q01b-e6", {{q01b-01}}+0.5);
-    fi("#q01b-e7", {{q01b-01}}+0.5);
-    pop("#q01b-e8", {{q01b-01}}+0.85);
-    fi("#q01b-e9", {{q01b-01}}+0.5);
-    fi("#q01b-e10", {{q01b-01}}+0.5);
-    pop("#q01b-e11", {{q01b-01}}+0.97);
-    fi("#q01b-e12", {{q01b-01}}+0.5);
-    fi("#q01b-e13", {{q01b-01}}+0.5);
-    pop("#q01b-e14", {{q01b-01}}+1.0899999999999999);
-    tl.set("#q01b-e15c", camP([0, 0, 1920, 980], 1250, 390, 1920, 980), 0);
-    fi("#q01b-e15", {{q01b-01}}+0.55);
-    tl.fromTo("#q01b-e15h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q01b-01}}+0.5);
+    fi("#q01b-e3", 0.3);
+    pop("#q01b-e4", 0.45);
+    fi("#q01b-e5", 0.3);
+    pop("#q01b-e6", 0.53);
+    fi("#q01b-e7", 0.3);
+    pop("#q01b-e8", 0.61);
+    fi("#q01b-e9", 0.25);
+    pop("#q01b-e10", 0.4);
+    fi("#q01b-e11", {{q01b-02}}+0.40);
+    pop("#q01b-e12", ({{q01b-02}}+0.80)+0.00);
+    pop("#q01b-e13", ({{q01b-02}}+0.80)+0.15);
+    pop("#q01b-e14", ({{q01b-02}}+0.80)+0.30);
+    pop("#q01b-e15", ({{q01b-02}}+0.80)+0.45);
+    pop("#q01b-e16", ({{q01b-02}}+0.80)+0.65);
+    pop("#q01b-e17", ({{q01b-02}}+0.80)+0.85);
+    fi("#q01b-e18", {{q01b-02}}+7.20);
     tl.to({}, { duration: {{@dur}} }, 0);
     window.__timelines["q01b"] = tl;
   </script>

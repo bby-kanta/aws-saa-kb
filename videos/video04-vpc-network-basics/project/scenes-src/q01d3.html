@@ -2,17 +2,61 @@
   <style>
     #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
 /*@common*/
+    /* ---- v3 proto: HTML/CSS native diagrams ---- */
+    .v-tag { top:10px; padding:6px 10px 2px; }
+    .proto-hl { position:absolute; border:10px solid #E8772E; border-radius:22px; box-shadow:0 0 0 8px rgba(232,119,46,.20); opacity:0; z-index:6; pointer-events:none; }
+    .proto-hl.red { border-color:#C0392B; box-shadow:0 0 0 8px rgba(192,57,43,.18); }
+    .proto-hl.green { border-color:#2E8B57; box-shadow:0 0 0 8px rgba(46,139,87,.18); }
+    .proto-hl.blue { border-color:#2F6FB5; box-shadow:0 0 0 8px rgba(47,111,181,.18); }
+    .proto-hl.purple { border-color:#8C4FFF; box-shadow:0 0 0 8px rgba(140,79,255,.18); }
+    .proto-az { position:absolute; border:2px solid #B8C2CC; border-radius:14px; background:rgba(255,255,255,.45); }
+    .proto-az > span { position:absolute; right:12px; top:-16px; background:#fff; padding:0 10px; font-size:24px; font-weight:800; color:#5A6B7F; border-radius:8px; }
+    .proto-rule { position:absolute; height:6px; background:#E8772E; border-radius:4px; }
+    .proto-line { position:absolute; overflow:visible; z-index:3; opacity:0; }
+    .digit-card { position:absolute; width:190px; height:115px; border-radius:22px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:58px; font-weight:900; box-shadow:0 8px 22px rgba(35,47,62,.12); z-index:4; }
+    .cidr-row { position:absolute; height:76px; display:flex; align-items:center; gap:9px; z-index:4; }
+    .cidr-slash { width:125px; font-size:38px; font-weight:900; color:#232F3E; }
+    .cidr-cell { width:90px; height:68px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:900; }
+    .cidr-cell.fixed { color:#fff; background:#232F3E; }
+    .cidr-cell.free { color:#8C99AA; background:#E7EBF0; border:2px dashed #AAB5C0; }
+    .cidr-dot { font-size:36px; font-weight:900; color:#6B7C93; }
+    .cidr-count { margin-left:28px; font-size:32px; font-weight:900; color:#E8772E; white-space:nowrap; }
+    .ip-block { position:absolute; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px; z-index:4; }
+    .ip-block b { font-size:31px; line-height:1.15; }
+    .ip-block span { font-size:24px; font-weight:800; line-height:1.2; margin-top:5px; }
+    .ip-block.reserved { background:#FBE7E5; color:#A93226; border:3px solid #C0392B; }
+    .ip-block.usable { background:#E3F4EA; color:#1F6B41; border:3px solid #2E8B57; }
+    .mono { font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table { width:100%; display:grid; grid-template-columns:1fr; gap:0; font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table > div { display:grid; grid-template-columns:2fr 1.2fr .8fr; border-top:1px solid #D0D5DD; padding:9px 0; }
+    .slice-table > div:first-child { border-top:0; }
+    .slice-table .th { color:#fff; background:#232F3E; border-radius:10px; font-weight:900; }
+    .sum-num { position:absolute; width:76px; height:76px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:900; z-index:4; }
+    .q-chip { position:absolute; width:88px; height:64px; border-radius:16px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:29px; font-weight:900; }
+    .octet-grid { position:absolute; z-index:4; }
+    .octet-cell { position:absolute; border-radius:5px; background:#2F6FB5; opacity:.78; }
+    #root > .octet-grid, #root > .digit-card, #root > .cidr-row, #root > .ip-block, #root > .sum-num, #root > .q-chip, #root > .proto-az { z-index:4; }
+    .proto-az > span { top:10px; padding:6px 10px 2px; }
+
 
   </style>
   <div id="root" data-composition-id="q01d3" data-width="1920" data-height="1080">
-    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
-{{>defs}}
-
-    </svg>
-    <div id="q01d3-e1" class="v-title" style="left:80px;top:98px">実際の会社だと：余白を残して切る</div>
-    <div class="v-panel" id="q01d3-e2" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q01d3-e2c"><img src="assets/diagrams/subnet-reserved-5.png" width="1920" height="980" alt=""><div class="v-hl " id="q01d3-e2h0" style="left:55px;top:200px;width:1810px;height:180px"></div></div><div class="src">図：subnet-reserved-5</div></div>
-    <div id="q01d3-e3" class="k-card" style="left:80px;top:427px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>実際の会社だと、アプリ用や、DB用の<b>サブネット</b>は、スラッシュ24くらいで切って、余白を残します。ALBやLambdaは、増えると<b>サブネット</b>のIPアドレスを使うからです。</div></div>
-    <div id="q01d3-e4" class="k-card" style="left:80px;top:559px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div><b>VPC</b>は、スラッシュ16くらいで作って、その中を、スラッシュ24などに切る形が、一般的です。</div></div>
+    <div id="q01d3-e1" class="k-chip dark" style="left:80px;top:96px">Q1</div>
+<div id="q01d3-e2" class="v-title" style="left:270px;top:98px">深掘り③：実際の会社だと</div>
+<div id="q01d3-e3" class="v-vpc" style="left:100px;top:190px;width:1120px;height:620px"><span class="v-tag">VPC 10.0.0.0/16</span></div>
+<div id="q01d3-e4" class="v-sub" style="left:170px;top:310px;width:460px;height:380px"><span class="v-tag">アプリ /24</span></div>
+<div id="q01d3-e5" class="v-sub" style="left:700px;top:310px;width:460px;height:380px"><span class="v-tag">DB /24</span></div>
+<div id="q01d3-e6" class="k-box c-ec2" style="left:220px;top:420px;width:190px;height:90px;font-size:28px">EC2</div>
+<div id="q01d3-e7" class="v-eni" style="left:338px;top:462px">ENI</div>
+<div id="q01d3-e8" class="k-box c-alb" style="left:425px;top:420px;width:195px;height:90px;font-size:28px">ALB</div>
+<div id="q01d3-e9" class="v-eni" style="left:548px;top:462px">ENI</div>
+<div id="q01d3-e10" class="k-box c-flow" style="left:220px;top:570px;width:260px;height:90px;font-size:28px">Lambda</div>
+<div id="q01d3-e11" class="v-eni" style="left:408px;top:612px">ENI</div>
+<div id="q01d3-e12" class="k-box c-rds" style="left:770px;top:440px;width:200px;height:90px;font-size:28px">RDS</div>
+<div id="q01d3-e13" class="v-eni" style="left:898px;top:482px">ENI</div>
+<div id="q01d3-e14" class="k-card" style="left:1260px;top:260px;width:540px;height:230px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#2F6FB5;border-width:4px;background:#fff;"><div>アプリ用・DB用は<br><b>/24 くらいで切って余白を残す</b></div></div>
+<div id="q01d3-e15" class="k-card" style="left:1260px;top:540px;width:540px;height:190px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:32px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#E8772E;border-width:4px;background:#fff;"><div>ALB や Lambda は<br>増えるとサブネットの<br><b>IPアドレスを使う</b></div></div>
+<div id="q01d3-e16" class="k-card" style="left:360px;top:850px;width:1200px;height:92px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#232F3E;border-width:4px;background:#fff;"><div>一般的な形： <b>VPC は /16</b>　その中を <b>/24 などに切る</b></div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -20,18 +64,23 @@
     const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
     const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
     const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
-    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
-    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
-    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
-      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
-      return { x: x, y: y, scale: s }; };
-        fi("#q01d3-e1", 0.15);
-    tl.set("#q01d3-e2c", camP([0, 0, 1920, 980], 1840, 790, 1920, 980), 0);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+        fi("#q01d3-e1", 0.1);
     fi("#q01d3-e2", 0.15);
-    tl.fromTo("#q01d3-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q01d3-01}}+0.5);
-    fo("#q01d3-e2", {{q01d3-03}}+0.3);
-    fi("#q01d3-e3", {{q01d3-03}}+0.3);
-    fi("#q01d3-e4", ({{q01d3-03}}+0.3)+0.34);
+    fi("#q01d3-e3", 0.25);
+    fi("#q01d3-e4", 0.45);
+    fi("#q01d3-e5", 0.6);
+    fi("#q01d3-e6", 0.8);
+    pop("#q01d3-e7", 0.8);
+    fi("#q01d3-e8", 0.95);
+    pop("#q01d3-e9", 0.95);
+    fi("#q01d3-e10", 1.1);
+    pop("#q01d3-e11", 1.1);
+    fi("#q01d3-e12", 1.25);
+    pop("#q01d3-e13", 1.25);
+    fi("#q01d3-e14", {{q01d3-01}}+0.60);
+    fi("#q01d3-e15", {{q01d3-01}}+5.00);
+    fi("#q01d3-e16", {{q01d3-03}}+0.40);
     tl.to({}, { duration: {{@dur}} }, 0);
     window.__timelines["q01d3"] = tl;
   </script>

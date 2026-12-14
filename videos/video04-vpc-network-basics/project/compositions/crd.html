@@ -17,7 +17,7 @@
     </div>
   </div>
   <script>
-    const CREDIT_ITEMS = ["ハヤシユウ『一緒に遊ぼう』", "鷹尾まさき『森の小さな楽団的なBGM01』", "シンシンワダ『サーカスがやってきた！街のBGM』", "稿屋 隆『WILD BOYS』", "Tenkichi『たんさくにっき』", "Make a field Music『ちゅーとりある！』", "鷹尾まさき『ちょっと忘れ物をしちゃった的なBGM』", "いまたく『やる気がでまへん』", "鷹尾まさき『探偵は喫茶にいる的なBGM』", "ゆうり『かんがえごと』", "Regu『START!!』（正解パート）"];
+    const CREDIT_ITEMS = ["いまたく『やる気がでまへん』", "鷹尾まさき『ちょっと忘れ物をしちゃった的なBGM』", "稿屋 隆『WILD BOYS』", "ゆうり『かんがえごと』", "ハヤシユウ『一緒に遊ぼう』", "Tenkichi『たんさくにっき』", "シンシンワダ『サーカスがやってきた！街のBGM』", "Make a field Music『ちゅーとりある！』", "鷹尾まさき『探偵は喫茶にいる的なBGM』", "鷹尾まさき『森の小さな楽団的なBGM01』", "Regu『START!!』（正解パート）"];
     document.querySelector("#crd-b").innerHTML = CREDIT_ITEMS.map((x) => `<div>${x}</div>`).join("");
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#crd-w", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);

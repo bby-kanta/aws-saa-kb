@@ -2,18 +2,53 @@
   <style>
     #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
 /*@common*/
+    /* ---- v3 proto: HTML/CSS native diagrams ---- */
+    .v-tag { top:10px; padding:6px 10px 2px; }
+    .proto-hl { position:absolute; border:10px solid #E8772E; border-radius:22px; box-shadow:0 0 0 8px rgba(232,119,46,.20); opacity:0; z-index:6; pointer-events:none; }
+    .proto-hl.red { border-color:#C0392B; box-shadow:0 0 0 8px rgba(192,57,43,.18); }
+    .proto-hl.green { border-color:#2E8B57; box-shadow:0 0 0 8px rgba(46,139,87,.18); }
+    .proto-hl.blue { border-color:#2F6FB5; box-shadow:0 0 0 8px rgba(47,111,181,.18); }
+    .proto-hl.purple { border-color:#8C4FFF; box-shadow:0 0 0 8px rgba(140,79,255,.18); }
+    .proto-az { position:absolute; border:2px solid #B8C2CC; border-radius:14px; background:rgba(255,255,255,.45); }
+    .proto-az > span { position:absolute; right:12px; top:-16px; background:#fff; padding:0 10px; font-size:24px; font-weight:800; color:#5A6B7F; border-radius:8px; }
+    .proto-rule { position:absolute; height:6px; background:#E8772E; border-radius:4px; }
+    .proto-line { position:absolute; overflow:visible; z-index:3; opacity:0; }
+    .digit-card { position:absolute; width:190px; height:115px; border-radius:22px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:58px; font-weight:900; box-shadow:0 8px 22px rgba(35,47,62,.12); z-index:4; }
+    .cidr-row { position:absolute; height:76px; display:flex; align-items:center; gap:9px; z-index:4; }
+    .cidr-slash { width:125px; font-size:38px; font-weight:900; color:#232F3E; }
+    .cidr-cell { width:90px; height:68px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:900; }
+    .cidr-cell.fixed { color:#fff; background:#232F3E; }
+    .cidr-cell.free { color:#8C99AA; background:#E7EBF0; border:2px dashed #AAB5C0; }
+    .cidr-dot { font-size:36px; font-weight:900; color:#6B7C93; }
+    .cidr-count { margin-left:28px; font-size:32px; font-weight:900; color:#E8772E; white-space:nowrap; }
+    .ip-block { position:absolute; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px; z-index:4; }
+    .ip-block b { font-size:31px; line-height:1.15; }
+    .ip-block span { font-size:24px; font-weight:800; line-height:1.2; margin-top:5px; }
+    .ip-block.reserved { background:#FBE7E5; color:#A93226; border:3px solid #C0392B; }
+    .ip-block.usable { background:#E3F4EA; color:#1F6B41; border:3px solid #2E8B57; }
+    .mono { font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table { width:100%; display:grid; grid-template-columns:1fr; gap:0; font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table > div { display:grid; grid-template-columns:2fr 1.2fr .8fr; border-top:1px solid #D0D5DD; padding:9px 0; }
+    .slice-table > div:first-child { border-top:0; }
+    .slice-table .th { color:#fff; background:#232F3E; border-radius:10px; font-weight:900; }
+    .sum-num { position:absolute; width:76px; height:76px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:900; z-index:4; }
+    .q-chip { position:absolute; width:88px; height:64px; border-radius:16px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:29px; font-weight:900; }
+    .octet-grid { position:absolute; z-index:4; }
+    .octet-cell { position:absolute; border-radius:5px; background:#2F6FB5; opacity:.78; }
+    #root > .octet-grid, #root > .digit-card, #root > .cidr-row, #root > .ip-block, #root > .sum-num, #root > .q-chip, #root > .proto-az { z-index:4; }
+    .proto-az > span { top:10px; padding:6px 10px 2px; }
+
 
   </style>
   <div id="root" data-composition-id="p08" data-width="1920" data-height="1080">
-    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
-{{>defs}}
-
-    </svg>
     <div id="p08-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
-    <div id="p08-e2" class="v-title" style="left:270px;top:98px">まとめ3行</div>
-    <div id="p08-e3" class="k-card" style="left:100px;top:180px;width:1720px;height:190px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:34px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>① VPCはIPを持たない<br>IPを持つのはサブネットの中の <b>ENI</b></div></div>
-    <div id="p08-e4" class="k-card" style="left:100px;top:415px;width:1720px;height:190px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:34px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>② サブネットはVPCの範囲を重ならないように切る<br>1つのAZ・使える数は <b>5つ引いた数</b></div></div>
-    <div id="p08-e5" class="k-card" style="left:100px;top:650px;width:1720px;height:190px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:34px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>③ ルートテーブルは1つ紐づく・共有できる・なければメイン<br>つなぐ相手とは <b>CIDRを重ねない</b></div></div>
+<div id="p08-e2" class="v-title" style="left:270px;top:98px">まとめ</div>
+<div id="p08-e3" class="sum-num" style="left:150px;top:240px;background:#8C4FFF">1</div>
+<div id="p08-e4" class="k-card" style="left:260px;top:205px;width:1500px;height:165px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#8C4FFF;border-width:4px;background:#fff;"><div>VPC は IP を持たない。<br>IP を持つのは、サブネットの中の <b>ENI</b></div></div>
+<div id="p08-e5" class="sum-num" style="left:150px;top:470px;background:#2F6FB5">2</div>
+<div id="p08-e6" class="k-card" style="left:260px;top:435px;width:1500px;height:165px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;background:#fff;"><div>サブネットは VPC の範囲を重ならないように切ったもの。<br>1つの AZ に属し、使える数は <b>5つ引いた数</b></div></div>
+<div id="p08-e7" class="sum-num" style="left:150px;top:700px;background:#E8772E">3</div>
+<div id="p08-e8" class="k-card" style="left:260px;top:665px;width:1500px;height:165px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;background:#fff;"><div>ルートテーブルはサブネットに1つ紐づく。共有できる。<br>紐づけがなければメイン。つなぐ相手とは <b>CIDR を重ねない</b></div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -21,16 +56,15 @@
     const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
     const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
     const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
-    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
-    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
-    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
-      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
-      return { x: x, y: y, scale: s }; };
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
         fi("#p08-e1", 0.1);
     fi("#p08-e2", 0.15);
-    fi("#p08-e3", {{p08-01}}+0.25);
-    fi("#p08-e4", {{p08-02}}+0.25);
-    fi("#p08-e5", {{p08-03}}+0.25);
+    pop("#p08-e3", {{p08-01}}+0.35);
+    fi("#p08-e4", {{p08-01}}+0.55);
+    pop("#p08-e5", {{p08-02}}+0.35);
+    fi("#p08-e6", {{p08-02}}+0.55);
+    pop("#p08-e7", {{p08-03}}+0.35);
+    fi("#p08-e8", {{p08-03}}+0.55);
     tl.to({}, { duration: {{@dur}} }, 0);
     window.__timelines["p08"] = tl;
   </script>
