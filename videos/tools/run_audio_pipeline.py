@@ -89,7 +89,10 @@ def main(argv=None) -> int:
     if bgm.get("enabled") and "plan-bgm" in wanted and bgm.get("catalog"):
         if output_total is None and not bgm.get("playlist_total_s"):
             raise ValueError("bgm.output_total_s or bgm.playlist_total_s is required when catalog is used")
-        playlist_total = float(bgm.get("playlist_total_s", float(output_total) - sting_total))
+        if bgm.get("playlist_total_s") is not None:
+            playlist_total = float(bgm["playlist_total_s"])
+        else:
+            playlist_total = float(output_total) - sting_total
         cmd = [
             sys.executable,
             TOOLS / "plan_bgm.py",
