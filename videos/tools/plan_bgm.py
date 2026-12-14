@@ -55,7 +55,7 @@ def item_duration(item: dict, audio_root: pathlib.Path | None) -> float:
 def shuffled_pool(catalog: list[dict], rng: random.Random, previous_last_id=None):
     pool = list(catalog)
     rng.shuffle(pool)
-    if previous_last_id is not None and len(pool) > 1 and pool[0].get("id") == previous_last_id:
+    if previous_last_id is not None and len(pool) > 1 and str(pool[0].get("id")) == str(previous_last_id):
         pool.append(pool.pop(0))
     return pool
 
