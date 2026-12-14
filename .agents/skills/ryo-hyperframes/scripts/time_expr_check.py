@@ -90,12 +90,28 @@ def scan_time_exprs(text):
     return out
 
 
+def _validate_node(node):
+    if isinstance(node, ast.Expression):
+        _validate_node(node.body)
+        return
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+        return
+    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div)):
+        _validate_node(node.left)
+        _validate_node(node.right)
+        return
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        _validate_node(node.operand)
+        return
+    raise ValueError(f"unsupported syntax: {ast.dump(node, include_attributes=False)}")
+
+
 def _eval_node(node):
     if isinstance(node, ast.Expression):
         return _eval_node(node.body)
-    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+    if isinstance(node, ast.Constant):
         return float(node.value)
-    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div)):
+    if isinstance(node, ast.BinOp):
         left, right = _eval_node(node.left), _eval_node(node.right)
         if isinstance(node.op, ast.Add):
             return left + right
@@ -104,10 +120,57 @@ def _eval_node(node):
         if isinstance(node.op, ast.Mult):
             return left * right
         return left / right
-    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+    if isinstance(node, ast.UnaryOp):
         value = _eval_node(node.operand)
         return value if isinstance(node.op, ast.UAdd) else -value
     raise ValueError(f"unsupported syntax: {ast.dump(node, include_attributes=False)}")
+
+
+def _check_placeholder_adjacency(expr):
+    for match in PLACEHOLDER.finditer(expr):
+        key = match.group(0)
+        before = expr[match.start() - 1] if match.start() else ""
+        after = expr[match.end()] if match.end() < len(expr) else ""
+        if before.isdigit() or before == ".":
+            raise ValueError(f"missing operator before {key}")
+        if after.isdigit() or after == ".":
+            raise ValueError(f"missing operator after {key}")
+
+
+def _parse_time_expr(expr, numeric):
+    try:
+        tree = ast.parse(numeric, mode="eval")
+        _validate_node(tree)
+        return tree
+    except (SyntaxError, ValueError) as e:
+        raise ValueError(f"invalid time expression {expr!r}: {e}") from e
+
+
+def validate_time_expr(expr):
+    """placeholder 込みの時刻式が、許可する四則演算の構文になっているかだけを確かめる。
+
+    ここでは数値計算を行わない。dummy 値では分母が 0 になることがあり、実際の音声尺では
+    問題ない式まで落ちるため。演算子の書き忘れ（`{{cue}}0.5` など）はプレースホルダーと
+    数字の直接接続として検出する。
+    """
+    _check_placeholder_adjacency(expr)
+    _parse_time_expr(expr, PLACEHOLDER.sub("1", expr))
+
+
+def _identifier_char(ch):
+    return ch.isalpha() or ch in "_$"
+
+
+def _continues_dynamic_value(text, start, end):
+    i = start - 1
+    while i >= 0 and text[i].isspace():
+        i -= 1
+    if i >= 0 and _identifier_char(text[i]):
+        return True
+    i = end
+    while i < len(text) and text[i].isspace():
+        i += 1
+    return i < len(text) and _identifier_char(text[i])
 
 
 def eval_time_expr(expr, values):
@@ -125,13 +188,11 @@ def eval_time_expr(expr, values):
             return "0"
         return format(float(values[key]), ".12g")
 
+    _check_placeholder_adjacency(expr)
     numeric = PLACEHOLDER.sub(replace, expr)
     if missing:
         raise ValueError(f"unknown cue(s): {', '.join(sorted(set(missing)))}")
-    try:
-        tree = ast.parse(numeric, mode="eval")
-    except SyntaxError as e:
-        raise ValueError(f"invalid time expression {expr!r}: {e}") from e
+    tree = _parse_time_expr(expr, numeric)
     try:
         return float(_eval_node(tree))
     except (ValueError, ZeroDivisionError) as e:
@@ -139,14 +200,16 @@ def eval_time_expr(expr, values):
 
 
 def validate_text(text):
-    """text 中の placeholder を含む式を dummy cue で評価し、(expr, error) の一覧を返す。"""
+    """text 中の placeholder を含む式を構文チェックし、(expr, error) の一覧を返す。"""
     bad = []
-    for _start, _end, expr in scan_time_exprs(text):
-        cues = {m.group(0)[2:-2]: i + 1.25 for i, m in enumerate(PLACEHOLDER.finditer(expr))}
+    for start, end, expr in scan_time_exprs(text):
         try:
-            eval_time_expr(expr, cues)
+            validate_time_expr(expr)
         except ValueError as e:
-            bad.append((expr, str(e)))
+            # `{{cue}} + 2.2 + i * 0.55` のように JS のループ変数を含む式は、変数名が
+            # スキャン境界になるため部分式に見える。完成した HTML では有効なので構文エラーにしない。
+            if not _continues_dynamic_value(text, start, end):
+                bad.append((expr, str(e)))
     return bad
 
 
@@ -166,6 +229,19 @@ def _selftest():
     scanned = scan_time_exprs('fi("#x", {{p02-06}}+0.3); tl.to("#y", {}, ({{p02-06}}+0.3)+-1.20);')
     if len(scanned) != 2 or any(validate_text(text) for _s, _e, text in scanned):
         bad.append(f"scan_time_exprs did not scan the call-site expressions cleanly: {scanned!r}")
+    loop_src = 'x.forEach((p, i) => { const st = {{p02-06}} + 2.2 + i * 0.55; });'
+    if validate_text(loop_src):
+        bad.append(f"loop-variable expression was falsely rejected: {validate_text(loop_src)!r}")
+    for expr in ("{{p02-06}}0.5", "0.5{{p02-06}}"):
+        try:
+            validate_time_expr(expr)
+            bad.append(f"missing operator was accepted: {expr}")
+        except ValueError:
+            pass
+    try:
+        validate_time_expr("1/({{p02-06}} - {{p02-06}})")
+    except ValueError as e:
+        bad.append(f"syntax validation evaluated a dummy zero denominator: {e}")
     if bad:
         print("time_expr_check selftest: NG")
         print("\n".join(bad))
