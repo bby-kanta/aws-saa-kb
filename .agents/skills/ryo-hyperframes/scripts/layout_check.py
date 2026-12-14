@@ -56,7 +56,9 @@ class SceneParser(HTMLParser):
                     if panel is not None:
                         panel["has_diagram"] = True
                         break
-        if tag in {"path", "line", "polyline"} and "marker-end" in attrs:
+        classes = set(attrs.get("class", "").split())
+        is_connector = tag in {"line", "polyline"} or "marker-end" in attrs or bool(classes & {"ln", "line", "connector"})
+        if tag in {"path", "line", "polyline"} and is_connector:
             self.connectors.append({"tag": tag, "attrs": attrs, "line": line, "id": attrs.get("id", "(no id)")})
         if self_closing and tag == "div" and self.div_stack:
             self._end("div")
