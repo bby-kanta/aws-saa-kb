@@ -62,8 +62,9 @@
 
 - ナレーション: VOICEVOX:ずんだもん（話速 約 1.32）
 - BGM: 鷹尾まさき『ちょっと忘れ物をしちゃった的なBGM』（[OpenTracks 2591](https://opentracks.com/bgm/detail/2591)）
+- BGM（正解パート）: Regu『START!!』（[OpenTracks 2355](https://opentracks.com/bgm/detail/2355)）
 
-音源ファイルは OpenTracks の規約で再配布できないため、このリポジトリには置いていません。再ビルドするときは公式ページからトラック2を入手し、`project/assets/bgm/opentracks/track2.mp3` に置いてください。記録は [project/assets/bgm/opentracks/SOURCE.md](project/assets/bgm/opentracks/SOURCE.md) にあります。
+音源ファイルは OpenTracks の規約で再配布できないため、このリポジトリには置いていません。再ビルドするときは公式ページから必要なトラックを入手し、`AWS_SAA_BGM_DIR` が指す場所に置いてください。2591の記録は [project/assets/bgm/opentracks/SOURCE.md](project/assets/bgm/opentracks/SOURCE.md) にあります。
 
 以降の動画の BGM は [候補一覧](../README.md#bgm-候補) からプレイリスト再生しますが、この動画（セット27）の曲は 2591 の 1 曲ループのまま変えません。
 
@@ -101,13 +102,10 @@
 
 詳細は [build-notes.md](build-notes.md) と [project/package.json](project/package.json) を見てください。作業箱では次の順で作りました。
 
-1. BGM を [OpenTracks 2591](https://opentracks.com/bgm/detail/2591) から正規ダウンロードし、`project/assets/bgm/opentracks/track2.mp3` に置く。
+1. [OpenTracks 2591](https://opentracks.com/bgm/detail/2591) のトラック2と [OpenTracks 2355](https://opentracks.com/bgm/detail/2355) のトラック1を正規ダウンロードし、`<BGMルート>/opentracks/2591/track2.mp3` と `<BGMルート>/opentracks/2355/track1.mp3` に置く。`AWS_SAA_BGM_DIR` に `<BGMルート>` を設定する。
 2. ローカルの VOICEVOX ENGINE 0.26.2 を起動する（speaker 3 = ずんだもん、speedScale 1.32）。ユーザー辞書は `voice/user_dict.json` をインポートする。
-3. `python3 voice/synth.py` で行ごとの wav を `project/assets/voice/` に出す。
-4. シーンの元ファイルを出す: `cd project && python3 tools/scenes_v2.py`
-5. `python3 tools/make_audio_request.py` のあと、HyperFrames の音声付け（`audio_request.json` → `audio_meta.json`）。
-6. `python3 tools/build.py` で `compositions/`・`index.html`・`timeline.built.json` を生成する。
-7. `python3 tools/make_bgm.py` で `bed.wav` を作り、もう一度 `build.py`。
-8. `npx --yes hyperframes@0.10.15 check` のあと `render`。
+3. リポジトリのルートで `python3 videos/tools/run_audio_pipeline.py videos/video01-set27-session-manager` を実行する。行ごとの wav、`audio_meta.json`、START!!の配置、BGMプレイリスト、`project/assets/bgm/bed.wav` が作られる。
+4. `cd videos/video01-set27-session-manager/project && python3 tools/build.py` で `compositions/`・`index.html`・`timeline.built.json` を生成する。シーンの元ファイルを変える場合は、その前に `python3 tools/scenes_v2.py` を実行する。
+5. `npx --yes hyperframes@0.10.15 check` のあと `render`。
 
 フォント Noto Sans JP（OFL）は `project/assets/fonts/` に同梱しています。図ファイルのうち SVG は [diagrams/](../../diagrams/) と同じ図のコピー、PNG は動画用に書き出したものです。
