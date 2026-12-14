@@ -454,8 +454,18 @@ def cmd_exchange_code(args: argparse.Namespace) -> int:
         )
     if args.out:
         out_path = pathlib.Path(args.out)
-        out_path.write_text(json.dumps(tokens, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        os.chmod(out_path, 0o600)
+        payload = json.dumps(tokens, ensure_ascii=False, indent=2) + "\n"
+        fd = os.open(out_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        try:
+            os.fchmod(fd, 0o600)
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(payload)
+        except BaseException:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+            raise
         print(f"トークンを {out_path} に保存しました（パーミッション 600）。")
     else:
         print(json.dumps({"refresh_token": refresh_token, "scope": tokens.get("scope")}, ensure_ascii=False, indent=2))
