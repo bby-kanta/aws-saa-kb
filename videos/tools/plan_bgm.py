@@ -60,11 +60,33 @@ def shuffled_pool(catalog: list[dict], rng: random.Random, previous_last_id=None
     return pool
 
 
+def sting_positions_in_playlist_time(placements: list[dict]) -> list[tuple[float, float]]:
+    positions = []
+    cumulative_pause = 0.0
+    for placement in sorted(placements, key=lambda row: row["start_s"]):
+        start = float(placement["start_s"])
+        end = float(placement["end_s"])
+        play = float(placement.get("play_s", end - start))
+        positions.append((start - cumulative_pause, play))
+        cumulative_pause += play
+    return positions
+
+
+def playlist_time_to_output(t: float, positions: list[tuple[float, float]], boundary: str) -> float:
+    shift = 0.0
+    for playlist_pos, play in positions:
+        before = playlist_pos <= t if boundary == "start" else playlist_pos < t
+        if before:
+            shift += play
+    return t + shift
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--catalog", type=pathlib.Path, required=True)
     ap.add_argument("--total-s", type=float, required=True, help="continuous playlist seconds before sting pauses")
     ap.add_argument("--output-total-s", type=float, help="final output video/bed seconds including sting time")
+    ap.add_argument("--stings", type=pathlib.Path, help="optional sting plan used to annotate rendered output times")
     ap.add_argument("--out", type=pathlib.Path, required=True)
     ap.add_argument("--seed", default="0", help="any string/int; the same seed reproduces the same order")
     ap.add_argument("--crossfade-s", type=float, default=2.5)
@@ -128,6 +150,16 @@ def main(argv=None) -> int:
         if trimmed_to_fit:
             break
 
+    sting_positions = []
+    if args.stings and args.stings.exists():
+        sting_doc = load_json(args.stings)
+        placements = sting_doc.get("placements", [])
+        sting_positions = sting_positions_in_playlist_time(placements)
+        if sting_positions:
+            for row in items:
+                row["output_start_s"] = round(playlist_time_to_output(row["start_s"], sting_positions, "start"), 3)
+                row["output_end_s"] = round(playlist_time_to_output(row["end_s"], sting_positions, "end"), 3)
+
     credits = []
     seen = set()
     for row in items:
@@ -156,6 +188,9 @@ def main(argv=None) -> int:
         "credits": credits,
         "credits_text": "\n".join(row["credit"] for row in credits),
     }
+    if sting_positions:
+        doc["timebase"] = "start_s/end_s are continuous playlist seconds before sting pauses; output_start_s/output_end_s are rendered output seconds"
+        doc["sting_pause_total_s"] = round(sum(play for _, play in sting_positions), 3)
     if args.picked_at:
         doc["picked_at"] = args.picked_at
     if args.output_total_s is not None:

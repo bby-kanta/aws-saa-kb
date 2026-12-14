@@ -119,6 +119,8 @@ def main(argv=None) -> int:
         ]
         if output_total is not None:
             cmd += ["--output-total-s", output_total]
+        if sting_file.exists():
+            cmd += ["--stings", sting_file]
         if bgm.get("picked_at"):
             cmd += ["--picked-at", bgm["picked_at"]]
         if bgm.get("audio_root"):

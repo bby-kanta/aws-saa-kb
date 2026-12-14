@@ -82,7 +82,7 @@
   - ゆうり『かんがえごと』（[OpenTracks 8794](https://opentracks.com/bgm/detail/8794)）
   - Regu『START!!』（正解パート）（[OpenTracks 2355](https://opentracks.com/bgm/detail/2355)）
 
-音源ファイルは OpenTracks の規約で再配布できないため、このリポジトリには置いていません。並びと開始時刻は [bgm_playlist.json](bgm_playlist.json) と [sting_plan.json](sting_plan.json) にあります。候補の一覧は [../README.md](../README.md#bgm-候補) です。
+音源ファイルは OpenTracks の規約で再配布できないため、このリポジトリには置いていません。並びと連続プレイリスト上の開始時刻は [bgm_playlist.json](bgm_playlist.json) にあります。完成動画での開始時刻は同ファイルの `output_start_s` / `output_end_s` と [sting_plan.json](sting_plan.json) を見てください。候補の一覧は [../README.md](../README.md#bgm-候補) です。
 
 ## 関連トピック・図
 

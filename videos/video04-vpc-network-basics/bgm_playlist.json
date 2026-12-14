@@ -20,7 +20,9 @@
    "used_s": 144.0,
    "start_s": 0.0,
    "end_s": 144.0,
-   "reshuffle": false
+   "reshuffle": false,
+   "output_start_s": 0.0,
+   "output_end_s": 144.0
   },
   {
    "order": 2,
@@ -35,7 +37,9 @@
    "used_s": 55.037,
    "start_s": 141.5,
    "end_s": 196.537,
-   "reshuffle": false
+   "reshuffle": false,
+   "output_start_s": 141.5,
+   "output_end_s": 196.537
   },
   {
    "order": 3,
@@ -50,7 +54,9 @@
    "used_s": 113.786,
    "start_s": 194.037,
    "end_s": 307.823,
-   "reshuffle": false
+   "reshuffle": false,
+   "output_start_s": 194.037,
+   "output_end_s": 307.823
   },
   {
    "order": 4,
@@ -65,7 +71,9 @@
    "used_s": 96.364,
    "start_s": 305.323,
    "end_s": 401.687,
-   "reshuffle": false
+   "reshuffle": false,
+   "output_start_s": 305.323,
+   "output_end_s": 417.805
   },
   {
    "order": 5,
@@ -80,7 +88,9 @@
    "used_s": 58.399,
    "start_s": 399.187,
    "end_s": 457.586,
-   "reshuffle": false
+   "reshuffle": false,
+   "output_start_s": 415.305,
+   "output_end_s": 473.704
   },
   {
    "order": 6,
@@ -95,7 +105,9 @@
    "used_s": 353.378,
    "start_s": 455.086,
    "end_s": 808.464,
-   "reshuffle": false
+   "reshuffle": false,
+   "output_start_s": 471.204,
+   "output_end_s": 856.818
   },
   {
    "order": 7,
@@ -110,7 +122,9 @@
    "used_s": 101.082,
    "start_s": 805.964,
    "end_s": 907.046,
-   "reshuffle": false
+   "reshuffle": false,
+   "output_start_s": 854.318,
+   "output_end_s": 955.4
   },
   {
    "order": 8,
@@ -125,7 +139,9 @@
    "used_s": 78.749,
    "start_s": 904.546,
    "end_s": 983.295,
-   "reshuffle": false
+   "reshuffle": false,
+   "output_start_s": 952.9,
+   "output_end_s": 1047.767
   },
   {
    "order": 9,
@@ -140,7 +156,9 @@
    "used_s": 107.753,
    "start_s": 980.795,
    "end_s": 1088.548,
-   "reshuffle": false
+   "reshuffle": false,
+   "output_start_s": 1045.267,
+   "output_end_s": 1153.02
   },
   {
    "order": 10,
@@ -155,7 +173,9 @@
    "used_s": 97.065,
    "start_s": 1086.048,
    "end_s": 1183.113,
-   "reshuffle": false
+   "reshuffle": false,
+   "output_start_s": 1150.52,
+   "output_end_s": 1263.703
   },
   {
    "order": 11,
@@ -170,7 +190,9 @@
    "used_s": 353.378,
    "start_s": 1180.613,
    "end_s": 1533.991,
-   "reshuffle": true
+   "reshuffle": true,
+   "output_start_s": 1261.203,
+   "output_end_s": 1630.699
   },
   {
    "order": 12,
@@ -185,7 +207,9 @@
    "used_s": 55.037,
    "start_s": 1531.491,
    "end_s": 1586.528,
-   "reshuffle": true
+   "reshuffle": true,
+   "output_start_s": 1628.199,
+   "output_end_s": 1683.236
   },
   {
    "order": 13,
@@ -200,7 +224,9 @@
    "used_s": 78.749,
    "start_s": 1584.028,
    "end_s": 1662.777,
-   "reshuffle": true
+   "reshuffle": true,
+   "output_start_s": 1680.736,
+   "output_end_s": 1759.485
   },
   {
    "order": 14,
@@ -215,7 +241,9 @@
    "used_s": 58.399,
    "start_s": 1660.277,
    "end_s": 1718.676,
-   "reshuffle": true
+   "reshuffle": true,
+   "output_start_s": 1756.985,
+   "output_end_s": 1831.502
   },
   {
    "order": 15,
@@ -230,7 +258,9 @@
    "used_s": 96.364,
    "start_s": 1716.176,
    "end_s": 1812.54,
-   "reshuffle": true
+   "reshuffle": true,
+   "output_start_s": 1829.002,
+   "output_end_s": 1925.366
   },
   {
    "order": 16,
@@ -245,7 +275,9 @@
    "used_s": 144.0,
    "start_s": 1810.04,
    "end_s": 1954.04,
-   "reshuffle": true
+   "reshuffle": true,
+   "output_start_s": 1922.866,
+   "output_end_s": 2082.984
   },
   {
    "order": 17,
@@ -260,7 +292,9 @@
    "used_s": 107.753,
    "start_s": 1951.54,
    "end_s": 2059.293,
-   "reshuffle": true
+   "reshuffle": true,
+   "output_start_s": 2080.484,
+   "output_end_s": 2204.355
   },
   {
    "order": 18,
@@ -275,7 +309,9 @@
    "used_s": 101.082,
    "start_s": 2056.793,
    "end_s": 2157.875,
-   "reshuffle": true
+   "reshuffle": true,
+   "output_start_s": 2201.855,
+   "output_end_s": 2302.937
   },
   {
    "order": 19,
@@ -290,7 +326,9 @@
    "used_s": 113.786,
    "start_s": 2155.375,
    "end_s": 2269.161,
-   "reshuffle": true
+   "reshuffle": true,
+   "output_start_s": 2300.437,
+   "output_end_s": 2430.341
   },
   {
    "order": 20,
@@ -305,7 +343,9 @@
    "used_s": 97.065,
    "start_s": 2266.661,
    "end_s": 2363.726,
-   "reshuffle": true
+   "reshuffle": true,
+   "output_start_s": 2427.841,
+   "output_end_s": 2524.906
   },
   {
    "order": 21,
@@ -320,7 +360,9 @@
    "used_s": 55.037,
    "start_s": 2361.226,
    "end_s": 2416.263,
-   "reshuffle": true
+   "reshuffle": true,
+   "output_start_s": 2522.406,
+   "output_end_s": 2593.561
   },
   {
    "order": 22,
@@ -335,7 +377,9 @@
    "used_s": 58.399,
    "start_s": 2413.763,
    "end_s": 2472.162,
-   "reshuffle": true
+   "reshuffle": true,
+   "output_start_s": 2591.061,
+   "output_end_s": 2649.46
   },
   {
    "order": 23,
@@ -350,7 +394,9 @@
    "used_s": 107.753,
    "start_s": 2469.662,
    "end_s": 2577.415,
-   "reshuffle": true
+   "reshuffle": true,
+   "output_start_s": 2646.96,
+   "output_end_s": 2754.713
   },
   {
    "order": 24,
@@ -366,7 +412,9 @@
    "start_s": 2574.915,
    "end_s": 2635.202,
    "reshuffle": true,
-   "trimmed_to_fit": true
+   "trimmed_to_fit": true,
+   "output_start_s": 2752.213,
+   "output_end_s": 2812.5
   }
  ],
  "credits": [
@@ -442,5 +490,7 @@
   }
  ],
  "credits_text": "BGM：いまたく『やる気がでまへん』（OpenTracks） https://opentracks.com/bgm/detail/9386\nBGM：鷹尾まさき『ちょっと忘れ物をしちゃった的なBGM』（OpenTracks） https://opentracks.com/bgm/detail/2591\nBGM：稿屋 隆『WILD BOYS』（OpenTracks） https://opentracks.com/bgm/detail/351\nBGM：ゆうり『かんがえごと』（OpenTracks） https://opentracks.com/bgm/detail/8794\nBGM：ハヤシユウ『一緒に遊ぼう』（OpenTracks） https://opentracks.com/bgm/detail/1731\nBGM：Tenkichi『たんさくにっき』（OpenTracks） https://opentracks.com/bgm/detail/5705\nBGM：シンシンワダ『サーカスがやってきた！街のBGM』（OpenTracks） https://opentracks.com/bgm/detail/2138\nBGM：Make a field Music『ちゅーとりある！』（OpenTracks） https://opentracks.com/bgm/detail/5560\nBGM：鷹尾まさき『探偵は喫茶にいる的なBGM』（OpenTracks） https://opentracks.com/bgm/detail/2513\nBGM：鷹尾まさき『森の小さな楽団的なBGM01』（OpenTracks） https://opentracks.com/bgm/detail/4925",
+ "timebase": "start_s/end_s are continuous playlist seconds before sting pauses; output_start_s/output_end_s are rendered output seconds",
+ "sting_pause_total_s": 177.298,
  "output_total_s": 2812.5
 }
