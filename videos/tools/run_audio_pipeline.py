@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Run the deterministic audio/render-review pipeline for one video.
+
+Generic implementation lives in videos/tools/. Video-specific inputs live in
+videos/<slug>/audio_pipeline.json plus that video's voice/*.json,
+bgm_playlist.json, and sting_plan.json.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import pathlib
+import shlex
+import subprocess
+import sys
+
+TOOLS = pathlib.Path(__file__).resolve().parent
+
+
+def expand(value, video_dir: pathlib.Path):
+    if isinstance(value, str):
+        return os.path.expandvars(value).replace("{video_dir}", str(video_dir))
+    if isinstance(value, list):
+        return [expand(v, video_dir) for v in value]
+    if isinstance(value, dict):
+        return {k: expand(v, video_dir) for k, v in value.items()}
+    return value
+
+
+def shell_join(cmd):
+    return " ".join(shlex.quote(str(part)) for part in cmd)
+
+
+def run_step(name: str, cmd: list[str], dry_run: bool):
+    print(f"[{name}] {shell_join(cmd)}")
+    if dry_run:
+        return
+    subprocess.run([str(part) for part in cmd], check=True)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("video_dir", type=pathlib.Path)
+    ap.add_argument("--config", default="audio_pipeline.json")
+    ap.add_argument("--only", choices=["voice", "plan-bgm", "plan-stings", "make-bed", "review-mp4"], action="append")
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args(argv)
+
+    video_dir = args.video_dir.resolve()
+    config_path = video_dir / args.config
+    with config_path.open(encoding="utf-8") as f:
+        config = expand(json.load(f), video_dir)
+    wanted = set(args.only or ["voice", "plan-bgm", "plan-stings", "make-bed", "review-mp4"])
+
+    voice = config.get("voice", {})
+    if voice.get("enabled") and "voice" in wanted:
+        cmd = [sys.executable, TOOLS / "synth_voice.py", video_dir]
+        for key, flag in [("lines", "--lines"), ("settings", "--settings"), ("engine_url", "--engine-url"), ("speaker", "--speaker"), ("speed", "--speed"), ("target_lufs", "--target-lufs")]:
+            if key in voice:
+                cmd += [flag, voice[key]]
+        cmd += voice.get("prefixes", [])
+        run_step("voice", cmd, args.dry_run)
+
+    bgm = config.get("bgm", {})
+    if bgm.get("enabled") and "plan-stings" in wanted and bgm.get("plan_stings", False):
+        cmd = [sys.executable, TOOLS / "plan_stings.py", video_dir, "--out", video_dir / bgm.get("stings", "sting_plan.json")]
+        for key, flag in [("sting_play_s", "--play-s"), ("playlist_fade_s", "--playlist-fade-s"), ("sting_created_at", "--created-at")]:
+            if key in bgm:
+                cmd += [flag, bgm[key]]
+        run_step("plan-stings", cmd, args.dry_run)
+
+    sting_total = 0.0
+    sting_file = video_dir / bgm.get("stings", "sting_plan.json")
+    if bgm.get("enabled") and sting_file.exists():
+        with sting_file.open(encoding="utf-8") as f:
+            sting_doc = json.load(f)
+        sting_total = sum(float(p.get("play_s", p["end_s"] - p["start_s"])) for p in sting_doc.get("placements", []))
+
+    output_total = bgm.get("output_total_s", bgm.get("video_total_s", bgm.get("total_s")))
+    if bgm.get("enabled") and "plan-bgm" in wanted and bgm.get("catalog"):
+        if output_total is None and not bgm.get("playlist_total_s"):
+            raise ValueError("bgm.output_total_s or bgm.playlist_total_s is required when catalog is used")
+        playlist_total = float(bgm.get("playlist_total_s", float(output_total) - sting_total))
+        cmd = [
+            sys.executable,
+            TOOLS / "plan_bgm.py",
+            "--catalog",
+            bgm["catalog"],
+            "--total-s",
+            playlist_total,
+            "--out",
+            video_dir / bgm.get("playlist", "bgm_playlist.json"),
+            "--seed",
+            bgm.get("seed", "0"),
+            "--crossfade-s",
+            bgm.get("crossfade_s", 2.5),
+        ]
+        if output_total is not None:
+            cmd += ["--output-total-s", output_total]
+        if bgm.get("picked_at"):
+            cmd += ["--picked-at", bgm["picked_at"]]
+        if bgm.get("audio_root"):
+            cmd += ["--audio-root", bgm["audio_root"]]
+        run_step("plan-bgm", cmd, args.dry_run)
+
+    if bgm.get("enabled") and "make-bed" in wanted:
+        cmd = [
+            sys.executable,
+            TOOLS / "make_bgm_bed.py",
+            video_dir,
+            "--playlist",
+            bgm.get("playlist", "bgm_playlist.json"),
+            "--stings",
+            bgm.get("stings", "sting_plan.json"),
+            "--out",
+            video_dir / bgm.get("out", "project/assets/bgm/bed.wav"),
+        ]
+        if output_total is not None:
+            cmd += ["--output-total-s", output_total]
+        if bgm.get("audio_root"):
+            cmd += ["--audio-root", bgm["audio_root"]]
+        if bgm.get("sting_path"):
+            cmd += ["--sting-path", bgm["sting_path"]]
+        run_step("make-bed", cmd, args.dry_run)
+
+    review = config.get("review", {})
+    if review.get("enabled") and "review-mp4" in wanted:
+        cmd = [sys.executable, TOOLS / "review_rendered_mp4.py", review["mp4"]]
+        mapping = [
+            ("expected_duration", "--expected-duration"),
+            ("duration_tolerance", "--duration-tolerance"),
+            ("frames_dir", "--frames-dir"),
+            ("interval_s", "--interval-s"),
+            ("frame_times", "--frame-times"),
+            ("sting_plan", "--sting-plan"),
+            ("sting_reference", "--sting-reference"),
+            ("json_out", "--json-out"),
+        ]
+        for key, flag in mapping:
+            if key in review:
+                cmd += [flag, review[key]]
+        if review.get("fail_on_warning"):
+            cmd.append("--fail-on-warning")
+        run_step("review-mp4", cmd, args.dry_run)
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
