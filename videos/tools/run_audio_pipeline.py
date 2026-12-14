@@ -44,7 +44,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("video_dir", type=pathlib.Path)
     ap.add_argument("--config", default="audio_pipeline.json")
-    ap.add_argument("--only", choices=["voice", "plan-bgm", "plan-stings", "make-bed", "review-mp4"], action="append")
+    ap.add_argument("--only", choices=["voice", "audio-meta", "plan-bgm", "plan-stings", "make-bed", "review-mp4"], action="append")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
 
@@ -52,7 +52,7 @@ def main(argv=None) -> int:
     config_path = video_dir / args.config
     with config_path.open(encoding="utf-8") as f:
         config = expand(json.load(f), video_dir)
-    wanted = set(args.only or ["voice", "plan-bgm", "plan-stings", "make-bed", "review-mp4"])
+    wanted = set(args.only or ["voice", "audio-meta", "plan-bgm", "plan-stings", "make-bed", "review-mp4"])
 
     voice = config.get("voice", {})
     if voice.get("enabled") and "voice" in wanted:
@@ -62,6 +62,13 @@ def main(argv=None) -> int:
                 cmd += [flag, voice[key]]
         cmd += voice.get("prefixes", [])
         run_step("voice", cmd, args.dry_run)
+
+    if voice.get("enabled") and "audio-meta" in wanted and voice.get("build_audio_meta", False):
+        cmd = [sys.executable, TOOLS / "build_audio_meta.py", video_dir]
+        for key, flag in [("voice_id", "--voice-id"), ("voice_credit", "--voice-credit"), ("tts_provider", "--tts-provider")]:
+            if key in voice:
+                cmd += [flag, voice[key]]
+        run_step("audio-meta", cmd, args.dry_run)
 
     bgm = config.get("bgm", {})
     if bgm.get("enabled") and "plan-stings" in wanted and bgm.get("plan_stings", False):
