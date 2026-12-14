@@ -11,7 +11,7 @@
 
 ## 決まり（動画のルール）
 
-- お手本: https://youtu.be/P4zVW7v3yrU の作り。
+- お手本: https://youtu.be/rrklHyVG0Fk の作り。
   - 濃紺（`#232F3E`）の背景
   - 左上にオレンジのタグ（例「AWS 解説｜SAA」）
   - 右上に枠付きの「Q1〜Q5」。問題数に合わせる（video04 は「Q1〜Q11」）

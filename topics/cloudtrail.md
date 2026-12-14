@@ -38,7 +38,7 @@ Organizations の組織の証跡でログ集約アカウントの S3 に全ア�
 
 Q3。StartSession は記録されますが、セッション中のコマンドはデータイベントでも残りません。
 
-- [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
+- [踏み台なしでEC2に入る｜Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/rrklHyVG0Fk)、非公開、23:52）
 
 ## 関連トピック
 
