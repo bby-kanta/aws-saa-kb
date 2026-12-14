@@ -44,7 +44,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("video_dir", type=pathlib.Path)
     ap.add_argument("--config", default="audio_pipeline.json")
-    ap.add_argument("--only", choices=["voice", "audio-meta", "plan-bgm", "plan-stings", "make-bed", "review-mp4"], action="append")
+    ap.add_argument("--only", choices=["voice", "audio-meta", "bgm", "plan-bgm", "plan-stings", "make-bed", "review-mp4"], action="append")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
 
@@ -53,6 +53,9 @@ def main(argv=None) -> int:
     with config_path.open(encoding="utf-8") as f:
         config = expand(json.load(f), video_dir)
     wanted = set(args.only or ["voice", "audio-meta", "plan-bgm", "plan-stings", "make-bed", "review-mp4"])
+    if "bgm" in wanted:
+        wanted.remove("bgm")
+        wanted.update(["plan-stings", "plan-bgm", "make-bed"])
 
     voice = config.get("voice", {})
     if voice.get("enabled") and "voice" in wanted:
@@ -86,6 +89,10 @@ def main(argv=None) -> int:
         sting_total = sum(float(p.get("play_s", p["end_s"] - p["start_s"])) for p in sting_doc.get("placements", []))
 
     output_total = bgm.get("output_total_s", bgm.get("video_total_s", bgm.get("total_s")))
+    if bgm.get("output_total_from_timeline"):
+        timeline_path = video_dir / bgm.get("timeline_built", "project/timeline.built.json")
+        with timeline_path.open(encoding="utf-8") as f:
+            output_total = json.load(f)["total_s"]
     if bgm.get("enabled") and "plan-bgm" in wanted and bgm.get("catalog"):
         if output_total is None and not bgm.get("playlist_total_s"):
             raise ValueError("bgm.output_total_s or bgm.playlist_total_s is required when catalog is used")
@@ -93,11 +100,14 @@ def main(argv=None) -> int:
             playlist_total = float(bgm["playlist_total_s"])
         else:
             playlist_total = float(output_total) - sting_total
+        catalog = pathlib.Path(bgm["catalog"])
+        if not catalog.is_absolute():
+            catalog = video_dir / catalog
         cmd = [
             sys.executable,
             TOOLS / "plan_bgm.py",
             "--catalog",
-            bgm["catalog"],
+            catalog,
             "--total-s",
             playlist_total,
             "--out",
@@ -136,6 +146,10 @@ def main(argv=None) -> int:
         run_step("make-bed", cmd, args.dry_run)
 
     review = config.get("review", {})
+    if review.get("expected_duration_from_timeline"):
+        timeline_path = video_dir / review.get("timeline_built", "project/timeline.built.json")
+        with timeline_path.open(encoding="utf-8") as f:
+            review["expected_duration"] = json.load(f)["total_s"]
     if review.get("enabled") and "review-mp4" in wanted:
         cmd = [sys.executable, TOOLS / "review_rendered_mp4.py", review["mp4"]]
         mapping = [
