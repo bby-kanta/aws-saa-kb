@@ -78,6 +78,26 @@ def check_command_version(
     add(results, "ok", name, f"{'.'.join(map(str, version))} ({path})")
 
 
+def read_proc_link(pid: str, name: str) -> str:
+    try:
+        return os.readlink(f"/proc/{pid}/{name}")
+    except OSError:
+        return ""
+
+
+def is_voicevox_process(pid: str, args: str) -> bool:
+    lower = args.lower()
+    if "preflight_video_env" in lower:
+        return False
+    if "voicevox" in lower:
+        return True
+    if "voicevox" in read_proc_link(pid, "exe").lower():
+        return True
+    if re.search(r"(^|\s)(?:\./)?run(?:\.py)?(?:\s|$)", args) and "voicevox" in read_proc_link(pid, "cwd").lower():
+        return True
+    return False
+
+
 def check_voicevox(results: list[dict], url: str, required: bool, cpu_threshold: float) -> None:
     if required:
         try:
@@ -100,11 +120,8 @@ def check_voicevox(results: list[dict], url: str, required: bool, cpu_threshold:
         return
     busy: list[str] = []
     for line in proc.stdout.splitlines():
-        lower = line.lower()
-        if "voicevox" not in lower or "preflight_video_env" in lower:
-            continue
         parts = line.split(None, 2)
-        if len(parts) < 3:
+        if len(parts) < 3 or not is_voicevox_process(parts[0], parts[2]):
             continue
         try:
             cpu = float(parts[1])
