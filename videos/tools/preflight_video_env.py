@@ -31,12 +31,15 @@ def version_at_least(found: tuple[int, ...], minimum: tuple[int, ...]) -> bool:
     return found + (0,) * (width - len(found)) >= minimum + (0,) * (width - len(minimum))
 
 
-def first_line(cmd: list[str]) -> str:
+def version_output(cmd: list[str]) -> tuple[str | None, str | None]:
     try:
         proc = subprocess.run(cmd, check=False, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=10)
     except (OSError, subprocess.TimeoutExpired) as exc:
-        return f"error: {exc}"
-    return (proc.stdout.splitlines() or [""])[0].strip()
+        return None, f"error: {exc}"
+    line = (proc.stdout.splitlines() or [""])[0].strip()
+    if proc.returncode != 0:
+        return None, f"終了コード {proc.returncode}: {line}"
+    return line, None
 
 
 def add(results: list[dict], level: str, name: str, message: str) -> None:
@@ -60,7 +63,10 @@ def check_command_version(
             add(results, "error", name, f"{executable} が見つかりません")
         return
 
-    line = first_line([path, *version_args])
+    line, error = version_output([path, *version_args])
+    if error is not None or line is None:
+        add(results, "error", name, f"バージョン確認コマンドを実行できません: {error}")
+        return
     version = parse_version(line)
     if version is None:
         add(results, "error", name, f"バージョンを読めません: {line}")
