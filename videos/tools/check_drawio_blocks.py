@@ -223,8 +223,9 @@ def inspect_file(path: pathlib.Path) -> tuple[list[dict], str | None]:
     return findings, None
 
 
-def collect_files(args: argparse.Namespace) -> list[pathlib.Path]:
+def collect_files(args: argparse.Namespace) -> tuple[list[pathlib.Path], list[str]]:
     files: list[pathlib.Path] = []
+    missing: list[str] = []
     for raw in args.files:
         path = pathlib.Path(raw)
         if path.is_dir():
@@ -233,10 +234,14 @@ def collect_files(args: argparse.Namespace) -> list[pathlib.Path]:
         elif path.exists():
             files.append(path)
         else:
-            files.extend(pathlib.Path(match) for match in sorted(glob.glob(raw)))
+            matches = sorted(glob.glob(raw))
+            if matches:
+                files.extend(pathlib.Path(match) for match in matches)
+            else:
+                missing.append(raw)
     if not files and not args.files:
         files = sorted(pathlib.Path("diagrams").glob("*.drawio.svg"))
-    return sorted(dict.fromkeys(files))
+    return sorted(dict.fromkeys(files)), missing
 
 
 def main() -> int:
@@ -246,17 +251,19 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="JSONで出力する")
     args = parser.parse_args()
 
-    files = collect_files(args)
+    files, missing = collect_files(args)
+    errors = [f"指定ファイルが見つかりません: {raw}" for raw in missing]
     if not files:
         message = "対象の .drawio.svg が見つかりません"
+        errors.append(message)
         if args.json:
-            print(json.dumps({"ok": False, "files": 0, "errors": 1, "warnings": 0, "findings": [], "parse_errors": [message]}, ensure_ascii=False, indent=2))
+            print(json.dumps({"ok": False, "files": 0, "errors": len(errors), "warnings": 0, "findings": [], "parse_errors": errors}, ensure_ascii=False, indent=2))
         else:
-            print(f"[error] {message}")
+            for error in errors:
+                print(f"[error] {error}")
         return 1
 
     findings: list[dict] = []
-    errors: list[str] = []
     for path in files:
         file_findings, error = inspect_file(path)
         findings.extend(file_findings)
