@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q02d3" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q02d3-e1" class="k-chip dark" style="left:80px;top:96px">Q2 深掘り③</div>
+    <div id="q02d3-e2" class="v-title" style="left:360px;top:98px">Terraform の apply で使われる PassRole</div>
+    <div class="v-panel" id="q02d3-e3" style="left:40px;top:160px;width:1840px;height:730px"><div class="cam" id="q02d3-e3c"><img src="assets/diagrams/passrole-terraform-flow.drawio.svg" width="1094" height="803" alt=""><div class="v-hl" id="q02d3-e3ch1" style="left:300px;top:206px;width:230px;height:90px"></div><div class="v-hl" id="q02d3-e3ch2" style="left:545px;top:168px;width:260px;height:258px"></div><div class="v-hl" id="q02d3-e3ch4" style="left:20px;top:525px;width:600px;height:255px"></div></div><div class="src">図：Terraform と PassRole</div></div>
+    <div id="q02d3-e4" class="k-card" style="left:90px;top:690px;width:820px;height:130px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:24px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#2E8B57;border-width:4px;"><div>これまで意識しなかった理由：AdministratorAccess に PassRole が入っていたか、CI のロールに誰かが付けていたか</div></div>
+    <div id="q02d3-e5" class="k-card" style="left:950px;top:690px;width:860px;height:130px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:24px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#C0392B;border-width:4px;"><div>PowerUserAccess は IAM の操作がほぼ無いので、Lambda 作成時の PassRole 確認で失敗しやすい</div></div>
+    <div id="q02d3-e6" class="k-card" style="left:90px;top:690px;width:1720px;height:130px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:24px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#E8772E;border-width:4px;"><div>絞る書き方：Resource を渡してよいロールの ARN に限り、iam:PassedToService で lambda.amazonaws.com などに限る</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q02d3-e1", 0.1);
+    fi("#q02d3-e2", 0.15);
+    tl.set("#q02d3-e3c", camP([0, 0, 1094, 803], 1840, 730, 1094, 803), 0);
+    fi("#q02d3-e3", 0.2);
+    tl.to("#q02d3-e3c", { ...camP([0, 0, 1094, 803], 1840, 730, 1094, 803), duration: 0.8, ease: "power2.inOut" }, {{q02d3-01}});
+    tl.to("#q02d3-e3c", { ...camP([20, 120, 1060, 330], 1840, 730, 1094, 803), duration: 0.8, ease: "power2.inOut" }, {{q02d3-02}});
+    tl.to("#q02d3-e3c", { ...camP([400, 110, 680, 420], 1840, 730, 1094, 803), duration: 0.8, ease: "power2.inOut" }, {{q02d3-03}});
+    tl.to("#q02d3-e3c", { ...camP([0, 0, 1094, 803], 1840, 730, 1094, 803), duration: 0.8, ease: "power2.inOut" }, {{q02d3-04}});
+    tl.to("#q02d3-e3c", { ...camP([20, 382, 1060, 421], 1840, 730, 1094, 803), duration: 0.8, ease: "power2.inOut" }, {{q02d3-05}});
+    tl.to("#q02d3-e3c", { ...camP([0, 0, 1094, 803], 1840, 730, 1094, 803), duration: 0.8, ease: "power2.inOut" }, {{q02d3-07}});
+    tl.to("#q02d3-e3c", { ...camP([0, 0, 1094, 803], 1840, 730, 1094, 803), duration: 0.8, ease: "power2.inOut" }, {{q02d3-07.end}}+0.2);
+    tl.set("#q02d3-e3ch1", { opacity: 1 }, {{q02d3-02}});
+    fo("#q02d3-e3ch1", {{q02d3-03}}, 0.2);
+    tl.set("#q02d3-e3ch2", { opacity: 1 }, {{q02d3-03}});
+    fo("#q02d3-e3ch2", {{q02d3-04}}, 0.2);
+    tl.set("#q02d3-e3ch4", { opacity: 1 }, {{q02d3-05}});
+    fo("#q02d3-e3ch4", {{q02d3-07}}, 0.2);
+    fi("#q02d3-e4", {{q02d3-05}});
+    fo("#q02d3-e4", {{q02d3-06}});
+    fi("#q02d3-e5", {{q02d3-06}});
+    fo("#q02d3-e5", {{q02d3-07}});
+    fi("#q02d3-e6", {{q02d3-07}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q02d3"] = tl;
+  </script>
+</template>

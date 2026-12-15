@@ -1,0 +1,16 @@
+{
+ "speaker": 3,
+ "speed_scale": 1.32,
+ "pre_phoneme_length": 0.12,
+ "post_phoneme_length": 0.18,
+ "sample_rate": 44100,
+ "target_lufs": -16.0,
+ "accent_merges": [
+  {
+   "left": "パブ",
+   "right_prefix": "リック",
+   "accent": 1,
+   "note": "q02a-05/q04a-05/q04d3-01 の『パブリック』を1句にまとめる"
+  }
+ ]
+}

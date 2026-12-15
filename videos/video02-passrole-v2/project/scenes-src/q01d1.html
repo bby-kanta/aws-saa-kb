@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q01d1" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="q01d1-e10" class="ln g" pathLength="1" d="M496 445 L710 445" marker-end="url(#q01d1-ag)" style="opacity:0;"/>
+<path id="q01d1-e11" class="ln g" pathLength="1" d="M1030 445 L1130 445" marker-end="url(#q01d1-ag)" style="opacity:0;"/>
+    </svg>
+    <div id="q01d1-e1" class="k-chip dark" style="left:80px;top:96px">Q1</div>
+    <div id="q01d1-e2" class="v-title" style="left:210px;top:98px">深掘り：「誰が」を書く場所</div>
+    <div id="q01d1-e3" class="v-vpc" style="left:60px;top:190px;width:1000px;height:700px"><span class="v-tag">VPC</span></div>
+    <div id="q01d1-e4" class="v-sub" style="left:90px;top:250px;width:560px;height:600px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q01d1-e5" data-x="_eni" class="k-box c-ec2" style="left:150px;top:380px;width:300px;padding-right:56px;height:130px;">EC2<small>AppRole</small></div>
+    <div id="q01d1-e6" class="v-eni " style="left:408px;top:421px">ENI</div>
+    <div id="q01d1-e7" class="v-rt" style="left:130px;top:620px;width:470px"><div class="h">ルートテーブル</div><div class="r">10.0.0.0/16 → local</div><div class="r hl">S3 のプレフィックス → vpce</div></div>
+    <div id="q01d1-e8" class="k-box c-gw" style="left:720px;top:380px;width:300px;height:130px;">S3 ゲートウェイ型<small>ENI なし</small></div>
+    <div id="q01d1-e9" class="k-box c-s3" style="left:1140px;top:380px;width:260px;height:130px;">S3 バケット</div>
+    <div id="q01d1-e12" class="v-code" style="left:1120px;top:560px;width:740px;font-size:26px"><span class="c"># AppRole のポリシー</span><br><span class="c"># Principal なし（付けた相手＝誰）</span><br>Action: s3:GetObject</div>
+    <div id="q01d1-e13" class="v-code" style="left:1440px;top:190px;width:420px;font-size:24px"><span class="c"># バケットポリシー</span><br><span class="g">Principal: AppRole</span><br>Action: s3:GetObject</div>
+    <div id="q01d1-e14" class="k-chip warn" style="left:1120px;top:780px;font-size:26px;">信頼ポリシーもリソースベース（ロールに付く）</div>
+    <div id="q01d1-e15" class="k-chip dark" style="left:1120px;top:850px;font-size:26px;">→ 2問目で大事になる</div>
+    <div id="q01d1-e16" class="k-card" style="left:1120px;top:560px;width:740px;height:190px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:26px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#2F6FB5;border-width:4px;"><div>会社の例：ログ集約バケットのポリシーで<br>Principal に CloudTrail のサービスや<br>各アカウントのロールを書く</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q01d1-e1", 0.1);
+    fi("#q01d1-e2", 0.15);
+    fi("#q01d1-e3", {{q01d1-01}}+0.3);
+    fi("#q01d1-e4", {{q01d1-01}}+0.3);
+    fi("#q01d1-e5", {{q01d1-01}}+0.3);
+    fi("#q01d1-e6", {{q01d1-01}}+0.3);
+    fi("#q01d1-e7", {{q01d1-01}}+0.3);
+    fi("#q01d1-e8", {{q01d1-01}}+0.3);
+    fi("#q01d1-e9", {{q01d1-01}}+0.3);
+    draw("#q01d1-e10", {{q01d1-01}}+1.0, 0.5);
+    draw("#q01d1-e11", {{q01d1-01}}+1.4, 0.5);
+    fi("#q01d1-e12", {{q01d1-02}});
+    fo("#q01d1-e12", {{q01d1-06}});
+    fi("#q01d1-e13", {{q01d1-03}});
+    pop("#q01d1-e14", {{q01d1-04}});
+    pop("#q01d1-e15", {{q01d1-05}});
+    fi("#q01d1-e16", {{q01d1-06}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q01d1"] = tl;
+  </script>
+</template>

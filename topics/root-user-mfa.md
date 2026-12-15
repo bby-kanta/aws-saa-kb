@@ -37,7 +37,7 @@ domain: IAM・アクセス管理
 
 Q3。aws:MultiFactorAuthPresent と BoolIfExists、長期のアクセスキーやフェデレーションではこのキーが入らない点を扱っています。
 
-- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、公開、27:21）
+- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole-v2/README.md)（[YouTube](https://youtu.be/Was1xjUdi5g)、公開、32:03。旧版: [youtu.be/-Q-4HKSpflQ](https://youtu.be/-Q-4HKSpflQ)）
 
 ## 関連トピック
 
