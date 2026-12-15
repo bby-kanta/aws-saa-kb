@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Warn about likely explanation-only text blocks in draw.io diagrams.
+"""Warn about likely explanation-only text blocks and suspicious orange lines in draw.io diagrams.
 
 This is a heuristic checker, not a semantic proof. It is intended to catch
 large prose cards before they are embedded in videos; structural resource
-labels, CIDRs and route rows are expected to remain in diagrams.
+labels, CIDRs and route rows are expected to remain in diagrams. Orange-line
+checks are conservative warnings for geometry patterns that often cause
+visible misalignment.
 """
 
 from __future__ import annotations
@@ -45,6 +47,9 @@ SERVICE_WORDS = re.compile(
 )
 SNAKE_CASE_TOKEN = re.compile(r"\b[a-z]+_[a-z0-9_]+\b")
 ROUTE_OR_CIDR = re.compile(r"→|(?:\d{1,3}\.){3}\d{1,3}(?:/\d{1,2})?|::/\d{1,3}")
+
+ORANGE_STROKE_COLORS = {"#FF9900", "#ED7100", "#F58534"}
+BOUNDARY_EPSILON = 0.02
 
 
 def strip_html(value: str) -> str:
@@ -111,6 +116,167 @@ def geometry(cell: ET.Element) -> tuple[float, float, float, float]:
             return 0.0
 
     return number("x"), number("y"), number("width"), number("height")
+
+
+def stroke_color(cell: ET.Element) -> str:
+    return parse_style(cell.attrib.get("style", "")).get("strokeColor", "").upper()
+
+
+def orange_stroke(cell: ET.Element) -> bool:
+    return stroke_color(cell) in ORANGE_STROKE_COLORS
+
+
+def float_or_none(value: str | None) -> float | None:
+    if value is None:
+        return None
+    try:
+        return float(value)
+    except ValueError:
+        return None
+
+
+def rect(cell: ET.Element) -> tuple[float, float, float, float]:
+    return geometry(cell)
+
+
+def contains_with_padding(outer: tuple[float, float, float, float], inner: tuple[float, float, float, float]) -> tuple[list[float], bool]:
+    ox, oy, ow, oh = outer
+    ix, iy, iw, ih = inner
+    pads = [ix - ox, (ox + ow) - (ix + iw), iy - oy, (oy + oh) - (iy + ih)]
+    return pads, all(pad >= -2 for pad in pads)
+
+
+def finding_base(path: pathlib.Path, cell: ET.Element, text: str) -> dict:
+    x, y, width, height = geometry(cell)
+    return {
+        "file": str(path),
+        "cell_id": cell.attrib.get("id", ""),
+        "text": re.sub(r"\s+", " ", text)[:110] or "オレンジ線",
+        "x": x,
+        "y": y,
+        "width": width,
+        "height": height,
+    }
+
+
+def inspect_orange_geometry(path: pathlib.Path, cells: list[ET.Element]) -> list[dict]:
+    findings: list[dict] = []
+    vertices = [
+        cell
+        for cell in cells
+        if cell.tag == "mxCell" and cell.attrib.get("edge") != "1" and cell.attrib.get("vertex") == "1"
+    ]
+
+    cell_ids = {cell.attrib.get("id", "") for cell in cells}
+    for cell in cells:
+        if cell.tag != "mxCell" or not orange_stroke(cell):
+            continue
+
+        if cell.attrib.get("edge") == "1":
+            style = parse_style(cell.attrib.get("style", ""))
+            text = strip_html(cell.attrib.get("value", "")) or f"{cell.attrib.get('source', '?')} → {cell.attrib.get('target', '?')}"
+            if not cell.attrib.get("source") or not cell.attrib.get("target"):
+                findings.append({
+                    **finding_base(path, cell, text),
+                    "level": "warning",
+                    "reason": "オレンジ線が source/target に接続されていません。図形を動かすと線だけずれる可能性があります",
+                })
+            else:
+                missing_endpoints = [
+                    key
+                    for key in ("source", "target")
+                    if cell.attrib.get(key) not in cell_ids
+                ]
+                if missing_endpoints:
+                    findings.append({
+                        **finding_base(path, cell, text),
+                        "level": "warning",
+                        "reason": "オレンジ線の接続先 cell が図の中にありません: " + ",".join(missing_endpoints),
+                    })
+
+            for prefix in ("exit", "entry"):
+                x = float_or_none(style.get(f"{prefix}X"))
+                y = float_or_none(style.get(f"{prefix}Y"))
+                values = [value for value in (x, y) if value is not None]
+                if any(value < -BOUNDARY_EPSILON or value > 1 + BOUNDARY_EPSILON for value in values):
+                    findings.append({
+                        **finding_base(path, cell, text),
+                        "level": "warning",
+                        "reason": f"オレンジ線の {prefix} 接続位置が図形の外に出ています",
+                    })
+                elif x is not None and y is not None:
+                    distance_to_boundary = min(x, 1 - x, y, 1 - y)
+                    if distance_to_boundary > BOUNDARY_EPSILON:
+                        findings.append({
+                            **finding_base(path, cell, text),
+                            "level": "warning",
+                            "reason": f"オレンジ線の {prefix} 接続位置が図形の辺ではなく内側を指しています",
+                        })
+
+                for axis in ("X", "Y"):
+                    offset = float_or_none(style.get(f"{prefix}D{axis.lower()}"))
+                    if offset is not None and abs(offset) > 0.5:
+                        findings.append({
+                            **finding_base(path, cell, text),
+                            "level": "warning",
+                            "reason": f"オレンジ線の {prefix} 接続位置に {offset:.0f}px の補正があります。ずれて見えないか確認してください",
+                        })
+            continue
+
+        style = cell.attrib.get("style", "")
+        x, y, width, height = geometry(cell)
+        if style.startswith("line;") and width >= 500 and height <= 20 and y < 130:
+            content_right = 0.0
+            for other in vertices:
+                if other is cell:
+                    continue
+                ox, oy, ow, _ = geometry(other)
+                if oy >= 110 and ow > 0:
+                    content_right = max(content_right, ox + ow)
+            line_right = x + width
+            shortfall = content_right - line_right
+            if content_right and shortfall > 24 and shortfall / max(content_right, 1) > 0.015:
+                findings.append({
+                    **finding_base(path, cell, "タイトル下のオレンジ線"),
+                    "level": "warning",
+                    "reason": f"タイトル下のオレンジ線が本文の右端より約 {shortfall:.0f}px 短く、右側だけ余白が大きく見える可能性があります",
+                })
+
+    orange_outlines = []
+    for cell in vertices:
+        if not orange_stroke(cell):
+            continue
+        style_map = parse_style(cell.attrib.get("style", ""))
+        fill = style_map.get("fillColor", "").lower()
+        x, y, width, height = geometry(cell)
+        if width >= 20 and height >= 10 and fill in {"", "none", "transparent"} and not cell.attrib.get("style", "").startswith("line;"):
+            orange_outlines.append(cell)
+
+    candidate_inners = [cell for cell in vertices if not orange_stroke(cell) and not cell.attrib.get("style", "").startswith("line;")]
+    for outer in orange_outlines:
+        outer_rect = rect(outer)
+        ox, oy, ow, oh = outer_rect
+        outer_area = max(ow * oh, 1)
+        for inner in candidate_inners:
+            if inner is outer:
+                continue
+            inner_rect = rect(inner)
+            ix, iy, iw, ih = inner_rect
+            if iw * ih / outer_area < 0.2:
+                continue
+            pads, contained = contains_with_padding(outer_rect, inner_rect)
+            if not contained or max(pads) > 40:
+                continue
+            if max(pads) - min(pads) > 10:
+                text = strip_html(outer.attrib.get("value", "")) or strip_html(inner.attrib.get("value", "")) or "オレンジの強調枠"
+                findings.append({
+                    **finding_base(path, outer, text),
+                    "level": "warning",
+                    "reason": "オレンジの強調枠と内側の図形の余白が上下左右で不均等で、枠がずれて見える可能性があります",
+                })
+            break
+
+    return findings
 
 
 def is_visible_block(cell: ET.Element, width: float, y: float) -> bool:
@@ -220,6 +386,7 @@ def inspect_file(path: pathlib.Path) -> tuple[list[dict], str | None]:
                     if connections.get(cell.attrib.get("id", ""), 0) == 0:
                         reasons.append("線で結ばれていない")
                     findings.append({**base, "level": "warning", "reason": "説明専用ブロックの可能性: " + "、".join(reasons)})
+        findings.extend(inspect_orange_geometry(path, cells))
     return findings, None
 
 
@@ -245,7 +412,7 @@ def collect_files(args: argparse.Namespace) -> tuple[list[pathlib.Path], list[st
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="draw.io図の説明専用ブロック候補を検出する")
+    parser = argparse.ArgumentParser(description="draw.io図の説明専用ブロック候補とオレンジ線のずれ候補を検出する")
     parser.add_argument("files", nargs="*", help=".drawio.svg、.drawio、またはそれらを含むディレクトリ。省略時は diagrams/*.drawio.svg")
     parser.add_argument("--strict", action="store_true", help="warning も失敗扱いにする")
     parser.add_argument("--json", action="store_true", help="JSONで出力する")

@@ -51,6 +51,10 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 
 新しい動画の企画・台本を作るときは、同じ種類の過去動画の `retrospective.md` を読み、繰り返せる改善を依頼文・台本・ルールに反映します。
 
+## 台本精査
+
+動画制作（HyperFrames 実装、音声合成、レンダリング）へ入る前に、`script.md` を全体通読して内容を精査します。章立てと尺、問題・正解・深掘りの順序、数字や CIDR、サービス名、選択肢、図の出し分け、TODO・ダミー・個人名・セット番号の残りを確認します。問題があれば制作へ進まず、台本の修正方針と影響範囲を先に報告します。HyperFrames 実装での具体的な確認観点は `.agents/skills/ryo-hyperframes/SKILL.md` の「台本精査」に従います。
+
 ## BGM 候補
 
 音源は OpenTracks（旧 DOVA-SYNDROME）から公式ダウンロードする。試聴用の YouTube からは取らない。音源ファイル自体はこのリポジトリに置かない（再配布は規約でできないため、入手先だけを記す）。
@@ -91,15 +95,17 @@ python3 videos/tools/preflight_video_env.py --require-voicevox --require-bgm-dir
 
 preflight では長編render用に ffmpeg 9 系と Node.js 22 系を既定の最低バージョンにしています。手元で別の場所に入っているときは、先に PATH を通してから実行してください。
 
-## draw.io 説明ブロックの検査
+## draw.io 説明ブロックとオレンジ線の検査
 
-draw.io ソースを新規作成または編集したときは `videos/tools/check_drawio_blocks.py` で説明専用ブロックの候補を確認します。
+draw.io ソースを新規作成または編集したときは `videos/tools/check_drawio_blocks.py` で説明専用ブロックとオレンジ線のずれ候補を確認します。
 
 ```bash
 python3 videos/tools/check_drawio_blocks.py diagrams/video04-*.drawio.svg
 ```
 
-「実際の会社だと」「公式の決まり」のような明示的な説明ブロックは error です。長い本文や句点のある説明文は warning なので、リソース名・CIDR・通信方向などの構造要素か、説明だけの文章かを目視で判断します。このチェッカーは推測ベースなので、warning だけでは違反と決めません。
+「実際の会社だと」「公式の決まり」のような明示的な説明ブロックは error です。長い本文や句点のある説明文は warning なので、リソース名・CIDR・通信方向などの構造要素か、説明だけの文章かを目視で判断します。
+
+オレンジ線については、source/target に接続されていない接続線、存在しない cell を指す接続線、図形の辺ではなく内側や外側を指す接続位置、dx/dy 補正のある接続位置、本文の右端より大きく短いタイトル下の水平線、上下左右の余白が不均等な強調枠を warning にします。線の意味までは判定できないため、warning が出た箇所は PNG を開いて目視で判断します。このチェッカーは推測ベースなので、warning だけでは違反と決めません。
 
 ## YouTube アップロード
 
