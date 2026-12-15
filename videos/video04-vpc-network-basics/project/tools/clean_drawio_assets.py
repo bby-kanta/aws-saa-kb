@@ -49,6 +49,9 @@ REPLACE = {
         "c24": "<b>NG：192.168.0.0/22</b><br>本社の中",
         "c25": "<b>NG：172.16.0.0/24</b><br>/22 より小さい",
     },
+    "video04-interface-endpoint-ssm": {
+        "c16": "<b>ルートテーブル</b><br>10.0.0.0/16 → local",
+    },
     "video04-main-route-table-trap": {
         "c21": "<b>結果：パブリックになる</b>",
         "c34": "<b>結果：プライベートのまま</b>",
@@ -59,6 +62,7 @@ REPLACE = {
 }
 
 RESIZE = {
+    "video04-interface-endpoint-ssm": {"c16": {"height": "80"}},
     "video04-main-route-table-trap": {"c21": {"height": "70"}, "c34": {"height": "70"}},
     "video04-overlap-vpc-peering": {"c34": {"height": "70"}},
 }
