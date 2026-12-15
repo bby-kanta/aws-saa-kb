@@ -240,12 +240,22 @@ def inspect_orange_geometry(path: pathlib.Path, cells: list[ET.Element]) -> list
         x, y, width, height = absolute_geometry(cell, cells_by_id)
         if style.startswith("line;") and width >= 500 and height <= 20 and y < 130:
             line_right = x + width
+            sidebar_panels = []
+            for other in vertices:
+                if other is cell:
+                    continue
+                ox, oy, ow, oh = absolute_geometry(other, cells_by_id)
+                if ox > line_right + 24 and oy < 130 and ow >= 300 and oh >= 400:
+                    sidebar_panels.append((ox, oy, ow, oh))
+
             baseline_right = 0.0
             for other in vertices:
                 if other is cell:
                     continue
-                ox, oy, ow, _ = absolute_geometry(other, cells_by_id)
-                if oy >= 110 and ow > 0 and ox < line_right + 24:
+                other_rect = absolute_geometry(other, cells_by_id)
+                ox, oy, ow, _ = other_rect
+                in_sidebar = any(contains_with_padding(panel, other_rect)[1] for panel in sidebar_panels)
+                if not in_sidebar and oy >= 110 and ow > 0:
                     baseline_right = max(baseline_right, ox + ow)
 
             shortfall = baseline_right - line_right
