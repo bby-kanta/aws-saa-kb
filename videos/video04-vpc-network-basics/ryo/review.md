@@ -1,6 +1,6 @@
 # video04 見た目レビュー（2026-12-15 作り直し）
 
-追加確認（2026-12-15 SSM図清理後）: `interface-endpoint-ssm` のルートテーブル枠を構造情報だけに絞り、q11d1（2618秒）と q11d3（2673秒）のスナップショットで枠内の文字と全体表示を再確認した。`check_drawio_blocks.py` は video04 の16図で 0 errors / 0 warnings、`layout_check.py`・`content_check.py --review`・`overflow_check.mjs`・`hyperframes check` はエラー0件だった。
+追加確認（2026-12-15 SSM図清理後）: `interface-endpoint-ssm` のルートテーブル枠を構造情報だけに絞り、q11d1（2618秒）と q11d3（2673秒）のスナップショットで枠内の文字と全体表示を再確認した。`check_drawio_blocks.py` は video04 の16図で 0 errors / 0 warnings、`layout_check.py`・`content_check.py --review`・`overflow_check.mjs`・`hyperframes check` はエラー0件だった。再レンダリングした MP4 では、書き出し後の2618秒のコマでもルートテーブル枠が構造情報だけになっていることを確認した。MP4 の技術検証は errors / warnings ともに0件で、デコード成功、96コマ抽出、START!! 11/11か所、integrated -13.0 LUFS、true peak -1.1 dBFS だった。
 
 確認したコンタクトシート: 145枚（`snapshot --review` の beats 13枚・phone 13枚・seam 101枚、ズーム修正確認 12枚、q03bのレビュー修正確認 2枚、ゲートウェイ型比較図の target 修正確認 4枚）。seam は11枚の montage、phone は1枚の montage にまとめ、全件を目視した。
 個別に開いたコマ: 7枚（q02c の誤答ズーム、q09b/q09c の送信専用IGWズーム、q11d3 の図からカードへの切り替え、q03b修正後のゲートウェイ型ズーム2回）。ズーム端の確認用に拡大 crop を3枚（q02c 2枚、q09b 1枚）追加で見た。

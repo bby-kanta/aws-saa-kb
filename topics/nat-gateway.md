@@ -40,7 +40,7 @@ video04「VPC ネットワーク基礎」解説動画用の図（D17）。aws_na
 
 Q8 の深掘り（NAT ゲートウェイはパブリックサブネットに AZ ごと、ルートテーブルも AZ ごと）で扱っています。
 
-- [CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問](../videos/video04-vpc-network-basics/README.md)（[YouTube 旧公開版](https://youtu.be/xxKSO-Z9ggE)、公開、46:52。[再構築版](https://youtu.be/HuEUIFI-ukQ)は非公開）
+- [CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問](../videos/video04-vpc-network-basics/README.md)（[YouTube 旧公開版](https://youtu.be/xxKSO-Z9ggE)、公開、46:52。[draw.io 修正版](https://youtu.be/-AvFs24zhHA)は非公開）
 
 ## 関連トピック
 
