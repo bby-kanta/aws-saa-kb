@@ -118,6 +118,22 @@ def geometry(cell: ET.Element) -> tuple[float, float, float, float]:
     return number("x"), number("y"), number("width"), number("height")
 
 
+def absolute_geometry(cell: ET.Element, cells_by_id: dict[str, ET.Element]) -> tuple[float, float, float, float]:
+    x, y, width, height = geometry(cell)
+    parent_id = cell.attrib.get("parent", "")
+    seen: set[str] = set()
+    while parent_id and parent_id not in seen:
+        seen.add(parent_id)
+        parent = cells_by_id.get(parent_id)
+        if parent is None:
+            break
+        parent_x, parent_y, _, _ = geometry(parent)
+        x += parent_x
+        y += parent_y
+        parent_id = parent.attrib.get("parent", "")
+    return x, y, width, height
+
+
 def stroke_color(cell: ET.Element) -> str:
     return parse_style(cell.attrib.get("style", "")).get("strokeColor", "").upper()
 
@@ -135,10 +151,6 @@ def float_or_none(value: str | None) -> float | None:
         return None
 
 
-def rect(cell: ET.Element) -> tuple[float, float, float, float]:
-    return geometry(cell)
-
-
 def contains_with_padding(outer: tuple[float, float, float, float], inner: tuple[float, float, float, float]) -> tuple[list[float], bool]:
     ox, oy, ow, oh = outer
     ix, iy, iw, ih = inner
@@ -146,8 +158,8 @@ def contains_with_padding(outer: tuple[float, float, float, float], inner: tuple
     return pads, all(pad >= -2 for pad in pads)
 
 
-def finding_base(path: pathlib.Path, cell: ET.Element, text: str) -> dict:
-    x, y, width, height = geometry(cell)
+def finding_base(path: pathlib.Path, cell: ET.Element, text: str, geom: tuple[float, float, float, float] | None = None) -> dict:
+    x, y, width, height = geom if geom is not None else geometry(cell)
     return {
         "file": str(path),
         "cell_id": cell.attrib.get("id", ""),
@@ -167,7 +179,8 @@ def inspect_orange_geometry(path: pathlib.Path, cells: list[ET.Element]) -> list
         if cell.tag == "mxCell" and cell.attrib.get("edge") != "1" and cell.attrib.get("vertex") == "1"
     ]
 
-    cell_ids = {cell.attrib.get("id", "") for cell in cells}
+    cells_by_id = {cell.attrib.get("id", ""): cell for cell in cells}
+    cell_ids = set(cells_by_id)
     for cell in cells:
         if cell.tag != "mxCell" or not orange_stroke(cell):
             continue
@@ -224,20 +237,28 @@ def inspect_orange_geometry(path: pathlib.Path, cells: list[ET.Element]) -> list
             continue
 
         style = cell.attrib.get("style", "")
-        x, y, width, height = geometry(cell)
+        x, y, width, height = absolute_geometry(cell, cells_by_id)
         if style.startswith("line;") and width >= 500 and height <= 20 and y < 130:
-            content_right = 0.0
-            for other in vertices:
-                if other is cell:
-                    continue
-                ox, oy, ow, _ = geometry(other)
-                if oy >= 110 and ow > 0:
-                    content_right = max(content_right, ox + ow)
             line_right = x + width
-            shortfall = content_right - line_right
-            if content_right and shortfall > 24 and shortfall / max(content_right, 1) > 0.015:
+            parent = cells_by_id.get(cell.attrib.get("parent", ""))
+            baseline_right = 0.0
+            if parent is not None and parent.attrib.get("vertex") == "1":
+                parent_x, _, parent_width, _ = absolute_geometry(parent, cells_by_id)
+                if parent_width >= width and parent_x <= x:
+                    baseline_right = parent_x + parent_width
+
+            if not baseline_right:
+                for other in vertices:
+                    if other is cell:
+                        continue
+                    ox, oy, ow, _ = absolute_geometry(other, cells_by_id)
+                    if oy >= 110 and ow > 0:
+                        baseline_right = max(baseline_right, ox + ow)
+
+            shortfall = baseline_right - line_right
+            if baseline_right and shortfall > 24 and shortfall / max(baseline_right, 1) > 0.015:
                 findings.append({
-                    **finding_base(path, cell, "タイトル下のオレンジ線"),
+                    **finding_base(path, cell, "タイトル下のオレンジ線", (x, y, width, height)),
                     "level": "warning",
                     "reason": f"タイトル下のオレンジ線が本文の右端より約 {shortfall:.0f}px 短く、右側だけ余白が大きく見える可能性があります",
                 })
@@ -248,19 +269,19 @@ def inspect_orange_geometry(path: pathlib.Path, cells: list[ET.Element]) -> list
             continue
         style_map = parse_style(cell.attrib.get("style", ""))
         fill = style_map.get("fillColor", "").lower()
-        x, y, width, height = geometry(cell)
+        x, y, width, height = absolute_geometry(cell, cells_by_id)
         if width >= 20 and height >= 10 and fill in {"", "none", "transparent"} and not cell.attrib.get("style", "").startswith("line;"):
             orange_outlines.append(cell)
 
     candidate_inners = [cell for cell in vertices if not orange_stroke(cell) and not cell.attrib.get("style", "").startswith("line;")]
     for outer in orange_outlines:
-        outer_rect = rect(outer)
+        outer_rect = absolute_geometry(outer, cells_by_id)
         ox, oy, ow, oh = outer_rect
         outer_area = max(ow * oh, 1)
         for inner in candidate_inners:
             if inner is outer:
                 continue
-            inner_rect = rect(inner)
+            inner_rect = absolute_geometry(inner, cells_by_id)
             ix, iy, iw, ih = inner_rect
             if iw * ih / outer_area < 0.2:
                 continue
@@ -270,7 +291,7 @@ def inspect_orange_geometry(path: pathlib.Path, cells: list[ET.Element]) -> list
             if max(pads) - min(pads) > 10:
                 text = strip_html(outer.attrib.get("value", "")) or strip_html(inner.attrib.get("value", "")) or "オレンジの強調枠"
                 findings.append({
-                    **finding_base(path, outer, text),
+                    **finding_base(path, outer, text, outer_rect),
                     "level": "warning",
                     "reason": "オレンジの強調枠と内側の図形の余白が上下左右で不均等で、枠がずれて見える可能性があります",
                 })
