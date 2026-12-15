@@ -121,7 +121,7 @@ domain: ネットワークセキュリティ
 
 ### 図のルール
 - 描き方の正本は `.agents/skills/ryo-aws-diagram/references/RULES.md` です（白背景、VPC・サブネット・ENI、リージョン枠と VPC 枠など）。ここには KB への置き方だけを書きます。
-- 形式は `.drawio.svg`、ファイル名は「サービス名-何の図か」、1枚1テーマです。
+- 形式は `.drawio.svg`（PNG などのラスター画像だけの納品は禁止。動画用の図も同じで、`python3 .agents/skills/ryo-aws-diagram/scripts/diagram_check.py` が確かめる）、ファイル名は「サービス名-何の図か」、1枚1テーマです。
 - 図を置いたら、(1) `diagrams/` に置く、(2) 関連トピックの「図」の欄に埋め込む、(3) `diagrams/index.md` の表に1行追記する、の3つをセットにします。修正は上書きし、Git の履歴で追います。
 - `diagrams/index.md` などの大きいファイルは全文を読まず、追記する箇所だけを `rg` や `tail` で見ます。
 

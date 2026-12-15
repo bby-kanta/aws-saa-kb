@@ -90,7 +90,7 @@ permissions:
    - ナレーションに合わせる時刻は `{{line-id}}`、`{{line-id.end}}`、`{{@dur}}` を使った式で書き、秒数を直書きしない。式にはかっこ・掛け算・割り算も使える（例：`{{line-id}} + ({{line-id.end}} - {{line-id}}) * 0.18`）。外部のチェッカーが式を読めないと言っても、式を加減算だけに弱めたり秒数を直書きしたりしない。先に `python3 .agents/skills/ryo-hyperframes/scripts/time_expr_check.py videos/<video-slug>/project/scenes-src` で構文を確かめ、exit 0 ならチェッカー側の問題として報告する。
    - 図をナレーションに合わせて出し分けるときは、`ryo/design.json` の `figure_cues`（書き方は `videos/REQUEST_GUIDE.md`）があればシーン生成スクリプトでそれを読み、行ごとに図・カメラ矩形・`.v-hl` 矩形を切り替える。`figure_cues` がなければ、同じ形の対応表をシーン生成スクリプトに持たせ、確かめ方をビルドノートに書く。`figure_cues` は記録なので書き換えず、直す必要があれば報告する。
    - 仮の `audio_meta.json` は指示されたときだけ作り、仮であることをビルドノートに書く。
-   - 図と画面は `references/diagram-rules.md` に従う。座標が要るときは PNG を測り、依頼で指定されたファイル（例：`project/assets/diagrams/targets.json`）にまとめる。
+   - 図と画面は `references/diagram-rules.md` に従う。動画で使う図は `.drawio.svg` を `<img src="assets/diagrams/NAME.drawio.svg" width=… height=…>` で直接使い、PNG に書き出して使わない（`content_check.py` の `diagram_format` が video05 以降で確かめる）。座標が要るときは、`<img>` の width/height で描かれる大きさで図を測り、依頼で指定されたファイル（例：`project/assets/diagrams/targets.json`）にまとめる。
 9. `project/` でビルドして確かめます。コマンドはプロジェクトのツールによりますが、通常は次のうち必要なものです。
 
    ```bash
@@ -117,7 +117,7 @@ permissions:
 1. **A. スクリプトを全部通す**: 次の4つを実行し、1つでもエラーが出たら直して4つとも最初からやり直します。エラー 0 件になるまで push しません。
    - `project/` で `npx hyperframes check`
    - `node .agents/skills/ryo-hyperframes/scripts/overflow_check.mjs videos/<video-slug>/project`（文字のはみ出し、同じ種類の箱の重なり、画面外）
-   - `python3 .agents/skills/ryo-hyperframes/scripts/content_check.py videos/<video-slug> --review`（仮文、BGM 設定、クレジット、字幕と台本の一致、尺、レビュー記録の形式）
+   - `python3 .agents/skills/ryo-hyperframes/scripts/content_check.py videos/<video-slug> --review`（仮文、BGM 設定、クレジット、字幕と台本の一致、尺、図が `.drawio.svg` か、レビュー記録の形式）
    - `python3 .agents/skills/ryo-hyperframes/scripts/layout_check.py videos/<video-slug>/project`（draw.io 図の大きさ、線の向き、カメラ矩形と `.v-hl` が画像の内側にあるか。タイムラインから、ズーム 2 倍まで、1.2 倍を超えている間の `.v-hl`、カメラ移動 0.8 秒以上、パネルが消える前の 1 倍、23px、図の横の要約カード）
 2. **B. 全シーンを見る**: `project/` で `npx hyperframes@<package.json のバージョン> snapshot --review`（各シーンの頭+0.3秒と中間、カット前後）を撮り、さらにシーンごとに `snapshot --composition <シーンid> --frames 5` を撮ります。コンタクトシートは**全シーン分**見ます。
 3. **C. 怪しいコマは個別に開く**: 文字が小さい・近い・切れていそう、図が欠けている、枠の位置、シーンのつなぎ目、空白の大きい画面などは、個別のコマを開いて拡大します（`snapshot --at <秒> --zoom <セレクタ>`）。

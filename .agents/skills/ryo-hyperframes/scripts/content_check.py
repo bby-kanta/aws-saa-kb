@@ -14,6 +14,9 @@ Usage: python3 content_check.py [videoDir] [--stage devin|pre-render|pre-upload]
   Workspace rules (pre-render / pre-upload; videoDir's parent folder holds videoNN-*/ and bgm/): full renders per video
   (+1 per line "YYYY-MM-DD reason" in videoNN/rerender_ok.txt the owner approved), at most 1 full + 1 trial video in this video,
   no video/asset files left in older videos, nothing in bgm/samples, the BGM pool, START!! jingle and older videos' texts kept.
+  Diagram format (all stages): the diagrams of videos from video05 on are delivered as .drawio.svg (diagram_check.py of the ryo-aws-diagram skill,
+  rule "diagram_format"); video01-video04 are not checked. diagram_check.py is looked up beside this script, in ../../ryo-aws-diagram/scripts/, and
+  last in origin/main of $KB_REPO (default /home/box/study/aws-saa-kb), so a copy of this file made without it still works on the box.
   --review      : also requires ryo/review.md (Devin's review log) in the format the request asks for, plus retrospective.md.
 Exit: 0 = no errors, 1 = errors, 2 = could not run. Read-only. stdlib only (ffprobe is optional; used for non-PCM audio).
 Output: one line per finding "ERROR <rule> <where>: <message>", last line "content_check: ...".
@@ -211,6 +214,25 @@ def check_box_video(V, P, built, stage):
             if png.stat().st_size > 2 * 1024 * 1024: err("thumbnail", "thumbnail.png", f"{png.stat().st_size / 1048576:.2f}MB > 2MB")
         if not (V / "thumbnail.json").is_file(): err("thumbnail", "thumbnail.json", "missing")
 
+def load_diagram_check():
+    """The diagram_check module of the ryo-aws-diagram skill (the file may be copied away from the repo, or piped from git show)."""
+    import os, types
+    cands = []
+    try:
+        here = Path(__file__).resolve().parent
+        cands += [here / "diagram_check.py", here.parent.parent / "ryo-aws-diagram" / "scripts" / "diagram_check.py"]
+    except NameError:
+        pass
+    src = next((c.read_text(encoding="utf-8") for c in cands if c.is_file()), None)
+    if src is None:
+        kb = os.environ.get("KB_REPO", "/home/box/study/aws-saa-kb")
+        r = subprocess.run(["git", "-C", kb, "show", "origin/main:.agents/skills/ryo-aws-diagram/scripts/diagram_check.py"], capture_output=True, text=True)
+        src = r.stdout if r.returncode == 0 and r.stdout else None
+    if src is None:
+        return None
+    m = types.ModuleType("diagram_check"); exec(compile(src, "diagram_check.py", "exec"), m.__dict__)
+    return m
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video", nargs="?", default=".")
@@ -226,6 +248,18 @@ def main():
     cfg, built, meta = jload(P / "timeline.config.json"), jload(P / "timeline.built.json"), jload(P / "audio_meta.json")
     index = (P / "index.html").read_text(encoding="utf-8")
     checks = []
+
+    # diagram_format: diagrams are delivered as .drawio.svg (a PNG alone is not allowed); video01-video04 are exempt
+    dc = load_diagram_check()
+    if dc is None:
+        err("diagram_format", "diagram_check.py", "not found (expected beside content_check.py, in ../../ryo-aws-diagram/scripts/, or in origin/main of the KB)")
+        checks.append("diagram_format(diagram_check.py not found)")
+    else:
+        counts = {"svg": 0, "raster": 0}
+        if dc.check_video(V, lambda rule, where, msg: err("diagram_format", f"{Path(str(where)).relative_to(V) if str(where).startswith(str(V)) else where}", f"[{rule}] {msg}"), counts):
+            checks.append(f"diagram_format({counts['svg']} .drawio.svg)")
+        else:
+            checks.append(f"diagram_format(対象外: video01-video{dc.LEGACY_MAX_VIDEO:02d})")
 
     # R-PH placeholders / unfinished text in everything that is rendered or published
     files = [P / "index.html", P / "timeline.config.json", P / "timeline.built.json", P / "meta.json", V / "youtube.md", V / "thumbnail.json", V / "bgm_playlist.json"]

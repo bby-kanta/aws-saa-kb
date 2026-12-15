@@ -22,7 +22,7 @@
 ## 2. 入力
 - 台本: `videos/<video-slug>/script.md`
 - 詳細設計: `videos/<video-slug>/ryo/design.json`
-- 図: `videos/<video-slug>/project/assets/diagrams/`（枚数）
+- 図: `videos/<video-slug>/project/assets/diagrams/`（枚数。`.drawio.svg` で納品する。PNG だけは不可）
 - 音声: `voice/…`（実音か推定か）
 - 参照プロジェクト: 既定の `videos/video03-cloudfront/project/` 以外を使うなら、そのパス
 
@@ -41,7 +41,7 @@
 ## 台本と設計の書き方
 
 - 画面の指定は、配置（「左に選択肢、右に図」）ではなく、見せたい対象と順序で書きます。配置で書くと、画面のルールが変わったときに食い違います。
-- 図をナレーションに合わせて出し分ける場面は、`notes` の文章ではなく、シーンの `figure_cues` に行ごとに書きます。1枚の図に説明対象が複数あるときに、同じ矩形を全行で使い回すのを防げます。座標は今の PNG の実寸で測ります（`targets.json` が古い画像の寸法のまま残っていることがあるため）。
+- 図をナレーションに合わせて出し分ける場面は、`notes` の文章ではなく、シーンの `figure_cues` に行ごとに書きます。1枚の図に説明対象が複数あるときに、同じ矩形を全行で使い回すのを防げます。座標は今の図の実寸（.drawio.svg は <img> の width/height で描かれる大きさ）で測ります（`targets.json` が古い画像の寸法のまま残っていることがあるため）。
 - 図から要約スライドへ切り替える行は `summary_switch_line` に書きます。
 - どちらも `content_check.py` が、行 ID がそのシーンにあるか、図のファイルがあるか、矩形が画像の内側か、`.v-hl` がカメラの内側かを検査します。
 
@@ -50,8 +50,8 @@
   "id": "q02d1",
   "summary_switch_line": "q02d1-02",
   "figure_cues": [
-    { "lines": ["q02d1-01"], "figure": "vpc-network-map.png", "camera": [70, 465, 1360, 300], "highlight": [70, 465, 1360, 300] },
-    { "lines": ["q02d1-02"], "figure": "vpc-network-map.png", "camera": null, "highlight": [900, 120, 600, 260] }
+    { "lines": ["q02d1-01"], "figure": "vpc-network-map.drawio.svg", "camera": [70, 465, 1360, 300], "highlight": [70, 465, 1360, 300] },
+    { "lines": ["q02d1-02"], "figure": "vpc-network-map.drawio.svg", "camera": null, "highlight": [900, 120, 600, 260] }
   ]
 }
 ```

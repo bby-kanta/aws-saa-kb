@@ -1,6 +1,6 @@
 # AWS 構成図（描き方の手順）
 
-AWS 公式スタイルの構成図を draw.io XML（`mxgraph.aws4.*` アイコン）として作り、チャット用に PNG へ書き出します。
+AWS 公式スタイルの構成図を draw.io XML（`mxgraph.aws4.*` アイコン）として作り、`.drawio.svg`（draw.io で再編集できる SVG。納品物）と、目視確認用の PNG に書き出します。PNG だけの納品は禁止です（RULES.md「納品する図の形式」）。
 図の決まりは同じフォルダの [RULES.md](RULES.md)、環境の準備は [README.md](README.md) を見ます。
 
 以下のパスは KB リポジトリルートからの相対パスです。補助スクリプトは `.agents/skills/ryo-aws-diagram/scripts/` にあります。

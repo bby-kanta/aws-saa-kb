@@ -45,7 +45,14 @@ AWS 構成図の決まりの正本です。図を描く役（りょう、質問�
 - 置き場所は依頼で指定された場所。指定がなければ作業フォルダ。
 - `.drawio` のソースは消さずに残す。
 
-## 納品する画像のサイズ
+## 納品する図の形式
+
+- 納品する図は `.drawio.svg`（`render-drawio.sh NAME.drawio NAME.drawio.svg` で描く。draw.io のデータが埋め込まれ、draw.io で開き直して編集できる）と、ソースの `.drawio`。
+- PNG・JPG などのラスター画像だけの納品は禁止。PNG は目視確認用の派生物で、納品に含めるときは同名の `.drawio.svg` を並べる。
+- 動画（HyperFrames）にも `.drawio.svg` を `<img src="assets/diagrams/NAME.drawio.svg">` で直接使える（headless Chrome の描画と HyperFrames のレンダーで、文字・アイコンまで正しく出ることを確かめ済み）。
+- `python3 .agents/skills/ryo-aws-diagram/scripts/diagram_check.py <フォルダ>` で確かめる（読み取り専用、エラーがあれば終了コード 1）。KB の `diagrams/` と、video05 以降の `videos/*/project/assets/diagrams/` が対象。video01〜04 はルール制定前なので対象外。
+
+## 納品する画像のサイズ（PNG を納品に含める場合）
 
 - PNG は横 1600px 以下、1MB 以下。2倍で描いた `.raw.png` がそれより大きければ、1600px 幅に縮小する。
 - 動画用の図は例外で、横 1920px にする。
