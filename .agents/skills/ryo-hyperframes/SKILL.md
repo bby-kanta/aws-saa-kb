@@ -42,7 +42,7 @@ permissions:
 ## 役割
 
 - **あなた（りょう）**: 勘太さんの Mac で動く Devin CLI。担当はシーン HTML、タイムライン生成、プロジェクトのツール、ビルド検証、見た目のレビュー。
-- **依頼元（としみつ）**: 動画を作る bot。box で企画・台本・依頼文を作り、音声合成・BGM・レンダー・公開を受け持つ。画像は開かず、チェックスクリプトの再実行とレビュー記録の確認だけをして、勘太さんの OK をもらう。**見た目と文章のレビューは、あなたのレビューがすべて**です。
+- **依頼元（制作担当の bot）**: 動画を作る bot。box で企画・台本・依頼文を作り、音声合成・BGM・レンダー・公開を受け持つ。画像は開かず、チェックスクリプトの再実行とレビュー記録の確認だけをして、勘太さんの OK をもらう。**見た目と文章のレビューは、あなたのレビューがすべて**です。
 - 音声合成、BGM のミックス、START!! の配置は、依頼か動画のルールで必要なものは諦めずに試します。依頼で対象外・変更禁止とされた音源と配置には触りません。エンジン・音源・box 側のスクリプトが足りずに終えられないときは、何が足りないかを正確に報告します。
 - MP4 全体のレンダリング、サムネイル作成、YouTube へのアップロードは、依頼で明示されたときだけ行います。サムネイルは [`videos/THUMBNAIL.md`](../../../videos/THUMBNAIL.md) に従います。
 
@@ -132,6 +132,25 @@ permissions:
    - 表の下に、直せなかったこと・迷ったこと・勘太さんに伝えたい懸念（なければ「なし」）。
    - 最後に、実際に実行した結果で次の4行: `content_check: exit 0` / `overflow_check: exit 0` / `layout_check: exit 0` / `hyperframes check: エラー 0 件`。
    - 書いたら `content_check.py --review` をもう一度実行し、エラー 0 件を確かめます。
+
+## 動画ルールのチェック（video_check.py：フルレンダー前・アップロード前）
+
+`scripts/video_check.py` は、動画フォルダ `videoNN/` を集めた作業フォルダ（box では `/workspace/hyperframes-aws`）全体に対して、動画のルール（フルレンダーの回数、古い動画の残り物、セット番号、クレジット、構成、START!!、音声、サムネイル、図のズームと強調枠、文字サイズ、要約カード、hyperframes check・overflow_check・content_check の結果、レビュー記録など）をまとめて確かめる読み取り専用のスクリプトです。終了コード 0 なら合格（FAIL なし）です。以前は box 側の別の場所にあったチェックスクリプトを、ここへ移したものです。
+
+- フルレンダーの前: `--stage pre-render`（レンダー後にできるファイルは無くてもよい。最新の動画のフルレンダーは 0 回まで）
+- アップロードの前: `--stage pre-upload`（既定。概要欄 `youtube_description.txt` やサムネイルも必要）
+- 最新の `videoNN` だけを見ます（古い動画も含めるなら `--all`）。`--root DIR` で作業フォルダ、`--kb DIR` で overflow_check / content_check を取り出す KB のクローンを指定できます（既定はそれぞれ `$VIDEO_CHECK_ROOT` か `/workspace/hyperframes-aws`、`$VIDEO_CHECK_KB` かこのファイルのあるリポジトリ）。
+
+```bash
+# チェックアウトから
+python3 .agents/skills/ryo-hyperframes/scripts/video_check.py --stage pre-render
+python3 .agents/skills/ryo-hyperframes/scripts/video_check.py --stage pre-upload
+# KB のクローンから origin/main 版をチェックアウトせずに（1ファイルなので標準入力から実行できる）
+git -C /home/box/study/aws-saa-kb show origin/main:.agents/skills/ryo-hyperframes/scripts/video_check.py | python3 - --stage pre-render
+git -C /home/box/study/aws-saa-kb show origin/main:.agents/skills/ryo-hyperframes/scripts/video_check.py | python3 - --stage pre-upload
+```
+
+FAIL が出たら、レンダーやアップロードはせずに直すか報告します。もう一度フルレンダーするときは、依頼元が承認した `videoNN/rerender_ok.txt` の行（`YYYY-MM-DD 理由`）1行ごとに上限が1回増えます。
 
 ## レンダリング後のレビュー（MP4 を作ったとき）
 
