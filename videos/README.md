@@ -107,7 +107,11 @@ for f in content_check.py layout_check.py overflow_check.mjs; do git -C $KB show
 python3 $T/content_check.py $V --stage pre-render   # アップロード前は --stage pre-upload
 python3 $T/layout_check.py $V/project              # 図の大きさ・線・矩形、ズーム 2 倍まで、1.2 倍超の強調枠、カメラ 0.8 秒以上と 1 倍への戻り、23px、図の横の要約カード
 node $T/overflow_check.mjs $V/project              # 文字のはみ出し、同じ種類の箱の重なり、画面外
-(cd $V/project && npx --yes hyperframes@0.10.15 check)   # 版は project/package.json に合わせる
+# hyperframes check は .hyperframes/ を書くので、一時コピーで実行する（素材は symlink）。版は project/package.json に合わせる
+H=$T/project; mkdir -p $H/assets
+for f in $V/project/* $V/project/.[!.]*; do case ${f##*/} in assets|.hyperframes|'.[!.]*') ;; *) cp -RP "$f" $H/ ;; esac; done
+for a in $V/project/assets/*; do [ -e "$a" ] && ln -s "$a" $H/assets/; done
+(cd $H && npx --yes hyperframes@0.10.15 check)
 ```
 
 見るのは今作っている動画だけです。古い動画はルールができる前に作ったものなので、エラーが出ても直しません。どれかでエラーが出たら、レンダーやアップロードはせずに直すか報告します。

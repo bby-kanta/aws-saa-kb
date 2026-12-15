@@ -673,9 +673,13 @@ def check_cameras(s):
 
 
 def _css_rules(text):
-    styles = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", text, re.S)) if "<style" in text else text
-    styles = re.sub(r"/\*.*?\*/", "", styles, flags=re.S)
-    return [(sel.strip(), body) for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", styles)]
+    """[(selector, declarations, offset of the declarations in text)] from <style> blocks, or from the whole text of a .css file."""
+    blocks = [(m.start(1), m.group(1)) for m in re.finditer(r"<style[^>]*>(.*?)</style>", text, re.S)] if "<style" in text else [(0, text)]
+    out = []
+    for base, css in blocks:
+        css = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), css, flags=re.S)  # blank out comments, keep offsets
+        out += [(m.group(1).strip(), m.group(2), base + m.start(2)) for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css)]
+    return out
 
 
 def _font_px(val):
@@ -692,8 +696,9 @@ def check_fonts(files):
             used.update(c.split())
     for f, t in texts.items():
         name = f.name
-        for sel, decl in _css_rules(t):
+        for sel, decl, at in _css_rules(t):
             for m in FONT_DECL.finditer(decl):
+                where = f"{name}:{t.count(chr(10), 0, at + m.start()) + 1}"
                 cls = re.findall(r"\.([\w-]+)", sel)
                 if cls and not all(c in used for c in cls):
                     continue  # rule for a class the markup never uses
@@ -703,9 +708,9 @@ def check_fonts(files):
                 val = m.group(1) or m.group(2)
                 px = _font_px(val)
                 if px is None:
-                    err("text_below_23px", name, f"'{sel[:40]}' font-size {val.strip()} is not in px; use px so it can be checked")
+                    err("text_below_23px", where, f"'{sel[:40]}' font-size {val.strip()} is not in px; use px so it can be checked")
                 elif px < FONT_MIN_PX - 1e-9:
-                    err("text_below_23px", name, f"'{sel[:40]}' font-size {px:g}px; on-screen text must be at least {FONT_MIN_PX:g}px")
+                    err("text_below_23px", where, f"'{sel[:40]}' font-size {px:g}px; on-screen text must be at least {FONT_MIN_PX:g}px")
         if f.suffix == ".css":
             continue
         body = re.sub(r"<style[^>]*>.*?</style>", lambda m: "\n" * m.group(0).count("\n"), t, flags=re.S)
@@ -734,7 +739,7 @@ def _has_border(decls):
 
 def _css_map(text):
     out = {}
-    for sel, body in _css_rules(text):
+    for sel, body, _ in _css_rules(text):
         for one in sel.split(","):
             out[one.strip()] = out.get(one.strip(), "") + ";" + body
     return out
