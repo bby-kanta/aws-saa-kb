@@ -49,6 +49,7 @@ TL_FAST = TL_OK.replace("1600, 800), duration: 0.9 }, {{scene-01}} + 0.4", "1600
 TL_NO_RESET = TL_OK.replace('tl.to("#c1", { ...camP([0, 0, 1600, 800], 1840, 790, 1600, 800), duration: 0.9 }, {{scene-01.end}});\n', "")
 TL_UNKNOWN_CUE = TL_OK.replace('fi("#h1", {{scene-01}});', 'fi("#h1", {{nope-01}});')
 TL_SMALL_TEXT = TL_OK.replace("top:960px;font-size:30px", "top:960px;font-size:20px")
+TL_SMALL_STYLE = TL_OK.replace("<template>", "<template>\n<style>\n  .k-t { color: #222; }\n  .k-t { font-size: 20px; }\n</style>", 1)
 TL_HALF = TL_OK.replace("width:1840px;height:790px", "width:1200px;height:790px")
 TL_CARD = TL_HALF.replace('<div class="k-t"', '<div class="k-card" id="k1" style="left:1300px;top:160px;width:560px;height:400px">要点</div><div class="k-t"')
 TL_ANNOTATION = TL_CARD.replace('id="k1"', 'id="k1" data-annotation-for="#h1"')
@@ -74,6 +75,7 @@ cases = [
     ("timeline: no zoom-out before the panel fades", TL_NO_RESET, 1, {"camera_not_reset", "zoom_without_highlight"}, BUILT),
     ("timeline: unknown cue", TL_UNKNOWN_CUE, 1, {"timing_unresolved"}, BUILT),
     ("timeline: 20px text", TL_SMALL_TEXT, 1, {"text_below_23px"}, BUILT),
+    ("timeline: 20px text in a <style> rule", TL_SMALL_STYLE, 1, {"text_below_23px"}, BUILT),
     ("timeline: summary card beside the diagram", TL_CARD, 1, {"diagram_not_fullscreen", "summary_card_beside_figure"}, BUILT),
     ("timeline: annotation card beside the diagram", TL_ANNOTATION, 1, {"diagram_not_fullscreen"}, BUILT),
 ]
