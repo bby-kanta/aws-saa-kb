@@ -3,7 +3,9 @@
 
 Generic implementation lives in videos/tools/. Video-specific inputs live in
 videos/<slug>/audio_pipeline.json plus that video's voice/*.json,
-bgm_playlist.json, and sting_plan.json.
+bgm_playlist.json, and sting_plan.json. Shorts have no BGM; their "sfx" section
+plans the sound effects from script.md (plan_sfx.py) and renders them to one
+track (make_sfx_bed.py) after the project is built.
 """
 
 from __future__ import annotations
@@ -44,7 +46,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("video_dir", type=pathlib.Path)
     ap.add_argument("--config", default="audio_pipeline.json")
-    ap.add_argument("--only", choices=["voice", "audio-meta", "build-project", "bgm", "plan-bgm", "plan-stings", "make-bed", "review-mp4"], action="append")
+    ap.add_argument("--only", choices=["voice", "audio-meta", "build-project", "bgm", "plan-bgm", "plan-stings", "make-bed", "sfx", "plan-sfx", "make-sfx-bed", "review-mp4"], action="append")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
 
@@ -52,10 +54,13 @@ def main(argv=None) -> int:
     config_path = video_dir / args.config
     with config_path.open(encoding="utf-8") as f:
         config = expand(json.load(f), video_dir)
-    wanted = set(args.only or ["voice", "audio-meta", "build-project", "plan-bgm", "plan-stings", "make-bed", "review-mp4"])
+    wanted = set(args.only or ["voice", "audio-meta", "build-project", "plan-bgm", "plan-stings", "make-bed", "plan-sfx", "make-sfx-bed", "review-mp4"])
     if "bgm" in wanted:
         wanted.remove("bgm")
         wanted.update(["plan-stings", "plan-bgm", "make-bed"])
+    if "sfx" in wanted:
+        wanted.remove("sfx")
+        wanted.update(["plan-sfx", "make-sfx-bed"])
 
     voice = config.get("voice", {})
     if voice.get("enabled") and "voice" in wanted:
@@ -154,6 +159,20 @@ def main(argv=None) -> int:
         if bgm.get("sting_path"):
             cmd += ["--sting-path", bgm["sting_path"]]
         run_step("make-bed", cmd, args.dry_run)
+
+    sfx = config.get("sfx", {})
+    if sfx.get("enabled") and "plan-sfx" in wanted:
+        cmd = [sys.executable, TOOLS / "plan_sfx.py", video_dir, "--out", sfx.get("plan", "sfx_plan.json")]
+        if "script" in sfx:
+            cmd += ["--script", sfx["script"]]
+        run_step("plan-sfx", cmd, args.dry_run)
+    if sfx.get("enabled") and "make-sfx-bed" in wanted:
+        kit = pathlib.Path(sfx["kit"])
+        cmd = [sys.executable, TOOLS / "make_sfx_bed.py", video_dir, "--plan", sfx.get("plan", "sfx_plan.json"),
+               "--kit", kit if kit.is_absolute() else video_dir / kit, "--out", sfx.get("out", "project/assets/sfx/bed.wav")]
+        if sfx.get("audio_root"):
+            cmd += ["--audio-root", sfx["audio_root"]]
+        run_step("make-sfx-bed", cmd, args.dry_run)
 
     review = config.get("review", {})
     if review.get("expected_duration_from_timeline"):

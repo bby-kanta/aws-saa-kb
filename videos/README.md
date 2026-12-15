@@ -144,6 +144,25 @@ python3 videos/tools/check_drawio_blocks.py diagrams/video04-*.drawio.svg
 
 オレンジ線については、source/target に接続されていない接続線、存在しない cell を指す接続線、図形の辺ではなく内側や外側を指す接続位置、dx/dy 補正のある接続位置、本文の右端より大きく短いタイトル下の水平線、上下左右の余白が不均等な強調枠を warning にします。線の意味までは判定できないため、warning が出た箇所は PNG を開いて目視で判断します。このチェッカーは推測ベースなので、warning だけでは違反と決めません。
 
+## ショートの音声（ささやき声と効果音）
+
+ショートは BGM を入れず、ナレーションと効果音だけの mp4 を作ります（BGM は勘太さんが YouTube アプリで付けます）。
+
+- **ささやき声**: `voice/synth_settings.json` の `voice_overrides` で、テーマの行（`hook-*`）だけ声を変えます。スタイルは名前で書き、`synth_voice.py` が VOICEVOX の `/speakers` から id を引きます（id は engine の版で変わることがあるため）。
+
+  ```json
+  "voice_overrides": [{"prefix": "hook-", "character": "ずんだもん", "style": "ささやき", "speed_scale": 1.0}]
+  ```
+
+- **効果音**: 台本のカット一覧の「効果音」の列から `plan_sfx.py` が再生時刻を `sfx_plan.json` に書き、`make_sfx_bed.py` が 1 本の WAV（`project/assets/sfx/bed.wav`）にします。種類は `whoosh` `pop` `hit` `ding` `buzz` `zoom` で、種類ごとのファイルは効果音キット（JSON）に書きます。`audio_pipeline.json` の `sfx` で、`run_audio_pipeline.py` からまとめて動かせます。
+
+  ```json
+  "sfx": {"enabled": true, "kit": "../sfx_kit.json", "audio_root": "${AWS_SAA_SFX_DIR}"}
+  ```
+
+- 効果音は [効果音ラボ](https://soundeffect-lab.info/agreement/) から取ります（商用・収益化した YouTube で利用可、クレジット不要）。BGM と同じく、音源ファイルはリポジトリに置かず、キットに入手先の URL だけを書きます。効果音を使った作品を Content ID に登録することは規約で禁止されています。
+- テスト: `python3 videos/tools/shorts_audio_selftest.py`（偽の VOICEVOX と生成した音で、声の切り替え・効果音の時刻・音量を確かめる）
+
 ## YouTube アップロード
 
 `videos/tools/upload_youtube.py` を使うと、各動画フォルダの `youtube.md`・レンダー済み MP4・サムネイルを YouTube Data API v3 の再開可能アップロードで送信できます。実行には OAuth 2.0 の環境変数（`YOUTUBE_OAUTH_CLIENT_ID`、`YOUTUBE_OAUTH_CLIENT_SECRET`、`YOUTUBE_OAUTH_REFRESH_TOKEN`）が必要です。
