@@ -78,27 +78,58 @@
     .v-tbl .tr > div:first-child { font-weight: 800; }
     #root > .v-opt, #root > .v-tbl { z-index: 2; }
 
+    /* ---- v3 proto: HTML/CSS native diagrams ---- */
+    .v-tag { top:10px; padding:6px 10px 2px; }
+    .proto-hl { position:absolute; border:10px solid #E8772E; border-radius:22px; box-shadow:0 0 0 8px rgba(232,119,46,.20); opacity:0; z-index:6; pointer-events:none; }
+    .proto-hl.red { border-color:#C0392B; box-shadow:0 0 0 8px rgba(192,57,43,.18); }
+    .proto-hl.green { border-color:#2E8B57; box-shadow:0 0 0 8px rgba(46,139,87,.18); }
+    .proto-hl.blue { border-color:#2F6FB5; box-shadow:0 0 0 8px rgba(47,111,181,.18); }
+    .proto-hl.purple { border-color:#8C4FFF; box-shadow:0 0 0 8px rgba(140,79,255,.18); }
+    .proto-az { position:absolute; border:2px solid #B8C2CC; border-radius:14px; background:rgba(255,255,255,.45); }
+    .proto-az > span { position:absolute; right:12px; top:-16px; background:#fff; padding:0 10px; font-size:24px; font-weight:800; color:#5A6B7F; border-radius:8px; }
+    .proto-rule { position:absolute; height:6px; background:#E8772E; border-radius:4px; }
+    .proto-line { position:absolute; overflow:visible; z-index:3; opacity:0; }
+    .digit-card { position:absolute; width:190px; height:115px; border-radius:22px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:58px; font-weight:900; box-shadow:0 8px 22px rgba(35,47,62,.12); z-index:4; }
+    .cidr-row { position:absolute; height:76px; display:flex; align-items:center; gap:9px; z-index:4; }
+    .cidr-slash { width:125px; font-size:38px; font-weight:900; color:#232F3E; }
+    .cidr-cell { width:90px; height:68px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:900; }
+    .cidr-cell.fixed { color:#fff; background:#232F3E; }
+    .cidr-cell.free { color:#8C99AA; background:#E7EBF0; border:2px dashed #AAB5C0; }
+    .cidr-dot { font-size:36px; font-weight:900; color:#6B7C93; }
+    .cidr-count { margin-left:28px; font-size:32px; font-weight:900; color:#E8772E; white-space:nowrap; }
+    .ip-block { position:absolute; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px; z-index:4; }
+    .ip-block b { font-size:31px; line-height:1.15; }
+    .ip-block span { font-size:24px; font-weight:800; line-height:1.2; margin-top:5px; }
+    .ip-block.reserved { background:#FBE7E5; color:#A93226; border:3px solid #C0392B; }
+    .ip-block.usable { background:#E3F4EA; color:#1F6B41; border:3px solid #2E8B57; }
+    .mono { font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table { width:100%; display:grid; grid-template-columns:1fr; gap:0; font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table > div { display:grid; grid-template-columns:2fr 1.2fr .8fr; border-top:1px solid #D0D5DD; padding:9px 0; }
+    .slice-table > div:first-child { border-top:0; }
+    .slice-table .th { color:#fff; background:#232F3E; border-radius:10px; font-weight:900; }
+    .sum-num { position:absolute; width:76px; height:76px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:900; z-index:4; }
+    .q-chip { position:absolute; width:88px; height:64px; border-radius:16px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:29px; font-weight:900; }
+    .octet-grid { position:absolute; z-index:4; }
+    .octet-cell { position:absolute; border-radius:5px; background:#2F6FB5; opacity:.78; }
+    #root > .octet-grid, #root > .digit-card, #root > .cidr-row, #root > .ip-block, #root > .sum-num, #root > .q-chip, #root > .proto-az { z-index:4; }
+    .proto-az > span { top:10px; padding:6px 10px 2px; }
+
 
   </style>
   <div id="root" data-composition-id="p07" data-width="1920" data-height="1080">
-    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
-      <defs>
-        <marker id="p07-ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker>
-        <marker id="p07-ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker>
-        <marker id="p07-ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8772E"/></marker>
-        <marker id="p07-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
-        <marker id="p07-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B3FA0"/></marker>
-        <marker id="p07-ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FB5"/></marker>
-      </defs>
-
-
-    </svg>
     <div id="p07-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
-    <div id="p07-e2" class="v-title" style="left:270px;top:98px">6. CIDRの重複</div>
-    <div class="v-panel" id="p07-e3" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="p07-e3c"><img src="assets/diagrams/cidr-inside-is-ok.png" width="1600" height="811" alt=""><div class="v-hl " id="p07-e3h0" style="left:235px;top:235px;width:900px;height:260px"></div></div><div class="src">図：cidr-inside-is-ok</div></div>
-    <div id="p07-e4" class="k-card" style="left:80px;top:318px;width:1760px;height:150px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div>確かめ方<br><b>固定された数字を前から比べる</b><br>1つでも違えばかぶらない</div></div>
-    <div id="p07-e5" class="k-card" style="left:80px;top:490px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div>中に入るのは <b style='color:#2E8B57'>OK</b><br>サブネットはVPCの中に入るのが正しい</div></div>
-    <div id="p07-e6" class="k-card" style="left:80px;top:622px;width:1760px;height:150px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#C0392B;border-width:4px;"><div>区別する2つがかぶると <b style='color:#C0392B'>NG</b><br>サブネット同士／VPC同士<br>VPCと本社／Client VPN</div></div>
+<div id="p07-e2" class="v-title" style="left:270px;top:98px">6. CIDR の重複</div>
+<div id="p07-e3" class="v-vpc" style="left:180px;top:210px;width:880px;height:520px"><span class="v-tag">VPC 10.0.0.0/16</span></div>
+<div id="p07-e4" class="v-sub" style="left:330px;top:390px;width:570px;height:210px"><span class="v-tag">subnet 10.0.10.0/24</span></div>
+<div id="p07-e5" class="v-eni" style="left:570px;top:500px">ENI</div>
+<div id="p07-e6" class="k-chip ok" style="left:1090px;top:280px;font-size:34px">中に入るのは OK</div>
+<div id="p07-e7" class="k-card" style="left:1090px;top:380px;width:620px;height:180px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:31px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#2F6FB5;border-width:4px;background:#fff;"><div>確かめ方<br><b>固定された数字を前から比べる</b><br>1つでも違えば、かぶらない</div></div>
+<div id="p07-e8" class="k-t " style="left:1110px;top:620px;font-size:42px;color:#232F3E;font-weight:800;text-align:center;line-height:1.42;width:520px;font-family:"DejaVu Sans Mono","Noto Sans JP",monospace;">10.0.<b>10</b>.0/24<br>10.0.<b>20</b>.0/24</div>
+<div id="p07-e9" class="k-card" style="left:180px;top:230px;width:1560px;height:150px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:40px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#C0392B;border-width:4px;background:#fff;"><div><b>NG ＝ 区別しなければいけない2つの範囲がかぶる</b></div></div>
+<div id="p07-e10" class="k-card" style="left:260px;top:460px;width:400px;height:120px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:32px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#C0392B;border-width:4px;background:#fff;"><div>サブネット同士</div></div>
+<div id="p07-e11" class="k-card" style="left:760px;top:460px;width:400px;height:120px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:32px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#C0392B;border-width:4px;background:#fff;"><div>VPC同士</div></div>
+<div id="p07-e12" class="k-card" style="left:1260px;top:460px;width:400px;height:120px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:32px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#C0392B;border-width:4px;background:#fff;"><div>VPCと本社</div></div>
+<div id="p07-e13" class="k-card" style="left:610px;top:680px;width:700px;height:120px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:32px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#C0392B;border-width:4px;background:#fff;"><div>Client VPNの範囲</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -106,21 +137,26 @@
     const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
     const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
     const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
-    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
-    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
-    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
-      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
-      return { x: x, y: y, scale: s }; };
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
         fi("#p07-e1", 0.1);
     fi("#p07-e2", 0.15);
-    tl.set("#p07-e3c", camP([0, 0, 1600, 811], 1840, 790, 1600, 811), 0);
-    fi("#p07-e3", 0.15);
-    tl.fromTo("#p07-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fo("#p07-e3", 21.456+0.3);
-    fi("#p07-e4", 21.456+0.3);
-    fi("#p07-e5", (21.456+0.3)+0.34);
-    fi("#p07-e6", (21.456+0.3)+0.68);
-    tl.to({}, { duration: 33.767 }, 0);
+    fi("#p07-e3", 0.8+0.70);
+    fi("#p07-e4", 0.8+1.20);
+    pop("#p07-e5", 0.8+1.50);
+    fo("#p07-e5", 21.446+0.40);
+    pop("#p07-e6", 12.331+0.70);
+    fo("#p07-e6", 21.446+0.40);
+    fi("#p07-e7", 5.712+0.50);
+    fo("#p07-e7", 21.446+0.40);
+    fi("#p07-e8", 5.712+2.80);
+    fo("#p07-e8", 21.446+0.40);
+    fo(".v-vpc", 21.446+0.40); fo(".v-sub", 21.446+0.40);
+    fi("#p07-e9", 21.446+0.60);
+    fi("#p07-e10", 21.446+2.00);
+    fi("#p07-e11", 21.446+3.60);
+    fi("#p07-e12", 21.446+5.20);
+    fi("#p07-e13", 21.446+6.80);
+    tl.to({}, { duration: 33.8 }, 0);
     window.__timelines["p07"] = tl;
   </script>
 </template>

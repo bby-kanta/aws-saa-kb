@@ -10,8 +10,7 @@
 
     </svg>
     <div id="q02d3-e1" class="v-title" style="left:80px;top:98px">数値で比べる：重なるサブネット</div>
-    <div class="v-panel" id="q02d3-e2" style="left:1290px;top:170px;width:570px;height:390px"><div class="cam" id="q02d3-e2c"><img src="assets/diagrams/cidr-overlap-ng-subnets.png" width="1920" height="1076" alt=""><div class="v-hl " id="q02d3-e2h0" style="left:200px;top:130px;width:1650px;height:340px"></div></div><div class="src">図：cidr-overlap-ng-subnets</div></div>
-    <div class="v-tbl" id="q02d3-e3" style="left:60px;top:170px;width:1190px"><div class="tr th" id="q02d3-e3-r0" style="grid-template-columns:1.15fr .55fr 1.3fr;min-height:54px"><div style="font-size:24px"><div>例</div></div><div style="font-size:24px"><div>判定</div></div><div style="font-size:24px"><div>理由</div></div></div><div class="tr" id="q02d3-e3-r1" style="grid-template-columns:1.15fr .55fr 1.3fr;min-height:130px"><div style="font-size:24px"><div>10.0.10.○ と 10.0.20.○</div></div><div style="font-size:24px"><div><b style='color:#2E8B57'>OK</b></div></div><div style="font-size:24px"><div>3つ目が違う</div></div></div><div class="tr" id="q02d3-e3-r2" style="grid-template-columns:1.15fr .55fr 1.3fr;min-height:130px"><div style="font-size:24px"><div>10.0.10.○ と 10.0.10.○</div></div><div style="font-size:24px"><div><b style='color:#C0392B'>NG</b></div></div><div style="font-size:24px"><div>全部同じ（A）</div></div></div><div class="tr" id="q02d3-e3-r3" style="grid-template-columns:1.15fr .55fr 1.3fr;min-height:130px"><div style="font-size:24px"><div>10.0.○.○ /16 と 10.0.10.○ /24</div></div><div style="font-size:24px"><div><b style='color:#C0392B'>NG</b></div></div><div style="font-size:24px"><div>サブネット同士の入れ子</div></div></div><div class="tr" id="q02d3-e3-r4" style="grid-template-columns:1.15fr .55fr 1.3fr;min-height:130px"><div style="font-size:24px"><div>10.1.0.○</div></div><div style="font-size:24px"><div><b style='color:#C0392B'>作れない</b></div></div><div style="font-size:24px"><div>2つ目が違い VPC の外</div></div></div></div>
+    <div class="v-tbl" id="q02d3-e2" style="left:60px;top:165px;width:1800px"><div class="tr th" id="q02d3-e2-r0" style="grid-template-columns:1.15fr .55fr 1.3fr;min-height:54px"><div style="font-size:24px"><div>例</div></div><div style="font-size:24px"><div>判定</div></div><div style="font-size:24px"><div>理由</div></div></div><div class="tr" id="q02d3-e2-r1" style="grid-template-columns:1.15fr .55fr 1.3fr;min-height:130px"><div style="font-size:24px"><div>10.0.10.○ と 10.0.20.○</div></div><div style="font-size:24px"><div><b style='color:#2E8B57'>OK</b></div></div><div style="font-size:24px"><div>3つ目が違う</div></div></div><div class="tr" id="q02d3-e2-r2" style="grid-template-columns:1.15fr .55fr 1.3fr;min-height:130px"><div style="font-size:24px"><div>10.0.10.○ と 10.0.10.○</div></div><div style="font-size:24px"><div><b style='color:#C0392B'>NG</b></div></div><div style="font-size:24px"><div>全部同じ（A）</div></div></div><div class="tr" id="q02d3-e2-r3" style="grid-template-columns:1.15fr .55fr 1.3fr;min-height:130px"><div style="font-size:24px"><div>10.0.○.○ /16 と 10.0.10.○ /24</div></div><div style="font-size:24px"><div><b style='color:#C0392B'>NG</b></div></div><div style="font-size:24px"><div>サブネット同士の入れ子</div></div></div><div class="tr" id="q02d3-e2-r4" style="grid-template-columns:1.15fr .55fr 1.3fr;min-height:130px"><div style="font-size:24px"><div>10.1.0.○</div></div><div style="font-size:24px"><div><b style='color:#C0392B'>作れない</b></div></div><div style="font-size:24px"><div>2つ目が違い VPC の外</div></div></div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -25,15 +24,12 @@
       if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
       return { x: x, y: y, scale: s }; };
         fi("#q02d3-e1", 0.15);
-    tl.set("#q02d3-e2c", camP([0, 0, 1920, 1076], 570, 390, 1920, 1076), 0);
-    fi("#q02d3-e2", 0.15);
-    tl.fromTo("#q02d3-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q02d3-01}}+0.5);
-    fi("#q02d3-e3", {{q02d3-01}}+0.1);
-    tl.set("#q02d3-e3 .tr:not(.th)", { opacity: 0.28 }, 0);
-    tl.to("#q02d3-e3-r1", { opacity: 1, duration: 0.3 }, ({{q02d3-01}}+0.35)+0.18);
-    tl.to("#q02d3-e3-r2", { opacity: 1, duration: 0.3 }, ({{q02d3-01}}+0.35)+0.36);
-    tl.to("#q02d3-e3-r3", { opacity: 1, duration: 0.3 }, ({{q02d3-01}}+0.35)+0.54);
-    tl.to("#q02d3-e3-r4", { opacity: 1, duration: 0.3 }, ({{q02d3-01}}+0.35)+0.72);
+    fi("#q02d3-e2", {{q02d3-01}}+0.1);
+    tl.set("#q02d3-e2 .tr:not(.th)", { opacity: 0.28 }, 0);
+    tl.to("#q02d3-e2-r1", { opacity: 1, duration: 0.3 }, ({{q02d3-01}}+0.35)+0.18);
+    tl.to("#q02d3-e2-r2", { opacity: 1, duration: 0.3 }, ({{q02d3-01}}+0.35)+0.36);
+    tl.to("#q02d3-e2-r3", { opacity: 1, duration: 0.3 }, ({{q02d3-01}}+0.35)+0.54);
+    tl.to("#q02d3-e2-r4", { opacity: 1, duration: 0.3 }, ({{q02d3-01}}+0.35)+0.72);
     tl.to({}, { duration: {{@dur}} }, 0);
     window.__timelines["q02d3"] = tl;
   </script>

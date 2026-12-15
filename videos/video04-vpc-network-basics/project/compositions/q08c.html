@@ -95,9 +95,8 @@
     </svg>
     <div id="q08c-e1" class="k-chip warn" style="left:80px;top:96px">Q8</div>
     <div id="q08c-e2" class="v-title" style="left:210px;top:98px">陥りやすいポイント</div>
-    <div id="q08c-e3" class="v-opt" style="left:60px;top:165px;width:1100px;font-size:24px;border-color:#E8772E;"><span class="k">C</span>1 つの AZ のパブリックサブネットだけに aws_nat_gateway（NAT ゲートウェイ）を作成し、両方の AZ のプライベートサブネットから向ける</div>
-    <div class="v-panel" id="q08c-e4" style="left:1200px;top:165px;width:660px;height:430px"><div class="cam" id="q08c-e4c"><img src="assets/diagrams/nat-per-az.png" width="1920" height="1067" alt=""><div class="v-hl " id="q08c-e4h0" style="left:0px;top:120px;width:940px;height:720px"></div><div class="v-hl g" id="q08c-e4h1" style="left:980px;top:120px;width:940px;height:720px"></div></div><div class="src">図：nat-per-az</div></div>
-    <div id="q08c-e5" class="k-card" style="left:60px;top:540px;width:1800px;height:240px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:27px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>つまずきやすいのは、Cです。</div></div>
+    <div id="q08c-e3" class="v-opt" style="left:60px;top:165px;width:1800px;font-size:24px;border-color:#E8772E;"><span class="k">C</span>1 つの AZ のパブリックサブネットだけに aws_nat_gateway（NAT ゲートウェイ）を作成し、両方の AZ のプライベートサブネットから向ける</div>
+    <div class="v-panel" id="q08c-e4" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q08c-e4c"><img src="assets/diagrams/nat-per-az.png" width="1920" height="877" alt=""><div class="v-hl " id="q08c-e4h0" style="left:980px;top:120px;width:940px;height:720px"></div></div><div class="src">図：nat-per-az</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -113,12 +112,12 @@
         fi("#q08c-e1", 0.1);
     fi("#q08c-e2", 0.15);
     fi("#q08c-e3", 0.8+0.25);
-    tl.set("#q08c-e4c", camP([0, 0, 1920, 1067], 660, 430, 1920, 1067), 0);
-    fi("#q08c-e4", 0.8+0.35);
-    tl.fromTo("#q08c-e4h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.4);
-    tl.to("#q08c-e4h0", { opacity: 0, duration: 0.3 }, 3.184+0.4);
-    tl.fromTo("#q08c-e4h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.184+0.4);
-    fi("#q08c-e5", 0.8+0.35);
+    fo("#q08c-e3", 3.184+0.12);
+    tl.set("#q08c-e4c", camP([0, 0, 1920, 877], 1840, 730, 1920, 877), 0);
+    fi("#q08c-e4", 3.184+0.2);
+    tl.to("#q08c-e4c", { ...camP([980, 120, 940, 720], 1840, 730, 1920, 877), duration: 0.9, ease: "power2.inOut" }, 3.184 + (20.325 - 3.184) * 0.25);
+    tl.to("#q08c-e4c", { ...camP([0, 0, 1920, 877], 1840, 730, 1920, 877), duration: 0.9, ease: "power2.inOut" }, 3.184 + (20.325 - 3.184) * 0.82);
+    tl.fromTo("#q08c-e4h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.184+0.4);
     tl.to({}, { duration: 21.133 }, 0);
     window.__timelines["q08c"] = tl;
   </script>

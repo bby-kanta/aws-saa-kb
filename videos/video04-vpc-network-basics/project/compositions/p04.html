@@ -78,28 +78,75 @@
     .v-tbl .tr > div:first-child { font-weight: 800; }
     #root > .v-opt, #root > .v-tbl { z-index: 2; }
 
+    /* ---- v3 proto: HTML/CSS native diagrams ---- */
+    .v-tag { top:10px; padding:6px 10px 2px; }
+    .proto-hl { position:absolute; border:10px solid #E8772E; border-radius:22px; box-shadow:0 0 0 8px rgba(232,119,46,.20); opacity:0; z-index:6; pointer-events:none; }
+    .proto-hl.red { border-color:#C0392B; box-shadow:0 0 0 8px rgba(192,57,43,.18); }
+    .proto-hl.green { border-color:#2E8B57; box-shadow:0 0 0 8px rgba(46,139,87,.18); }
+    .proto-hl.blue { border-color:#2F6FB5; box-shadow:0 0 0 8px rgba(47,111,181,.18); }
+    .proto-hl.purple { border-color:#8C4FFF; box-shadow:0 0 0 8px rgba(140,79,255,.18); }
+    .proto-az { position:absolute; border:2px solid #B8C2CC; border-radius:14px; background:rgba(255,255,255,.45); }
+    .proto-az > span { position:absolute; right:12px; top:-16px; background:#fff; padding:0 10px; font-size:24px; font-weight:800; color:#5A6B7F; border-radius:8px; }
+    .proto-rule { position:absolute; height:6px; background:#E8772E; border-radius:4px; }
+    .proto-line { position:absolute; overflow:visible; z-index:3; opacity:0; }
+    .digit-card { position:absolute; width:190px; height:115px; border-radius:22px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:58px; font-weight:900; box-shadow:0 8px 22px rgba(35,47,62,.12); z-index:4; }
+    .cidr-row { position:absolute; height:76px; display:flex; align-items:center; gap:9px; z-index:4; }
+    .cidr-slash { width:125px; font-size:38px; font-weight:900; color:#232F3E; }
+    .cidr-cell { width:90px; height:68px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:900; }
+    .cidr-cell.fixed { color:#fff; background:#232F3E; }
+    .cidr-cell.free { color:#8C99AA; background:#E7EBF0; border:2px dashed #AAB5C0; }
+    .cidr-dot { font-size:36px; font-weight:900; color:#6B7C93; }
+    .cidr-count { margin-left:28px; font-size:32px; font-weight:900; color:#E8772E; white-space:nowrap; }
+    .ip-block { position:absolute; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px; z-index:4; }
+    .ip-block b { font-size:31px; line-height:1.15; }
+    .ip-block span { font-size:24px; font-weight:800; line-height:1.2; margin-top:5px; }
+    .ip-block.reserved { background:#FBE7E5; color:#A93226; border:3px solid #C0392B; }
+    .ip-block.usable { background:#E3F4EA; color:#1F6B41; border:3px solid #2E8B57; }
+    .mono { font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table { width:100%; display:grid; grid-template-columns:1fr; gap:0; font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table > div { display:grid; grid-template-columns:2fr 1.2fr .8fr; border-top:1px solid #D0D5DD; padding:9px 0; }
+    .slice-table > div:first-child { border-top:0; }
+    .slice-table .th { color:#fff; background:#232F3E; border-radius:10px; font-weight:900; }
+    .sum-num { position:absolute; width:76px; height:76px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:900; z-index:4; }
+    .q-chip { position:absolute; width:88px; height:64px; border-radius:16px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:29px; font-weight:900; }
+    .octet-grid { position:absolute; z-index:4; }
+    .octet-cell { position:absolute; border-radius:5px; background:#2F6FB5; opacity:.78; }
+    #root > .octet-grid, #root > .digit-card, #root > .cidr-row, #root > .ip-block, #root > .sum-num, #root > .q-chip, #root > .proto-az { z-index:4; }
+    .proto-az > span { top:10px; padding:6px 10px 2px; }
+
 
   </style>
   <div id="root" data-composition-id="p04" data-width="1920" data-height="1080">
-    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
-      <defs>
-        <marker id="p04-ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker>
-        <marker id="p04-ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker>
-        <marker id="p04-ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8772E"/></marker>
-        <marker id="p04-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
-        <marker id="p04-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B3FA0"/></marker>
-        <marker id="p04-ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FB5"/></marker>
-      </defs>
-
-
-    </svg>
     <div id="p04-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
-    <div id="p04-e2" class="v-title" style="left:270px;top:98px">3. VPCの範囲をサブネットに切り分ける</div>
-    <div class="v-panel" id="p04-e3" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="p04-e3c"><img src="assets/diagrams/vpc-network-map.png" width="1920" height="1069" alt=""><div class="v-hl " id="p04-e3h0" style="left:55px;top:190px;width:1360px;height:620px"></div></div><div class="src">図：vpc-network-map</div></div>
-    <div class="v-panel" id="p04-e4" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="p04-e4c"><img src="assets/diagrams/cidr-inside-is-ok.png" width="1600" height="811" alt=""><div class="v-hl " id="p04-e4h0" style="left:235px;top:235px;width:900px;height:260px"></div></div><div class="src">図：cidr-inside-is-ok</div></div>
-    <div id="p04-e5" class="k-card" style="left:80px;top:258px;width:1760px;height:190px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div>条件3つ<br>① VPCの範囲の中<br>② ほかと重ならない<br>③ 1つのAZだけ</div></div>
-    <div id="p04-e6" class="k-card" style="left:80px;top:470px;width:1760px;height:150px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>IGW宛てがある<br>→ <b>パブリック</b><br>ない → <b>プライベート</b></div></div>
-    <div id="p04-e7" class="k-card" style="left:80px;top:642px;width:1760px;height:190px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2E8B57;border-width:4px;"><div>0番台 パブリック<br>10番台 アプリ<br>20番台 DB<br>3つ目の数字で用途を分ける</div></div>
+<div id="p04-e2" class="v-title" style="left:270px;top:98px">3. VPC の範囲をサブネットに切り分ける</div>
+<div id="p04-e3" class="v-vpc" style="left:90px;top:175px;width:1740px;height:610px"><span class="v-tag">VPC 10.0.0.0/16</span></div>
+<div id="p04-e4" class="proto-az" style="left:145.0px;top:247px;width:575.0px;height:490px"><span>ap-northeast-1a</span></div>
+<div id="p04-e5" class="v-sub pub" style="left:175.0px;top:315px;width:515.0px;height:185px"><span class="v-tag">パブリック 10.0.0.0/24</span></div>
+<div id="p04-e6" class="v-sub" style="left:175.0px;top:540px;width:515.0px;height:190px"><span class="v-tag">プライベート 10.0.10.0/24</span></div>
+<div id="p04-e7" class="k-box c-alb" style="left:215.0px;top:380px;width:205px;height:82px;font-size:28px">ALB</div>
+<div id="p04-e8" class="v-eni" style="left:348.0px;top:414px">ENI</div>
+<div id="p04-e9" class="k-box c-ec2" style="left:215.0px;top:605px;width:205px;height:82px;font-size:28px">EC2</div>
+<div id="p04-e10" class="v-eni" style="left:348.0px;top:639px">ENI</div>
+<div id="p04-e11" class="k-box c-ep" style="left:445.0px;top:380px;width:230px;height:82px;font-size:28px">NAT GW</div>
+<div id="p04-e12" class="v-eni" style="left:603.0px;top:414px">ENI</div>
+<div id="p04-e13" class="proto-az" style="left:760.0px;top:247px;width:575.0px;height:490px"><span>ap-northeast-1c</span></div>
+<div id="p04-e14" class="v-sub pub" style="left:790.0px;top:315px;width:515.0px;height:185px"><span class="v-tag">パブリック 10.0.1.0/24</span></div>
+<div id="p04-e15" class="v-sub" style="left:790.0px;top:540px;width:515.0px;height:190px"><span class="v-tag">プライベート 10.0.11.0/24</span></div>
+<div id="p04-e16" class="k-box c-ec2" style="left:830.0px;top:605px;width:205px;height:82px;font-size:28px">EC2</div>
+<div id="p04-e17" class="v-eni" style="left:963.0px;top:639px">ENI</div>
+<div id="p04-e18" class="k-box c-rds" style="left:1060.0px;top:605px;width:205px;height:82px;font-size:28px">RDS</div>
+<div id="p04-e19" class="v-eni" style="left:1193.0px;top:639px">ENI</div>
+<div id="p04-e20" class="v-rt" style="left:1465px;top:305px;width:300px"><div class="h">パブリックRT</div><div class="r">10.0.0.0/16 → local</div><div class="r">0.0.0.0/0 → IGW</div></div>
+<div id="p04-e21" class="v-rt" style="left:1465px;top:565px;width:300px"><div class="h">プライベートRT</div><div class="r">10.0.0.0/16 → local</div><div class="r">0.0.0.0/0 → NAT</div></div>
+<div id="p04-e22" class="k-card" style="left:250px;top:790px;width:400px;height:92px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:27px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#8C4FFF;border-width:4px;background:#fff;"><div>① VPCの範囲の中</div></div>
+<div id="p04-e23" class="k-card" style="left:760px;top:790px;width:400px;height:92px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:27px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#E8772E;border-width:4px;background:#fff;"><div>② ほかのサブネットと重ならない</div></div>
+<div id="p04-e24" class="k-card" style="left:1270px;top:790px;width:400px;height:92px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:27px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#2F6FB5;border-width:4px;background:#fff;"><div>③ 1つのAZにだけ属す</div></div>
+<div id="p04-e25" class="proto-hl purple" style="left:165px;top:305px;width:545px;height:205px"></div>
+<div id="p04-e26" class="proto-hl orange" style="left:780px;top:305px;width:545px;height:205px"></div>
+<div id="p04-e27" class="proto-hl blue" style="left:150px;top:305px;width:1190px;height:430px"></div>
+<div id="p04-e28" class="proto-hl green" style="left:1430px;top:300px;width:320px;height:190px"></div>
+<div id="p04-e29" class="k-card" style="left:330px;top:230px;width:1260px;height:610px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:30px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#232F3E;border-width:4px;background:#fff;"><div><div class="slice-table"><div class="th"><span>CIDR</span><span>用途</span><span>AZ</span></div><div><span>10.0.0.0/24</span><span>パブリック</span><span>1a</span></div><div><span>10.0.1.0/24</span><span>パブリック</span><span>1c</span></div><div><span>10.0.10.0/24</span><span>アプリ</span><span>1a</span></div><div><span>10.0.11.0/24</span><span>アプリ</span><span>1c</span></div><div><span>10.0.20.0/24</span><span>DB</span><span>1a</span></div><div><span>10.0.21.0/24</span><span>DB</span><span>1c</span></div></div></div></div>
+<div id="p04-e30" class="k-t " style="left:360px;top:842px;font-size:32px;color:#232F3E;font-weight:800;text-align:center;line-height:1.42;width:1200px;">3つ目の数字：0番台パブリック / 10番台アプリ / 20番台DB</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -107,24 +154,63 @@
     const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
     const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
     const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
-    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
-    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
-    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
-      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
-      return { x: x, y: y, scale: s }; };
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
         fi("#p04-e1", 0.1);
     fi("#p04-e2", 0.15);
-    tl.set("#p04-e3c", camP([0, 0, 1920, 1069], 1840, 790, 1920, 1069), 0);
-    fi("#p04-e3", 0.15);
-    tl.fromTo("#p04-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fo("#p04-e3", ((0.8+0.15) + ((39.999+0.3) - (0.8+0.15)) * 0.500));
-    tl.set("#p04-e4c", camP([0, 0, 1600, 811], 1840, 790, 1600, 811), 0);
-    fi("#p04-e4", ((0.8+0.15) + ((39.999+0.3) - (0.8+0.15)) * 0.500));
-    tl.fromTo("#p04-e4h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fo("#p04-e4", 39.999+0.3);
-    fi("#p04-e5", 39.999+0.3);
-    fi("#p04-e6", (39.999+0.3)+0.34);
-    fi("#p04-e7", (39.999+0.3)+0.68);
+    fi("#p04-e3", 0.2);
+    fo("#p04-e3", 39.999+0.20);
+    fi("#p04-e4", 0.35);
+    fo("#p04-e4", 39.999+0.20);
+    fi("#p04-e5", 0.5);
+    fo("#p04-e5", 39.999+0.20);
+    fi("#p04-e6", 0.62);
+    fo("#p04-e6", 39.999+0.20);
+    fi("#p04-e7", 0.75);
+    fo("#p04-e7", 39.999+0.20);
+    pop("#p04-e8", 0.75);
+    fo("#p04-e8", 39.999+0.20);
+    fi("#p04-e9", 0.8500000000000001);
+    fo("#p04-e9", 39.999+0.20);
+    pop("#p04-e10", 0.8500000000000001);
+    fo("#p04-e10", 39.999+0.20);
+    fi("#p04-e11", 0.78);
+    fo("#p04-e11", 39.999+0.20);
+    pop("#p04-e12", 0.78);
+    fo("#p04-e12", 39.999+0.20);
+    fi("#p04-e13", 0.35);
+    fo("#p04-e13", 39.999+0.20);
+    fi("#p04-e14", 0.5);
+    fo("#p04-e14", 39.999+0.20);
+    fi("#p04-e15", 0.62);
+    fo("#p04-e15", 39.999+0.20);
+    fi("#p04-e16", 0.8800000000000001);
+    fo("#p04-e16", 39.999+0.20);
+    pop("#p04-e17", 0.8800000000000001);
+    fo("#p04-e17", 39.999+0.20);
+    fi("#p04-e18", 0.9199999999999999);
+    fo("#p04-e18", 39.999+0.20);
+    pop("#p04-e19", 0.9199999999999999);
+    fo("#p04-e19", 39.999+0.20);
+    fi("#p04-e20", 1.0);
+    fo("#p04-e20", 39.999+0.20);
+    fi("#p04-e21", 1.1);
+    fo("#p04-e21", 39.999+0.20);
+    fi("#p04-e22", 5.445+4.00);
+    fo("#p04-e22", 39.999+0.20);
+    fi("#p04-e23", 5.445+7.00);
+    fo("#p04-e23", 39.999+0.20);
+    fi("#p04-e24", 5.445+10.00);
+    fo("#p04-e24", 39.999+0.20);
+    fa("#p04-e25", 5.445+4.00);
+    fo("#p04-e25", 5.445+8.00);
+    fa("#p04-e26", 5.445+8.20);
+    fo("#p04-e26", 5.445+12.00);
+    fa("#p04-e27", 5.445+12.20);
+    fo("#p04-e27", 25.354+3.50);
+    fa("#p04-e28", 30.074+0.60);
+    fo("#p04-e28", 30.074+4.50);
+    fi("#p04-e29", 39.999+0.50);
+    fi("#p04-e30", 39.999+3.00);
     tl.to({}, { duration: 52.433 }, 0);
     window.__timelines["p04"] = tl;
   </script>

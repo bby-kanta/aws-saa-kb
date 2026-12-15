@@ -1,9 +1,10 @@
 # CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問
 
-- YouTube: https://youtu.be/xxKSO-Z9ggE（公開、チャンネル: 燕プログラマー）
+- YouTube: https://youtu.be/HuEUIFI-ukQ（非公開、再構築版、チャンネル: 燕プログラマー）
+- 旧公開版: https://youtu.be/xxKSO-Z9ggE（公開、2026-12-14 アップ）
 - 尺: 46:52（1920×1080、30 fps）。VPC ネットワーク基礎の特別回（出題セットに紐づかない。オリジナル問題 Q1〜Q5 と、過去の出題から Q6〜Q11）
 - 元にした素材: 勉強 Bot（てつや）の特別レッスン「VPC ネットワーク基礎」（[topics/vpc-basics.md](../../topics/vpc-basics.md)）、図 Bot（虫眼鏡）の 2026-12-12〜13 の会話。出典の一覧は [sources.md](sources.md)
-- 制作日: 2026-12-13（JST）、アップ日時: 2026-12-13 10:52（JST）。サムネイルは [thumbnail.png](thumbnail.png)
+- 初版制作日: 2026-12-13（JST）、再構築版アップ日時: 2026-12-15 08:26（JST）。サムネイルは [thumbnail.png](thumbnail.png)
 - 説明欄: YouTube の上限（5000 バイト）に収めるため、[youtube_description.txt](youtube_description.txt) から「この動画で分かること」を短くし、参考リンクを1行にした版 [youtube_description_upload.txt](youtube_description_upload.txt) を実際にアップしました。チャプターとクレジットは同じです
 
 「10.0.0.0/16 から 10.0.10.0/24 を切り出す」「CIDR が重なると NG」と言われても、数字の何がかぶっているのか分からない、という疑問から始めた特別回です。CIDR の例は /8・/16・/24 だけに絞り、数値を並べて OK と NG を比べます。IP を持つのは VPC ではなく ENI、ルートテーブルはサブネットごとに1つ、サブネット同士・VPC 同士・本社・Client VPN のクライアント CIDR の重なり、NAT ゲートウェイ、送信専用 IGW、VPC エンドポイントまでを 11 問で通して整理しています。
@@ -82,7 +83,7 @@
   - ゆうり『かんがえごと』（[OpenTracks 8794](https://opentracks.com/bgm/detail/8794)）
   - Regu『START!!』（正解パート）（[OpenTracks 2355](https://opentracks.com/bgm/detail/2355)）
 
-音源ファイルは OpenTracks の規約で再配布できないため、このリポジトリには置いていません。並びと開始時刻は [bgm_playlist.json](bgm_playlist.json) と [sting_plan.json](sting_plan.json) にあります。候補の一覧は [../README.md](../README.md#bgm-候補) です。
+音源ファイルは OpenTracks の規約で再配布できないため、このリポジトリには置いていません。並びと連続プレイリスト上の開始時刻は [bgm_playlist.json](bgm_playlist.json) にあります。完成動画での開始時刻は同ファイルの `output_start_s` / `output_end_s` と [sting_plan.json](sting_plan.json) を見てください。候補の一覧は [../README.md](../README.md#bgm-候補) です。
 
 ## 関連トピック・図
 

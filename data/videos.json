@@ -39,8 +39,8 @@
     {
       "id": "video04-vpc-network-basics",
       "title": "CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問",
-      "youtube_url": "https://youtu.be/xxKSO-Z9ggE",
-      "visibility_note": "公開",
+      "youtube_url": "https://youtu.be/HuEUIFI-ukQ",
+      "visibility_note": "非公開",
       "duration": "46:52",
       "path": "videos/video04-vpc-network-basics/README.md"
     }

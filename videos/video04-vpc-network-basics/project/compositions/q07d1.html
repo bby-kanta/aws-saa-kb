@@ -94,9 +94,9 @@
 
     </svg>
     <div id="q07d1-e1" class="v-title" style="left:80px;top:98px">入口は、関連付けたサブネットのENI</div>
-    <div class="v-panel" id="q07d1-e2" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q07d1-e2c"><img src="assets/diagrams/client-vpn-two-az.png" width="1920" height="1074" alt=""><div class="v-hl " id="q07d1-e2h0" style="left:0px;top:120px;width:940px;height:720px"></div><div class="v-hl g" id="q07d1-e2h1" style="left:980px;top:120px;width:940px;height:720px"></div></div><div class="src">図：client-vpn-two-az</div></div>
-    <div id="q07d1-e3" class="k-card" style="left:80px;top:424px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>公式のドキュメントでは、<b>サブネット</b>を関連付けると、その<b>サブネット</b>に、<b>Client VPN</b>のネットワークインターフェイスが作られる、と書かれています。<b>VPC</b>に入る通信は、この<b>ENI</b>を通ります。</div></div>
-    <div id="q07d1-e4" class="k-card" style="left:80px;top:556px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>つまり、関連付けた<b>サブネット</b>の数が、入口の数です。1aだけなら、入口は1つ。1aに障害が起きると、入口がなくなります。</div></div>
+    <div class="v-panel" id="q07d1-e2" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q07d1-e2c"><img src="assets/diagrams/client-vpn-two-az.png" width="1920" height="857" alt=""><div class="v-hl " id="q07d1-e2h0" style="left:0px;top:120px;width:940px;height:720px"></div><div class="v-hl g" id="q07d1-e2h1" style="left:980px;top:120px;width:940px;height:720px"></div></div><div class="src">図：client-vpn-two-az</div></div>
+    <div id="q07d1-e3" class="k-card" style="left:80px;top:394px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>公式のドキュメントでは、<b>サブネット</b>を関連付けると、その<b>サブネット</b>に、<b>Client VPN</b>のネットワークインターフェイスが作られる、と書かれています。<b>VPC</b>に入る通信は、この<b>ENI</b>を通ります。</div></div>
+    <div id="q07d1-e4" class="k-card" style="left:80px;top:526px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>つまり、関連付けた<b>サブネット</b>の数が、入口の数です。1aだけなら、入口は1つ。1aに障害が起きると、入口がなくなります。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -110,15 +110,15 @@
       if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
       return { x: x, y: y, scale: s }; };
         fi("#q07d1-e1", 0.15);
-    tl.set("#q07d1-e2c", camP([0, 0, 1920, 1074], 1840, 790, 1920, 1074), 0);
+    tl.set("#q07d1-e2c", camP([0, 0, 1920, 857], 1840, 730, 1920, 857), 0);
     fi("#q07d1-e2", 0.15);
     tl.fromTo("#q07d1-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.688+0.4);
-    tl.to("#q07d1-e2h0", { opacity: 0, duration: 0.3 }, 18.411+0.4);
-    tl.fromTo("#q07d1-e2h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 18.411+0.4);
-    fo("#q07d1-e2", 18.411+0.3);
-    fi("#q07d1-e3", 18.411+0.3);
-    fi("#q07d1-e4", (18.411+0.3)+0.34);
-    tl.to({}, { duration: 28.9 }, 0);
+    tl.to("#q07d1-e2h0", { opacity: 0, duration: 0.3 }, 18.421+0.4);
+    tl.fromTo("#q07d1-e2h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 18.421+0.4);
+    fo("#q07d1-e2", 18.421+0.3);
+    fi("#q07d1-e3", 18.421+0.3);
+    fi("#q07d1-e4", (18.421+0.3)+0.34);
+    tl.to({}, { duration: 28.933 }, 0);
     window.__timelines["q07d1"] = tl;
   </script>
 </template>

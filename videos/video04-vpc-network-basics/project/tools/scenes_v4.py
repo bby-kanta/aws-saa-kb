@@ -29,8 +29,13 @@ TARGETS = json.loads((D / "targets.json").read_text()) if (D / "targets.json").e
 def FULL(k): return [0, 0, IMG[k][1], IMG[k][2]]
 def rect_for(k, r):
     if isinstance(r, str):
+        if r == "full": return FULL(k)
         return TARGETS.get(k + ".png", TARGETS.get(k, {})).get(r, FULL(k))
     return r
+
+def zoom_rect_for(k, r):
+    """カメラ用の矩形。必要な余白は targets.json 側に入れ、ここではそのまま使う。"""
+    return rect_for(k, r)
 
 def br_text(s, width=24):
     """日本語の短文を読みやすい位置で改行する（表示用。字幕とは独立）"""
@@ -93,11 +98,11 @@ class Scene(_Scene):
         srclab = f'<div class="src">{lab}</div>' if label else ""
         self.els.append(f'<div class="v-panel" id="{eid}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><div class="cam" id="{cid}"><img src="{src}" width="{iw}" height="{ih}" alt="">{hl_html}</div>{srclab}</div>')
         steps = steps or [(0, FULL(key))]
-        r0 = rect_for(key, steps[0][1])
+        r0 = zoom_rect_for(key, steps[0][1])
         self.js.append(f'tl.set("#{cid}", camP({list(r0)}, {w}, {h}, {iw}, {ih}), 0);')
         if at is not None: self.js.append(f'fi("#{eid}", {at});')
         for (t, r) in steps[1:]:
-            self.js.append(f'tl.to("#{cid}", {{ ...camP({list(rect_for(key, r))}, {w}, {h}, {iw}, {ih}), duration: 0.9, ease: "power2.inOut" }}, {t});')
+            self.js.append(f'tl.to("#{cid}", {{ ...camP({list(zoom_rect_for(key, r))}, {w}, {h}, {iw}, {ih}), duration: 0.9, ease: "power2.inOut" }}, {t});')
         for k, (ha, ho, r, cls) in enumerate(norm):
             self.js.append(f'tl.fromTo("#{eid}h{k}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {ha});')
             if ho is not None: self.js.append(f'tl.to("#{eid}h{k}", {{ opacity: 0, duration: 0.3 }}, {ho});')
@@ -123,16 +128,58 @@ def fig_keys(sid):
 
 def target_has(key, name): return name in TARGETS.get(key + ".png", {})
 
-def default_hls(key, sid):
+def default_hls(key, sid, lids=None):
     """ズームなしでも意味が分かるように、主な領域を残る枠線で示す。左右図は左→右。"""
-    lids = [l[0] for l in content_lines(sid)] or [l[0] for l in scene_lines(sid)]
+    lids = lids or [l[0] for l in content_lines(sid)] or [l[0] for l in scene_lines(sid)]
     if not lids: return []
     if target_has(key, "left") and target_has(key, "right"):
-        a = T(lids[0], 0.4); b = T(lids[1], 0.4) if len(lids) > 1 else TE(lids[0])
+        a = T(lids[0], 0.4); b = T(lids[1], 0.4) if len(lids) > 1 else line_at_frac(lids[0], 0.55)
         return [(a, b, "left", ""), (b, None, "right", "g")]
     name = "focus" if target_has(key, "focus") else ("main" if target_has(key, "main") else "full")
     if name == "full": return []
     return [(T(lids[0], 0.5), None, name, "")]
+
+def detail_zoom_target(key, preferred=None):
+    """解説中に一時的に寄る対象。正解の選択肢枠があればそれを優先し、なければ focus/main。"""
+    targets = TARGETS.get(key + ".png", {})
+    if preferred and preferred in targets: return preferred
+    for name in ("focus", "main"):
+        if name in targets: return name
+    return None
+
+def camera_zoom_name(key, target):
+    """ハイライトは選択肢、カメラは行全体へ寄る図では専用 target を使う。"""
+    targets = TARGETS.get(key + ".png", {})
+    row = str(target) + "_row"
+    return row if row in targets else target
+
+def detail_zoom_steps(key, first_lid, last_lid, target):
+    """全体表示から一度だけ寄り、シーン終了前に全体へ戻す。"""
+    if not target or target == "full": return [(0, FULL(key))]
+    cam_target = camera_zoom_name(key, target)
+    return [(0, FULL(key)), (line_at_frac(first_lid, 0.25), cam_target), (line_at_frac(last_lid, 0.82), "full")]
+
+def trap_zoom_plan(key, detail_lids, letters):
+    """選択肢ごとの枠がある図では、説明している誤答選択肢へ順に寄る。"""
+    targets = TARGETS.get(key + ".png", {})
+    letter_targets = [L.lower() for L in letters[:2] if L.lower() in targets]
+    first_lid = detail_lids[0]; last_lid = detail_lids[-1]
+    back = line_at_frac(last_lid, 0.82)
+    if len(letter_targets) >= 2:
+        if len(detail_lids) >= 2:
+            times = [line_at_frac(detail_lids[0], 0.25), T(detail_lids[1], 0.35)]
+        else:
+            times = [line_at_frac(first_lid, 0.25), line_at_frac(first_lid, 0.55)]
+        steps = [(0, FULL(key)), (times[0], camera_zoom_name(key, letter_targets[0])), (times[1], camera_zoom_name(key, letter_targets[1])), (back, "full")]
+        hls = [(times[0], times[1], letter_targets[0], "r"), (times[1], None, letter_targets[1], "r")]
+        return steps, hls
+    if letter_targets:
+        zt = letter_targets[0]
+        return detail_zoom_steps(key, first_lid, last_lid, zt), [(T(first_lid, 0.4), None, zt, "r")]
+    zt = detail_zoom_target(key)
+    if zt:
+        return detail_zoom_steps(key, first_lid, last_lid, zt), [(T(first_lid, 0.4), None, zt, "")]
+    return [(0, FULL(key))], []
 
 def expr_mix(a, b, frac):
     """位置式 a から b までの frac 倍の地点を返す（build.py 展開後の JS 式）。"""
@@ -158,7 +205,7 @@ def summary_spec(sid):
         lid = m.group(1); at = line_at_frac(lid, 0.6); frac = True
     return {"count": int(cm.group(1)) if cm else None, "line": lid, "at": at, "frac": frac}
 
-def fig_panel(S, sid, keys, x=40, y=160, w=1220, h=790, hls_map=None, switch_at=None, end_at=None, distribute_end=None, zoom_map=None):
+def fig_panel(S, sid, keys, x=40, y=150, w=1220, h=730, hls_map=None, switch_at=None, end_at=None, distribute_end=None, zoom_map=None):
     """図を同じ枠に全体表示し、複数枚は台本の進行に合わせて順に切り替える。"""
     if not keys: return None
     lids = [l[0] for l in content_lines(sid)] or [l[0] for l in scene_lines(sid)]
@@ -198,7 +245,7 @@ def card_lines(html_, fs, w):
         n += max(1, math.ceil(u / per))
     return n
 
-def rail_cards(S, cards, x=1300, y=170, w=580, bottom=930):
+def rail_cards(S, cards, x=1300, y=170, w=580, bottom=870):
     """右レールにカードを縦に積む。cards: (at, html, border, optional hue)
     高さは文字数と折り返しから出し、入らなければ文字を小さくする（はみ出し・重なりを出さない）。"""
     if not cards: return
@@ -213,7 +260,7 @@ def rail_cards(S, cards, x=1300, y=170, w=580, bottom=930):
         S.note(x, cy, w, hs[i], body, at=at, border=border, fs=fs)
         cy += hs[i] + 16
 
-def summary_cards(S, sid, cards, spec, x=80, y=160, w=1760, bottom=930):
+def summary_cards(S, sid, cards, spec, x=80, y=160, w=1760, bottom=870):
     """図のあとの要約スライド。文面は従来の右レールカードのまま、30px以上で縦に積む。"""
     if not cards: return
     fs = 30
@@ -506,39 +553,71 @@ def countdown(sid):
     (P / f"scenes-src/{sid}.html").write_text(s)
 
 def answer(n):
-    sid = f"q{n:02d}b"; q = QS[n]; letter = q["correct"]; first = sid + "-01"
+    sid = f"q{n:02d}b"; q = QS[n]; letter = q["correct"]
+    lines = scene_lines(sid); first = lines[0][0]; reason = lines[1][0] if len(lines) > 1 else first
     S = Scene(sid, f"Q{n}", "正解と理由", "ok")
-    S.card(60, 160, 540, 385, None, at=T(first), border="#2E8B57")
-    S.chip(84, 180, f"正解 {letter}", "ok", at=T(first, 0.1), fs=34)
-    fs = 23 if len(q["choices"][letter]) > 88 else (24 if len(q["choices"][letter]) > 65 else 26)
-    S.add(f'<div class="k-t" style="left:84px;top:252px;width:500px;font-size:{fs}px;font-weight:800;color:#1F4E8C;line-height:1.35">{esc(q["choices"][letter])}</div>', T(first, 0.35))
+    S.chip(1600, 96, f"正解 {letter}", "ok", at=T(first, 0.1), fs=28)
+
+    # 正解発表の最初だけ選択肢を全幅で見せ、理由に入る行で draw.io 図を全幅に切り替える。
+    fs = 24 if len(q["choices"][letter]) > 88 else (25 if len(q["choices"][letter]) > 65 else 27)
+    fade_ids = []
+    fade_ids.append(S.note(60, 160, 1800, 220, esc(q["choices"][letter]), at=T(first, 0.2), border="#2E8B57", fs=fs, align="center"))
     wrong = [x for x in "ABCD" if x != letter]
     for i, L in enumerate(wrong):
-        y = 585 + i * 112
+        y = 420 + i * 130
         short = q["choices"][L]
-        S.add(f'<div class="k-card" style="left:60px;top:{y}px;width:1800px;height:100px;display:flex;align-items:center;padding:0 64px 0 88px;font-size:23px;font-weight:700;line-height:1.25">{esc(short)}</div>', T(first, 0.5))
-        S.add(f'<div class="k-box" style="left:74px;top:{y + 22}px;width:56px;height:56px;background:#232F3E;font-size:30px">{L}</div>', T(first, 0.5))
-        S.xm(1810, y + 24, at=T(first, 0.85 + i * 0.12))
+        fade_ids.append(S.add(f'<div class="k-card" style="left:60px;top:{y}px;width:1800px;height:104px;display:flex;align-items:center;padding:0 64px 0 88px;font-size:23px;font-weight:700;line-height:1.25">{esc(short)}</div>', T(first, 0.4)))
+        fade_ids.append(S.add(f'<div class="k-box" style="left:74px;top:{y + 24}px;width:56px;height:56px;background:#232F3E;font-size:30px">{L}</div>', T(first, 0.4)))
+        fade_ids.append(S.xm(1810, y + 26, at=T(first, 0.75 + i * 0.12)))
+    for eid in fade_ids:
+        S.anim(eid, None, out=T(reason, 0.12))
+
     keys = fig_keys(sid)
     if keys:
-        hm = default_hls(keys[0], sid)
-        S.fig(keys[0], [(0, FULL(keys[0]))], x=630, y=160, w=1250, h=390, hls=hm, at=T(first, 0.55))
+        detail_lids = [l[0] for l in lines[1:]] or [first]
+        if n == 3 and "eni-owners" in keys and "gateway-vs-interface-endpoint" in keys and len(detail_lids) >= 2:
+            # q03b-02 はゲートウェイ型、q03b-03 は ENI を持つ側の説明なので、
+            # 比較図の左側から ENI 一覧図へ切り替える。
+            gateway_key = "gateway-vs-interface-endpoint"
+            owners_key = "eni-owners"
+            gateway_lid = detail_lids[0]
+            eni_lid = detail_lids[1]
+            gateway_steps = [
+                (0, FULL(gateway_key)),
+                (line_at_frac(gateway_lid, 0.25), "left"),
+                (line_at_frac(gateway_lid, 0.9), "full"),
+            ]
+            gateway_hls = [(T(gateway_lid, 0.4), line_at_frac(gateway_lid, 0.88), "left", "g")]
+            S.fig(gateway_key, gateway_steps, x=40, y=150, w=1840, h=730, hls=gateway_hls, at=T(reason, 0.2), out=T(eni_lid, 0.2))
+            owners_steps = [
+                (0, FULL(owners_key)),
+                (T(eni_lid, 1.0), "eni_items"),
+                (line_at_frac(detail_lids[-1], 0.82), "full"),
+            ]
+            owners_hls = [(T(eni_lid, 1.0), None, "eni_items", "r")]
+            S.fig(owners_key, owners_steps, x=40, y=150, w=1840, h=730, hls=owners_hls, at=T(eni_lid, 0.2))
+        else:
+            zt = detail_zoom_target(keys[0], letter.lower())
+            hm = [(T(detail_lids[0], 0.4), None, zt, "g")] if zt else default_hls(keys[0], sid, detail_lids)
+            steps = detail_zoom_steps(keys[0], detail_lids[0], detail_lids[-1], zt)
+            S.fig(keys[0], steps, x=40, y=150, w=1840, h=730, hls=hm, at=T(reason, 0.2))
     S.write()
 
 TRAP_LETTERS = {1:"B",2:"AD",3:"CD",4:"A",5:"AB",6:"B",7:"A",8:"C",9:"B",10:"C",11:"B"}
 def trap(n):
     sid = f"q{n:02d}c"; q = QS[n]; letters = TRAP_LETTERS.get(n, "")
+    lines = scene_lines(sid); base = lines[0][0]; detail = lines[1][0] if len(lines) > 1 else base
     S = Scene(sid, f"Q{n}", "陥りやすいポイント", "warn")
-    base = scene_lines(sid)[0][0]
+    fade_ids = []
     for i, L in enumerate(letters[:2]):
-        S.opt(60, 165 + i * 168, 1100, L, q["choices"][L], at=T(base, 0.25 + i * 0.12), fs=23 if len(q["choices"][L]) > 90 else 24, border="#E8772E")
+        fade_ids.append(S.opt(60, 165 + i * 200, 1800, L, q["choices"][L], at=T(base, 0.25 + i * 0.12), fs=23 if len(q["choices"][L]) > 90 else 24, border="#E8772E"))
+    for eid in fade_ids:
+        S.anim(eid, None, out=T(detail, 0.12))
     keys = fig_keys(sid)
     if keys:
-        S.fig(keys[0], [(0, FULL(keys[0]))], x=1200, y=165, w=660, h=430, hls=default_hls(keys[0], sid), at=T(base, 0.35))
-    cards = auto_cards(sid, 1)
-    y = 540 if len(letters) <= 1 else 680
-    for i, (at, body, border, *_) in enumerate(cards[:1]):
-        S.note(60, y, 1800, 240, body, at=at, border="#E8772E", fs=27)
+        detail_lids = [l[0] for l in lines[1:]] or [base]
+        steps, hm = trap_zoom_plan(keys[0], detail_lids, letters)
+        S.fig(keys[0], steps, x=40, y=150, w=1840, h=730, hls=hm, at=T(detail, 0.2))
     S.write()
 
 # ---------------- 事前学習 ----------------
@@ -583,11 +662,9 @@ def table_scene(sid, rows, cols="1fr 1fr 1fr", fs=25, figkey=None, title=None, e
     S=Scene(sid,f"Q{qn} 深掘り" if qn else None,title or re.sub(r"^Q\d+ 深掘り[①②③④⑤⑥⑦⑧]：","",sc['title']),"dark")
     lids=[l[0] for l in scene_lines(sid)]
     ats=[T(x,0.35) for x in lids]
-    if figkey:
-        S.fig(figkey,[(0,FULL(figkey))],x=1290,y=170,w=570,h=390,hls=default_hls(figkey,sid),at=0.15)
-        S.table(60,170,1190,cols,rows,ats,at_head=T(lids[0],0.1),fs=fs)
-    else:
-        S.table(60,165,1800,cols,rows,ats,at_head=T(lids[0],0.1),fs=fs)
+    # 数値比較が主役の場面では、小さい参照図を横に置かず HTML の表を全幅にする。
+    # figkey は台本上の参照として残すが、ここでは draw.io パネルを出さない。
+    S.table(60,165,1800,cols,rows,ats,at_head=T(lids[0],0.1),fs=fs)
     if extra: extra(S)
     S.write()
 
@@ -604,7 +681,7 @@ def special_tables():
       ["VPC 同士","10.0.0.0/16 と 10.1.0.0/16","10.0.0.0/16 同士"],
       ["VPC と本社","VPC 10.0.0.0/16・本社 192.168.0.0/16","本社 10.0.0.0/8 が VPC を含む"],
       ["クライアント CIDR","172.16.0.0/22","VPC や本社と重なる／/22より小さい"]],".9fr 1.35fr 1.55fr",23,None,"まとめの表と、実際の会社だと",
-      extra=lambda S:S.note(60,770,1800,145,"実際の会社だと：本番 <span class='k-mono'>10.0.0.0/16</span>・dev <span class='k-mono'>10.1.0.0/16</span>・本社 <span class='k-mono'>192.168.0.0/16</span>・Client VPN <span class='k-mono'>172.16.0.0/22</span>。IPAM で割り当てを管理する",at=T("q05d7-04",0.4),border="#2F6FB5",fs=25))
+      extra=lambda S:S.note(60,750,1800,120,"実際の会社だと：本番 <span class='k-mono'>10.0.0.0/16</span>・dev <span class='k-mono'>10.1.0.0/16</span>・本社 <span class='k-mono'>192.168.0.0/16</span>・Client VPN <span class='k-mono'>172.16.0.0/22</span>。IPAM で割り当てを管理する",at=T("q05d7-04",0.4),border="#2F6FB5",fs=24))
     table_scene("q06d3",[
       ["選択肢","判定","数値の見方"],
       ["A 10.0.252.0/22","<b style='color:#C0392B'>NG</b>","前から 10・0 が VPC と同じ（VPCの中）"],
@@ -639,8 +716,8 @@ def sum_scene():
     basics=[("sum-02","① IPを持つのは VPC ではなく ENI"),("sum-03","② CIDRは前から数字を比べる。区別する範囲は重ねない"),("sum-04","③ ルートテーブルは1つ紐づく・共有・なければメイン")]
     for i,(lid,tx) in enumerate(basics): S.note(60,160+i*100,1800,84,tx,at=T(lid,0.2),border="#E8772E",fs=29)
     qs=[("sum-06","Q1 251個　Q2 VPCの内側・重ならない・1つのAZ　Q3 ゲートウェイ型だけENIなし　Q4 紐づけなし＝メイン"),("sum-07","Q5 前から数字を比べる　Q6 クライアントCIDRは3つと重ねない　Q7 入口のENIを2つのAZに　Q8 NATはAZごと"),("sum-08","Q9 IPv6は送信専用IGW　Q10 S3はゲートウェイ型　Q11 インターフェイス型はSGとプライベートDNS")]
-    for i,(lid,tx) in enumerate(qs): S.note(60,500+i*155,1800,130,tx,at=T(lid,0.25),border="#232F3E",fs=28)
-    S.chip(60,900,"つなぐ相手とは CIDR を重ねない。IP を持つのは ENI","ok",at=T("sum-09",0.1),fs=32)
+    for i,(lid,tx) in enumerate(qs): S.note(60,470+i*140,1800,105,tx,at=T(lid,0.25),border="#232F3E",fs=26)
+    S.chip(1000,96,"つなぐ相手とは CIDR を重ねない。IP を持つのは ENI","ok",at=T("sum-09",0.1),fs=24)
     S.write()
 
 # ---------------- 生成本体 ----------------
@@ -657,6 +734,14 @@ def generate():
         sid=sc["id"]
         if sid not in special:
             generic_scene(sid)
+    # HTML/CSS ネイティブ図の v3 シーンを、PNG ベースの生成結果へ上書きする。
+    # 概念・数値・包含関係の事前学習と Q1 は v3、実務構成中心の Q2 以降は PNG 図を使う。
+    import shutil
+    overrides = P / "scenes-v3-overrides"
+    if overrides.exists():
+        for src in overrides.glob("*.html"):
+            shutil.copy2(src, P / "scenes-src" / src.name)
+
     # 必須シーンが全部あるか、禁則語が画面ソースに入っていないかを確かめる
     missing=[sc["id"] for sc in SCENES if not (P/f"scenes-src/{sc['id']}.html").exists()]
     if missing: raise SystemExit("missing scenes: "+",".join(missing))

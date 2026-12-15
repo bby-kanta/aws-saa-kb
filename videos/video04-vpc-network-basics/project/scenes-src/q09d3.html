@@ -10,8 +10,7 @@
 
     </svg>
     <div id="q09d3-e1" class="v-title" style="left:80px;top:98px">NATゲートウェイと比べる</div>
-    <div class="v-panel" id="q09d3-e2" style="left:1290px;top:170px;width:570px;height:390px"><div class="cam" id="q09d3-e2c"><img src="assets/diagrams/egress-only-igw-ipv6.png" width="1920" height="1076" alt=""><div class="v-hl " id="q09d3-e2h0" style="left:45px;top:440px;width:1020px;height:420px"></div></div><div class="src">図：egress-only-igw-ipv6</div></div>
-    <div class="v-tbl" id="q09d3-e3" style="left:60px;top:170px;width:1190px"><div class="tr th" id="q09d3-e3-r0" style="grid-template-columns:.75fr 1.35fr 1.35fr;min-height:54px"><div style="font-size:23px"><div></div></div><div style="font-size:23px"><div>NATゲートウェイ</div></div><div style="font-size:23px"><div>送信専用IGW</div></div></div><div class="tr" id="q09d3-e3-r1" style="grid-template-columns:.75fr 1.35fr 1.35fr;min-height:130px"><div style="font-size:23px"><div>対象</div></div><div style="font-size:23px"><div>IPv4</div></div><div style="font-size:23px"><div>IPv6</div></div></div><div class="tr" id="q09d3-e3-r2" style="grid-template-columns:.75fr 1.35fr 1.35fr;min-height:130px"><div style="font-size:23px"><div>デフォルトルート</div></div><div style="font-size:23px"><div>0.0.0.0/0</div></div><div style="font-size:23px"><div>::/0</div></div></div><div class="tr" id="q09d3-e3-r3" style="grid-template-columns:.75fr 1.35fr 1.35fr;min-height:130px"><div style="font-size:23px"><div>置き場所</div></div><div style="font-size:23px"><div>パブリックサブネットにENIとElastic IP</div></div><div style="font-size:23px"><div>VPCに付ける</div></div></div><div class="tr" id="q09d3-e3-r4" style="grid-template-columns:.75fr 1.35fr 1.35fr;min-height:130px"><div style="font-size:23px"><div>料金</div></div><div style="font-size:23px"><div>時間料金とデータ処理料金</div></div><div style="font-size:23px"><div>追加料金なし</div></div></div></div>
+    <div class="v-tbl" id="q09d3-e2" style="left:60px;top:165px;width:1800px"><div class="tr th" id="q09d3-e2-r0" style="grid-template-columns:.75fr 1.35fr 1.35fr;min-height:54px"><div style="font-size:23px"><div></div></div><div style="font-size:23px"><div>NATゲートウェイ</div></div><div style="font-size:23px"><div>送信専用IGW</div></div></div><div class="tr" id="q09d3-e2-r1" style="grid-template-columns:.75fr 1.35fr 1.35fr;min-height:130px"><div style="font-size:23px"><div>対象</div></div><div style="font-size:23px"><div>IPv4</div></div><div style="font-size:23px"><div>IPv6</div></div></div><div class="tr" id="q09d3-e2-r2" style="grid-template-columns:.75fr 1.35fr 1.35fr;min-height:130px"><div style="font-size:23px"><div>デフォルトルート</div></div><div style="font-size:23px"><div>0.0.0.0/0</div></div><div style="font-size:23px"><div>::/0</div></div></div><div class="tr" id="q09d3-e2-r3" style="grid-template-columns:.75fr 1.35fr 1.35fr;min-height:130px"><div style="font-size:23px"><div>置き場所</div></div><div style="font-size:23px"><div>パブリックサブネットにENIとElastic IP</div></div><div style="font-size:23px"><div>VPCに付ける</div></div></div><div class="tr" id="q09d3-e2-r4" style="grid-template-columns:.75fr 1.35fr 1.35fr;min-height:130px"><div style="font-size:23px"><div>料金</div></div><div style="font-size:23px"><div>時間料金とデータ処理料金</div></div><div style="font-size:23px"><div>追加料金なし</div></div></div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -25,15 +24,12 @@
       if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
       return { x: x, y: y, scale: s }; };
         fi("#q09d3-e1", 0.15);
-    tl.set("#q09d3-e2c", camP([0, 0, 1920, 1076], 570, 390, 1920, 1076), 0);
-    fi("#q09d3-e2", 0.15);
-    tl.fromTo("#q09d3-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q09d3-01}}+0.5);
-    fi("#q09d3-e3", {{q09d3-01}}+0.1);
-    tl.set("#q09d3-e3 .tr:not(.th)", { opacity: 0.28 }, 0);
-    tl.to("#q09d3-e3-r1", { opacity: 1, duration: 0.3 }, ({{q09d3-01}}+0.35)+0.18);
-    tl.to("#q09d3-e3-r2", { opacity: 1, duration: 0.3 }, ({{q09d3-01}}+0.35)+0.36);
-    tl.to("#q09d3-e3-r3", { opacity: 1, duration: 0.3 }, ({{q09d3-01}}+0.35)+0.54);
-    tl.to("#q09d3-e3-r4", { opacity: 1, duration: 0.3 }, ({{q09d3-01}}+0.35)+0.72);
+    fi("#q09d3-e2", {{q09d3-01}}+0.1);
+    tl.set("#q09d3-e2 .tr:not(.th)", { opacity: 0.28 }, 0);
+    tl.to("#q09d3-e2-r1", { opacity: 1, duration: 0.3 }, ({{q09d3-01}}+0.35)+0.18);
+    tl.to("#q09d3-e2-r2", { opacity: 1, duration: 0.3 }, ({{q09d3-01}}+0.35)+0.36);
+    tl.to("#q09d3-e2-r3", { opacity: 1, duration: 0.3 }, ({{q09d3-01}}+0.35)+0.54);
+    tl.to("#q09d3-e2-r4", { opacity: 1, duration: 0.3 }, ({{q09d3-01}}+0.35)+0.72);
     tl.to({}, { duration: {{@dur}} }, 0);
     window.__timelines["q09d3"] = tl;
   </script>

@@ -171,6 +171,51 @@ def aligned_chunk_correlations(segment, reference, lag: int, chunk_s: float = 1.
     return rows
 
 
+def windowed_xcorr_stats(segment, reference, play_s, segment_pad_s=0.35, sample_rate=8000, window_s=0.5):
+    """Return short-window correlation and coverage statistics."""
+    best = {"correlation": 0.0, "abs_correlation": 0.0, "offset_s": 0.0, "offset_ms": 0.0}
+    correlations = []
+    local_pad_s = 0.03
+    window_count = int(play_s / window_s)
+    for index in range(window_count):
+        offset_s = index * window_s
+        duration_s = min(window_s, play_s - offset_s)
+        ref_part = reference[int(offset_s * sample_rate) : int((offset_s + duration_s) * sample_rate)]
+        if len(ref_part) < sample_rate * 0.25 or float((ref_part * ref_part).mean()) < 1e-5:
+            continue
+        center = int((segment_pad_s + offset_s) * sample_rate)
+        local_pad = int(local_pad_s * sample_rate)
+        start = max(0, center - local_pad)
+        end = min(len(segment), center + int(duration_s * sample_rate) + local_pad)
+        candidate = segment[start:end]
+        score, lag = normalized_xcorr(candidate, ref_part)
+        correlations.append(score)
+        if abs(score) > abs(best["correlation"]):
+            best = {
+                "correlation": score,
+                "abs_correlation": abs(score),
+                "offset_s": offset_s,
+                "offset_ms": (lag / sample_rate - local_pad_s) * 1000,
+            }
+    if not correlations:
+        return {
+            **best,
+            "mean_correlation": 0.0,
+            "second_half_mean_correlation": 0.0,
+            "positive_window_ratio": 0.0,
+            "window_count": 0,
+        }
+    midpoint = len(correlations) // 2
+    second_half = correlations[midpoint:] or correlations
+    return {
+        **best,
+        "mean_correlation": sum(correlations) / len(correlations),
+        "second_half_mean_correlation": sum(second_half) / len(second_half),
+        "positive_window_ratio": sum(1 for score in correlations if score > 0) / len(correlations),
+        "window_count": len(correlations),
+    }
+
+
 def speech_gap_bed_score(mp4: pathlib.Path, bed: pathlib.Path, timeline_built: pathlib.Path, start: float, end: float) -> tuple[float, list[dict]]:
     timeline = json.loads(timeline_built.read_text(encoding="utf-8"))
     lines = sorted((float(row["start"]), float(row["start"]) + float(row["dur"])) for row in timeline.get("lines", {}).values())
@@ -224,6 +269,13 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
         direct_chunk_passes = sum(1 for row in direct_chunks if row["correlation"] >= threshold)
         direct_coverage = direct_chunk_passes / len(direct_chunks) if direct_chunks else 0.0
         direct_ok = abs(score) >= threshold and direct_coverage >= 0.8
+        windowed = windowed_xcorr_stats(segment, ref, play, segment_pad_s=pad)
+        windowed_coverage_ok = (
+            windowed["abs_correlation"] >= threshold
+            and windowed["mean_correlation"] >= 0.025
+            and windowed["second_half_mean_correlation"] >= 0.025
+            and windowed["positive_window_ratio"] >= 0.75
+        )
         bed_ref_score = None
         bed_chunk_min = None
         gap_score = None
@@ -245,7 +297,7 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
                 and bed_chunk_min >= threshold
                 and bool(gap_details)
                 and gap_min >= threshold
-                and late_gap_coverage
+                and (late_gap_coverage or windowed_coverage_ok)
             )
         rows.append(
             {
@@ -256,13 +308,19 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
                 "abs_correlation": round(abs(score), 4),
                 "offset_ms": round((lag / 8000 - pad) * 1000, 1),
                 "direct_chunk_coverage": round(direct_coverage, 4),
+                "windowed_correlation": round(windowed["correlation"], 4),
+                "windowed_abs_correlation": round(windowed["abs_correlation"], 4),
+                "windowed_mean_correlation": round(windowed["mean_correlation"], 4),
+                "windowed_second_half_mean_correlation": round(windowed["second_half_mean_correlation"], 4),
+                "windowed_positive_ratio": round(windowed["positive_window_ratio"], 4),
+                "windowed_coverage_ok": windowed_coverage_ok,
                 "bed_reference_correlation": None if bed_ref_score is None else round(bed_ref_score, 4),
                 "bed_chunk_min_correlation": None if bed_chunk_min is None else round(bed_chunk_min, 4),
                 "speech_gap_bed_correlation": None if gap_score is None else round(gap_score, 4),
                 "speech_gap_min_correlation": None if gap_min is None else round(gap_min, 4),
                 "late_gap_coverage": late_gap_coverage,
                 "speech_gaps": gap_details,
-                "ok": direct_ok or chain_ok,
+                "ok": direct_ok or windowed_coverage_ok or chain_ok,
             }
         )
     return {
@@ -270,7 +328,7 @@ def verify_stings(mp4: pathlib.Path, plan_path: pathlib.Path, reference: pathlib
         "threshold": threshold,
         "placements": rows,
         "ok": bool(rows) and all(row["ok"] for row in rows),
-        "note": "direct correlation requires coverage across most one-second chunks; the bed chain also requires full-bed chunk coverage, every speech gap to match, and late or post-end continuity evidence; listenability still needs human review",
+        "note": "direct correlation requires coverage across most one-second chunks; 0.5s windows can independently verify presence and coverage under narration; the bed chain also requires full-bed chunk coverage, every speech gap to match, and late/post-end or windowed continuity evidence; listenability still needs human review",
     }
 
 

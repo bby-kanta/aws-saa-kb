@@ -95,9 +95,8 @@
     </svg>
     <div id="q10c-e1" class="k-chip warn" style="left:80px;top:96px">Q10</div>
     <div id="q10c-e2" class="v-title" style="left:240px;top:98px">陥りやすいポイント</div>
-    <div id="q10c-e3" class="v-opt" style="left:60px;top:165px;width:1100px;font-size:23px;border-color:#E8772E;"><span class="k">C</span>S3 用のインターフェイス型 VPC エンドポイント（aws_vpc_endpoint、vpc_endpoint_type = Interface）を各 AZ に作成し、プライベート DNS を有効にして名前解決で接続する</div>
-    <div class="v-panel" id="q10c-e4" style="left:1200px;top:165px;width:660px;height:430px"><div class="cam" id="q10c-e4c"><img src="assets/diagrams/gateway-vs-interface-endpoint.png" width="1920" height="1056" alt=""><div class="v-hl " id="q10c-e4h0" style="left:15px;top:125px;width:930px;height:765px"></div><div class="v-hl g" id="q10c-e4h1" style="left:965px;top:125px;width:940px;height:765px"></div></div><div class="src">図：gateway-vs-interface-endpoint</div></div>
-    <div id="q10c-e5" class="k-card" style="left:60px;top:540px;width:1800px;height:240px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:27px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>つまずきやすいのは、Cです。</div></div>
+    <div id="q10c-e3" class="v-opt" style="left:60px;top:165px;width:1800px;font-size:23px;border-color:#E8772E;"><span class="k">C</span>S3 用のインターフェイス型 VPC エンドポイント（aws_vpc_endpoint、vpc_endpoint_type = Interface）を各 AZ に作成し、プライベート DNS を有効にして名前解決で接続する</div>
+    <div class="v-panel" id="q10c-e4" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q10c-e4c"><img src="assets/diagrams/gateway-vs-interface-endpoint.png" width="1920" height="817" alt=""><div class="v-hl " id="q10c-e4h0" style="left:0px;top:95px;width:945px;height:625px"></div></div><div class="src">図：gateway-vs-interface-endpoint</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -113,12 +112,12 @@
         fi("#q10c-e1", 0.1);
     fi("#q10c-e2", 0.15);
     fi("#q10c-e3", 0.8+0.25);
-    tl.set("#q10c-e4c", camP([0, 0, 1920, 1056], 660, 430, 1920, 1056), 0);
-    fi("#q10c-e4", 0.8+0.35);
-    tl.fromTo("#q10c-e4h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.4);
-    tl.to("#q10c-e4h0", { opacity: 0, duration: 0.3 }, 3.184+0.4);
-    tl.fromTo("#q10c-e4h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.184+0.4);
-    fi("#q10c-e5", 0.8+0.35);
+    fo("#q10c-e3", 3.184+0.12);
+    tl.set("#q10c-e4c", camP([0, 0, 1920, 817], 1840, 730, 1920, 817), 0);
+    fi("#q10c-e4", 3.184+0.2);
+    tl.to("#q10c-e4c", { ...camP([0, 95, 945, 625], 1840, 730, 1920, 817), duration: 0.9, ease: "power2.inOut" }, 3.184 + (18.629 - 3.184) * 0.25);
+    tl.to("#q10c-e4c", { ...camP([0, 0, 1920, 817], 1840, 730, 1920, 817), duration: 0.9, ease: "power2.inOut" }, 3.184 + (18.629 - 3.184) * 0.82);
+    tl.fromTo("#q10c-e4h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.184+0.4);
     tl.to({}, { duration: 19.433 }, 0);
     window.__timelines["q10c"] = tl;
   </script>

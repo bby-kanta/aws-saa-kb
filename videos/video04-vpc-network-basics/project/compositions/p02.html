@@ -78,28 +78,59 @@
     .v-tbl .tr > div:first-child { font-weight: 800; }
     #root > .v-opt, #root > .v-tbl { z-index: 2; }
 
+    /* ---- v3 proto: HTML/CSS native diagrams ---- */
+    .v-tag { top:10px; padding:6px 10px 2px; }
+    .proto-hl { position:absolute; border:10px solid #E8772E; border-radius:22px; box-shadow:0 0 0 8px rgba(232,119,46,.20); opacity:0; z-index:6; pointer-events:none; }
+    .proto-hl.red { border-color:#C0392B; box-shadow:0 0 0 8px rgba(192,57,43,.18); }
+    .proto-hl.green { border-color:#2E8B57; box-shadow:0 0 0 8px rgba(46,139,87,.18); }
+    .proto-hl.blue { border-color:#2F6FB5; box-shadow:0 0 0 8px rgba(47,111,181,.18); }
+    .proto-hl.purple { border-color:#8C4FFF; box-shadow:0 0 0 8px rgba(140,79,255,.18); }
+    .proto-az { position:absolute; border:2px solid #B8C2CC; border-radius:14px; background:rgba(255,255,255,.45); }
+    .proto-az > span { position:absolute; right:12px; top:-16px; background:#fff; padding:0 10px; font-size:24px; font-weight:800; color:#5A6B7F; border-radius:8px; }
+    .proto-rule { position:absolute; height:6px; background:#E8772E; border-radius:4px; }
+    .proto-line { position:absolute; overflow:visible; z-index:3; opacity:0; }
+    .digit-card { position:absolute; width:190px; height:115px; border-radius:22px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:58px; font-weight:900; box-shadow:0 8px 22px rgba(35,47,62,.12); z-index:4; }
+    .cidr-row { position:absolute; height:76px; display:flex; align-items:center; gap:9px; z-index:4; }
+    .cidr-slash { width:125px; font-size:38px; font-weight:900; color:#232F3E; }
+    .cidr-cell { width:90px; height:68px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:900; }
+    .cidr-cell.fixed { color:#fff; background:#232F3E; }
+    .cidr-cell.free { color:#8C99AA; background:#E7EBF0; border:2px dashed #AAB5C0; }
+    .cidr-dot { font-size:36px; font-weight:900; color:#6B7C93; }
+    .cidr-count { margin-left:28px; font-size:32px; font-weight:900; color:#E8772E; white-space:nowrap; }
+    .ip-block { position:absolute; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px; z-index:4; }
+    .ip-block b { font-size:31px; line-height:1.15; }
+    .ip-block span { font-size:24px; font-weight:800; line-height:1.2; margin-top:5px; }
+    .ip-block.reserved { background:#FBE7E5; color:#A93226; border:3px solid #C0392B; }
+    .ip-block.usable { background:#E3F4EA; color:#1F6B41; border:3px solid #2E8B57; }
+    .mono { font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table { width:100%; display:grid; grid-template-columns:1fr; gap:0; font-family:"DejaVu Sans Mono","Noto Sans JP",monospace; }
+    .slice-table > div { display:grid; grid-template-columns:2fr 1.2fr .8fr; border-top:1px solid #D0D5DD; padding:9px 0; }
+    .slice-table > div:first-child { border-top:0; }
+    .slice-table .th { color:#fff; background:#232F3E; border-radius:10px; font-weight:900; }
+    .sum-num { position:absolute; width:76px; height:76px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:900; z-index:4; }
+    .q-chip { position:absolute; width:88px; height:64px; border-radius:16px; background:#232F3E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:29px; font-weight:900; }
+    .octet-grid { position:absolute; z-index:4; }
+    .octet-cell { position:absolute; border-radius:5px; background:#2F6FB5; opacity:.78; }
+    #root > .octet-grid, #root > .digit-card, #root > .cidr-row, #root > .ip-block, #root > .sum-num, #root > .q-chip, #root > .proto-az { z-index:4; }
+    .proto-az > span { top:10px; padding:6px 10px 2px; }
+
 
   </style>
   <div id="root" data-composition-id="p02" data-width="1920" data-height="1080">
-    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
-      <defs>
-        <marker id="p02-ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker>
-        <marker id="p02-ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker>
-        <marker id="p02-ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8772E"/></marker>
-        <marker id="p02-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
-        <marker id="p02-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B3FA0"/></marker>
-        <marker id="p02-ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FB5"/></marker>
-      </defs>
-
-
-    </svg>
     <div id="p02-e1" class="k-chip warn" style="left:80px;top:96px">事前学習</div>
-    <div id="p02-e2" class="v-title" style="left:270px;top:98px">1. IPアドレスとCIDRの読み方</div>
-    <div class="v-panel" id="p02-e3" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="p02-e3c"><img src="assets/diagrams/cidr-fixed-digits.png" width="1600" height="1004" alt=""><div class="v-hl " id="p02-e3h0" style="left:25px;top:280px;width:1565px;height:390px"></div></div><div class="src">図：cidr-fixed-digits</div></div>
-    <div id="p02-e4" class="k-card" style="left:80px;top:272px;width:1760px;height:150px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>10.0.10.5<br>＝ <b>10 / 0 / 10 / 5</b><br>0〜255の数字が4つ</div></div>
-    <div id="p02-e5" class="k-card" style="left:80px;top:444px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div><b>/8</b> 10.○.○.○<br>動く数字3つ → 約1677万個</div></div>
-    <div id="p02-e6" class="k-card" style="left:80px;top:576px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div><b>/16</b> 10.0.○.○<br>動く数字2つ → 65,536個</div></div>
-    <div id="p02-e7" class="k-card" style="left:80px;top:708px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#2F6FB5;border-width:4px;"><div><b>/24</b> 10.0.10.○<br>動く数字1つ → 256個</div></div>
+<div id="p02-e2" class="v-title" style="left:270px;top:98px">1. IP アドレスと CIDR の読み方</div>
+<div id="p02-e3" class="digit-card" style="left:430px;top:205px">10</div>
+<div id="p02-e4" class="k-t " style="left:640px;top:232px;font-size:48px;color:#6B7C93;font-weight:900;text-align:left;line-height:1.42;white-space:nowrap;">.</div>
+<div id="p02-e5" class="digit-card" style="left:700px;top:205px">0</div>
+<div id="p02-e6" class="k-t " style="left:910px;top:232px;font-size:48px;color:#6B7C93;font-weight:900;text-align:left;line-height:1.42;white-space:nowrap;">.</div>
+<div id="p02-e7" class="digit-card" style="left:970px;top:205px">10</div>
+<div id="p02-e8" class="k-t " style="left:1180px;top:232px;font-size:48px;color:#6B7C93;font-weight:900;text-align:left;line-height:1.42;white-space:nowrap;">.</div>
+<div id="p02-e9" class="digit-card" style="left:1240px;top:205px">5</div>
+<div id="p02-e10" class="k-card" style="left:310px;top:355px;width:1300px;height:92px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#2F6FB5;border-width:4px;background:#fff;"><div>IP アドレスは <b>0〜255 の数字を4つ</b>並べたもの</div></div>
+<div id="p02-e11" class="k-card" style="left:310px;top:475px;width:1300px;height:92px;display:flex;align-items:center;justify-content:center;padding:22px;font-size:34px;font-weight:700;line-height:1.42;color:#232F3E;text-align:center;border-color:#E8772E;border-width:4px;background:#fff;"><div><b>/ の数字</b> ＝ 前から何個目の数字までを固定するか</div></div>
+<div id="p02-e12" class="cidr-row" style="left:230px;top:590px;width:1500px;opacity:1"><div class="cidr-slash">/8</div><div class="cidr-cell fixed">10</div><div class="cidr-dot">.</div><div class="cidr-cell free">○</div><div class="cidr-dot">.</div><div class="cidr-cell free">○</div><div class="cidr-dot">.</div><div class="cidr-cell free">○</div><div class="cidr-count">約1677万個</div></div>
+<div id="p02-e13" class="cidr-row" style="left:230px;top:685px;width:1500px;opacity:1"><div class="cidr-slash">/16</div><div class="cidr-cell fixed">10</div><div class="cidr-dot">.</div><div class="cidr-cell fixed">0</div><div class="cidr-dot">.</div><div class="cidr-cell free">○</div><div class="cidr-dot">.</div><div class="cidr-cell free">○</div><div class="cidr-count">6万5536個</div></div>
+<div id="p02-e14" class="cidr-row" style="left:230px;top:780px;width:1500px;opacity:1"><div class="cidr-slash">/24</div><div class="cidr-cell fixed">10</div><div class="cidr-dot">.</div><div class="cidr-cell fixed">0</div><div class="cidr-dot">.</div><div class="cidr-cell fixed">10</div><div class="cidr-dot">.</div><div class="cidr-cell free">○</div><div class="cidr-count">256個</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -107,24 +138,21 @@
     const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
     const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
     const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
-    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
-    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
-    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
-      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
-      return { x: x, y: y, scale: s }; };
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
         fi("#p02-e1", 0.1);
     fi("#p02-e2", 0.15);
-    tl.set("#p02-e3c", camP([0, 0, 1600, 1004], 1840, 790, 1600, 1004), 0);
-    fi("#p02-e3", 0.15);
-    tl.to("#p02-e3c", { ...camP([0, 285, 1600, 130], 1840, 790, 1600, 1004), duration: 0.9, ease: "power2.inOut" }, 23.462+0.35);
-    tl.to("#p02-e3c", { ...camP([0, 425, 1600, 130], 1840, 790, 1600, 1004), duration: 0.9, ease: "power2.inOut" }, 30.934+0.35);
-    tl.to("#p02-e3c", { ...camP([0, 0, 1600, 1004], 1840, 790, 1600, 1004), duration: 0.9, ease: "power2.inOut" }, (38.523+0.3)+-1.20);
-    tl.fromTo("#p02-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
-    fo("#p02-e3", 38.523+0.3);
-    fi("#p02-e4", 38.523+0.3);
-    fi("#p02-e5", (38.523+0.3)+0.34);
-    fi("#p02-e6", 45.536+0.2);
-    fi("#p02-e7", (45.536+0.2)+0.34);
+    pop("#p02-e3", 4.699+1.00);
+    fi("#p02-e4", 4.699+1.00);
+    pop("#p02-e5", 4.699+1.35);
+    fi("#p02-e6", 4.699+1.35);
+    pop("#p02-e7", 4.699+1.70);
+    fi("#p02-e8", 4.699+1.70);
+    pop("#p02-e9", 4.699+2.05);
+    fi("#p02-e10", 4.699+4.00);
+    fi("#p02-e11", 16.747+0.80);
+    fi("#p02-e12", 23.462+0.40);
+    fi("#p02-e13", 30.934+0.40);
+    fi("#p02-e14", 38.523+0.40);
     tl.to({}, { duration: 52.267 }, 0);
     window.__timelines["p02"] = tl;
   </script>

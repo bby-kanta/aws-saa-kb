@@ -94,10 +94,10 @@
 
     </svg>
     <div id="q08d2-e1" class="v-title" style="left:80px;top:98px">ルートテーブルをAZごとに分ける</div>
-    <div class="v-panel" id="q08d2-e2" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q08d2-e2c"><img src="assets/diagrams/nat-per-az.png" width="1920" height="1067" alt=""><div class="v-hl " id="q08d2-e2h0" style="left:0px;top:120px;width:940px;height:720px"></div><div class="v-hl g" id="q08d2-e2h1" style="left:980px;top:120px;width:940px;height:720px"></div></div><div class="src">図：nat-per-az</div></div>
-    <div class="v-panel" id="q08d2-e3" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q08d2-e3c"><img src="assets/diagrams/route-tables-per-subnet.png" width="1920" height="1071" alt=""><div class="v-hl " id="q08d2-e3h0" style="left:1210px;top:175px;width:690px;height:640px"></div></div><div class="src">図：route-tables-per-subnet</div></div>
-    <div id="q08d2-e4" class="k-card" style="left:80px;top:427px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>プライベート<b>サブネット</b>の<b>ルートテーブル</b>は、AZごとに作ります。0.0.0.0/0を、同じAZのNATゲートウェイに向けます。</div></div>
-    <div id="q08d2-e5" class="k-card" style="left:80px;top:553px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div><b>ルートテーブル</b>が、AZで別になる理由は、行き先のNATゲートウェイが、AZごとに違うからです。4問目の、プライベートはAZごとに分ける、という話は、このことでした。</div></div>
+    <div class="v-panel" id="q08d2-e2" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q08d2-e2c"><img src="assets/diagrams/nat-per-az.png" width="1920" height="877" alt=""><div class="v-hl " id="q08d2-e2h0" style="left:0px;top:120px;width:940px;height:720px"></div><div class="v-hl g" id="q08d2-e2h1" style="left:980px;top:120px;width:940px;height:720px"></div></div><div class="src">図：nat-per-az</div></div>
+    <div class="v-panel" id="q08d2-e3" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q08d2-e3c"><img src="assets/diagrams/route-tables-per-subnet.png" width="1920" height="962" alt=""><div class="v-hl " id="q08d2-e3h0" style="left:1210px;top:175px;width:690px;height:640px"></div></div><div class="src">図：route-tables-per-subnet</div></div>
+    <div id="q08d2-e4" class="k-card" style="left:80px;top:397px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>プライベート<b>サブネット</b>の<b>ルートテーブル</b>は、AZごとに作ります。0.0.0.0/0を、同じAZのNATゲートウェイに向けます。</div></div>
+    <div id="q08d2-e5" class="k-card" style="left:80px;top:523px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div><b>ルートテーブル</b>が、AZで別になる理由は、行き先のNATゲートウェイが、AZごとに違うからです。4問目の、プライベートはAZごとに分ける、という話は、このことでした。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -111,13 +111,13 @@
       if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
       return { x: x, y: y, scale: s }; };
         fi("#q08d2-e1", 0.15);
-    tl.set("#q08d2-e2c", camP([0, 0, 1920, 1067], 1840, 790, 1920, 1067), 0);
+    tl.set("#q08d2-e2c", camP([0, 0, 1920, 877], 1840, 730, 1920, 877), 0);
     fi("#q08d2-e2", 0.15);
     tl.fromTo("#q08d2-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.4);
     tl.to("#q08d2-e2h0", { opacity: 0, duration: 0.3 }, 10.811+0.4);
     tl.fromTo("#q08d2-e2h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 10.811+0.4);
     fo("#q08d2-e2", ((0.8+0.15) + ((10.811+0.3) - (0.8+0.15)) * 0.500));
-    tl.set("#q08d2-e3c", camP([0, 0, 1920, 1071], 1840, 790, 1920, 1071), 0);
+    tl.set("#q08d2-e3c", camP([0, 0, 1920, 962], 1840, 730, 1920, 962), 0);
     fi("#q08d2-e3", ((0.8+0.15) + ((10.811+0.3) - (0.8+0.15)) * 0.500));
     tl.fromTo("#q08d2-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
     fo("#q08d2-e3", 10.811+0.3);

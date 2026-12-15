@@ -95,10 +95,9 @@
     </svg>
     <div id="q02c-e1" class="k-chip warn" style="left:80px;top:96px">Q2</div>
     <div id="q02c-e2" class="v-title" style="left:210px;top:98px">陥りやすいポイント</div>
-    <div id="q02c-e3" class="v-opt" style="left:60px;top:165px;width:1100px;font-size:24px;border-color:#E8772E;"><span class="k">A</span>1a のパブリック 10.0.1.0/24、1a のプライベート 10.0.2.0/24、1c のパブリック 10.0.1.0/24、1c のプライベート 10.0.3.0/24</div>
-    <div id="q02c-e4" class="v-opt" style="left:60px;top:333px;width:1100px;font-size:23px;border-color:#E8772E;"><span class="k">D</span>1a のパブリック 10.0.1.0/24、1a のプライベート 10.0.2.0/24、1c のパブリック 10.1.11.0/24、1c のプライベート 10.1.12.0/24</div>
-    <div class="v-panel" id="q02c-e5" style="left:1200px;top:165px;width:660px;height:430px"><div class="cam" id="q02c-e5c"><img src="assets/diagrams/subnet-rules-q2.png" width="1920" height="1094" alt=""><div class="v-hl " id="q02c-e5h0" style="left:15px;top:150px;width:950px;height:850px"></div><div class="v-hl g" id="q02c-e5h1" style="left:955px;top:150px;width:950px;height:850px"></div></div><div class="src">図：subnet-rules-q2</div></div>
-    <div id="q02c-e6" class="k-card" style="left:60px;top:680px;width:1800px;height:240px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:27px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#E8772E;border-width:4px;"><div>つまずきやすいのは、AとDです。</div></div>
+    <div id="q02c-e3" class="v-opt" style="left:60px;top:165px;width:1800px;font-size:24px;border-color:#E8772E;"><span class="k">A</span>1a のパブリック 10.0.1.0/24、1a のプライベート 10.0.2.0/24、1c のパブリック 10.0.1.0/24、1c のプライベート 10.0.3.0/24</div>
+    <div id="q02c-e4" class="v-opt" style="left:60px;top:365px;width:1800px;font-size:23px;border-color:#E8772E;"><span class="k">D</span>1a のパブリック 10.0.1.0/24、1a のプライベート 10.0.2.0/24、1c のパブリック 10.1.11.0/24、1c のプライベート 10.1.12.0/24</div>
+    <div class="v-panel" id="q02c-e5" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q02c-e5c"><img src="assets/diagrams/subnet-rules-q2.png" width="1920" height="1094" alt=""><div class="v-hl r" id="q02c-e5h0" style="left:25px;top:110px;width:930px;height:390px"></div><div class="v-hl r" id="q02c-e5h1" style="left:970px;top:490px;width:930px;height:475px"></div></div><div class="src">図：subnet-rules-q2</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -115,12 +114,16 @@
     fi("#q02c-e2", 0.15);
     fi("#q02c-e3", 0.8+0.25);
     fi("#q02c-e4", 0.8+0.37);
-    tl.set("#q02c-e5c", camP([0, 0, 1920, 1094], 660, 430, 1920, 1094), 0);
-    fi("#q02c-e5", 0.8+0.35);
-    tl.fromTo("#q02c-e5h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.4);
-    tl.to("#q02c-e5h0", { opacity: 0, duration: 0.3 }, 3.536+0.4);
-    tl.fromTo("#q02c-e5h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.536+0.4);
-    fi("#q02c-e6", 0.8+0.35);
+    fo("#q02c-e3", 3.536+0.12);
+    fo("#q02c-e4", 3.536+0.12);
+    tl.set("#q02c-e5c", camP([0, 0, 1920, 1094], 1840, 730, 1920, 1094), 0);
+    fi("#q02c-e5", 3.536+0.2);
+    tl.to("#q02c-e5c", { ...camP([0, 80, 1920, 510], 1840, 730, 1920, 1094), duration: 0.9, ease: "power2.inOut" }, 3.536 + (14.875 - 3.536) * 0.25);
+    tl.to("#q02c-e5c", { ...camP([0, 455, 1920, 520], 1840, 730, 1920, 1094), duration: 0.9, ease: "power2.inOut" }, 15.275+0.35);
+    tl.to("#q02c-e5c", { ...camP([0, 0, 1920, 1094], 1840, 730, 1920, 1094), duration: 0.9, ease: "power2.inOut" }, 15.275 + (22.752 - 15.275) * 0.82);
+    tl.fromTo("#q02c-e5h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.536 + (14.875 - 3.536) * 0.25);
+    tl.to("#q02c-e5h0", { opacity: 0, duration: 0.3 }, 15.275+0.35);
+    tl.fromTo("#q02c-e5h1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 15.275+0.35);
     tl.to({}, { duration: 23.567 }, 0);
     window.__timelines["q02c"] = tl;
   </script>

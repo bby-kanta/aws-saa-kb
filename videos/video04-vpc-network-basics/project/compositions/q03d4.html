@@ -94,8 +94,8 @@
 
     </svg>
     <div id="q03d4-e1" class="v-title" style="left:80px;top:98px">ENIを知ると何が分かるのか</div>
-    <div class="v-panel" id="q03d4-e2" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q03d4-e2c"><img src="assets/diagrams/eni-owners.png" width="1920" height="1081" alt=""><div class="v-hl " id="q03d4-e2h0" style="left:40px;top:390px;width:1280px;height:450px"></div></div><div class="src">図：eni-owners</div></div>
-    <div id="q03d4-e3" class="k-card" style="left:80px;top:490px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div><b>ENI</b>を知っておくと、<b>サブネット</b>のIPアドレスを消費すること、<b>セキュリティグループ</b>が<b>ENI</b>に付くこと、AZごとに<b>サブネット</b>を選ぶと、AZごとに<b>ENI</b>ができること、が分かります。</div></div>
+    <div class="v-panel" id="q03d4-e2" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q03d4-e2c"><img src="assets/diagrams/eni-owners.png" width="1920" height="932" alt=""><div class="v-hl " id="q03d4-e2h0" style="left:40px;top:390px;width:1280px;height:450px"></div></div><div class="src">図：eni-owners</div></div>
+    <div id="q03d4-e3" class="k-card" style="left:80px;top:460px;width:1760px;height:110px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div><b>ENI</b>を知っておくと、<b>サブネット</b>のIPアドレスを消費すること、<b>セキュリティグループ</b>が<b>ENI</b>に付くこと、AZごとに<b>サブネット</b>を選ぶと、AZごとに<b>ENI</b>ができること、が分かります。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -109,7 +109,7 @@
       if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
       return { x: x, y: y, scale: s }; };
         fi("#q03d4-e1", 0.15);
-    tl.set("#q03d4-e2c", camP([0, 0, 1920, 1081], 1840, 790, 1920, 1081), 0);
+    tl.set("#q03d4-e2c", camP([0, 0, 1920, 932], 1840, 730, 1920, 932), 0);
     fi("#q03d4-e2", 0.15);
     tl.fromTo("#q03d4-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8+0.5);
     fo("#q03d4-e2", 0.8 + (13.077 - 0.8) * 0.60);

@@ -10,11 +10,11 @@
 
     </svg>
     <div id="q05d3-e1" class="v-title" style="left:80px;top:98px">サブネット同士の、OKとNG</div>
-    <div class="v-panel" id="q05d3-e2" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q05d3-e2c"><img src="assets/diagrams/cidr-overlap-ok.png" width="1600" height="844" alt=""><div class="v-hl " id="q05d3-e2h0" style="left:70px;top:115px;width:1460px;height:280px"></div></div><div class="src">図：cidr-overlap-ok</div></div>
-    <div class="v-panel" id="q05d3-e3" style="left:40px;top:160px;width:1840px;height:790px"><div class="cam" id="q05d3-e3c"><img src="assets/diagrams/cidr-overlap-ng-subnets.png" width="1920" height="1076" alt=""><div class="v-hl " id="q05d3-e3h0" style="left:200px;top:130px;width:1650px;height:340px"></div></div><div class="src">図：cidr-overlap-ng-subnets</div></div>
-    <div id="q05d3-e4" class="k-card" style="left:80px;top:367px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>1つ目の場面は、同じ<b>VPC</b>の中の、<b>サブネット</b>同士です。</div></div>
-    <div id="q05d3-e5" class="k-card" style="left:80px;top:493px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>OKは、10.0.10.0/24と10.0.20.0/24。3つ目が違います。</div></div>
-    <div id="q05d3-e6" class="k-card" style="left:80px;top:619px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>NGは、同じ10.0.10.0/24が2つ。全部同じです。</div></div>
+    <div class="v-panel" id="q05d3-e2" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q05d3-e2c"><img src="assets/diagrams/cidr-overlap-ok.png" width="1600" height="844" alt=""><div class="v-hl " id="q05d3-e2h0" style="left:70px;top:115px;width:1460px;height:280px"></div></div><div class="src">図：cidr-overlap-ok</div></div>
+    <div class="v-panel" id="q05d3-e3" style="left:40px;top:150px;width:1840px;height:730px"><div class="cam" id="q05d3-e3c"><img src="assets/diagrams/cidr-overlap-ng-subnets.png" width="1920" height="802" alt=""><div class="v-hl " id="q05d3-e3h0" style="left:200px;top:130px;width:1650px;height:340px"></div></div><div class="src">図：cidr-overlap-ng-subnets</div></div>
+    <div id="q05d3-e4" class="k-card" style="left:80px;top:337px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>1つ目の場面は、同じ<b>VPC</b>の中の、<b>サブネット</b>同士です。</div></div>
+    <div id="q05d3-e5" class="k-card" style="left:80px;top:463px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>OKは、10.0.10.0/24と10.0.20.0/24。3つ目が違います。</div></div>
+    <div id="q05d3-e6" class="k-card" style="left:80px;top:589px;width:1760px;height:104px;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;font-size:30px;font-weight:700;line-height:1.38;color:#232F3E;text-align:left;border-color:#232F3E;border-width:4px;"><div>NGは、同じ10.0.10.0/24が2つ。全部同じです。</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -28,11 +28,11 @@
       if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
       return { x: x, y: y, scale: s }; };
         fi("#q05d3-e1", 0.15);
-    tl.set("#q05d3-e2c", camP([0, 0, 1600, 844], 1840, 790, 1600, 844), 0);
+    tl.set("#q05d3-e2c", camP([0, 0, 1600, 844], 1840, 730, 1600, 844), 0);
     fi("#q05d3-e2", 0.15);
     tl.fromTo("#q05d3-e2h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q05d3-01}}+0.5);
     fo("#q05d3-e2", (({{q05d3-01}}+0.15) + (({{q05d3-03}}+0.3) - ({{q05d3-01}}+0.15)) * 0.500));
-    tl.set("#q05d3-e3c", camP([0, 0, 1920, 1076], 1840, 790, 1920, 1076), 0);
+    tl.set("#q05d3-e3c", camP([0, 0, 1920, 802], 1840, 730, 1920, 802), 0);
     fi("#q05d3-e3", (({{q05d3-01}}+0.15) + (({{q05d3-03}}+0.3) - ({{q05d3-01}}+0.15)) * 0.500));
     tl.fromTo("#q05d3-e3h0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, {{q05d3-01}}+0.5);
     fo("#q05d3-e3", {{q05d3-03}}+0.3);
