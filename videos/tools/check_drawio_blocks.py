@@ -240,20 +240,13 @@ def inspect_orange_geometry(path: pathlib.Path, cells: list[ET.Element]) -> list
         x, y, width, height = absolute_geometry(cell, cells_by_id)
         if style.startswith("line;") and width >= 500 and height <= 20 and y < 130:
             line_right = x + width
-            parent = cells_by_id.get(cell.attrib.get("parent", ""))
             baseline_right = 0.0
-            if parent is not None and parent.attrib.get("vertex") == "1":
-                parent_x, _, parent_width, _ = absolute_geometry(parent, cells_by_id)
-                if parent_width >= width and parent_x <= x:
-                    baseline_right = parent_x + parent_width
-
-            if not baseline_right:
-                for other in vertices:
-                    if other is cell:
-                        continue
-                    ox, oy, ow, _ = absolute_geometry(other, cells_by_id)
-                    if oy >= 110 and ow > 0:
-                        baseline_right = max(baseline_right, ox + ow)
+            for other in vertices:
+                if other is cell:
+                    continue
+                ox, oy, ow, _ = absolute_geometry(other, cells_by_id)
+                if oy >= 110 and ow > 0 and ox < line_right + 24:
+                    baseline_right = max(baseline_right, ox + ow)
 
             shortfall = baseline_right - line_right
             if baseline_right and shortfall > 24 and shortfall / max(baseline_right, 1) > 0.015:
