@@ -16,6 +16,13 @@ if [ -x "$HOME/.local/ffmpeg9/bin/ffmpeg" ]; then
 fi
 
 cd "$REPO_ROOT"
+PREFLIGHT_ARGS=(--require-bgm-dir)
+if [ "${SKIP_VOICE:-0}" != "1" ]; then
+  PREFLIGHT_ARGS+=(--require-voicevox)
+fi
+python3 videos/tools/preflight_video_env.py "${PREFLIGHT_ARGS[@]}"
+python3 videos/tools/check_drawio_blocks.py diagrams/video04-*.drawio.svg
+
 if [ "${SKIP_VOICE:-0}" != "1" ]; then
   python3 videos/tools/run_audio_pipeline.py videos/video04-vpc-network-basics --only voice
 fi
@@ -40,6 +47,7 @@ python3 tools/build.py
 npx --yes hyperframes@0.10.15 check
 
 if [ "${RENDER:-0}" = "1" ]; then
+  python3 "$REPO_ROOT/videos/tools/preflight_video_env.py" --strict
   mkdir -p "$VIDEO_DIR/renders"
   HF_SEGMENTED_CAPTURE=true npx --yes hyperframes@0.10.15 render --output "$VIDEO_DIR/renders/video04_full.mp4"
   cd "$REPO_ROOT"

@@ -61,3 +61,5 @@
 - VOICEVOX engine は合成後もCPUを使い続けることがある。パイプライン側で停止まで面倒を見るか、少なくとも合成後にプロセス確認する手順が必要。
 - OpenTracks の音源は `AWS_SAA_BGM_DIR=/opt/aws-saa-assets/bgm` を前提に解決した。 blueprint 側でこの環境変数と ffmpeg 9系、Node 22系をそろえると再現しやすい。
 - 2026-12-15 に再構築版を YouTube Data API でアップロードした（https://youtu.be/HuEUIFI-ukQ）。未審査の OAuth アプリから送信した動画は非公開に固定されるため、公開切替は YouTube Studio で行う。
+- 2026-12-15 に `interface-endpoint-ssm` のルートテーブル枠を構造情報だけに絞った draw.io 修正版を再レンダリングし、YouTube Data API でアップロードした（https://youtu.be/-AvFs24zhHA）。MP4 は46分52.5秒で、デコード・96コマ抽出・START!! 11か所の検証を通した。前回の再構築版も非公開のまま残っている。
+- 2026-12-15 に draw.io 修正版を YouTube Studio で公開へ切り替えた。API 確認では `privacyStatus=public`、`processingStatus=succeeded` だった。公開後は `videos/README.md` と関連トピックでは修正版を主リンクにし、旧版は参考リンクとして残す。

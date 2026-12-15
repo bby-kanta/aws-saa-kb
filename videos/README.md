@@ -11,7 +11,7 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 | [踏み台なしでEC2に入る｜Session Managerのつなぎ方・コマンド記録・権限](video01-set27-session-manager/README.md) | [Set 27](../sets/2026-12-05-set27.md) | 23:52 | [youtu.be/rrklHyVG0Fk](https://youtu.be/rrklHyVG0Fk)（非公開） |
 | [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](video02-passrole/README.md) | [2026-11-16](../sets/2026-11-16-set8.md)、[2026-12-06](../sets/2026-12-06-set28.md) | 27:21 | [youtu.be/-Q-4HKSpflQ](https://youtu.be/-Q-4HKSpflQ)（公開） |
 | [S3はOAC、ALBはSGとカスタムヘッダー｜CloudFrontのオリジン保護とアクセス制限の5問](video03-cloudfront/README.md) | [2026-12-07](../sets/2026-12-07-set29.md) | 32:22 | [youtu.be/NfkFAN2YpBQ](https://youtu.be/NfkFAN2YpBQ)（公開） |
-| [CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問](video04-vpc-network-basics/README.md) | 特別回（セットなし。[VPC ネットワーク基礎](../topics/vpc-basics.md)） | 46:52 | [youtu.be/xxKSO-Z9ggE](https://youtu.be/xxKSO-Z9ggE)（公開・旧版） / [再構築版](https://youtu.be/HuEUIFI-ukQ)（非公開） |
+| [CIDRは重ねない、IPを持つのはENI｜VPCのCIDR・サブネット・ルートテーブル基礎の11問](video04-vpc-network-basics/README.md) | 特別回（セットなし。[VPC ネットワーク基礎](../topics/vpc-basics.md)） | 46:52 | [youtu.be/-AvFs24zhHA](https://youtu.be/-AvFs24zhHA)（公開） / [旧版](https://youtu.be/xxKSO-Z9ggE) |
 
 ## 置き方（今後の動画でも同じ）
 
@@ -80,6 +80,27 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 |---|---|---|---|
 | START!! | Regu | [2355](https://opentracks.com/bgm/detail/2355) | 約 16.12 秒のジングルをフル再生。参考動画: [youtu.be/yPbs__l4aZM](https://youtu.be/yPbs__l4aZM) |
 
+## 長編レンダリング前の事前確認
+
+長編の HyperFrames render や音声パイプラインを始める前に、リポジトリルートで `videos/tools/preflight_video_env.py` を実行します。ffmpeg と Node.js が PATH 上で必要なバージョンか、VOICEVOX engine に接続できるか、BGM 音源ディレクトリがあるか、VOICEVOX engine やほかの処理が CPU を使い続けていないかを確かめます。
+
+```bash
+# 例: VOICEVOX と BGM を使う動画
+python3 videos/tools/preflight_video_env.py --require-voicevox --require-bgm-dir
+```
+
+preflight では長編render用に ffmpeg 9 系と Node.js 22 系を既定の最低バージョンにしています。手元で別の場所に入っているときは、先に PATH を通してから実行してください。
+
+## draw.io 説明ブロックの検査
+
+draw.io ソースを新規作成または編集したときは `videos/tools/check_drawio_blocks.py` で説明専用ブロックの候補を確認します。
+
+```bash
+python3 videos/tools/check_drawio_blocks.py diagrams/video04-*.drawio.svg
+```
+
+「実際の会社だと」「公式の決まり」のような明示的な説明ブロックは error です。長い本文や句点のある説明文は warning なので、リソース名・CIDR・通信方向などの構造要素か、説明だけの文章かを目視で判断します。このチェッカーは推測ベースなので、warning だけでは違反と決めません。
+
 ## YouTube アップロード
 
 `videos/tools/upload_youtube.py` を使うと、各動画フォルダの `youtube.md`・レンダー済み MP4・サムネイルを YouTube Data API v3 の再開可能アップロードで送信できます。実行には OAuth 2.0 の環境変数（`YOUTUBE_OAUTH_CLIENT_ID`、`YOUTUBE_OAUTH_CLIENT_SECRET`、`YOUTUBE_OAUTH_REFRESH_TOKEN`）が必要です。
@@ -96,3 +117,11 @@ python3 videos/tools/upload_youtube.py upload videos/<slug>
 ```
 
 初回またはリフレッシュトークン再発行時は、`auth-url` で認可 URL を出力し、遷移後の URL を `exchange-code --code <URL>` に渡します。未審査の OAuth アプリから送信した動画は API の仕様で非公開に固定されるため、公開切替は YouTube Studio で行います。
+
+公開までの流れは次の順にします。
+
+1. API で非公開のままアップロードし、タイトル・説明文・チャプター・サムネイルを確かめる
+2. YouTube Studio で処理完了と映像・音声を確認し、人間が公開へ切り替える
+3. 公開後の URL を `videos/<slug>/README.md`、`videos/README.md`、`data/videos.json`、関連する `topics/` に反映する
+
+同じ回の旧公開版があるときは、再構築版を公開するまで旧公開版と非公開の再構築版を併記します。一覧やトピックから非公開版だけへリンクしないようにします。

@@ -2,8 +2,9 @@
 
 - 動画ファイル: renders/video04_full.mp4
 - サムネイル: thumbnail.png
-- 公開設定: **非公開**でアップ。子ども向けではない。再生リストなし（公開切替は YouTube Studio）
-- YouTube: https://youtu.be/HuEUIFI-ukQ（非公開、2026-12-15 アップ（再構築版）。説明欄は youtube_description_upload.txt の版）
+- 公開設定: **公開**。子ども向けではない。再生リストなし
+- YouTube: https://youtu.be/-AvFs24zhHA（公開、2026-12-15 アップ（draw.io 修正版）。説明欄は youtube_description_upload.txt の版）
+- 前回の再構築版: https://youtu.be/HuEUIFI-ukQ（非公開、2026-12-15 アップ）
 - 旧版: https://youtu.be/xxKSO-Z9ggE（公開、2026-12-14 アップ（新ルールの v2））
 
 ## タイトル
