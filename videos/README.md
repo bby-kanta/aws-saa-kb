@@ -26,7 +26,7 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 
 ## 実装の依頼（ryo_request.md）
 
-りょうへの実装依頼は [REQUEST_GUIDE.md](REQUEST_GUIDE.md) に沿って書きます。台本と設計の写しや、スキルにある共通の条件は依頼文に入れません。
+りょうへの実装依頼は [REQUEST_GUIDE.md](REQUEST_GUIDE.md) に沿って書きます。渡すのは台本と依頼文（あれば実務パートの `.drawio.svg`）で、各シーンの画面と図の設計（`ryo/design.json`）はりょうが台本から書きます。台本の写しや、スキルにある共通の条件は依頼文に入れません。
 
 ## 振り返り（retrospective.md）
 

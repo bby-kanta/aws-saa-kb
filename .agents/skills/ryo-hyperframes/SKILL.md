@@ -12,7 +12,7 @@ permissions:
     - Read(videos/**)
     - Read(.agents/skills/ryo-hyperframes/scripts/**)
     - Read(.agents/skills/ryo-hyperframes/references/**)
-    - Read(.agents/skills/ryo-aws-diagram/references/RULES.md)
+    - Read(.agents/skills/ryo-aws-diagram/**)
     - Write(videos/**)
     - Exec(git)
     - Exec(python)
@@ -37,12 +37,12 @@ permissions:
 
 # ryo-hyperframes
 
-`$1` は依頼ファイルのリポジトリ相対パスで、通常は `videos/<video-slug>/ryo_request.md` です。そこに書かれた HyperFrames のコンポジションを実装します。
+`$1` は依頼ファイルのリポジトリ相対パスで、通常は `videos/<video-slug>/ryo_request.md` です。依頼元から受け取るのは台本と依頼文で、各シーンの画面の設計（図の作り方を含む）から実装・レビューまでをこのスキルで行います。
 
 ## 役割
 
-- **あなた（りょう）**: 勘太さんの Mac で動く Devin CLI。担当はシーン HTML、タイムライン生成、プロジェクトのツール、ビルド検証、見た目のレビュー。
-- **依頼元（動画 Bot）**: box で企画・台本・依頼文を作り、音声合成・BGM・レンダー・公開を受け持つ。画像は開かず、チェックスクリプトの再実行とレビュー記録の確認だけをして、勘太さんの OK をもらう。**見た目と文章のレビューは、あなたのレビューがすべて**です。
+- **あなた（りょう）**: 勘太さんの Mac で動く Devin CLI。担当は、台本から各シーンの画面と図を設計すること（`ryo/design.json`）、シーン HTML、タイムライン生成、プロジェクトのツール、ビルド検証、見た目のレビュー。
+- **依頼元（動画 Bot）**: box で企画・台本・依頼文を作り、音声合成・BGM・レンダー・公開を受け持つ。台本の中身（シーンの分け方、ナレーション、どこに実務パートを入れるか）は、台本の段階で勘太さんと詰め終わっている。画像は開かず、チェックスクリプトの再実行とレビュー記録の確認だけをして、勘太さんの OK をもらう。**見た目と文章のレビューは、あなたのレビューがすべて**です。
 - 音声合成、BGM のミックス、START!! の配置は、依頼か動画のルールで必要なものは諦めずに試します。依頼で対象外・変更禁止とされた音源と配置には触りません。エンジン・音源・box 側のスクリプトが足りずに終えられないときは、何が足りないかを正確に報告します。
 - MP4 全体のレンダリング、サムネイル作成、YouTube へのアップロードは、依頼で明示されたときだけ行います。サムネイルは [`videos/THUMBNAIL.md`](../../../videos/THUMBNAIL.md) に従います。
 
@@ -53,7 +53,8 @@ permissions:
 1. 依頼ファイル（`$1`）
 2. [`references/diagram-rules.md`](references/diagram-rules.md)：画面と図のルール、用語、見た目のチェックリスト
 3. [`references/pitfalls.md`](references/pitfalls.md)：過去の動画で詰まった点
-4. [`videos/README.md`](../../../videos/README.md)：動画フォルダの置き方、BGM と START!!、振り返りの書き方
+4. [`references/design-json.md`](references/design-json.md)：手順5で書く `ryo/design.json` の形
+5. [`videos/README.md`](../../../videos/README.md)：動画フォルダの置き方、BGM と START!!、振り返りの書き方
 
 `AGENTS.md` は学習 bot 向けの KB の運用ルールなので、この作業では読まなくてかまいません。
 
@@ -62,7 +63,7 @@ permissions:
 - 依頼ファイルは成果物の仕様書です。ブランチ、範囲、入力、受け入れ条件、報告の仕方に従います。
 - 依頼はこのスキルに動画固有の条件を足せますが、ゆるめることはできません。食い違ったら厳しいほうに従います。どちらが厳しいか分からなければこのスキルに従い、食い違いを報告します。
 - 今いるマシンの実際のリポジトリルートで作業し、リポジトリ相対パスを使います。`/home/box/` 以下のような box 専用のパスとスクリプトは、依頼でこのマシンにあると明示されないかぎり使いません。
-- `ryo_request.md`、`script.md`、`plan.md`、`ryo/design.json` は記録です。書き換えも削除もしません。
+- `ryo_request.md`、`script.md`、`plan.md` は記録です。書き換えも削除もしません。`ryo/design.json` はあなたが書く設計です（video04 までのように依頼元が書いた `design.json` があれば、それは記録として扱い、書き換えずに従います）。
 - 書き込むのは対象の動画フォルダ（通常は `videos/<video-slug>/`）の中だけです（依頼で別のパスを許されたときを除く）。
 - mp4、wav、mp3、BGM の音源、フォント、`node_modules`、キャッシュ、ログ、依頼で禁止されたバイナリはコミットしません。
 - force-push、`--no-verify`、履歴の書き換え、破壊的な git コマンドは使いません。push するのは依頼で指定されたブランチだけです。
@@ -70,28 +71,35 @@ permissions:
 ## 手順
 
 1. `$1` を確かめます。空、`ryo_request.md` 以外のパス、存在しないファイルのときは、推測せずに止まって報告します。対象の動画フォルダは `$1` の親フォルダです。
-2. 依頼を読み、指定された入力を読みます。通常は `script.md`、`plan.md`、`ryo/design.json`、`script_gen/`、あれば `voice/scenes_meta.json`・`voice/dur_all.json`・`voice/new_lines.json`・`voice/lines_order.json` です。台本と設計は必ず実ファイルから読みます。古い依頼文の付録に写しが入っていても、付録は読みません。
-3. **衝突を点検します。** 依頼文・`script.md`・`ryo/design.json`・既存の素材・参照プロジェクト・このスキルの間で食い違いがないかを、実装方針を決める前に確かめます。ルールとレビュー基準はこのスキルが優先です。台本と設計は内容の基準、既存の素材と参照プロジェクトは今のルールに合わせて使い直す材料です。古い指定（例：「提供 PNG をそのまま使う」）が今のルールとぶつかるときは厳しいほうに従い、ぶつかったことを報告します。
+2. 依頼を読み、指定された入力を読みます。通常は `script.md`、`plan.md`、`script_gen/`、届いている図（`project/assets/diagrams/*.drawio.svg`）、あれば `voice/scenes_meta.json`・`voice/dur_all.json`・`voice/new_lines.json`・`voice/lines_order.json` です。台本と設計は必ず実ファイルから読みます。古い依頼文の付録に写しが入っていても、付録は読みません。
+3. **衝突を点検します。** 依頼文・`script.md`・既存の素材・参照プロジェクト・このスキルの間で食い違いがないかを、実装方針を決める前に確かめます。ルールとレビュー基準はこのスキルが優先です。台本と設計は内容の基準、既存の素材と参照プロジェクトは今のルールに合わせて使い直す材料です。古い指定（例：「提供 PNG をそのまま使う」）が今のルールとぶつかるときは厳しいほうに従い、ぶつかったことを報告します。
 4. **台本精査（実装に入る前の必須確認）**: コンポジションを作る・変える前に、`script.md` を全部読んで内容の問題を探します。流し読みや、実装しながら気づく形にはしません。少なくとも次を確かめます。
    - 章立て、問題・正解・陥りやすいポイント・深掘り・まとめの順序と、尺の意図が一貫している
    - ナレーション本文に TODO、ダミー、個人名、セット番号、依頼者向けのメモ、古い言い回しが残っていない
    - 数字、CIDR、サービス名、Terraform/IaC 名、選択肢の番号と正解が、台本の中で矛盾していない
    - 各行の説明対象が分かり、図・表・強調の出し分けに必要な情報が読み取れる
+   - 実務パートの印（`videos/REQUEST_GUIDE.md` の「台本の書き方」。見出しのすぐ下の「実務の構成:」の行）が付いたシーンは、使う `.drawio.svg` が届いているか、届いていなければ描くのに足りる説明がある
    - `references/diagram-rules.md` と衝突する指定（説明だけの draw.io ブロック、小さい右側パネル前提など）がない
 
    問題があれば実装に進まずに報告します。`script.md` は記録なので書き換えず、直し方の案と影響範囲を示します。問題がなければ、そのことと確かめた観点を `ryo/build-notes-ryo.md` に書きます。
-5. 参照プロジェクトを読みます。依頼で指定がなければ `videos/video03-cloudfront/project/` を基準にし、その `AGENTS.md`、`tools/build.py`、`tools/make_config.py`、`timeline.config.json`、代表的な `scenes-src/*.html` を読みます。より近い最新の完成済みプロジェクトがあれば、それも見ます。
-6. コンポジションを作る・変える前に、`/hyperframes` と `/hyperframes-cli` のスキルが使えるなら呼び出します。使えなければ、対象か参照プロジェクトの `AGENTS.md` に従います。
-7. ブランチを用意します。`git fetch origin` のあと `git status --short` を見て、関係ないローカル変更を上書きしないようにします。指定ブランチがあれば切り替えます。作るのは、依頼で名前と基点を指定して作るよう言われたときだけです。ブランチがない、または安全に切り替えられないときは止まって報告します。
-8. 対象の動画フォルダに実装します。
-   - 新しいレイアウトを考えず、参照プロジェクトの `project/` の構造をコピーまたは手直しして使う。HyperFrames のバージョンは、依頼で指定がなければ参照プロジェクトのピンを保つ。
+5. **画面と図を設計します。** 台本精査が通ったら、実装の前に各シーンの画面を決めて `ryo/design.json` に書きます。シーンの id・順番・ナレーションは台本のとおりにし、変えません。
+   - 図は HTML/CSS で組むのが基本です。実務パートの印が付いたシーンだけ、draw.io の AWS 構成図を使います（`references/diagram-rules.md` の「図の選び方」）。
+   - 実務パートの図は、届いた `.drawio.svg` を使います。届いていなければ、台本の説明をもとに `ryo-aws-diagram` スキルで描き、`project/assets/diagrams/` に置きます。
+   - 台本の「画面」のメモは、何を見せたいかとして読みます。HTML と draw.io のどちらで描くか、配置、出し方は、このスキルのルールに沿ってあなたが決めます。
+   - `design.json` の形は依頼元が書いていたものと同じです。`scenes[]` に `id`・`on_screen_text`（画面に出す文字と見せる順）・`assets`（使う `.drawio.svg`）・`notes`（HTML の図の部品と出す順）を書きます。draw.io の図をナレーションに合わせて寄せたり囲んだりするなら `figure_cues` を、図から要約スライドへ切り替えるなら `summary_switch_line` を書きます（書き方は [`references/design-json.md`](references/design-json.md)）。
+   - `figure_cues` の座標は、`.drawio.svg` に入っている draw.io のデータ（図形ごとの位置と大きさ）から計算し、`<img>` の width/height で描かれる大きさに合わせます。目で測りません。
+6. 参照プロジェクトを読みます。依頼で指定がなければ `videos/video04-vpc-network-basics/project/` を基準にし、その `AGENTS.md`、`tools/build.py`、`tools/make_config.py`、`timeline.config.json`、代表的な `scenes-src/*.html` を読みます。より近い最新の完成済みプロジェクトがあれば、それも見ます。
+7. コンポジションを作る・変える前に、`/hyperframes` と `/hyperframes-cli` のスキルが使えるなら呼び出します。使えなければ、対象か参照プロジェクトの `AGENTS.md` に従います。
+8. ブランチを用意します。`git fetch origin` のあと `git status --short` を見て、関係ないローカル変更を上書きしないようにします。指定ブランチがあれば切り替えます。作るのは、依頼で名前と基点を指定して作るよう言われたときだけです。ブランチがない、または安全に切り替えられないときは止まって報告します。
+9. 対象の動画フォルダに実装します。
+   - プロジェクトの構造（ツール、`build.py`、共通 CSS）は参照プロジェクトの `project/` をコピーまたは手直しして使い、画面は手順5の `design.json` のとおりに組む。HyperFrames のバージョンは、依頼で指定がなければ参照プロジェクトのピンを保つ。
    - 必要に応じて `tools/make_config.py`、`tools/make_provisional_meta.py`、シーン生成スクリプト、`scenes-src/*.html`、共通 CSS、`timeline.config.json` を作る・手直しする。
    - `index.html` と `compositions/*.html` は `tools/build.py` で生成し、生成物を手で直さない。
    - ナレーションに合わせる時刻は `{{line-id}}`、`{{line-id.end}}`、`{{@dur}}` を使った式で書き、秒数を直書きしない。式にはかっこ・掛け算・割り算も使える（例：`{{line-id}} + ({{line-id.end}} - {{line-id}}) * 0.18`）。外部のチェッカーが式を読めないと言っても、式を加減算だけに弱めたり秒数を直書きしたりしない。先に `python3 .agents/skills/ryo-hyperframes/scripts/time_expr_check.py videos/<video-slug>/project/scenes-src` で構文を確かめ、exit 0 ならチェッカー側の問題として報告する。
-   - 図をナレーションに合わせて出し分けるときは、`ryo/design.json` の `figure_cues`（書き方は `videos/REQUEST_GUIDE.md`）があればシーン生成スクリプトでそれを読み、行ごとに図・カメラ矩形・`.v-hl` 矩形を切り替える。`figure_cues` がなければ、同じ形の対応表をシーン生成スクリプトに持たせ、確かめ方をビルドノートに書く。`figure_cues` は記録なので書き換えず、直す必要があれば報告する。
+   - draw.io の図をナレーションに合わせて出し分けるときは、シーン生成スクリプトで `ryo/design.json` の `figure_cues` を読み、行ごとに図・カメラ矩形・`.v-hl` 矩形を切り替える。
    - 仮の `audio_meta.json` は指示されたときだけ作り、仮であることをビルドノートに書く。
-   - 図と画面は `references/diagram-rules.md` に従う。動画で使う図は `.drawio.svg` を `<img src="assets/diagrams/NAME.drawio.svg" width=… height=…>` で直接使い、PNG に書き出して使わない（`content_check.py` の `diagram_format` が video05 以降で確かめる）。座標が要るときは、`<img>` の width/height で描かれる大きさで図を測り、依頼で指定されたファイル（例：`project/assets/diagrams/targets.json`）にまとめる。
-9. `project/` でビルドして確かめます。コマンドはプロジェクトのツールによりますが、通常は次のうち必要なものです。
+   - 図と画面は `references/diagram-rules.md` に従う。動画で使う図は `.drawio.svg` を `<img src="assets/diagrams/NAME.drawio.svg" width=… height=…>` で直接使い、PNG に書き出して使わない（`content_check.py` の `diagram_format` が video05 以降で確かめる）。座標は手順5のとおり draw.io のデータから計算した `figure_cues` を使い、手で測った座標表（`targets.json` など）は作らない。
+10. `project/` でビルドして確かめます。コマンドはプロジェクトのツールによりますが、通常は次のうち必要なものです。
 
    ```bash
    python3 tools/make_config.py
@@ -102,11 +110,11 @@ permissions:
    ```
 
    `npm run check` はエラー 0 件にします。警告は読んで、意図したものはビルドノートで説明し、意図しないものはできるかぎり直します。シーン数、シーン順、行数、総尺、カウントダウン、正解表示フラグ、問題文と選択肢の一字一句の一致を、依頼か設計データと照らし合わせます。
-10. 下の「レビュー」をすべて行います。
-11. 依頼で求められた実装報告（通常は `ryo/build-notes-ryo.md`）を書きます。台本精査で確かめた観点（問題があれば報告した内容）、実装した内容、再生成コマンド、`audio_meta.json` が仮かどうか、シーン・行・尺の照合結果、`npm run check` の結果と残った警告を許せる理由、スナップショットとコンタクトシートの枚数、逸脱・懸念・box 側に残した作業を入れます。
-12. `videos/<video-slug>/retrospective.md` の初版を書きます。すでにあれば、box 側などの既存の記録を消さずに実装担当の気づきを足します。書き方は `videos/README.md` の「振り返り」に従います。
-13. コミットの前に `git status` と diff を見ます。ファイルを壊すような削除はしません。生成された不要なファイルはコミットせずに残して報告します。コミットするのは対象の動画フォルダ内の関係するソースだけです。
-14. 指定ブランチだけを、通常の `git push` で push します。拒否されたら force-push せずに止まって報告します。
+11. 下の「レビュー」をすべて行います。
+12. 依頼で求められた実装報告（通常は `ryo/build-notes-ryo.md`）を書きます。台本精査で確かめた観点（問題があれば報告した内容）、画面と図の設計で決めたこと（HTML と draw.io の使い分け、自分で描いた図とその理由）、実装した内容、再生成コマンド、`audio_meta.json` が仮かどうか、シーン・行・尺の照合結果、`npm run check` の結果と残った警告を許せる理由、スナップショットとコンタクトシートの枚数、逸脱・懸念・box 側に残した作業を入れます。
+13. `videos/<video-slug>/retrospective.md` の初版を書きます。すでにあれば、box 側などの既存の記録を消さずに実装担当の気づきを足します。書き方は `videos/README.md` の「振り返り」に従います。
+14. コミットの前に `git status` と diff を見ます。ファイルを壊すような削除はしません。生成された不要なファイルはコミットせずに残して報告します。コミットするのは対象の動画フォルダ内の関係するソースだけです。
+15. 指定ブランチだけを、通常の `git push` で push します。拒否されたら force-push せずに止まって報告します。
 
 ## レビュー（実装のあと、push の前に行う）
 

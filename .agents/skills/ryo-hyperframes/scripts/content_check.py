@@ -2,7 +2,7 @@
 """HyperFrames content check: leftover placeholders, BGM config, credits, narration/caption consistency, timeline, review log.
 Why: video04's review found a placeholder in the credits text, a missing BGM config and stale script text, none of which
 hyperframes check or overflow_check can see. Everything that can be judged mechanically is judged here, so nobody has to open an image for it.
-Also validates the optional per-line figure cues in ryo/design.json (scenes[].figure_cues, summary_switch_line): see videos/REQUEST_GUIDE.md.
+Also validates the optional per-line figure cues in ryo/design.json (scenes[].figure_cues, summary_switch_line): see .agents/skills/ryo-hyperframes/references/design-json.md.
 Usage: python3 content_check.py [videoDir] [--stage devin|pre-render|pre-upload] [--review]     (videoDir = folder holding project/; default: cwd)
   --stage devin (default): checks that need only what Devin delivers (project/, script.md, optional bgm_playlist.json).
   --stage pre-render     : box, before the full render. Also requires bgm_playlist.json, credits that match it, the BGM bed and every
