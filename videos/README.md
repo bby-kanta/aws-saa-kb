@@ -91,6 +91,16 @@ python3 videos/tools/preflight_video_env.py --require-voicevox --require-bgm-dir
 
 preflight では長編render用に ffmpeg 9 系と Node.js 22 系を既定の最低バージョンにしています。手元で別の場所に入っているときは、先に PATH を通してから実行してください。
 
+## draw.io 説明ブロックの検査
+
+draw.io ソースを新規作成または編集したときは `videos/tools/check_drawio_blocks.py` で説明専用ブロックの候補を確認します。
+
+```bash
+python3 videos/tools/check_drawio_blocks.py diagrams/video04-*.drawio.svg
+```
+
+「実際の会社だと」「公式の決まり」のような明示的な説明ブロックは error です。長い本文や句点のある説明文は warning なので、リソース名・CIDR・通信方向などの構造要素か、説明だけの文章かを目視で判断します。このチェッカーは推測ベースなので、warning だけでは違反と決めません。
+
 ## YouTube アップロード
 
 `videos/tools/upload_youtube.py` を使うと、各動画フォルダの `youtube.md`・レンダー済み MP4・サムネイルを YouTube Data API v3 の再開可能アップロードで送信できます。実行には OAuth 2.0 の環境変数（`YOUTUBE_OAUTH_CLIENT_ID`、`YOUTUBE_OAUTH_CLIENT_SECRET`、`YOUTUBE_OAUTH_REFRESH_TOKEN`）が必要です。

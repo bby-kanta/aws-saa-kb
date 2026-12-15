@@ -21,6 +21,7 @@ if [ "${SKIP_VOICE:-0}" != "1" ]; then
   PREFLIGHT_ARGS+=(--require-voicevox)
 fi
 python3 videos/tools/preflight_video_env.py "${PREFLIGHT_ARGS[@]}"
+python3 videos/tools/check_drawio_blocks.py diagrams/video04-*.drawio.svg
 
 if [ "${SKIP_VOICE:-0}" != "1" ]; then
   python3 videos/tools/run_audio_pipeline.py videos/video04-vpc-network-basics --only voice
