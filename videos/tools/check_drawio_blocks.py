@@ -278,6 +278,7 @@ def inspect_orange_geometry(path: pathlib.Path, cells: list[ET.Element]) -> list
         outer_rect = absolute_geometry(outer, cells_by_id)
         ox, oy, ow, oh = outer_rect
         outer_area = max(ow * oh, 1)
+        uneven_inners: list[ET.Element] = []
         for inner in candidate_inners:
             if inner is outer:
                 continue
@@ -286,16 +287,22 @@ def inspect_orange_geometry(path: pathlib.Path, cells: list[ET.Element]) -> list
             if iw * ih / outer_area < 0.2:
                 continue
             pads, contained = contains_with_padding(outer_rect, inner_rect)
-            if not contained or max(pads) > 40:
+            if not contained:
                 continue
             if max(pads) - min(pads) > 10:
-                text = strip_html(outer.attrib.get("value", "")) or strip_html(inner.attrib.get("value", "")) or "オレンジの強調枠"
-                findings.append({
-                    **finding_base(path, outer, text, outer_rect),
-                    "level": "warning",
-                    "reason": "オレンジの強調枠と内側の図形の余白が上下左右で不均等で、枠がずれて見える可能性があります",
-                })
-            break
+                uneven_inners.append(inner)
+
+        if uneven_inners:
+            inner = uneven_inners[0]
+            text = strip_html(outer.attrib.get("value", "")) or strip_html(inner.attrib.get("value", "")) or "オレンジの強調枠"
+            reason = "オレンジの強調枠と内側の図形の余白が上下左右で不均等で、枠がずれて見える可能性があります"
+            if len(uneven_inners) > 1:
+                reason += f"（{len(uneven_inners)}個の内側図形で不均等）"
+            findings.append({
+                **finding_base(path, outer, text, outer_rect),
+                "level": "warning",
+                "reason": reason,
+            })
 
     return findings
 
