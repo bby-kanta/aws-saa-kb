@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""script.md format check for the video-script skill (references/script-format.md).
+"""script.md format check for the video-script skill (references/script-format.md, references/short-format.md).
 Why: the implementer (ryo-hyperframes) and content_check read script.md mechanically: the scene list, one section per scene,
 the narration tables and the practical-part marker. A broken row or a missing section only shows up later as a build or
 caption error, so the format is checked when the script is written.
+A script with 「## 2. カット一覧」 is a short and gets the short rules (cuts, length, sound-effect cues).
 Usage: python3 script_check.py videos/<slug>     (folder holding script.md; default: cwd)
 Exit: 0 = no errors, 1 = errors, 2 = could not run. Read-only. stdlib only.
 Output: one line per finding "ERROR <rule> <where>: <message>", last line "script_check: ...".
@@ -19,6 +20,14 @@ SET_NUMBER = re.compile(r"(?<![/A-Za-z0-9_])(?:セット|set)\s*[0-9０-９]+(?!
 PERSON = re.compile(r"勘太|てつや|虫眼鏡|としみつ")
 UNFINISHED = re.compile(r"TODO|TBD|FIXME|ダミー|依頼予定|作成予定|未作成|作成中|[（(]仮[）)]")
 NO_NARRATION = re.compile(r"^(q\d{2}t|crd)$")
+CUT_ID = re.compile(r"^(hook|c\d{2}|end)$")
+SFX_KINDS = ("whoosh", "pop", "hit", "ding", "buzz", "zoom")
+# Same grammar as videos/tools/plan_sfx.py (the selftest compares them).
+SFX_ENTRY = re.compile(
+    r"^`?(?P<kind>[a-z]+)`?\s*"
+    r"(?:(?P<edge>頭|尾)|@(?P<line>[a-z0-9]+-\d+)(?P<end>\.end)?(?:「(?P<word>[^」]+)」)?)"
+    r"\s*(?P<off>[+-]\d+(?:\.\d+)?)?$"
+)
 
 errors = []
 
@@ -36,16 +45,10 @@ def main():
     text = sm.read_text(encoding="utf-8")
     lines = text.splitlines()
 
-    # title
-    m = re.search(r"^- タイトル（承認済み）:\s*\*\*(.+?)\*\*", text, re.M)
-    if not m:
-        err("title", "script.md", "no line 「- タイトル（承認済み）: **…**」")
-    else:
-        title = m.group(1)
-        if "｜" not in title:
-            err("title", "script.md", f"title has no ｜: {title}")
-        if SET_NUMBER.search(title) or PERSON.search(title):
-            err("title", "script.md", f"set number or personal name in the title: {title}")
+    is_short = any(l.startswith("## 2. カット一覧") for l in lines)
+    check_title(text, need_bar=not is_short)
+    if is_short:
+        return check_short(v, lines)
 
     # §2 scene list
     try:
@@ -75,7 +78,39 @@ def main():
     check_order(scenes)
 
     # §3 one section per scene, in the same order, each with its narration table
-    sections, cur, line_ids = [], None, {}
+    sections = parse_sections(lines, s3)
+    sec_ids = [s["id"] for s in sections]
+    check_section_ids(sec_ids, ids)
+    diagrams = v / "project" / "assets" / "diagrams"
+    line_ids = {}
+    for s in sections:
+        sid, rows = s["id"], s["rows"]
+        if NO_NARRATION.match(sid):
+            if rows:
+                err("narration", s["where"], f"{sid} has no narration (countdown / credits) but has {len(rows)} line(s)")
+        elif not rows:
+            err("narration", s["where"], f"{sid} has no narration table rows 「| {sid}-01 | 秒 | 表示用（字幕） | VOICEVOX用 |」")
+        check_rows(sid, rows, line_ids)
+        if s["practical"]:
+            check_practical(s["practical"], diagrams)
+    check_unfinished(lines)
+    return report(len(scenes), len(line_ids))
+
+
+def check_title(text, need_bar):
+    m = re.search(r"^- タイトル（承認済み）:\s*\*\*(.+?)\*\*", text, re.M)
+    if not m:
+        err("title", "script.md", "no line 「- タイトル（承認済み）: **…**」")
+        return
+    title = m.group(1)
+    if need_bar and "｜" not in title:
+        err("title", "script.md", f"title has no ｜: {title}")
+    if SET_NUMBER.search(title) or PERSON.search(title):
+        err("title", "script.md", f"set number or personal name in the title: {title}")
+
+
+def parse_sections(lines, s3):
+    sections, cur = [], None
     for i in range(s3, len(lines)):
         l = lines[i]
         if l.startswith("## ") and i > s3:
@@ -99,58 +134,142 @@ def main():
         rm = LINE_ROW.match(l)
         if rm and rm.group(1) != "id":
             cur["rows"].append((rm, f"script.md:{i + 1}"))
-    sec_ids = [s["id"] for s in sections]
+    return sections
+
+
+def check_section_ids(sec_ids, ids, what="§2"):
     if sec_ids != ids:
         missing = [x for x in ids if x not in sec_ids]
         extra = [x for x in sec_ids if x not in ids]
         detail = f"missing {missing}" if missing else ""
-        detail += (", " if detail and extra else "") + (f"not in §2 {extra}" if extra else "")
-        err("section", "script.md §3", "sections must match §2 one to one, in the same order" + (f": {detail}" if detail else " (order differs)"))
-    diagrams = v / "project" / "assets" / "diagrams"
-    for s in sections:
-        sid, rows = s["id"], s["rows"]
-        if NO_NARRATION.match(sid):
-            if rows:
-                err("narration", s["where"], f"{sid} has no narration (countdown / credits) but has {len(rows)} line(s)")
-        elif not rows:
-            err("narration", s["where"], f"{sid} has no narration table rows 「| {sid}-01 | 秒 | 表示用（字幕） | VOICEVOX用 |」")
-        prev = 0
-        for rm, where in rows:
-            prefix, num, sec, cap, vox = rm.groups()
-            lid = f"{prefix}-{rm.group(2)}"
-            if prefix != sid:
-                err("line_id", where, f"{lid} is in section {sid}; line ids are 「{sid}-NN」")
-            if not re.fullmatch(r"\d{2}", num) or int(num) <= prev:
-                err("line_id", where, f"{lid}: use two digits, increasing within the scene")
-            prev = int(num) if num.isdigit() else prev
-            if lid in line_ids:
-                err("line_id", where, f"{lid} is also at {line_ids[lid]}")
-            line_ids[lid] = where
-            if not re.fullmatch(r"[\d.]+", sec):
-                err("narration", where, f"{lid}: 秒目安 must be a number only: 「{sec}」")
-            if not cap or not vox:
-                err("narration", where, f"{lid}: 表示用（字幕） and VOICEVOX用 must both be filled")
-            for col in (cap, vox):
-                for rx, rule, what in ((SET_NUMBER, "set_number", "a set number"), (PERSON, "personal_name", "a personal name"), (UNFINISHED, "unfinished", "unfinished text")):
-                    hit = rx.search(col)
-                    if hit:
-                        err(rule, where, f"{lid}: 「{hit.group(0)}」 is {what}; it would be read or shown")
-        if s["practical"]:
-            body, where = s["practical"]
-            fm = re.match(r"`([^`]+)`\s*(.*)$", body)
-            name, rest = (fm.group(1), fm.group(2)) if fm else (None, body)
-            desc = re.search(r"[（(](.+)[）)]", rest)
-            if name and not name.endswith(".drawio.svg"):
-                err("practical", where, f"{name}: the diagram must be a .drawio.svg")
-            elif name and not (diagrams / name).is_file() and not desc:
-                err("practical", where, f"{name} is not in project/assets/diagrams/; describe the architecture in （…） so it can be drawn")
-            elif not name and not body:
-                err("practical", where, "write the .drawio.svg name and/or the architecture to draw")
+        detail += (", " if detail and extra else "") + (f"not in {what} {extra}" if extra else "")
+        err("section", "script.md §3", f"sections must match {what} one to one, in the same order" + (f": {detail}" if detail else " (order differs)"))
+
+
+def check_rows(sid, rows, line_ids):
+    prev = 0
+    for rm, where in rows:
+        prefix, num, sec, cap, vox = rm.groups()
+        lid = f"{prefix}-{rm.group(2)}"
+        if prefix != sid:
+            err("line_id", where, f"{lid} is in section {sid}; line ids are 「{sid}-NN」")
+        if not re.fullmatch(r"\d{2}", num) or int(num) <= prev:
+            err("line_id", where, f"{lid}: use two digits, increasing within the scene")
+        prev = int(num) if num.isdigit() else prev
+        if lid in line_ids:
+            err("line_id", where, f"{lid} is also at {line_ids[lid]}")
+        line_ids[lid] = where
+        if not re.fullmatch(r"[\d.]+", sec):
+            err("narration", where, f"{lid}: 秒目安 must be a number only: 「{sec}」")
+        if not cap or not vox:
+            err("narration", where, f"{lid}: 表示用（字幕） and VOICEVOX用 must both be filled")
+        for col in (cap, vox):
+            for rx, rule, what in ((SET_NUMBER, "set_number", "a set number"), (PERSON, "personal_name", "a personal name"), (UNFINISHED, "unfinished", "unfinished text")):
+                hit = rx.search(col)
+                if hit:
+                    err(rule, where, f"{lid}: 「{hit.group(0)}」 is {what}; it would be read or shown")
+
+
+def check_practical(practical, diagrams):
+    body, where = practical
+    fm = re.match(r"`([^`]+)`\s*(.*)$", body)
+    name, rest = (fm.group(1), fm.group(2)) if fm else (None, body)
+    desc = re.search(r"[（(](.+)[）)]", rest)
+    if name and not name.endswith(".drawio.svg"):
+        err("practical", where, f"{name}: the diagram must be a .drawio.svg")
+    elif name and not (diagrams / name).is_file() and not desc:
+        err("practical", where, f"{name} is not in project/assets/diagrams/; describe the architecture in （…） so it can be drawn")
+    elif not name and not body:
+        err("practical", where, "write the .drawio.svg name and/or the architecture to draw")
+
+
+def check_unfinished(lines):
     for i, l in enumerate(lines, 1):
         if UNFINISHED.search(l) and not l.startswith("|"):
             hit = UNFINISHED.search(l).group(0)
             err("unfinished", f"script.md:{i}", f"「{hit}」 … {l.strip()[:60]}")
-    return report(len(scenes), len(line_ids))
+
+
+def check_short(v, lines):
+    """Shorts (references/short-format.md): hook → c01… → end, 55–59.5 s, sound-effect cues on every cut."""
+    if not any(re.match(r"^- 元動画:\s*\S", l) for l in lines):
+        err("source", "script.md", "no line 「- 元動画: <slug>（シーン id）」")
+    try:
+        s2 = next(i for i, l in enumerate(lines) if l.startswith("## 2. カット一覧"))
+        s3 = next(i for i, l in enumerate(lines) if l.startswith("## 3. ナレーション"))
+    except StopIteration:
+        err("sections", "script.md", "a short needs 「## 2. カット一覧」 and 「## 3. ナレーション」")
+        return report(0, 0)
+    header, cuts = None, []
+    for i in range(s2 + 1, s3):
+        l = lines[i]
+        if not l.startswith("|"):
+            continue
+        cells = [c.strip() for c in l.strip().strip("|").split("|")]
+        if header is None:
+            header = cells
+            if header[:5] != ["id", "カット", "推定秒", "見せたいこと", "効果音"]:
+                err("cut_list", f"script.md:{i + 1}", "columns must be | id | カット | 推定秒 | 見せたいこと | 効果音 |")
+                return report(0, 0)
+            continue
+        if set("".join(cells)) <= {"-", ":", " "}:
+            continue
+        cells += [""] * (5 - len(cells))
+        cuts.append({"id": cells[0], "sec": cells[2], "show": cells[3], "sfx": cells[4], "where": f"script.md:{i + 1}"})
+    ids = [c["id"] for c in cuts]
+    total = 0.0
+    for c in cuts:
+        if not CUT_ID.match(c["id"]):
+            err("cut_id", c["where"], f"「{c['id']}」 is not hook / cNN / end")
+        if not re.fullmatch(r"[\d.]+", c["sec"]):
+            err("cut_list", c["where"], f"{c['id']}: 推定秒 must be a number: 「{c['sec']}」")
+            continue
+        sec = float(c["sec"])
+        total += sec
+        if c["id"] == "hook" and sec > 4:
+            err("cut_length", c["where"], f"hook is {sec:g}s; keep it within 4s")
+        elif c["id"] != "hook" and not 1.5 <= sec <= 8:
+            err("cut_length", c["where"], f"{c['id']} is {sec:g}s; cuts are 2–6s (8s at most)")
+        elif sec > 6 and "→" not in c["show"]:
+            err("cut_length", c["where"], f"{c['id']} is {sec:g}s; over 6s, write the changes inside it in 見せたいこと with →")
+    if len(set(ids)) != len(ids):
+        err("cut_list", "script.md §2", f"duplicate cut ids: {sorted({x for x in ids if ids.count(x) > 1})}")
+    mids = [x for x in ids if re.fullmatch(r"c\d{2}", x)]
+    if not ids or ids[0] != "hook" or ids[-1] != "end" or ids[1:-1] != mids:
+        err("structure", "script.md §2", "cuts run hook, c01, c02, …, end")
+    if mids != [f"c{n:02d}" for n in range(1, len(mids) + 1)]:
+        err("structure", "script.md §2", f"cut numbers must run c01..cNN without gaps: {mids}")
+    if not 55 <= total <= 59.5:
+        err("length", "script.md §2", f"推定秒 add up to {total:g}s; a short is 55–59.5s")
+
+    sections = parse_sections(lines, s3)
+    check_section_ids([s["id"] for s in sections], ids)
+    line_ids = {}
+    for s in sections:
+        if not s["rows"]:
+            err("narration", s["where"], f"{s['id']} has no narration table rows 「| {s['id']}-01 | 秒 | 表示用（字幕） | VOICEVOX用 |」")
+        check_rows(s["id"], s["rows"], line_ids)
+
+    n_cues = 0
+    for c in cuts:
+        entries = [x.strip() for x in re.split(r"[、,]", c["sfx"]) if x.strip()]
+        if not entries:
+            err("sfx", c["where"], f"{c['id']} has no sound effect; every cut gets at least one (usually `whoosh` 頭)")
+        for raw in entries:
+            m = SFX_ENTRY.match(raw)
+            if not m:
+                err("sfx", c["where"], f"cannot read 「{raw}」 (`kind` 頭 / 尾 / @line / @line.end / @line「カナ」, optional +0.3)")
+                continue
+            if m["kind"] not in SFX_KINDS:
+                err("sfx", c["where"], f"{m['kind']} is not one of {' '.join(SFX_KINDS)}")
+            elif m["line"] and m["line"] not in line_ids:
+                err("sfx", c["where"], f"「{raw}」: line {m['line']} is not in §3")
+            else:
+                n_cues += 1
+    if total and n_cues < total / 5:
+        err("sfx", "script.md §2", f"{n_cues} sound effects in {total:g}s; put in at least 2 per 10s ({int(total / 5 + 0.999)})")
+    check_unfinished(lines)
+    return report(len(cuts), len(line_ids))
 
 
 def check_order(scenes):

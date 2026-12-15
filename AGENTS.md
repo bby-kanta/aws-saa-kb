@@ -50,7 +50,7 @@ box は Bot たちが動く Linux の作業環境です（`/home/box/`、`/works
 |---|---|---|
 | `.agents/skills/ryo-aws-diagram/SKILL.md` | AWS 構成図の作成を依頼されたとき | 出力は `~/aws-diagrams/<依頼名>/` に限定し、KB の変更・コミット・push はしない。描き方の正本は `references/RULES.md` |
 | `.agents/skills/ryo-hyperframes/SKILL.md` | `videos/<video-slug>/ryo_request.md` で HyperFrames 実装を依頼されたとき | 指定ブランチで対象動画フォルダ内だけを編集し、5つのチェックと全シーンの見た目レビューを済ませてから指定ブランチだけを push する。画面と図のルールは `references/diagram-rules.md` |
-| `.agents/skills/video-script/SKILL.md` | 動画の企画書（`plan.md`）と台本（`script.md`）を書くとき、直すとき | 形は `references/plan-format.md` と `references/script-format.md`。台本は `scripts/script_check.py` でエラー 0 にしてから依頼する。画面の設計（図の種類・配置・ズーム）は書かない |
+| `.agents/skills/video-script/SKILL.md` | 動画の企画書（`plan.md`）と台本（`script.md`）を書くとき、直すとき。ショート動画の候補と台本を書くとき | 形は `references/plan-format.md` と `references/script-format.md`（ショートは `references/short-format.md`）。台本は `scripts/script_check.py` でエラー 0 にしてから依頼する。画面の設計（図の種類・配置・ズーム）は書かない |
 
 ## 読む順番
 1. `index.md`：全体の状況、苦手トピック一覧、次の復習。
