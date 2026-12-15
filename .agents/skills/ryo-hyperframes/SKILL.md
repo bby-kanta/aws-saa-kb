@@ -13,6 +13,7 @@ permissions:
     - Read(.agents/skills/ryo-hyperframes/scripts/**)
     - Read(.agents/skills/ryo-hyperframes/references/**)
     - Read(.agents/skills/ryo-aws-diagram/**)
+    - Read(.agents/skills/video-script/references/**)
     - Write(videos/**)
     - Exec(git)
     - Exec(python)
@@ -78,14 +79,14 @@ permissions:
    - ナレーション本文に TODO、ダミー、個人名、セット番号、依頼者向けのメモ、古い言い回しが残っていない
    - 数字、CIDR、サービス名、Terraform/IaC 名、選択肢の番号と正解が、台本の中で矛盾していない
    - 各行の説明対象が分かり、図・表・強調の出し分けに必要な情報が読み取れる
-   - 実務パートの印（`videos/REQUEST_GUIDE.md` の「台本の書き方」。見出しのすぐ下の「実務の構成:」の行）が付いたシーンは、使う `.drawio.svg` が届いているか、届いていなければ描くのに足りる説明がある
+   - 実務パートの印（`.agents/skills/video-script/references/script-format.md`。見出しのすぐ下の「実務の構成:」の行）が付いたシーンは、使う `.drawio.svg` が届いているか、届いていなければ描くのに足りる説明がある
    - `references/diagram-rules.md` と衝突する指定（説明だけの draw.io ブロック、小さい右側パネル前提など）がない
 
    問題があれば実装に進まずに報告します。`script.md` は記録なので書き換えず、直し方の案と影響範囲を示します。問題がなければ、そのことと確かめた観点を `ryo/build-notes-ryo.md` に書きます。
 5. **画面と図を設計します。** 台本精査が通ったら、実装の前に各シーンの画面を決めて `ryo/design.json` に書きます。シーンの id・順番・ナレーションは台本のとおりにし、変えません。
    - 図は HTML/CSS で組むのが基本です。実務パートの印が付いたシーンだけ、draw.io の AWS 構成図を使います（`references/diagram-rules.md` の「図の選び方」）。
    - 実務パートの図は、届いた `.drawio.svg` を使います。届いていなければ、台本の説明をもとに `ryo-aws-diagram` スキルで描き、`project/assets/diagrams/` に置きます。
-   - 台本の「画面」のメモは、何を見せたいかとして読みます。HTML と draw.io のどちらで描くか、配置、出し方は、このスキルのルールに沿ってあなたが決めます。
+   - 台本の「見せたいこと」の行（video04 までの台本では「画面」「使う図」の行）は、何を見せたいかとして読みます。HTML と draw.io のどちらで描くか、配置、出し方は、このスキルのルールに沿ってあなたが決めます。
    - `design.json` の形は依頼元が書いていたものと同じです。`scenes[]` に `id`・`on_screen_text`（画面に出す文字と見せる順）・`assets`（使う `.drawio.svg`）・`notes`（HTML の図の部品と出す順）を書きます。draw.io の図をナレーションに合わせて寄せたり囲んだりするなら `figure_cues` を、図から要約スライドへ切り替えるなら `summary_switch_line` を書きます（書き方は [`references/design-json.md`](references/design-json.md)）。
    - `figure_cues` の座標は、`.drawio.svg` に入っている draw.io のデータ（図形ごとの位置と大きさ）から計算し、`<img>` の width/height で描かれる大きさに合わせます。目で測りません。
 6. 参照プロジェクトを読みます。依頼で指定がなければ `videos/video04-vpc-network-basics/project/` を基準にし、その `AGENTS.md`、`tools/build.py`、`tools/make_config.py`、`timeline.config.json`、代表的な `scenes-src/*.html` を読みます。より近い最新の完成済みプロジェクトがあれば、それも見ます。

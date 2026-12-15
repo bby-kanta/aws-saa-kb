@@ -21,7 +21,7 @@ box は Bot たちが動く Linux の作業環境です（`/home/box/`、`/works
 | KB を読み書きする（勉強 Bot、質問窓口 Bot） | このファイル全部 |
 | 構成図を描く（りょう、質問窓口 Bot） | `.agents/skills/ryo-aws-diagram/references/RULES.md`（りょうはスキル `ryo-aws-diagram`） |
 | 動画を実装する（りょう） | スキル `ryo-hyperframes` |
-| 動画を企画し、依頼文を書く（動画 Bot） | `videos/README.md`、`videos/REQUEST_GUIDE.md` |
+| 動画を企画し、台本と依頼文を書く（動画 Bot） | スキル `video-script`、`videos/README.md`、`videos/REQUEST_GUIDE.md` |
 
 ## フォルダ構成
 
@@ -40,16 +40,17 @@ box は Bot たちが動く Linux の作業環境です（`/home/box/`、`/works
 | `videos/` | 解説動画の HyperFrames ソースと YouTube URL。一覧は `videos/README.md` | AI（主に動画作成 bot）。新しい動画のたびに追加 |
 | `data/videos.json` | セット ID → 解説動画（`export_kb.py` が `sets/` の「解説動画」欄に出す） | AI |
 | `tools/export_kb.py` | 再生成スクリプトの控え（正本は box の `/home/box/study/export_kb.py`） | 自動コピー |
-| `.agents/skills/` | りょう向けの作業スキル（AWS構成図、HyperFrames動画実装） | AI（変更は勘太さんと合意したときだけ） |
+| `.agents/skills/` | 作業スキル（AWS構成図、HyperFrames動画実装、動画の企画・台本） | AI（変更は勘太さんと合意したときだけ） |
 
 ## スキル
 
-りょう向けのスキルが `.agents/skills/` にあります。該当する作業では、作業前に `SKILL.md` を読み、そこに書かれた範囲・禁止事項・レビュー手順に従います。
+作業スキルが `.agents/skills/` にあります（`ryo-*` はりょう向け、`video-script` は動画 Bot 向け）。該当する作業では、作業前に `SKILL.md` を読み、そこに書かれた範囲・禁止事項・レビュー手順に従います。
 
 | スキル | 使うとき | 要点 |
 |---|---|---|
 | `.agents/skills/ryo-aws-diagram/SKILL.md` | AWS 構成図の作成を依頼されたとき | 出力は `~/aws-diagrams/<依頼名>/` に限定し、KB の変更・コミット・push はしない。描き方の正本は `references/RULES.md` |
 | `.agents/skills/ryo-hyperframes/SKILL.md` | `videos/<video-slug>/ryo_request.md` で HyperFrames 実装を依頼されたとき | 指定ブランチで対象動画フォルダ内だけを編集し、5つのチェックと全シーンの見た目レビューを済ませてから指定ブランチだけを push する。画面と図のルールは `references/diagram-rules.md` |
+| `.agents/skills/video-script/SKILL.md` | 動画の企画書（`plan.md`）と台本（`script.md`）を書くとき、直すとき | 形は `references/plan-format.md` と `references/script-format.md`。台本は `scripts/script_check.py` でエラー 0 にしてから依頼する。画面の設計（図の種類・配置・ズーム）は書かない |
 
 ## 読む順番
 1. `index.md`：全体の状況、苦手トピック一覧、次の復習。
