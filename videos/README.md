@@ -17,12 +17,16 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 
 1. `videos/<slug>/` を作り、再ビルドに必要なソース（企画・台本・シーンコード・ツール・音声行 JSON・ユーザー辞書・制作ノート）と、この動画用の `README.md` を置く。
 2. README にはタイトル、YouTube の URL（公開前ならその旨）、尺、構成、チャプター、クレジット、再ビルド手順を書く。
-3. 実装が終わった時点で `retrospective.md` の初版を置き、レンダー・公開後の気づきも同じファイルに足す。次回の企画・台本では、関係する過去動画の `retrospective.md` を先に読む。
-4. 関連する `topics/` に「解説動画」欄を足し、こちらからもトピックへリンクする。
+3. 実装が終わった時点で `retrospective.md` の初版を置き、レンダー・公開後の気づきも同じファイルに足す（下の「振り返り」）。
+4. 関連する `topics/` に「解説動画」欄を足し、こちらからもトピックへリンクする。トピックの「関連トピック」欄には動画へのリンクを書かない（片方向リンクの検査はトピック同士だけが対象）。
 5. `data/videos.json` に `set_id` とパスを追記する（`export_kb.py` が `sets/` の「解説動画」欄に出す）。
 6. `index.md` の案内と、この一覧表を更新する。
 
-レンダー済みの mp4、生成した音声 wav、OpenTracks の音源ファイルは置きません（音源の再配布は規約でできないため、入手先だけを記します）。
+レンダー済みの mp4、生成した音声 wav、OpenTracks の音源ファイルは置きません（音源の再配布は規約でできないため、入手先だけを記します）。公開リポジトリなので、トークンやアカウント ID も書きません。
+
+## 実装の依頼（ryo_request.md）
+
+りょうへの実装依頼は [REQUEST_GUIDE.md](REQUEST_GUIDE.md) に沿って書きます。台本と設計の写しや、スキルにある共通の条件は依頼文に入れません。
 
 ## 振り返り（retrospective.md）
 
@@ -49,7 +53,7 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 - 実装時は未実施なら「未実施」と書き、完了後に追記する。
 ```
 
-新しい動画の企画・台本を作るときは、同じ種類の過去動画の `retrospective.md` を読み、繰り返せる改善を依頼文・台本・ルールに反映します。
+次の動画でも起きそうな詰まりどころは、[`.agents/skills/ryo-hyperframes/references/pitfalls.md`](../.agents/skills/ryo-hyperframes/references/pitfalls.md) に要点だけ移します（スキルの変更なので、勘太さんと合意してから）。ルールとして決まったものは `diagram-rules.md` か SKILL.md に移します。新しい動画の企画・台本・依頼では、過去の `retrospective.md` を全部読むかわりに `pitfalls.md` を読みます。
 
 ## 台本精査
 

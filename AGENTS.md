@@ -1,6 +1,27 @@
 # AGENTS.md — AI 向けの読み方・書き方
 
-このリポジトリは、勘太さんの AWS SAA 学習の知識ベースです。勉強 bot と「AWSの質問窓口」bot が読み書きします。**作業の前に必ずこのファイルを読みます。**
+このリポジトリは、勘太さんの AWS SAA 学習の知識ベース（KB）です。KB を読み書きする bot は、**作業の前に必ずこのファイルを読みます。**
+
+## 登場人物
+
+| 名前 | だれか | 主な作業 | 動く場所 |
+|---|---|---|---|
+| 勘太さん | 学習者。KB の持ち主 | 学習、依頼、最終 OK | — |
+| てつや | 勉強 Bot | 出題・採点・レッスン、KB の更新 | box |
+| 虫眼鏡 | AWS の質問窓口・図 Bot | 質問への回答、構成図、KB の更新 | box |
+| としみつ | 動画 Bot | 動画の企画・台本・依頼文、音声・BGM・レンダー・公開 | box |
+| りょう | 実装担当（Devin CLI） | 依頼された構成図と動画の実装。KB の運用ルールは使わない | 勘太さんの Mac |
+
+box は bot たちが動く Linux の作業環境です（`/home/box/`、`/workspace/`）。
+
+## 役割ごとに読むもの
+
+| 役割 | 読むもの |
+|---|---|
+| KB を読み書きする（てつや、虫眼鏡） | このファイル全部 |
+| 構成図を描く（りょう、虫眼鏡） | `.agents/skills/ryo-aws-diagram/references/RULES.md`（りょうはスキル `ryo-aws-diagram`） |
+| 動画を実装する（りょう） | スキル `ryo-hyperframes` |
+| 動画を企画し、依頼文を書く（としみつ） | `videos/README.md`、`videos/REQUEST_GUIDE.md` |
 
 ## フォルダ構成
 
@@ -23,12 +44,12 @@
 
 ## スキル
 
-りょう向けのスキルが `.agents/skills/` にあります。該当する作業を依頼されたら、作業前に必ず該当する `SKILL.md` を読み、そこに書かれた範囲・禁止事項・レビュー手順に従います。
+りょう向けのスキルが `.agents/skills/` にあります。該当する作業では、作業前に `SKILL.md` を読み、そこに書かれた範囲・禁止事項・レビュー手順に従います。
 
 | スキル | 使うとき | 要点 |
 |---|---|---|
-| `.agents/skills/ryo-aws-diagram/SKILL.md` | AWS 構成図の作成を依頼されたとき | 出力は `~/aws-diagrams/<依頼名>/` に限定し、KB の変更・コミット・push はしない。描き方の正本は `references/` |
-| `.agents/skills/ryo-hyperframes/SKILL.md` | `videos/<video-slug>/ryo_request.md` で HyperFrames 実装を依頼されたとき | 指定ブランチで対象動画ディレクトリ内だけを編集し、3つのチェックと全シーンの見た目レビューを済ませてから指定ブランチだけを push する |
+| `.agents/skills/ryo-aws-diagram/SKILL.md` | AWS 構成図の作成を依頼されたとき | 出力は `~/aws-diagrams/<依頼名>/` に限定し、KB の変更・コミット・push はしない。描き方の正本は `references/RULES.md` |
+| `.agents/skills/ryo-hyperframes/SKILL.md` | `videos/<video-slug>/ryo_request.md` で HyperFrames 実装を依頼されたとき | 指定ブランチで対象動画フォルダ内だけを編集し、4つのチェックと全シーンの見た目レビューを済ませてから指定ブランチだけを push する。画面と図のルールは `references/diagram-rules.md` |
 
 ## 読む順番
 1. `index.md`：全体の状況、苦手トピック一覧、次の復習。
@@ -99,27 +120,21 @@ domain: ネットワークセキュリティ
 - 新しい論点が出たら、関連しそうな既存トピックを探してリンクを張ります。なければ新しいトピックページを作ります。
 
 ### 図のルール
-- 詳細な描き方の正本は `.agents/skills/ryo-aws-diagram/references/`（`RULES.md` → `HOWTO.md`）にあります。
+- 描き方の正本は `.agents/skills/ryo-aws-diagram/references/RULES.md` です（白背景、VPC・サブネット・ENI、リージョン枠と VPC 枠など）。ここには KB への置き方だけを書きます。
 - 形式は `.drawio.svg`、ファイル名は「サービス名-何の図か」、1枚1テーマです。
-- 背景は白にします。ソースの `mxGraphModel` に `background="#ffffff"` を付け、`/home/box/tools/render-drawio.sh` で書き出します。透明背景は GitHub（特にダークモード）で見づらいので使いません。`-t` / `--transparent` は付けません。
 - 図を置いたら、(1) `diagrams/` に置く、(2) 関連トピックの「図」の欄に埋め込む、(3) `diagrams/index.md` の表に1行追記する、の3つをセットにします。修正は上書きし、Git の履歴で追います。
+- `diagrams/index.md` などの大きいファイルは全文を読まず、追記する箇所だけを `rg` や `tail` で見ます。
 
 ### 解説動画のルール
-- 新しい解説動画ができたら `videos/<slug>/` を作り、再ビルドに必要なソース（企画・台本・シーンコード・ツール・音声行 JSON・ユーザー辞書・制作ノート）と、その動画の `README.md` を置きます。
-- README にはタイトル、YouTube の URL（まだ公開前ならその旨を添える）、尺、構成、チャプター、クレジット、再ビルド手順を書きます。
-- 関連する `topics/` には「解説動画」欄を足し、動画 README からもトピックへリンクします（相互リンク）。「関連トピック」欄には動画へのリンクを書かないでください（片方向リンク検査の対象はトピック同士だけです）。
-- `sets/` は `export_kb.py` が再生成するので手で書かず、`data/videos.json` に `set_id` とパスを追記します。
-- `videos/README.md` の一覧と、`index.md` の案内も更新します。
-- 実装後に `videos/<slug>/retrospective.md` を作り、時間がかかった作業・台本や設計への改善・不要なルール・box 側の気づきを残します。次回の企画・台本では過去の `retrospective.md` を読みます。書き方は `videos/README.md` の「振り返り」に従います。
-- レンダー済みの mp4、生成した音声 wav、OpenTracks の音源ファイルは置きません（音源の再配布は規約でできないため、入手先だけを記します）。公開リポジトリなので、トークンやアカウント ID も書きません。
-- BGM は OpenTracks の候補プールからプレイリストを組む（1 曲ループしない。各曲を最後まで流し、2.5 秒クロスフェードで次へ。プールを使い切るまで繰り返さない）。並びと開始時刻は動画フォルダの `bgm_playlist.json` に記録し、説明欄には実際に使った曲をすべて書く。候補の一覧と入手先は `videos/README.md` の「BGM 候補」。音源は公式の詳細ページからダウンロードし、YouTube からは取らない。
-- 各問の正解発表の先頭で、Regu『START!!』（OpenTracks 2355）を正解パートの BGM としてフル再生する（約 16 秒を切らない）。通常のプレイリスト BGM はフェードアウトして一時停止し、START!! 終了後に停止位置から再開する。START!! も −16 LUFS で、ナレーション下のダッキングは通常 BGM と同じ。ナレーションの追加遅延はしない。詳細は `videos/README.md` の「正解パートの BGM（START!!）」。
+- 置き方・トピックとの相互リンク・振り返り・BGM と START!! は `videos/README.md` に従います。
+- `sets/` は手で書かず、`data/videos.json` に追記します。
 
 ### 苦手の判定
 `rules/weak-topic-detection.md` に従います。数字の判定は export_kb.py が行い、混同の確定と自己申告は AI が `data/weak_notes.json` に書きます。
 
 ## push の方法
 - `bash /home/box/study/kb_push.sh "メッセージ"` が、export_kb.py の実行、`tools/export_kb.py` へのコピー、コミット、push までを行います。
+- 反映と push は、質問のひとまとまり（またはほかの bot からの1依頼）ごとに1回です。push が拒否されたら `git pull --rebase` してからやり直します。`--no-verify` は使いません。
 - 認証は環境変数 `GITHUB_AWS_SAA_KB_TOKEN`（このリポジトリの Contents 読み書きだけのトークン）を一時的なヘッダーとして渡します。トークンを remote URL・`.git/config`・ログ・コミットに残しません。
 - ブランチは `main`、作者は `AWS SAA勉強Bot <bot@localhost>` です。
 

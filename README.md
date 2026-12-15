@@ -6,6 +6,6 @@
 - AI 向けの読み方・書き方: [AGENTS.md](AGENTS.md)
 - サービス・論点ごとの知識ページ: [topics/](topics/)
 - 出題セットの記録: [sets/](sets/)、学習ログ: [log/](log/)、図: [diagrams/](diagrams/)、解説動画: [videos/](videos/README.md)
-- AWS 構成図の描き方（決まり・手順・スクリプト）のマスタ: [.agents/skills/ryo-aws-diagram/references/README.md](.agents/skills/ryo-aws-diagram/references/README.md)
+- AWS 構成図の決まり（正本）: [.agents/skills/ryo-aws-diagram/references/RULES.md](.agents/skills/ryo-aws-diagram/references/RULES.md)（環境の準備は同じフォルダの README.md）
 
 `sets/`・`log/`・`data/due.json`・`data/stats.json`・`index.md` の集計部分は、学習用 DB から `export_kb.py` で自動生成しています。
