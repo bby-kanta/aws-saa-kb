@@ -1,0 +1,67 @@
+[
+ {
+  "q": "Q1",
+  "question_id": 11,
+  "topic": "リソースベースポリシー（Principal要素）",
+  "stem": "S3 バケットポリシーのように「リソース側」に付けるポリシーにはあって、IAM ユーザーやロールに付けるアイデンティティベースポリシーには書かない要素はどれ？",
+  "choices": {
+   "A": "Effect",
+   "B": "Action",
+   "C": "Principal",
+   "D": "Resource"
+  },
+  "answer": "C"
+ },
+ {
+  "q": "Q2",
+  "question_id": 29,
+  "topic": "iam:PassRole（サービスにロールを渡す権限）",
+  "stem": "開発者が、AppRole というロールを入れた aws_iam_instance_profile（インスタンスプロファイル）を指定して EC2 インスタンスを起動しようとしたところ、ec2:RunInstances（インスタンスを起動する権限）は許可されているのに AccessDenied で失敗しました。開発者に追加で必要な権限はどれですか。",
+  "choices": {
+   "A": "AppRole の AssumeRolePolicyDocument / assume_role_policy（信頼ポリシー）の Principal（信頼する相手）に開発者を追加する",
+   "B": "開発者の IAM ポリシーで、Resource を AppRole の ARN にして iam:PassRole（ロールを渡す権限）を許可する",
+   "C": "開発者の IAM ポリシーで、Resource を AppRole の ARN にして sts:AssumeRole（ロールを引き受ける権限）を許可する",
+   "D": "開発者の IAM ポリシーで iam:CreateRole（ロールを作る権限）と iam:AttachRolePolicy（ポリシーを付ける権限）を許可する"
+  },
+  "answer": "B"
+ },
+ {
+  "q": "Q3",
+  "question_id": 30,
+  "topic": "条件キー aws:MultiFactorAuthPresent（MFA必須）",
+  "stem": "本番アカウントで EC2 インスタンスの削除（ec2:TerminateInstances）は、MFA でサインインした人だけに許可したい。IAM ポリシーで使う条件キーとして最も適切なのはどれ？",
+  "choices": {
+   "A": "aws:SourceIp",
+   "B": "aws:RequestedRegion",
+   "C": "aws:PrincipalOrgID",
+   "D": "aws:MultiFactorAuthPresent"
+  },
+  "answer": "D"
+ },
+ {
+  "q": "Q4",
+  "question_id": 31,
+  "topic": "外部ID（sts:ExternalId）と混乱した代理問題",
+  "stem": "監視 SaaS 事業者に、自社アカウントの IAM ロールを sts:AssumeRole（ロールを引き受ける API）で引き受けてもらい、CloudWatch のメトリクスを読ませたいと考えています。事業者は同じ仕組みで多数の顧客のロールを扱っています。別の顧客が事業者の管理画面に自社のロール ARN を入力し、事業者経由で自社のデータを読めてしまう事態を防ぎたいです。最も適切なのはどれですか。",
+  "choices": {
+   "A": "AssumeRolePolicyDocument / assume_role_policy（信頼ポリシー）で事業者アカウントを許可し、Condition に sts:ExternalId を付けて事業者が発行した値を必須にする",
+   "B": "自社に事業者専用の IAM ユーザーを作り、aws_iam_access_key（アクセスキー）を発行して、事業者の管理画面に登録してもらい、定期的にローテーションする",
+   "C": "AssumeRolePolicyDocument / assume_role_policy（信頼ポリシー）の Principal（信頼する相手）を \"*\" にし、Condition の aws:SourceIp（送信元 IP）で事業者の IP に絞る",
+   "D": "ロールに PermissionsBoundary / permissions_boundary（権限境界）を付けて、CloudWatch の読み取り以外の操作ができないように権限の上限を決めておく"
+  },
+  "answer": "A"
+ },
+ {
+  "q": "Q5",
+  "question_id": 32,
+  "topic": "ABAC（タグで権限を制御）",
+  "stem": "プロジェクトが頻繁に増える。開発者は「自分のプロジェクトのタグが付いた EC2 だけ」起動・停止できるようにしたいが、プロジェクトが増えるたびにポリシーを書き換えたくない。最も適切なのは？",
+  "choices": {
+   "A": "プロジェクトごとに IAM ポリシーを作り、インスタンス ARN を列挙する",
+   "B": "ポリシーの条件で aws:PrincipalTag/project と ec2:ResourceTag/project（aws:ResourceTag/project）が一致する場合だけ許可する",
+   "C": "プロジェクトごとに AWS アカウントを分け、SCP で制御する",
+   "D": "全開発者に AmazonEC2FullAccess を付け、CloudTrail で監視する"
+  },
+  "answer": "B"
+ }
+]

@@ -74,7 +74,7 @@ Q2 のインターフェイス型（ssm / ssmmessages / ec2messages）と、Q5 �
 
 Q1・Q4 の構成図で、S3 のゲートウェイ型（ENI なし、ルートテーブル経由）と STS のインターフェイス型（ENI あり）を描いています。
 
-- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole/README.md)（[YouTube](https://youtu.be/-Q-4HKSpflQ)、公開、27:21）
+- [サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所](../videos/video02-passrole-v2/README.md)（[YouTube](https://youtu.be/Was1xjUdi5g)、公開、32:03。旧版: [youtu.be/-Q-4HKSpflQ](https://youtu.be/-Q-4HKSpflQ)）
 
 Q10（S3 のゲートウェイ型）と Q11（SSM のインターフェイス型）の深掘りで扱っています。
 

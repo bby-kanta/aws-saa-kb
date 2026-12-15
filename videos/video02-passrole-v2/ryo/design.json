@@ -1,0 +1,719 @@
+{
+ "title": "サービスにロールを渡すのはPassRole｜AssumeRoleとの違いと権限の書き場所",
+ "scenes": [
+  {
+   "id": "ttl",
+   "on_screen_text": [
+    "タイトル",
+    "ttl-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "タイトルと副題を中央に出し、構成「事前学習 → 5問 → まとめ」を示す。"
+  },
+  {
+   "id": "p01",
+   "on_screen_text": [
+    "事前学習①：はじめに",
+    "p01-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図とカードで概念を組み立て、ナレーションの行に合わせて部品と強調を出す。"
+  },
+  {
+   "id": "p02",
+   "on_screen_text": [
+    "事前学習②：ロールに「なる」AssumeRole",
+    "p02-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図とカードで概念を組み立て、ナレーションの行に合わせて部品と強調を出す。"
+  },
+  {
+   "id": "p03",
+   "on_screen_text": [
+    "事前学習③：ロールに付く2種類のポリシー",
+    "p03-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図とカードで概念を組み立て、ナレーションの行に合わせて部品と強調を出す。"
+  },
+  {
+   "id": "p04",
+   "on_screen_text": [
+    "事前学習④：ロールを「渡す」PassRole",
+    "p04-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図とカードで概念を組み立て、ナレーションの行に合わせて部品と強調を出す。"
+  },
+  {
+   "id": "p05",
+   "on_screen_text": [
+    "事前学習⑤：2か所の許可がそろって初めて動く",
+    "p05-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図とカードで概念を組み立て、ナレーションの行に合わせて部品と強調を出す。"
+  },
+  {
+   "id": "p06",
+   "on_screen_text": [
+    "事前学習⑥：ほかの用語",
+    "p06-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図とカードで概念を組み立て、ナレーションの行に合わせて部品と強調を出す。"
+  },
+  {
+   "id": "p07",
+   "on_screen_text": [
+    "事前学習⑦：3行まとめ",
+    "p07-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図とカードで概念を組み立て、ナレーションの行に合わせて部品と強調を出す。"
+  },
+  {
+   "id": "brg",
+   "on_screen_text": [
+    "橋渡し",
+    "brg-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "5問の論点を横並びで示し、進行順を下に出す。"
+  },
+  {
+   "id": "q01a",
+   "on_screen_text": [
+    "Q1 問題文",
+    "q01a-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "問題文と4択をカードで出し、読み上げに合わせて選択肢を順に強調する。"
+  },
+  {
+   "id": "q01t",
+   "on_screen_text": [
+    "Q1 カウントダウン"
+   ],
+   "assets": [],
+   "notes": "5秒のカウントダウンを重ねる。"
+  },
+  {
+   "id": "q01b",
+   "on_screen_text": [
+    "Q1 正解 C",
+    "q01b-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "左に正解と誤答、右に根拠の図またはポリシー例を出す。"
+  },
+  {
+   "id": "q01c",
+   "on_screen_text": [
+    "Q1 陥りやすいポイント",
+    "q01c-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "誤答選択肢ごとのカードを並べ、なぜ違うかを順に示す。"
+  },
+  {
+   "id": "q01d1",
+   "on_screen_text": [
+    "Q1 深掘り①：「誰が」を書く場所",
+    "q01d1-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図・ポリシー例・比較カードを行に合わせて出し、誤解しやすい部分を強調する。"
+  },
+  {
+   "id": "q01d2",
+   "on_screen_text": [
+    "Q1 深掘り②：権限ポリシーと信頼ポリシーは別のものか",
+    "q01d2-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図・ポリシー例・比較カードを行に合わせて出し、誤解しやすい部分を強調する。"
+  },
+  {
+   "id": "q02a",
+   "on_screen_text": [
+    "Q2 問題文",
+    "q02a-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "問題文と4択をカードで出し、読み上げに合わせて選択肢を順に強調する。"
+  },
+  {
+   "id": "q02t",
+   "on_screen_text": [
+    "Q2 カウントダウン"
+   ],
+   "assets": [],
+   "notes": "5秒のカウントダウンを重ねる。"
+  },
+  {
+   "id": "q02b",
+   "on_screen_text": [
+    "Q2 正解 B",
+    "q02b-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "左に正解と誤答、右に根拠の図またはポリシー例を出す。"
+  },
+  {
+   "id": "q02c",
+   "on_screen_text": [
+    "Q2 陥りやすいポイント",
+    "q02c-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "誤答選択肢ごとのカードを並べ、なぜ違うかを順に示す。"
+  },
+  {
+   "id": "q02d1",
+   "on_screen_text": [
+    "Q2 深掘り①：最初から付いているわけではない",
+    "q02d1-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図・ポリシー例・比較カードを行に合わせて出し、誤解しやすい部分を強調する。"
+  },
+  {
+   "id": "q02d2",
+   "on_screen_text": [
+    "Q2 深掘り②：起動後も使い続ける／EC2だけではない",
+    "q02d2-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図・ポリシー例・比較カードを行に合わせて出し、誤解しやすい部分を強調する。"
+  },
+  {
+   "id": "q02d3",
+   "on_screen_text": [
+    "Q2 深掘り③：Terraformでは誰のPassRoleが使われる？",
+    "q02d3-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [
+    "project/assets/diagrams/passrole-terraform-flow.drawio.svg"
+   ],
+   "notes": "HTML の図・ポリシー例・比較カードを行に合わせて出し、誤解しやすい部分を強調する。",
+   "figure_cues": [
+    {
+     "lines": [
+      "q02d3-01"
+     ],
+     "figure": "passrole-terraform-flow.drawio.svg",
+     "camera": null,
+     "highlight": null
+    },
+    {
+     "lines": [
+      "q02d3-02"
+     ],
+     "figure": "passrole-terraform-flow.drawio.svg",
+     "camera": [
+      20,
+      120,
+      1060,
+      330
+     ],
+     "highlight": [
+      300,
+      206,
+      230,
+      90
+     ]
+    },
+    {
+     "lines": [
+      "q02d3-03"
+     ],
+     "figure": "passrole-terraform-flow.drawio.svg",
+     "camera": [
+      400,
+      110,
+      680,
+      420
+     ],
+     "highlight": [
+      545,
+      168,
+      260,
+      258
+     ]
+    },
+    {
+     "lines": [
+      "q02d3-04"
+     ],
+     "figure": "passrole-terraform-flow.drawio.svg",
+     "camera": null,
+     "highlight": null
+    },
+    {
+     "lines": [
+      "q02d3-05",
+      "q02d3-06"
+     ],
+     "figure": "passrole-terraform-flow.drawio.svg",
+     "camera": [
+      20,
+      382,
+      1060,
+      421
+     ],
+     "highlight": [
+      20,
+      525,
+      600,
+      255
+     ]
+    },
+    {
+     "lines": [
+      "q02d3-07"
+     ],
+     "figure": "passrole-terraform-flow.drawio.svg",
+     "camera": null,
+     "highlight": null
+    }
+   ]
+  },
+  {
+   "id": "q02d4",
+   "on_screen_text": [
+    "Q2 深掘り④：PassRoleはどこに書く？",
+    "q02d4-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図・ポリシー例・比較カードを行に合わせて出し、誤解しやすい部分を強調する。"
+  },
+  {
+   "id": "q02d5",
+   "on_screen_text": [
+    "Q2 深掘り⑤：両側がそろう・信頼ポリシーに開発者は不要",
+    "q02d5-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図・ポリシー例・比較カードを行に合わせて出し、誤解しやすい部分を強調する。"
+  },
+  {
+   "id": "q03a",
+   "on_screen_text": [
+    "Q3 問題文",
+    "q03a-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "問題文と4択をカードで出し、読み上げに合わせて選択肢を順に強調する。"
+  },
+  {
+   "id": "q03t",
+   "on_screen_text": [
+    "Q3 カウントダウン"
+   ],
+   "assets": [],
+   "notes": "5秒のカウントダウンを重ねる。"
+  },
+  {
+   "id": "q03b",
+   "on_screen_text": [
+    "Q3 正解 D",
+    "q03b-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "左に正解と誤答、右に根拠の図またはポリシー例を出す。"
+  },
+  {
+   "id": "q03c",
+   "on_screen_text": [
+    "Q3 陥りやすいポイント",
+    "q03c-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "誤答選択肢ごとのカードを並べ、なぜ違うかを順に示す。"
+  },
+  {
+   "id": "q03d1",
+   "on_screen_text": [
+    "Q3 深掘り：MFAを条件にする2つの型",
+    "q03d1-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図・ポリシー例・比較カードを行に合わせて出し、誤解しやすい部分を強調する。"
+  },
+  {
+   "id": "q04a",
+   "on_screen_text": [
+    "Q4 問題文",
+    "q04a-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "問題文と4択をカードで出し、読み上げに合わせて選択肢を順に強調する。"
+  },
+  {
+   "id": "q04t",
+   "on_screen_text": [
+    "Q4 カウントダウン"
+   ],
+   "assets": [],
+   "notes": "5秒のカウントダウンを重ねる。"
+  },
+  {
+   "id": "q04b",
+   "on_screen_text": [
+    "Q4 正解 A",
+    "q04b-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "左に正解と誤答、右に根拠の図またはポリシー例を出す。"
+  },
+  {
+   "id": "q04c",
+   "on_screen_text": [
+    "Q4 陥りやすいポイント",
+    "q04c-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "誤答選択肢ごとのカードを並べ、なぜ違うかを順に示す。"
+  },
+  {
+   "id": "q04d1",
+   "on_screen_text": [
+    "Q4 深掘り①：外部IDがない場合（混乱した代理問題）",
+    "q04d1-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [
+    "project/assets/diagrams/externalid-without.drawio.svg"
+   ],
+   "notes": "HTML の図・ポリシー例・比較カードを行に合わせて出し、誤解しやすい部分を強調する。",
+   "figure_cues": [
+    {
+     "lines": [
+      "q04d1-01",
+      "q04d1-02"
+     ],
+     "figure": "externalid-without.drawio.svg",
+     "camera": null,
+     "highlight": null
+    },
+    {
+     "lines": [
+      "q04d1-03"
+     ],
+     "figure": "externalid-without.drawio.svg",
+     "camera": [
+      20,
+      116,
+      560,
+      556
+     ],
+     "highlight": [
+      36,
+      156,
+      528,
+      410
+     ]
+    },
+    {
+     "lines": [
+      "q04d1-04"
+     ],
+     "figure": "externalid-without.drawio.svg",
+     "camera": [
+      20,
+      586,
+      1180,
+      324
+     ],
+     "highlight": [
+      36,
+      586,
+      528,
+      70
+     ]
+    },
+    {
+     "lines": [
+      "q04d1-05"
+     ],
+     "figure": "externalid-without.drawio.svg",
+     "camera": [
+      20,
+      116,
+      1180,
+      556
+     ],
+     "highlight": [
+      240,
+      262,
+      118,
+      52
+     ]
+    },
+    {
+     "lines": [
+      "q04d1-06"
+     ],
+     "figure": "externalid-without.drawio.svg",
+     "camera": [
+      640,
+      116,
+      560,
+      556
+     ],
+     "highlight": [
+      752,
+      198,
+      432,
+      240
+     ]
+    },
+    {
+     "lines": [
+      "q04d1-07"
+     ],
+     "figure": "externalid-without.drawio.svg",
+     "camera": [
+      20,
+      250,
+      1180,
+      430
+     ],
+     "highlight": [
+      436,
+      440,
+      740,
+      80
+     ]
+    },
+    {
+     "lines": [
+      "q04d1-08"
+     ],
+     "figure": "externalid-without.drawio.svg",
+     "camera": [
+      20,
+      586,
+      1180,
+      324
+     ],
+     "highlight": [
+      440,
+      696,
+      760,
+      108
+     ]
+    },
+    {
+     "lines": [
+      "q04d1-09"
+     ],
+     "figure": "externalid-without.drawio.svg",
+     "camera": [
+      20,
+      586,
+      1180,
+      324
+     ],
+     "highlight": [
+      440,
+      696,
+      760,
+      214
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q04d2",
+   "on_screen_text": [
+    "Q4 深掘り②：外部IDがある場合",
+    "q04d2-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [
+    "project/assets/diagrams/externalid-with.drawio.svg"
+   ],
+   "notes": "HTML の図・ポリシー例・比較カードを行に合わせて出し、誤解しやすい部分を強調する。",
+   "figure_cues": [
+    {
+     "lines": [
+      "q04d2-01"
+     ],
+     "figure": "externalid-with.drawio.svg",
+     "camera": null,
+     "highlight": null
+    },
+    {
+     "lines": [
+      "q04d2-02"
+     ],
+     "figure": "externalid-with.drawio.svg",
+     "camera": [
+      640,
+      116,
+      560,
+      556
+     ],
+     "highlight": [
+      752,
+      198,
+      432,
+      240
+     ]
+    },
+    {
+     "lines": [
+      "q04d2-03"
+     ],
+     "figure": "externalid-with.drawio.svg",
+     "camera": [
+      20,
+      116,
+      1180,
+      556
+     ],
+     "highlight": [
+      240,
+      262,
+      118,
+      52
+     ]
+    },
+    {
+     "lines": [
+      "q04d2-04"
+     ],
+     "figure": "externalid-with.drawio.svg",
+     "camera": [
+      640,
+      116,
+      560,
+      556
+     ],
+     "highlight": [
+      752,
+      198,
+      432,
+      240
+     ]
+    },
+    {
+     "lines": [
+      "q04d2-05"
+     ],
+     "figure": "externalid-with.drawio.svg",
+     "camera": [
+      20,
+      696,
+      1180,
+      214
+     ],
+     "highlight": [
+      800,
+      696,
+      400,
+      214
+     ]
+    },
+    {
+     "lines": [
+      "q04d2-06"
+     ],
+     "figure": "externalid-with.drawio.svg",
+     "camera": [
+      20,
+      116,
+      1180,
+      556
+     ],
+     "highlight": [
+      752,
+      198,
+      432,
+      240
+     ]
+    },
+    {
+     "lines": [
+      "q04d2-07",
+      "q04d2-08"
+     ],
+     "figure": "externalid-with.drawio.svg",
+     "camera": null,
+     "highlight": null
+    }
+   ]
+  },
+  {
+   "id": "q04d3",
+   "on_screen_text": [
+    "Q4 深掘り③：呼び出し元はPrincipalで指定するか、Conditionで絞るか",
+    "q04d3-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図・ポリシー例・比較カードを行に合わせて出し、誤解しやすい部分を強調する。"
+  },
+  {
+   "id": "q05a",
+   "on_screen_text": [
+    "Q5 問題文",
+    "q05a-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "問題文と4択をカードで出し、読み上げに合わせて選択肢を順に強調する。"
+  },
+  {
+   "id": "q05t",
+   "on_screen_text": [
+    "Q5 カウントダウン"
+   ],
+   "assets": [],
+   "notes": "5秒のカウントダウンを重ねる。"
+  },
+  {
+   "id": "q05b",
+   "on_screen_text": [
+    "Q5 正解 B",
+    "q05b-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "左に正解と誤答、右に根拠の図またはポリシー例を出す。"
+  },
+  {
+   "id": "q05c",
+   "on_screen_text": [
+    "Q5 陥りやすいポイント",
+    "q05c-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "誤答選択肢ごとのカードを並べ、なぜ違うかを順に示す。"
+  },
+  {
+   "id": "q05d1",
+   "on_screen_text": [
+    "Q5 深掘り：ABACのしくみとタグの出どころ",
+    "q05d1-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "HTML の図・ポリシー例・比較カードを行に合わせて出し、誤解しやすい部分を強調する。"
+  },
+  {
+   "id": "sum",
+   "on_screen_text": [
+    "まとめ",
+    "sum-01 以降、字幕は台本どおり。画面文字は設計メモの順に出す"
+   ],
+   "assets": [],
+   "notes": "3行のまとめ、2つのポリシーの違い、5問の振り返りを重ねずに順に出す。"
+  },
+  {
+   "id": "crd",
+   "on_screen_text": [
+    "クレジット"
+   ],
+   "assets": [],
+   "notes": "VOICEVOX、OpenTracks の BGM、Regu『START!!』を中央に並べる。"
+  }
+ ]
+}

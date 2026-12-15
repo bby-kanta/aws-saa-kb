@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q01d2" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q01d2-e1" class="k-chip dark" style="left:80px;top:96px">Q1 深掘り②</div>
+    <div id="q01d2-e2" class="v-title" style="left:360px;top:98px">権限ポリシーと信頼ポリシーは別もの</div>
+    <div id="q01d2-e3" class="k-chip ok" style="left:60px;top:170px;font-size:32px;">書き方は同じでも、別の種類のポリシー</div>
+    <div id="q01d2-e4" class="k-chip warn" style="left:90px;top:260px;font-size:34px;">信頼ポリシー</div>
+    <div id="q01d2-e5" class="k-chip dark" style="left:1000px;top:260px;font-size:34px;">権限ポリシー</div>
+    <div id="q01d2-e6" class="v-code" style="left:90px;top:330px;width:800px;font-size:25px"><span class="c">aws_iam_role</span><br><span class="y">assume_role_policy</span>:<br>{<br>  Effect / Action / Condition<br>  <span class="g">Principal</span><br>}</div>
+    <div id="q01d2-e7" class="v-code" style="left:1000px;top:330px;width:830px;font-size:25px"><span class="c">aws_iam_role_policy など（別リソース）</span><br>{<br>  Effect / Action / Condition<br>  <span class="g">Resource</span><br>}</div>
+    <div id="q01d2-e8" class="k-card" style="left:90px;top:600px;width:1700px;height:52px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:23px;font-weight:700;line-height:1.4;color:#232F3E;"><div><b>同じ文法</b>：Effect・Action・Condition。Terraform でも aws_iam_policy_document</div></div>
+    <div id="q01d2-e9" class="k-card" style="left:90px;top:668px;width:800px;height:64px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:23px;font-weight:700;line-height:1.4;color:#232F3E;"><div><b>信頼ポリシー</b>：Principal と sts:AssumeRole。Resource は書かない</div></div>
+    <div id="q01d2-e10" class="k-card" style="left:1000px;top:668px;width:830px;height:64px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:23px;font-weight:700;line-height:1.4;color:#232F3E;"><div><b>権限ポリシー</b>：Principal は書かず、Resource に操作対象の ARN</div></div>
+    <div id="q01d2-e11" class="k-card" style="left:90px;top:748px;width:1700px;height:60px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:23px;font-weight:700;line-height:1.4;color:#232F3E;"><div><b>確認される時</b>：信頼ポリシーは AssumeRole のとき。権限ポリシーは API を呼ぶたび</div></div>
+    <div id="q01d2-e12" class="k-card" style="left:90px;top:824px;width:1700px;height:60px;display:flex;flex-direction:column;justify-content:center;padding:10px 28px;font-size:23px;font-weight:700;line-height:1.4;color:#232F3E;border-color:#C0392B;border-width:4px;"><div>値を入れ替えるだけでは代わりにならない：信頼ポリシーに s3:GetObject を書いても S3 は読めず、権限ポリシーに Principal は書けない</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q01d2-e1", 0.1);
+    fi("#q01d2-e2", 0.15);
+    pop("#q01d2-e3", {{q01d2-02}});
+    pop("#q01d2-e4", {{q01d2-04}});
+    pop("#q01d2-e5", {{q01d2-05}});
+    fi("#q01d2-e6", {{q01d2-03}});
+    fi("#q01d2-e7", {{q01d2-03}});
+    fi("#q01d2-e8", {{q01d2-03}});
+    fi("#q01d2-e9", {{q01d2-06}});
+    fi("#q01d2-e10", {{q01d2-07}});
+    fi("#q01d2-e11", {{q01d2-08}});
+    fi("#q01d2-e12", {{q01d2-09}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q01d2"] = tl;
+  </script>
+</template>

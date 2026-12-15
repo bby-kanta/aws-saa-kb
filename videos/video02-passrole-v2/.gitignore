@@ -1,0 +1,5 @@
+project/assets/fonts/*.ttf
+project/assets/voice/**/*.wav
+project/assets/voice/*.wav
+project/assets/bgm/*.wav
+renders/

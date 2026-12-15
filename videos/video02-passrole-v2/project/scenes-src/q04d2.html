@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+  </style>
+  <div id="root" data-composition-id="q04d2" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q04d2-e1" class="k-chip dark" style="left:80px;top:96px">Q4 深掘り</div>
+    <div id="q04d2-e2" class="v-title" style="left:330px;top:98px">外部 ID あり</div>
+    <div class="v-panel" id="q04d2-e3" style="left:40px;top:160px;width:1840px;height:730px"><div class="cam" id="q04d2-e3c"><img src="assets/diagrams/externalid-with.drawio.svg" width="1214" height="933" alt=""><div class="v-hl" id="q04d2-e3ch1" style="left:752px;top:198px;width:432px;height:240px"></div><div class="v-hl" id="q04d2-e3ch2" style="left:240px;top:262px;width:118px;height:52px"></div><div class="v-hl" id="q04d2-e3ch3" style="left:752px;top:198px;width:432px;height:240px"></div><div class="v-hl" id="q04d2-e3ch4" style="left:800px;top:696px;width:400px;height:214px"></div><div class="v-hl" id="q04d2-e3ch5" style="left:752px;top:198px;width:432px;height:240px"></div></div><div class="src">図：外部IDあり</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q04d2-e1", 0.1);
+    fi("#q04d2-e2", 0.15);
+    tl.set("#q04d2-e3c", camP([0, 0, 1214, 933], 1840, 730, 1214, 933), 0);
+    fi("#q04d2-e3", 0.2);
+    tl.to("#q04d2-e3c", { ...camP([0, 0, 1214, 933], 1840, 730, 1214, 933), duration: 0.8, ease: "power2.inOut" }, {{q04d2-01}});
+    tl.to("#q04d2-e3c", { ...camP([640, 116, 560, 556], 1840, 730, 1214, 933), duration: 0.8, ease: "power2.inOut" }, {{q04d2-02}});
+    tl.to("#q04d2-e3c", { ...camP([20, 116, 1180, 556], 1840, 730, 1214, 933), duration: 0.8, ease: "power2.inOut" }, {{q04d2-03}});
+    tl.to("#q04d2-e3c", { ...camP([640, 116, 560, 556], 1840, 730, 1214, 933), duration: 0.8, ease: "power2.inOut" }, {{q04d2-04}});
+    tl.to("#q04d2-e3c", { ...camP([20, 696, 1180, 214], 1840, 730, 1214, 933), duration: 0.8, ease: "power2.inOut" }, {{q04d2-05}});
+    tl.to("#q04d2-e3c", { ...camP([20, 116, 1180, 556], 1840, 730, 1214, 933), duration: 0.8, ease: "power2.inOut" }, {{q04d2-06}});
+    tl.to("#q04d2-e3c", { ...camP([0, 0, 1214, 933], 1840, 730, 1214, 933), duration: 0.8, ease: "power2.inOut" }, {{q04d2-07}});
+    tl.set("#q04d2-e3ch1", { opacity: 1 }, {{q04d2-02}});
+    fo("#q04d2-e3ch1", {{q04d2-03}}, 0.2);
+    tl.set("#q04d2-e3ch2", { opacity: 1 }, {{q04d2-03}});
+    fo("#q04d2-e3ch2", {{q04d2-04}}, 0.2);
+    tl.set("#q04d2-e3ch3", { opacity: 1 }, {{q04d2-04}});
+    fo("#q04d2-e3ch3", {{q04d2-05}}, 0.2);
+    tl.set("#q04d2-e3ch4", { opacity: 1 }, {{q04d2-05}});
+    fo("#q04d2-e3ch4", {{q04d2-06}}, 0.2);
+    tl.set("#q04d2-e3ch5", { opacity: 1 }, {{q04d2-06}});
+    fo("#q04d2-e3ch5", {{q04d2-07}}, 0.2);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q04d2"] = tl;
+  </script>
+</template>

@@ -1,0 +1,88 @@
+{
+ "tag": "AWS 解説｜SAA",
+ "questions": "Q1〜Q5",
+ "headline1": "ロールを渡すのは",
+ "headline2": "PassRole",
+ "subtitle": "AssumeRoleとの違い・権限ポリシーと信頼ポリシー・外部ID・ABAC",
+ "diagram": {
+  "containers": [
+   {
+    "kind": "vpc",
+    "x": 500,
+    "y": 424,
+    "w": 720,
+    "h": 216,
+    "label": "VPC"
+   },
+   {
+    "kind": "subnet",
+    "x": 520,
+    "y": 456,
+    "w": 680,
+    "h": 170,
+    "label": "プライベートサブネット"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "dev",
+    "text": "開発者 / CI",
+    "style": "gray",
+    "x": 70,
+    "y": 512,
+    "w": 200,
+    "h": 80,
+    "eni": false
+   },
+   {
+    "id": "ec2",
+    "text": "EC2",
+    "style": "orange",
+    "x": 560,
+    "y": 512,
+    "w": 180,
+    "h": 80,
+    "eni": true,
+    "align": "left"
+   },
+   {
+    "id": "lambda",
+    "text": "Lambda",
+    "style": "orange",
+    "x": 790,
+    "y": 512,
+    "w": 230,
+    "h": 80,
+    "eni": true,
+    "align": "left"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "dev",
+    "to": "ec2",
+    "from_side": "right",
+    "to_side": "left"
+   }
+  ],
+  "labels": [
+   {
+    "text": "iam:PassRole",
+    "x": 288,
+    "y": 492
+   }
+  ],
+  "badges": [
+   {
+    "text": "AppRole",
+    "x": 1060,
+    "y": 500
+   },
+   {
+    "text": "信頼ポリシー",
+    "x": 1060,
+    "y": 560
+   }
+  ]
+ }
+}
