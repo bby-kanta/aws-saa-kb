@@ -4,10 +4,13 @@
 The kit maps each kind (whoosh pop hit ding buzz zoom) to one or more files. Files of a kind are used in turn,
 so repeated cues do not sound identical. Each file is scaled so its peak sits at kit "peak_db" + the file's
 "gain_db" (sound effects are short, so peak is steadier than LUFS). The files themselves are not in the repo.
+Optional per file: "trim_start_s" cuts silence or a slow attack at the head so the sound starts on its cue,
+"max_s" cuts a long tail (with a short fade-out).
 
 Kit (e.g. videos/shorts/sfx_kit.json):
   {"peak_db": -6.0,
-   "kinds": {"whoosh": [{"path": "<under --audio-root>", "url": "<where it was downloaded>", "gain_db": 0}], ...}}
+   "kinds": {"whoosh": [{"path": "<under --audio-root>", "url": "<where it was downloaded>",
+                         "gain_db": 0, "trim_start_s": 0.03, "max_s": 1.0}], ...}}
 
 Output: project/assets/sfx/bed.wav (stereo, 44.1 kHz) and a one-line summary per kind.
 """
@@ -27,10 +30,24 @@ def load_json(path: pathlib.Path):
         return json.load(f)
 
 
-def max_volume_db(path: pathlib.Path, sr: int) -> float:
-    # Measured after the same stereo conversion as the mix (mono -> stereo lowers the level by 3 dB).
-    proc = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af",
-                           f"aformat=sample_rates={sr}:channel_layouts=stereo,volumedetect", "-f", "null", "-"],
+FADE_S = 0.15
+
+
+def shape(entry: dict, sr: int) -> str:
+    """Filters applied to a kit file before its gain: stereo, head trim, tail cut."""
+    chain = f"aformat=sample_rates={sr}:channel_layouts=stereo"
+    trim = float(entry.get("trim_start_s", 0))
+    if trim:
+        chain += f",atrim=start={trim:.3f},asetpts=PTS-STARTPTS"
+    if entry.get("max_s"):
+        mx = float(entry["max_s"])
+        chain += f",atrim=0:{mx:.3f},afade=t=out:st={max(0.0, mx - FADE_S):.3f}:d={min(FADE_S, mx):.3f}"
+    return chain
+
+
+def max_volume_db(path: pathlib.Path, chain: str) -> float:
+    # Measured after the same shaping as the mix (mono -> stereo alone lowers the level by 3 dB).
+    proc = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", f"{chain},volumedetect", "-f", "null", "-"],
                           capture_output=True, text=True, check=False)
     m = re.findall(r"max_volume:\s*(-?[\d.]+) dB", proc.stderr)
     if not m:
@@ -64,7 +81,7 @@ def main(argv=None) -> int:
             p = p if p.is_absolute() else root / p
             if not p.is_file():
                 missing.append(str(p))
-            files.setdefault(kind, []).append((p, float(e.get("gain_db", 0))))
+            files.setdefault(kind, []).append((p, json.dumps(e, sort_keys=True)))
     placements = plan["placements"]
     unknown = sorted({p["kind"] for p in placements} - set(files))
     if unknown:
@@ -82,16 +99,18 @@ def main(argv=None) -> int:
     for p in placements:
         i = turn.get(p["kind"], 0)
         turn[p["kind"]] = i + 1
-        path, gain = files[p["kind"]][i % len(files[p["kind"]])]
-        uses.setdefault((path, gain), []).append(float(p["t"]))
+        path, entry = files[p["kind"]][i % len(files[p["kind"]])]
+        uses.setdefault((path, entry), []).append(float(p["t"]))
 
     sr = args.sample_rate
     inputs, filters, mix = [], [], []
-    for idx, ((path, gain), times) in enumerate(uses.items()):
+    for idx, ((path, entry), times) in enumerate(uses.items()):
+        entry = json.loads(entry)
+        chain = shape(entry, sr)
         inputs += ["-i", str(path)]
-        vol = peak_db + gain - (0.0 if args.dry_run else max_volume_db(path, sr))
+        vol = peak_db + float(entry.get("gain_db", 0)) - (0.0 if args.dry_run else max_volume_db(path, chain))
         labels = "".join(f"[u{idx}_{k}]" for k in range(len(times)))
-        filters.append(f"[{idx}:a]aformat=sample_rates={sr}:channel_layouts=stereo,volume={vol:.2f}dB,asplit={len(times)}{labels}")
+        filters.append(f"[{idx}:a]{chain},volume={vol:.2f}dB,asplit={len(times)}{labels}")
         for k, t in enumerate(times):
             ms = max(0, round(t * 1000))
             filters.append(f"[u{idx}_{k}]adelay={ms}|{ms}[d{idx}_{k}]")

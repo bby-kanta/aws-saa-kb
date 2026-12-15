@@ -160,7 +160,7 @@ python3 videos/tools/check_drawio_blocks.py diagrams/video04-*.drawio.svg
   "sfx": {"enabled": true, "kit": "../sfx_kit.json", "audio_root": "${AWS_SAA_SFX_DIR}"}
   ```
 
-- 効果音は [効果音ラボ](https://soundeffect-lab.info/agreement/) から取ります（商用・収益化した YouTube で利用可、クレジット不要）。BGM と同じく、音源ファイルはリポジトリに置かず、キットに入手先の URL だけを書きます。効果音を使った作品を Content ID に登録することは規約で禁止されています。
+- 効果音は [効果音ラボ](https://soundeffect-lab.info/agreement/) から取ります（商用・収益化した YouTube で利用可、クレジット不要）。キットは [`shorts/sfx_kit.json`](shorts/sfx_kit.json)（6 種類×2 個）です。BGM と同じく、音源ファイルはリポジトリに置かず、キットの `url`（載っているページ）と `file` を見て `$AWS_SAA_SFX_DIR/soundeffect-lab/` にダウンロードします。キットの `trim_start_s` は鳴り始めを合図に合わせるための頭の切り詰め、`max_s` は長い余韻の切り詰めです。効果音を使った作品を Content ID に登録することは規約で禁止されています。
 - テスト: `python3 videos/tools/shorts_audio_selftest.py`（偽の VOICEVOX と生成した音で、声の切り替え・効果音の時刻・音量を確かめる）
 
 ## YouTube アップロード

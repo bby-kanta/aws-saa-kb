@@ -189,6 +189,21 @@ def main():
             check("peak is scaled to the kit's peak_db (-6 dB)", abs(20 * math.log10(peak) + 6.0) < 0.5, f"{20 * math.log10(peak):.2f} dB")
         else:
             check("bed written", False)
+        # head trim: a tone with 0.2 s of silence first, trimmed by 0.2 s, still starts on its cue
+        with wave.open(str(kit_dir / "late.wav"), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100)
+            w.writeframes(b"\0\0" * 8820 + wave.open(io.BytesIO(tone_wav(0.6, amp=0.9))).readframes(10 ** 6))
+        kit2 = json.loads((kit_dir / "sfx_kit.json").read_text())
+        kit2["kinds"]["hit"] = [{"path": "late.wav", "url": "https://example.invalid/test", "trim_start_s": 0.2, "max_s": 0.3}]
+        (kit_dir / "kit2.json").write_text(json.dumps(kit2))
+        r = run(TOOLS / "make_sfx_bed.py", d, "--kit", kit_dir / "kit2.json", "--out", "trim.wav")
+        if r.returncode == 0:
+            samples, rate = read_wav(d / "trim.wav")
+            o = onset_after(samples, rate, 9.0 - 0.005)
+            tail = max(samples[int(9.32 * rate):int(9.45 * rate)])
+            check("trim_start_s puts the sound on its cue, max_s cuts the tail", o is not None and abs(o - 9.0) < 0.01 and tail < 200, f"onset {o}, tail {tail}")
+        else:
+            check("make_sfx_bed with trim and max", False, r.stderr)
         (kit_dir / "zoom0.wav").unlink()
         r = run(TOOLS / "make_sfx_bed.py", d, "--kit", kit_dir / "sfx_kit.json", "--out", "x.wav")
         check("make_sfx_bed stops when a kit file is missing", r.returncode == 1 and "zoom0.wav" in r.stderr, r.stderr)
