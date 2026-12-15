@@ -1,0 +1,78 @@
+{
+ "tag": "AWS 解説｜SAA",
+ "questions": "Q1〜Q5",
+ "headline1": "踏み台なしで",
+ "headline2": "EC2に入る",
+ "subtitle": "Session Managerのつなぎ方・コマンド記録・権限",
+ "diagram": {
+  "containers": [
+   {
+    "kind": "vpc",
+    "x": 60,
+    "y": 424,
+    "w": 560,
+    "h": 216,
+    "label": "VPC"
+   },
+   {
+    "kind": "subnet",
+    "x": 80,
+    "y": 456,
+    "w": 520,
+    "h": 170,
+    "label": "プライベートサブネット"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "ec2",
+    "text": "EC2",
+    "style": "orange",
+    "x": 120,
+    "y": 512,
+    "w": 300,
+    "h": 80,
+    "eni": true,
+    "align": "left"
+   },
+   {
+    "id": "ssm",
+    "text": "Session\nManager",
+    "style": "pink",
+    "x": 890,
+    "y": 482,
+    "w": 330,
+    "h": 120,
+    "eni": false,
+    "align": "center"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "ec2",
+    "to": "ssm",
+    "from_side": "right",
+    "to_side": "left"
+   }
+  ],
+  "labels": [
+   {
+    "text": "外向き 443",
+    "x": 640,
+    "y": 486
+   }
+  ],
+  "badges": [
+   {
+    "text": "受信 0件",
+    "x": 660,
+    "y": 560
+   },
+   {
+    "text": "鍵なし",
+    "x": 790,
+    "y": 560
+   }
+  ]
+ }
+}

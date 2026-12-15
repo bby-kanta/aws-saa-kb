@@ -47,7 +47,7 @@ domain: IAM・アクセス管理
 
 インスタンスプロファイル（AmazonSSMManagedInstanceCore）と、人が使う側の権限を扱っています。
 
-- [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
+- [踏み台なしでEC2に入る｜Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/rrklHyVG0Fk)、非公開、23:52）
 
 EC2 に最初からロールが付いているわけではなく、起動する人が iam:PassRole で渡し、起動後もそのロールを使い続けることを扱っています。
 

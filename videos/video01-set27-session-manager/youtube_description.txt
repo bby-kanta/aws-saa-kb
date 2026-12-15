@@ -1,5 +1,5 @@
 踏み台サーバーも、22番の受信ルールも、SSH鍵もなしで、プライベートサブネットの EC2 に入るには？
-AWS SAA レベルの 5 問（勉強用の「セット27」）を解きながら、Session Manager の仕組みを事前学習から順に整理します。
+AWS SAA レベルの 5 問を解きながら、Session Manager の仕組みを事前学習から順に整理します。
 
 この動画で分かること
 ・Session Manager が「外向きの 443 番」だけで EC2 に入れる理由（受信ルール 0 件・SSH 鍵なし）
@@ -52,22 +52,10 @@ BGM（正解パート）：Regu『START!!』（OpenTracks） https://opentracks.
 ▼ 参考（AWS 公式ドキュメント）
 ・Session Manager: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
 ・Systems Manager 用の VPC エンドポイント: https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html
-・SSM Agent が入っている AMI: https://docs.aws.amazon.com/systems-manager/latest/userguide/ami-preinstalled-agent.html
-・Session Manager のインスタンスプロファイル: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started-instance-profile.html
-・Session Manager のアクセス制限の例（タグ）: https://docs.aws.amazon.com/systems-manager/latest/userguide/getting-started-restrict-access-examples.html
 ・セッションのログ記録: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-logging.html
-・セッションアクティビティの監査（CloudTrail）: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-auditing.html
 ・EC2 Instance Connect エンドポイント: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-ec2-instance-connect-endpoint.html
-・EC2 Instance Connect エンドポイントのセキュリティグループ: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/eice-security-groups.html
 ・インターフェイス型 VPC エンドポイント: https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html
-・AWS サービスへの PrivateLink（プライベート DNS）: https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html
 ・ゲートウェイ型 VPC エンドポイント: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
-・NAT ゲートウェイの料金: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html
-・SCP: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
-・CloudTrail のデータイベント: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html
-・VPC フローログ: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
 ・Traffic Mirroring とは: https://docs.aws.amazon.com/vpc/latest/mirroring/what-is-traffic-mirroring.html
-・ALB の HTTPS リスナー: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html
-・RDS for PostgreSQL の SSL: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html
 
 #AWS #SAA #SessionManager #SystemsManager #VPCエンドポイント #AWS認定

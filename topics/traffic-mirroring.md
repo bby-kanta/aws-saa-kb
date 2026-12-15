@@ -69,7 +69,7 @@ Set 31 Q8 の深掘りの図（解説用）。本番 Web サーバの ENI（Nitr
 
 Q3。ミラーは ENI のパケットコピーであり、TLS 化されていれば中身は読めません。
 
-- [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
+- [踏み台なしでEC2に入る｜Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/rrklHyVG0Fk)、非公開、23:52）
 
 ## 関連トピック
 

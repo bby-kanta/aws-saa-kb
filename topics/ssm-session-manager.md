@@ -97,7 +97,7 @@ resource "aws_ssm_document" "session_manager_prefs" {
 
 セット27の本編。つなぎ方、セッションログ、権限まで通して扱っています。
 
-- [踏み台なしでEC2に入る｜セット27：Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/P4zVW7v3yrU)、公開前、23:52）
+- [踏み台なしでEC2に入る｜Session Managerのつなぎ方・コマンド記録・権限](../videos/video01-set27-session-manager/README.md)（[YouTube](https://youtu.be/rrklHyVG0Fk)、非公開、23:52）
 
 ## 関連トピック
 - [VPC エンドポイント（ゲートウェイ型・インターフェイス型）](vpc-endpoints.md)：NAT なしのサブネットでは ssm / ssmmessages / ec2messages のインターフェイス型エンドポイントが必要
