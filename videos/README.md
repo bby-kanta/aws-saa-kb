@@ -24,6 +24,10 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 
 レンダー済みの mp4、生成した音声 wav、OpenTracks の音源ファイルは置きません（音源の再配布は規約でできないため、入手先だけを記します）。公開リポジトリなので、トークンやアカウント ID も書きません。
 
+## 企画と台本（plan.md、script.md）
+
+企画書と台本は、スキル [`video-script`](../.agents/skills/video-script/SKILL.md) のフォーマットで書きます。中身は企画と台本の段階で勘太さんと詰め、台本は `script_check.py` でエラー 0 にしてから依頼します。
+
 ## 実装の依頼（ryo_request.md）
 
 りょうへの実装依頼は [REQUEST_GUIDE.md](REQUEST_GUIDE.md) に沿って書きます。渡すのは台本と依頼文（あれば実務パートの `.drawio.svg`）で、各シーンの画面と図の設計（`ryo/design.json`）はりょうが台本から書きます。台本の写しや、スキルにある共通の条件は依頼文に入れません。
