@@ -3,9 +3,17 @@
 Why: video04's review found a placeholder in the credits text, a missing BGM config and stale script text, none of which
 hyperframes check or overflow_check can see. Everything that can be judged mechanically is judged here, so nobody has to open an image for it.
 Also validates the optional per-line figure cues in ryo/design.json (scenes[].figure_cues, summary_switch_line): see videos/REQUEST_GUIDE.md.
-Usage: python3 content_check.py [videoDir] [--stage devin|box] [--review]     (videoDir = folder holding project/; default: cwd)
+Usage: python3 content_check.py [videoDir] [--stage devin|pre-render|pre-upload] [--review]     (videoDir = folder holding project/; default: cwd)
   --stage devin (default): checks that need only what Devin delivers (project/, script.md, optional bgm_playlist.json).
-  --stage box   : also requires bgm_playlist.json, credits that match it, the BGM bed and every voice wav on disk with the right durations.
+  --stage pre-render     : box, before the full render. Also requires bgm_playlist.json, credits that match it, the BGM bed and every
+                           voice wav with the right durations, every asset index.html references, START!! placements, voice settings,
+                           chapter structure, no set number in script.md / voice/all_lines.json, and the workspace rules below
+                           (0 full renders yet). "box" is accepted as an old name for this stage.
+  --stage pre-upload     : box, before the upload. pre-render plus youtube_description.txt (credits, chapters == timeline), thumbnail,
+                           and at most 1 full render.
+  Workspace rules (pre-render / pre-upload; videoDir's parent folder holds videoNN-*/ and bgm/): full renders per video
+  (+1 per line "YYYY-MM-DD reason" in videoNN/rerender_ok.txt the owner approved), at most 1 full + 1 trial video in this video,
+  no video/asset files left in older videos, nothing in bgm/samples, the BGM pool, START!! jingle and older videos' texts kept.
   --review      : also requires ryo/review.md (Devin's review log) in the format the request asks for, plus retrospective.md.
 Exit: 0 = no errors, 1 = errors, 2 = could not run. Read-only. stdlib only (ffprobe is optional; used for non-PCM audio).
 Output: one line per finding "ERROR <rule> <where>: <message>", last line "content_check: ...".
@@ -24,7 +32,7 @@ PLACEHOLDER = re.compile(
     r"TODO|TBD|FIXME|XXX|lorem ipsum|(?i:placeholder|dummy)|ダミー|プレースホルダ|サンプルテキスト|(?:あと|後)で差し替|差し替え(?:待ち|予定)|確定後|"
     r"[（(\[【]仮[）)\]】]|仮文|仮テキスト|仮タイトル|仮の(?:曲|文|テキスト|タイトル)|[○〇□■]{2,}|\?\?\?|ここに.{0,12}(?:入れる|入る|書く)|依頼予定|作成予定|未作成")
 STALE_SCRIPT = re.compile(r"依頼予定|作成予定|未作成|作成中")  # script.md only: a work-in-progress status left in the script (video04: 「draw.io に依頼予定」)
-SET_NUMBER = re.compile(r"セット\s*[0-9０-９]+|\bset\s*[0-9０-９]+\b", re.IGNORECASE)  # rendered/published text only: quiz-set ids are internal bookkeeping
+SET_NUMBER = re.compile(r"(?<![/A-Za-z0-9_])(?:セット|set)\s*[0-9０-９]+(?![A-Za-z0-9_])", re.IGNORECASE)  # quiz-set ids are internal bookkeeping
 
 def jload(p, rule="load"):
     try:
@@ -35,7 +43,7 @@ def jload(p, rule="load"):
 def squash(s):
     return re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", s))
 
-def wav_seconds(p):
+def media_seconds(p):
     try:
         with wave.open(str(p)) as w:
             return w.getnframes() / w.getframerate()
@@ -60,12 +68,157 @@ def png_size(p):
 def rect4(v):
     return isinstance(v, list) and len(v) == 4 and all(isinstance(x, (int, float)) for x in v) and v[2] > 0 and v[3] > 0
 
+VIDEO_EXT = {".mp4", ".mov", ".webm", ".mkv"}
+AUDIO_EXT = {".wav", ".mp3", ".ogg", ".m4a", ".flac"}
+TRIAL_NAME = re.compile(r"trial|preview|sample", re.I)
+JINGLE = Path("bgm/sfx/opentracks/2355/track1.mp3")  # Regu『START!!』, fixed by RULES.md
+
+def video_no(p):
+    m = re.match(r"video(\d+)", p.name)
+    return int(m.group(1)) if m else None
+
+def video_files(v):
+    return [p for p in v.rglob("*") if p.suffix.lower() in VIDEO_EXT and "node_modules" not in p.parts]
+
+def render_outputs(v):
+    """{output file name: seconds} from the render logs (they survive deleting the mp4) plus video files on disk."""
+    out = {}
+    for log in sorted((v / "renders").glob("*.log")):
+        for m in re.finditer(r"◇\s+(\S+\.(?:mp4|mov|webm))\n\s+[\d.]+ MB · ([^\n]*?video)", log.read_text(errors="replace")):
+            d = re.search(r"(?:(\d+)m\s*)?([\d.]+)s video", m.group(2))
+            if d: out[Path(m.group(1)).name] = int(d.group(1) or 0) * 60 + float(d.group(2))
+    for p in video_files(v):
+        out.setdefault(p.name, media_seconds(p))
+    return out
+
+def is_trial(name, seconds):
+    return bool(TRIAL_NAME.search(name)) or (seconds is not None and seconds < 300)
+
+def check_workspace(V, stage):
+    """Rules about the box workspace (V.parent): render count, leftover files, shared BGM files, kept texts."""
+    root, n = V.parent, video_no(V)
+    outs = render_outputs(V)
+    full = sorted(k for k, d in outs.items() if not is_trial(k, d))
+    ok = V / "rerender_ok.txt"
+    extra = len([l for l in ok.read_text(encoding="utf-8").splitlines() if l.strip()]) if ok.is_file() else 0
+    limit = (0 if stage == "pre-render" else 1) + extra
+    if len(full) > limit:
+        err("render_count", V.name, f"{len(full)} full render(s) ({', '.join(full)}); limit at {stage} is {limit} (one more per line the owner approved in rerender_ok.txt)")
+    vids = video_files(V)
+    trial = [p.name for p in vids if is_trial(p.name, outs.get(p.name))]
+    kept = [p.name for p in vids if p.name not in trial]
+    if len(kept) > 1 or len(trial) > 1:
+        err("leftovers", V.name, f"keep at most 1 full and 1 trial video: full {kept}, trial {trial}")
+    older = sorted((p for p in root.iterdir() if p.is_dir() and p != V and video_no(p) is not None and n is not None and video_no(p) < n), key=video_no)
+    for o in older:
+        assets = o / "project" / "assets"
+        left = video_files(o) + ([p for p in assets.rglob("*") if p.is_file()] if assets.is_dir() else [])
+        if left:
+            err("leftovers", o.name, f"{len(left)} video/asset file(s) left in an older video, e.g. {[str(p.relative_to(o)) for p in left[:2]]}")
+    samples = root / "bgm" / "samples"
+    left = [p.name for p in samples.rglob("*") if p.suffix.lower() in AUDIO_EXT] if samples.is_dir() else []
+    if left:
+        err("shared_files", "bgm/samples", f"sample audio left: {left[:5]}")
+    if not list((root / "bgm" / "opentracks").glob("*/track*.mp3")):
+        err("shared_files", "bgm/opentracks", "the BGM pool is empty or missing")
+    if not (root / JINGLE).is_file():
+        err("shared_files", str(JINGLE), "the START!! jingle is missing")
+    for o in older + [V]:
+        names = ["script.md", "build-notes.md"] + (["youtube_description.txt"] if o != V or stage == "pre-upload" else [])
+        for name in names:
+            if not (o / name).is_file():
+                err("shared_files", f"{o.name}/{name}", "missing (scripts, build notes and descriptions are kept)")
+
+def check_box_video(V, P, built, stage):
+    """Per-video rules box checks before the render / upload."""
+    for rel in ("script.md", "voice/all_lines.json"):  # the rendered/published files are already scanned above
+        f = V / rel
+        if f.is_file():
+            for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                for m in SET_NUMBER.finditer(line):
+                    err("set_number", f"{rel}:{i}", f"「{m.group(0)}」 … quiz-set numbers are internal and must not appear in the title or narration")
+    for rel in ("script.md", "voice/synth.py", "voice/all_lines.json"):
+        if not (V / rel).is_file(): err("inputs", rel, "missing")
+    index = P / "index.html"
+    t = index.read_text(encoding="utf-8", errors="replace")
+    refs = {r.split("?")[0].split("#")[0] for r in set(re.findall(r'(?:src|href)=["\']([^"\']+)["\']', t)) | set(re.findall(r'url\(["\']?([^"\')]+)', t))
+            if not r.startswith(("http", "data:"))}
+    miss = sorted(r for r in refs if r and not (P / r).exists())
+    if miss: err("inputs", "project/index.html", f"{len(miss)} referenced file(s) missing, e.g. {miss[:3]}")
+    # START!! plays in full at every answer reveal
+    nq = max([int(m.group(1)) for c in built.get("chapters", []) for m in [re.match(r"Q(\d+)(?:[ ：]|$)", c.get("title", ""))] if m] or [0])
+    sp = V / "sting_plan.json"
+    if not sp.is_file():
+        err("sting", "sting_plan.json", "missing (videos with bgm_playlist.json play START!! at each answer)")
+    else:
+        pl = jload(sp).get("placements", [])
+        if len(pl) != max(nq, 5): err("sting", "sting_plan.json", f"{len(pl)} placements; expected one per question ({max(nq, 5)})")
+        for x in pl:
+            if x.get("play_s", 0) < 16.0: err("sting", "sting_plan.json", f"{x.get('scene_id')}: play_s {x.get('play_s')} < 16 (START!! must play in full)")
+            if x.get("clipped_for_next"): err("sting", "sting_plan.json", f"{x.get('scene_id')}: clipped by the next scene")
+    # narration voice: ずんだもん (speaker 3) at speed 1.32
+    sy = V / "voice" / "synth.py"
+    if sy.is_file():
+        st = sy.read_text(encoding="utf-8", errors="replace")
+        sk, sd = re.search(r"SPEAKER\s*=\s*(\d+)", st), re.search(r"SPEED\s*=\s*([\d.]+)", st)
+        if not (sk and sd and sk.group(1) == "3" and abs(float(sd.group(1)) - 1.32) < 0.01):
+            err("voice_settings", "voice/synth.py", f"SPEAKER={sk and sk.group(1)} SPEED={sd and sd.group(1)}; use ずんだもん (3) at 1.32")
+    # structure: タイトル first, 事前学習 before Q1, Q1..QN (N >= 5) each with 正解 in order, まとめ last, ｜ in the title
+    titles = [c["title"] for c in built.get("chapters", [])]
+    where = "project/timeline.built.json chapters"
+    if not titles or "タイトル" not in titles[0]: err("structure", where, "the first chapter is not タイトル")
+    if not titles or "まとめ" not in titles[-1]: err("structure", where, "the last chapter is not まとめ")
+    first_q = next((i for i, x in enumerate(titles) if x.startswith("Q1")), None)
+    if first_q is None or not any("事前学習" in x for x in titles[:first_q + 1]): err("structure", where, "no 事前学習 chapter before Q1")
+    qnums = [int(m.group(1)) for x in titles for m in [re.match(r"Q(\d+)(?:[ ：]|$)", x)] if m]
+    if nq < 5: err("structure", where, f"fewer than 5 questions (found {nq})")
+    for q in range(1, max(nq, 5) + 1):
+        if not any(re.match(rf"Q{q}[ ：]", x) for x in titles): err("structure", where, f"Q{q} missing")
+        if not any(re.match(rf"Q{q} 正解", x) for x in titles): err("structure", where, f"Q{q} 正解 missing")
+    if any(b < a for a, b in zip(qnums, qnums[1:])): err("structure", where, "question chapters are out of order")
+    if built.get("chapters") and built["chapters"][0].get("mmss") != "0:00": err("structure", where, "the first chapter does not start at 0:00")
+    title = None
+    if (V / "youtube.md").is_file():
+        m = re.search(r"## タイトル\s+(.+)", (V / "youtube.md").read_text(encoding="utf-8")); title = m.group(1) if m else ""
+    elif (V / "script.md").is_file():
+        m = re.search(r"タイトル（承認済み）:\s*\*\*(.+?)\*\*", (V / "script.md").read_text(encoding="utf-8")); title = m.group(1) if m else ""
+    if not title or "｜" not in title: err("structure", "youtube.md / script.md", "title not found or has no ｜")
+    # description: chapters == timeline, every BGM (+ START!! + VOICEVOX) credited, no extra BGM lines
+    d = V / "youtube_description.txt"
+    if d.is_file():
+        desc = d.read_text(encoding="utf-8")
+        lines = [l for l in desc.splitlines() if re.match(r"\d+:\d\d ", l)]
+        want = [f'{c["mmss"]} {c["title"]}' for c in built.get("chapters", [])]
+        if lines != want:
+            diff = next((f"「{a}」 vs timeline 「{b}」" for a, b in zip(lines, want) if a != b), f"{len(lines)} vs {len(want)} chapters")
+            err("structure", "youtube_description.txt", f"chapters differ from timeline.built.json: {diff}")
+        pl = V / "bgm_playlist.json"
+        credits = [i["credit"] for i in jload(pl).get("items", [])] if pl.is_file() else []
+        if sp.is_file() and jload(sp).get("credit"): credits.append(jload(sp)["credit"])
+        for c in credits + ["VOICEVOX:ずんだもん"]:
+            if c not in desc: err("description_credits", "youtube_description.txt", f"「{c[:50]}」 missing")
+        for l in desc.splitlines():
+            if l.startswith("BGM") and l not in credits: err("description_credits", "youtube_description.txt", f"「{l[:50]}」 is not in bgm_playlist.json / sting_plan.json")
+    elif stage == "pre-upload":
+        err("structure", "youtube_description.txt", "missing")
+    if stage == "pre-upload":
+        png = V / "thumbnail.png"
+        if not png.is_file():
+            err("thumbnail", "thumbnail.png", "missing")
+        else:
+            size = png_size(png)
+            if size != (1280, 720): err("thumbnail", "thumbnail.png", f"{'not a PNG' if size is None else '%dx%d' % size}; must be a 1280x720 PNG")
+            if png.stat().st_size > 2 * 1024 * 1024: err("thumbnail", "thumbnail.png", f"{png.stat().st_size / 1048576:.2f}MB > 2MB")
+        if not (V / "thumbnail.json").is_file(): err("thumbnail", "thumbnail.json", "missing")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video", nargs="?", default=".")
-    ap.add_argument("--stage", choices=["devin", "box"], default="devin")
+    ap.add_argument("--stage", choices=["devin", "pre-render", "pre-upload", "box"], default="devin")
     ap.add_argument("--review", action="store_true")
     a = ap.parse_args()
+    if a.stage == "box": a.stage = "pre-render"
+    box = a.stage != "devin"
     V = Path(a.video).resolve(); P = V / "project"
     for n in ("index.html", "timeline.config.json", "timeline.built.json", "audio_meta.json"):
         if not (P / n).exists():
@@ -116,12 +269,12 @@ def main():
                 err("bgm_config", "project/index.html", f"<audio id=\"bgm\"> src {s and s.group(1)!r} != config bgm.src {src!r}")
             if not d or abs(float(d.group(1)) - built["total_s"]) > 0.05:
                 err("bgm_config", "project/index.html", f"<audio id=\"bgm\"> data-duration {d and d.group(1)} != timeline total {built['total_s']}")
-        if a.stage == "box" and isinstance(src, str):
+        if box and isinstance(src, str):
             f = P / src
             if not f.is_file() or f.stat().st_size == 0:
                 err("bgm_file", f"project/{src}", "BGM file missing or empty")
             else:
-                s = wav_seconds(f)
+                s = media_seconds(f)
                 if s is None: err("bgm_file", f"project/{src}", "could not read the BGM duration")
                 elif s < built["total_s"] - 0.5: err("bgm_file", f"project/{src}", f"BGM is {s:.1f}s but the video is {built['total_s']:.1f}s")
     checks.append("bgm")
@@ -130,7 +283,7 @@ def main():
     pl = V / "bgm_playlist.json"
     crd = P / "compositions" / "crd.html"
     if not pl.exists():
-        if a.stage == "box": err("credits", "bgm_playlist.json", "missing (the credits cannot be checked)")
+        if box: err("credits", "bgm_playlist.json", "missing (the credits cannot be checked)")
     elif not crd.exists():
         err("credits", "project/compositions/crd.html", "credits scene missing")
     else:
@@ -179,12 +332,12 @@ def main():
         want = (u["start"] + u["dur"] - b["start"]) if u else b["dur"]
         if abs(float(st.group(1)) - b["start"]) > 0.01 or abs(float(du.group(1)) - want) > 0.01:
             err("timeline", b["id"], f"index.html start/duration {st.group(1)}/{du.group(1)} != timeline.built.json {b['start']}/{round(want, 3)}")
-    if a.stage == "box":
+    if box:
         bad = 0
         for lid, v in voices.items():
             f = P / v.get("path", "")
             if not f.is_file(): err("voice_file", f"project/{v.get('path')}", "voice wav missing"); bad += 1; continue
-            s = wav_seconds(f)
+            s = media_seconds(f)
             if s is None or abs(s - v["duration_s"]) > 0.05:
                 err("voice_file", f"project/{v['path']}", f"wav is {s and round(s, 3)}s but audio_meta.json says {v['duration_s']}s")
     checks.append("timeline")
@@ -245,6 +398,11 @@ def main():
                     err("figure_cue", where, f"highlight {h} is not inside camera {c}")
         checks.append("figure_cue")
 
+    if box:
+        check_box_video(V, P, built, a.stage)
+        check_workspace(V, a.stage)
+        checks.append("box")
+
     # R-REV Devin's review log: ryo/review.md has a row per scene (| id | OK or 直した | note |) and the script results
     if a.review:
         rv = V / "ryo" / "review.md"
@@ -255,7 +413,7 @@ def main():
             rows = {m.group(1): m.group(2) for m in re.finditer(r"^\|\s*([A-Za-z0-9_-]+)\s*\|\s*(OK|直した)\s*\|(.*)$", t, re.M)}
             miss = [i for i in cfg_ids if i not in rows]
             if miss: err("review", "ryo/review.md", f"{len(miss)} scene(s) without a row ( | id | OK または 直した | メモ | ): {', '.join(miss[:8])}{' …' if len(miss) > 8 else ''}")
-            for key in ("content_check: exit 0", "overflow_check: exit 0", "layout_check: exit 0", "rule_check: exit 0", "hyperframes check: エラー 0 件"):
+            for key in ("content_check: exit 0", "overflow_check: exit 0", "layout_check: exit 0", "hyperframes check: エラー 0 件"):
                 if key not in t: err("review", "ryo/review.md", f"line 「{key}」 missing")
         checks.append("review")
 

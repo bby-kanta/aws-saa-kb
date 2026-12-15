@@ -114,12 +114,11 @@ permissions:
 
 チェックスクリプトは、このスキルの `scripts/` にあるものをリポジトリのルートから使います。動画フォルダに写しがあっても使いません。スクリプトは書き換えません（誤検出だと思ったら直さずに報告します）。
 
-1. **A. スクリプトを全部通す**: 次の5つを実行し、1つでもエラーが出たら直して5つとも最初からやり直します。エラー 0 件になるまで push しません。
+1. **A. スクリプトを全部通す**: 次の4つを実行し、1つでもエラーが出たら直して4つとも最初からやり直します。エラー 0 件になるまで push しません。
    - `project/` で `npx hyperframes check`
    - `node .agents/skills/ryo-hyperframes/scripts/overflow_check.mjs videos/<video-slug>/project`（文字のはみ出し、同じ種類の箱の重なり、画面外）
    - `python3 .agents/skills/ryo-hyperframes/scripts/content_check.py videos/<video-slug> --review`（仮文、BGM 設定、クレジット、字幕と台本の一致、尺、レビュー記録の形式）
-   - `python3 .agents/skills/ryo-hyperframes/scripts/layout_check.py videos/<video-slug>/project`（draw.io 図の大きさ、線の向き、カメラ矩形と `.v-hl` が画像の内側にあるか）
-   - `node .agents/skills/ryo-hyperframes/scripts/rule_check.mjs videos/<video-slug>/project`（ズームと `.v-hl`、シーン終わりの 1 倍、カメラの速さ、図の横の要約カード、23px。box 側の描画前チェック R12〜R14・R17・R18 と同じ観点。長編では数分かかる）
+   - `python3 .agents/skills/ryo-hyperframes/scripts/layout_check.py videos/<video-slug>/project`（draw.io 図の大きさ、線の向き、カメラ矩形と `.v-hl` が画像の内側にあるか。タイムラインから、ズーム 2 倍まで、1.2 倍を超えている間の `.v-hl`、カメラ移動 0.8 秒以上、パネルが消える前の 1 倍、23px、図の横の要約カード）
 2. **B. 全シーンを見る**: `project/` で `npx hyperframes@<package.json のバージョン> snapshot --review`（各シーンの頭+0.3秒と中間、カット前後）を撮り、さらにシーンごとに `snapshot --composition <シーンid> --frames 5` を撮ります。コンタクトシートは**全シーン分**見ます。
 3. **C. 怪しいコマは個別に開く**: 文字が小さい・近い・切れていそう、図が欠けている、枠の位置、シーンのつなぎ目、空白の大きい画面などは、個別のコマを開いて拡大します（`snapshot --at <秒> --zoom <セレクタ>`）。
 4. **D. 画面を見る**: `references/diagram-rules.md` の「見て確かめるチェックリスト」を全シーンに使います。
@@ -131,8 +130,12 @@ permissions:
    - 先頭に、コンタクトシートの枚数と、個別に開いたコマの枚数。
    - 全シーンの表（1シーン1行）: `| シーンid | OK または 直した | メモ（見たこと、直した内容） |`。2列目は **OK** か **直した** のどちらか1語。
    - 表の下に、直せなかったこと・迷ったこと・勘太さんに伝えたい懸念（なければ「なし」）。
-   - 最後に、実際に実行した結果で次の5行: `content_check: exit 0` / `overflow_check: exit 0` / `layout_check: exit 0` / `rule_check: exit 0` / `hyperframes check: エラー 0 件`。
+   - 最後に、実際に実行した結果で次の4行: `content_check: exit 0` / `overflow_check: exit 0` / `layout_check: exit 0` / `hyperframes check: エラー 0 件`。
    - 書いたら `content_check.py --review` をもう一度実行し、エラー 0 件を確かめます。
+
+## box でのチェック
+
+フルレンダー前とアップロード前に box で行うチェックは、上の A と同じスクリプトに `content_check.py --stage pre-render|pre-upload` を足したものです。手順は `videos/README.md` の「box でのチェック」にあります。
 
 ## レンダリング後のレビュー（MP4 を作ったとき）
 
