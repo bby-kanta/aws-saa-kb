@@ -77,7 +77,9 @@ def load_mxfile(path: pathlib.Path) -> ET.Element:
 
 def decode_compressed_diagram(data: str) -> ET.Element | None:
     try:
-        compressed = base64.b64decode(data.strip())
+        encoded = data.strip()
+        encoded += "=" * (-len(encoded) % 4)
+        compressed = base64.b64decode(encoded)
         inflated = zlib.decompress(compressed, -15).decode("utf-8")
         return ET.fromstring(urllib.parse.unquote(inflated))
     except Exception:
@@ -227,6 +229,7 @@ def collect_files(args: argparse.Namespace) -> list[pathlib.Path]:
         path = pathlib.Path(raw)
         if path.is_dir():
             files.extend(sorted(path.glob("*.drawio.svg")))
+            files.extend(sorted(path.glob("*.drawio")))
         elif path.exists():
             files.append(path)
         else:
