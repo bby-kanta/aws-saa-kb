@@ -57,7 +57,7 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 
 ## 台本精査
 
-動画制作（HyperFrames 実装、音声合成、レンダリング）へ入る前に、`script.md` を全体通読して内容を精査します。章立てと尺、問題・正解・深掘りの順序、数字や CIDR、サービス名、選択肢、図の出し分け、TODO・ダミー・個人名・セット番号の残りを確認します。問題があれば制作へ進まず、台本の修正方針と影響範囲を先に報告します。HyperFrames 実装での具体的な確認観点は `.agents/skills/ryo-hyperframes/SKILL.md` の「台本精査」に従います。
+実装だけでなく、音声合成やレンダリングに入る前にも `script.md` を全部読んで内容を確かめます。確かめる観点は `.agents/skills/ryo-hyperframes/SKILL.md` の手順 4「台本精査」と同じです。問題があれば制作に進まず、直し方と影響範囲を先に報告します。
 
 ## BGM 候補
 

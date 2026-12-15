@@ -47,11 +47,11 @@ cases.append(("caption differs from script.md", lambda d: jedit(d, "project/time
 cases.append(("stale 依頼予定 in script.md", lambda d: edit(d, "script.md", lambda t: t + "\n- 構成図はdraw.ioに依頼予定\n"), [], {"stale_script"}, 1))
 cases.append(("audio_meta duration changed", lambda d: jedit(d, "project/audio_meta.json", lambda j: j["voices"][0].update(duration_s=j["voices"][0]["duration_s"] + 1)), [], {"timeline"}, 1))
 cases.append(("scene start in index.html shifted", lambda d: edit(d, "project/index.html", lambda t: re.sub(r'(data-composition-id="%s"[^>]*?data-start=")([\d.]+)' % sid, lambda m: m.group(1) + str(float(m.group(2)) + 1), t, count=1) if re.search(r'data-composition-id="%s"[^>]*?data-start="' % sid, t) else re.sub(r'(data-start=")([\d.]+)("[^>]*data-composition-id="%s")' % sid, lambda m: m.group(1) + str(float(m.group(2)) + 1) + m.group(3), t, count=1)), [], {"timeline"}, 1))
-cases.append(("review log missing", lambda d: None, ["--review"], {"review"}, 1))
+cases.append(("review log missing", lambda d: (d / "ryo" / "review.md").unlink(missing_ok=True), ["--review"], {"review"}, 1))  # 元の動画に review.md があっても消して確かめる
 def good_review(d):
     (d / "ryo").mkdir(exist_ok=True)
     rows = "\n".join(f"| {s['id']} | OK | 見た |" for s in cfg["scenes"])
-    (d / "ryo" / "review.md").write_text("# review\n\n| シーン | 結果 | メモ |\n|---|---|---|\n" + rows + "\n\ncontent_check: exit 0\noverflow_check: exit 0\nlayout_check: exit 0\nhyperframes check: エラー 0 件\n", encoding="utf-8")
+    (d / "ryo" / "review.md").write_text("# review\n\n| シーン | 結果 | メモ |\n|---|---|---|\n" + rows + "\n\ncontent_check: exit 0\noverflow_check: exit 0\nlayout_check: exit 0\nrule_check: exit 0\nhyperframes check: エラー 0 件\n", encoding="utf-8")
     (d / "retrospective.md").write_text("# 振り返り\n\n## 時間がかかった作業\n- なし\n\n## 台本・設計へのフィードバック\n- なし\n\n## ルール・手順へのフィードバック\n- なし\n\n## 実装・レビューで詰まった点\n- なし\n\n## box 側の気づき（音声・BGM・レンダー・公開）\n- 未実施\n", encoding="utf-8")
 cases.append(("review log complete", good_review, ["--review"], set(), 0))
 def no_retrospective(d):
@@ -71,6 +71,27 @@ if has_assets:
     cases.append(("box stage, BGM bed deleted", lambda d: os.unlink(d / "project" / "assets" / "bgm" / "bed.wav"), ["--stage", "box"], {"bgm_file"}, 1))
     cases.append(("box stage, a voice wav deleted", lambda d: os.unlink(d / "project" / "assets" / "voice" / (lid + ".wav")), ["--stage", "box"], {"voice_file"}, 1))
     cases.append(("box stage, playlist missing", lambda d: os.unlink(d / "bgm_playlist.json"), ["--stage", "box"], {"credits"}, 1))
+
+# ryo/design.json の行ごとの図の指定（R-CUE）
+diag_dir = src / "project" / "assets" / "diagrams"
+diagrams = sorted(diag_dir.glob("*.png")) if diag_dir.is_dir() else []
+cue_scene = next((sc for sc in cfg["scenes"] if sc.get("lines")), None)
+if diagrams and cue_scene and (src / "ryo" / "design.json").is_file():
+    def with_cue(**cue):
+        def mut(d):
+            p = d / "ryo" / "design.json"
+            data = json.loads(p.read_text(encoding="utf-8"))
+            base = {"lines": cue_scene["lines"][:1], "figure": diagrams[0].name, "camera": [0, 0, 100, 100], "highlight": [10, 10, 50, 50]}
+            base.update(cue)
+            for sc in data["scenes"]:
+                if sc.get("id") == cue_scene["id"]: sc["figure_cues"] = [base]
+            p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        return mut
+    cases.append(("figure cue, valid", with_cue(), [], set(), 0))
+    cases.append(("figure cue, unknown line", with_cue(lines=["no-such-line"]), [], {"figure_cue"}, 1))
+    cases.append(("figure cue, missing figure", with_cue(figure="no-such.png"), [], {"figure_cue"}, 1))
+    cases.append(("figure cue, camera past the image", with_cue(camera=[0, 0, 100000, 100]), [], {"figure_cue"}, 1))
+    cases.append(("figure cue, highlight outside camera", with_cue(highlight=[500, 500, 50, 50]), [], {"figure_cue"}, 1))
 
 bad = 0
 for c in filter(None, cases):

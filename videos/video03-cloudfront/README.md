@@ -109,5 +109,5 @@ CloudFront に WAF を付けても、オリジンに直接アクセスできて�
 4. `python3 voice/synth.py` で行ごとの wav を `project/assets/voice/` に出す。
 5. `cd project` で `python3 tools/make_config.py` → `python3 tools/make_audio_request.py` → HyperFrames の音声付け（`audio_request.json` → `audio_meta.json`）→ `python3 tools/scenes_v4.py` → `python3 tools/build.py`。
 6. 共有ツールで `../../tools/place_stings.py --video ..` → `../../tools/make_bgm.py --video ..` → もう一度 `python3 tools/build.py`。
-7. `npx --yes hyperframes@0.10.15 check` のあと、レンダー前のチェックスクリプト `python3 /workspace/bot-ci/toshimitsu_check.py --stage pre-render` を通し、`render`。
+7. `npx --yes hyperframes@0.10.15 check` のあと、box 側の描画前チェック（`/workspace/bot-ci/` のスクリプトを `--stage pre-render` で実行）を通し、`render`。
 8. `python3 verify.py`、`python3 verify_sting_mp4.py`、`python3 make_youtube.py`。

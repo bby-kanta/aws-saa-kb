@@ -4,7 +4,7 @@
 - 前回の再構築版: https://youtu.be/HuEUIFI-ukQ（非公開、2026-12-15 アップ）
 - 旧版: https://youtu.be/xxKSO-Z9ggE（公開、2026-12-14 アップ）
 - 尺: 46:52（1920×1080、30 fps）。VPC ネットワーク基礎の特別回（出題セットに紐づかない。オリジナル問題 Q1〜Q5 と、過去の出題から Q6〜Q11）
-- 元にした素材: 勉強 Bot（てつや）の特別レッスン「VPC ネットワーク基礎」（[topics/vpc-basics.md](../../topics/vpc-basics.md)）、図 Bot（虫眼鏡）の 2026-12-12〜13 の会話。出典の一覧は [sources.md](sources.md)
+- 元にした素材: 勉強 Bot の特別レッスン「VPC ネットワーク基礎」（[topics/vpc-basics.md](../../topics/vpc-basics.md)）、質問窓口 Bot の 2026-12-12〜13 の会話。出典の一覧は [sources.md](sources.md)
 - 初版制作日: 2026-12-13（JST）、再構築版アップ日時: 2026-12-15 08:26（JST）、draw.io 修正版公開日: 2026-12-15（JST）。サムネイルは [thumbnail.png](thumbnail.png)
 - 説明欄: YouTube の上限（5000 バイト）に収めるため、[youtube_description.txt](youtube_description.txt) から「この動画で分かること」を短くし、参考リンクを1行にした版 [youtube_description_upload.txt](youtube_description_upload.txt) を実際にアップしました。チャプターとクレジットは同じです
 

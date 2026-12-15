@@ -21,6 +21,9 @@ UNMARKED_LINE = OK.replace('<path id="a1" d="M100 100 L300 100 L300 240 L500 240
 ALLOWED_DIAGONAL = DIAGONAL.replace('marker-end="url(#a)"', 'marker-end="url(#a)" data-allow-diagonal="true" data-diagonal-reason="直角経路が接続先をまたぐため"')
 MISSING_REASON = DIAGONAL.replace('marker-end="url(#a)"', 'marker-end="url(#a)" data-allow-diagonal="true"')
 VALUELESS_ALLOW = DIAGONAL.replace('marker-end="url(#a)"', 'marker-end="url(#a)" data-allow-diagonal data-diagonal-reason="直角経路が接続先をまたぐため"')
+CAM_OK = OK.replace('<div class="cam"><img src="assets/diagrams/example.png"></div>', '<div class="cam" id="c1"><img src="assets/diagrams/example.png" width="1600" height="800"><div class="v-hl" id="h1" style="left:100px;top:100px;width:400px;height:300px"></div></div>') + '<script>tl.to("#c1", { ...camP([100, 100, 800, 400], 1840, 790, 1600, 800), duration: 0.9 }, 1);</script>'
+CAM_OUT = CAM_OK.replace("camP([100, 100, 800, 400]", "camP([100, 500, 800, 400]")
+HL_OUT = CAM_OK.replace("left:100px;top:100px;width:400px;height:300px", "left:1300px;top:100px;width:400px;height:300px")
 YES_ALLOW = DIAGONAL.replace('marker-end="url(#a)"', 'marker-end="url(#a)" data-allow-diagonal="yes" data-diagonal-reason="直角経路が接続先をまたぐため"')
 
 cases = [
@@ -33,6 +36,9 @@ cases = [
     ("diagonal exception without a reason", MISSING_REASON, 1, {"diagonal_arrow"}),
     ("valueless diagonal allowance", VALUELESS_ALLOW, 1, {"diagonal_arrow"}),
     ("non-true diagonal allowance", YES_ALLOW, 1, {"diagonal_arrow"}),
+    ("camera and highlight inside the image", CAM_OK, 0, set()),
+    ("camera rect past the image", CAM_OUT, 1, {"rect_outside_image"}),
+    ("highlight past the image", HL_OUT, 1, {"rect_outside_image"}),
 ]
 
 bad = 0

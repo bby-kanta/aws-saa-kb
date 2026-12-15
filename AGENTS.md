@@ -4,24 +4,24 @@
 
 ## 登場人物
 
-| 名前 | だれか | 主な作業 | 動く場所 |
-|---|---|---|---|
-| 勘太さん | 学習者。KB の持ち主 | 学習、依頼、最終 OK | — |
-| てつや | 勉強 Bot | 出題・採点・レッスン、KB の更新 | box |
-| 虫眼鏡 | AWS の質問窓口・図 Bot | 質問への回答、構成図、KB の更新 | box |
-| としみつ | 動画 Bot | 動画の企画・台本・依頼文、音声・BGM・レンダー・公開 | box |
-| りょう | 実装担当（Devin CLI） | 依頼された構成図と動画の実装。KB の運用ルールは使わない | 勘太さんの Mac |
+| 呼び方 | 主な作業 | 動く場所 |
+|---|---|---|
+| 勘太さん | 学習者。KB の持ち主。依頼と最終 OK | — |
+| 勉強 Bot | 出題・採点・レッスン、KB の更新 | box |
+| 質問窓口 Bot | AWS の質問への回答、draw.io の構成図、KB の更新 | box |
+| 動画 Bot | 動画の企画・台本・依頼文、音声・BGM・レンダー・公開 | box |
+| りょう | 依頼された構成図と動画の実装（Devin CLI）。KB の運用ルールは使わない | 勘太さんの Mac |
 
-box は bot たちが動く Linux の作業環境です（`/home/box/`、`/workspace/`）。
+box は Bot たちが動く Linux の作業環境です（`/home/box/`、`/workspace/`）。過去の制作記録では、box の Bot を個別の名前で呼んでいます（勉強 Bot＝てつや、質問窓口 Bot＝虫眼鏡、動画 Bot＝としみつ）。
 
 ## 役割ごとに読むもの
 
 | 役割 | 読むもの |
 |---|---|
-| KB を読み書きする（てつや、虫眼鏡） | このファイル全部 |
-| 構成図を描く（りょう、虫眼鏡） | `.agents/skills/ryo-aws-diagram/references/RULES.md`（りょうはスキル `ryo-aws-diagram`） |
+| KB を読み書きする（勉強 Bot、質問窓口 Bot） | このファイル全部 |
+| 構成図を描く（りょう、質問窓口 Bot） | `.agents/skills/ryo-aws-diagram/references/RULES.md`（りょうはスキル `ryo-aws-diagram`） |
 | 動画を実装する（りょう） | スキル `ryo-hyperframes` |
-| 動画を企画し、依頼文を書く（としみつ） | `videos/README.md`、`videos/REQUEST_GUIDE.md` |
+| 動画を企画し、依頼文を書く（動画 Bot） | `videos/README.md`、`videos/REQUEST_GUIDE.md` |
 
 ## フォルダ構成
 
@@ -49,7 +49,7 @@ box は bot たちが動く Linux の作業環境です（`/home/box/`、`/works
 | スキル | 使うとき | 要点 |
 |---|---|---|
 | `.agents/skills/ryo-aws-diagram/SKILL.md` | AWS 構成図の作成を依頼されたとき | 出力は `~/aws-diagrams/<依頼名>/` に限定し、KB の変更・コミット・push はしない。描き方の正本は `references/RULES.md` |
-| `.agents/skills/ryo-hyperframes/SKILL.md` | `videos/<video-slug>/ryo_request.md` で HyperFrames 実装を依頼されたとき | 指定ブランチで対象動画フォルダ内だけを編集し、4つのチェックと全シーンの見た目レビューを済ませてから指定ブランチだけを push する。画面と図のルールは `references/diagram-rules.md` |
+| `.agents/skills/ryo-hyperframes/SKILL.md` | `videos/<video-slug>/ryo_request.md` で HyperFrames 実装を依頼されたとき | 指定ブランチで対象動画フォルダ内だけを編集し、5つのチェックと全シーンの見た目レビューを済ませてから指定ブランチだけを push する。画面と図のルールは `references/diagram-rules.md` |
 
 ## 読む順番
 1. `index.md`：全体の状況、苦手トピック一覧、次の復習。

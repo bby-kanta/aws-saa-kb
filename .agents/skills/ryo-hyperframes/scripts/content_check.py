@@ -2,6 +2,7 @@
 """HyperFrames content check: leftover placeholders, BGM config, credits, narration/caption consistency, timeline, review log.
 Why: video04's review found a placeholder in the credits text, a missing BGM config and stale script text, none of which
 hyperframes check or overflow_check can see. Everything that can be judged mechanically is judged here, so nobody has to open an image for it.
+Also validates the optional per-line figure cues in ryo/design.json (scenes[].figure_cues, summary_switch_line): see videos/REQUEST_GUIDE.md.
 Usage: python3 content_check.py [videoDir] [--stage devin|box] [--review]     (videoDir = folder holding project/; default: cwd)
   --stage devin (default): checks that need only what Devin delivers (project/, script.md, optional bgm_playlist.json).
   --stage box   : also requires bgm_playlist.json, credits that match it, the BGM bed and every voice wav on disk with the right durations.
@@ -45,6 +46,19 @@ def wav_seconds(p):
         return float(r.stdout.strip())
     except Exception:
         return None
+
+def png_size(p):
+    try:
+        with open(p, "rb") as f:
+            head = f.read(24)
+        if head[:8] == b"\x89PNG\r\n\x1a\n":
+            return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+    except OSError:
+        pass
+    return None
+
+def rect4(v):
+    return isinstance(v, list) and len(v) == 4 and all(isinstance(x, (int, float)) for x in v) and v[2] > 0 and v[3] > 0
 
 def main():
     ap = argparse.ArgumentParser()
@@ -195,6 +209,42 @@ def main():
         err("narration", "script.md", "missing")
     checks.append("narration")
 
+    # R-CUE ryo/design.json の行ごとの図の指定（任意）。figure_cues: [{"lines": [行id…], "figure": "x.png", "camera": [x,y,w,h]|null, "highlight": [x,y,w,h]|null}]
+    # Why: video04 は1つのズーム対象を全行で使い回し、別の対象を話している間も同じ場所へ寄った。target も古い画像の高さのまま画像外にはみ出していた。
+    dp = V / "ryo" / "design.json"
+    if dp.is_file():
+        design = jload(dp)
+        lines_of = {s.get("id"): s.get("lines", []) for s in cfg.get("scenes", [])}
+        for sc in design.get("scenes", []) if isinstance(design, dict) else []:
+            sid = sc.get("id")
+            sw = sc.get("summary_switch_line")
+            if sw is not None and sw not in lines_of.get(sid, []):
+                err("figure_cue", f"ryo/design.json {sid}", f"summary_switch_line {sw!r} is not a line of this scene in timeline.config.json")
+            seen_lines = {}
+            for i, cue in enumerate(sc.get("figure_cues") or []):
+                where = f"ryo/design.json {sid} figure_cues[{i}]"
+                lines = cue.get("lines") if isinstance(cue, dict) else None
+                if not lines:
+                    err("figure_cue", where, "lines is empty"); continue
+                for lid in lines:
+                    if lid not in lines_of.get(sid, []): err("figure_cue", where, f"line {lid!r} is not a line of this scene in timeline.config.json")
+                    if lid in seen_lines: err("figure_cue", where, f"line {lid!r} is also in figure_cues[{seen_lines[lid]}]")
+                    seen_lines[lid] = i
+                fig = P / "assets" / "diagrams" / str(cue.get("figure", ""))
+                if not cue.get("figure") or not fig.is_file():
+                    err("figure_cue", where, f"figure {cue.get('figure')!r} not found in project/assets/diagrams/"); continue
+                size = png_size(fig)
+                for k in ("camera", "highlight"):
+                    r = cue.get(k)
+                    if r is None: continue
+                    if not rect4(r): err("figure_cue", where, f"{k} must be [x, y, w, h] with w, h > 0: {r!r}"); continue
+                    if size and (r[0] < -2 or r[1] < -2 or r[0] + r[2] > size[0] + 2 or r[1] + r[3] > size[1] + 2):
+                        err("figure_cue", where, f"{k} {r} runs past {cue['figure']} ({size[0]}x{size[1]}); re-measure it on the current PNG")
+                c, h = cue.get("camera"), cue.get("highlight")
+                if rect4(c) and rect4(h) and (h[0] < c[0] - 2 or h[1] < c[1] - 2 or h[0] + h[2] > c[0] + c[2] + 2 or h[1] + h[3] > c[1] + c[3] + 2):
+                    err("figure_cue", where, f"highlight {h} is not inside camera {c}")
+        checks.append("figure_cue")
+
     # R-REV Devin's review log: ryo/review.md has a row per scene (| id | OK or 直した | note |) and the script results
     if a.review:
         rv = V / "ryo" / "review.md"
@@ -205,7 +255,7 @@ def main():
             rows = {m.group(1): m.group(2) for m in re.finditer(r"^\|\s*([A-Za-z0-9_-]+)\s*\|\s*(OK|直した)\s*\|(.*)$", t, re.M)}
             miss = [i for i in cfg_ids if i not in rows]
             if miss: err("review", "ryo/review.md", f"{len(miss)} scene(s) without a row ( | id | OK または 直した | メモ | ): {', '.join(miss[:8])}{' …' if len(miss) > 8 else ''}")
-            for key in ("content_check: exit 0", "overflow_check: exit 0", "layout_check: exit 0", "hyperframes check: エラー 0 件"):
+            for key in ("content_check: exit 0", "overflow_check: exit 0", "layout_check: exit 0", "rule_check: exit 0", "hyperframes check: エラー 0 件"):
                 if key not in t: err("review", "ryo/review.md", f"line 「{key}」 missing")
         checks.append("review")
 

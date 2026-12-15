@@ -6,9 +6,9 @@
 #   PLUGIN_LIB          <agent-plugins>/plugins/deploy-on-aws/scripts/lib へのパス（最優先）
 #   AGENT_PLUGINS_DIR   https://github.com/awslabs/agent-plugins の clone へのパス
 # どちらも設定されていないときは、次の場所を順に試す（最初に存在したものを使う）:
-#   <スクリプトの呼び出し元ディレクトリ>/agent-plugins（Grok Bot box では /home/box/tools/agent-plugins）
+#   <スクリプトの呼び出し元ディレクトリ>/agent-plugins（box では /home/box/tools/agent-plugins）
 #   <kb>/agent-plugins、<kb>/../agent-plugins、<kb>/../../agent-plugins、
-#   <kb>/../../tools/agent-plugins（Grok Bot box では /home/box/tools/agent-plugins）、~/tools/agent-plugins、
+#   <kb>/../../tools/agent-plugins（box では /home/box/tools/agent-plugins）、~/tools/agent-plugins、
 #   ~/agent-plugins
 set -euo pipefail
 

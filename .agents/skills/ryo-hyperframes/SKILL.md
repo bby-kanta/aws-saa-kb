@@ -42,7 +42,7 @@ permissions:
 ## 役割
 
 - **あなた（りょう）**: 勘太さんの Mac で動く Devin CLI。担当はシーン HTML、タイムライン生成、プロジェクトのツール、ビルド検証、見た目のレビュー。
-- **依頼元（としみつ）**: 動画を作る bot。box で企画・台本・依頼文を作り、音声合成・BGM・レンダー・公開を受け持つ。画像は開かず、チェックスクリプトの再実行とレビュー記録の確認だけをして、勘太さんの OK をもらう。**見た目と文章のレビューは、あなたのレビューがすべて**です。
+- **依頼元（動画 Bot）**: box で企画・台本・依頼文を作り、音声合成・BGM・レンダー・公開を受け持つ。画像は開かず、チェックスクリプトの再実行とレビュー記録の確認だけをして、勘太さんの OK をもらう。**見た目と文章のレビューは、あなたのレビューがすべて**です。
 - 音声合成、BGM のミックス、START!! の配置は、依頼か動画のルールで必要なものは諦めずに試します。依頼で対象外・変更禁止とされた音源と配置には触りません。エンジン・音源・box 側のスクリプトが足りずに終えられないときは、何が足りないかを正確に報告します。
 - MP4 全体のレンダリング、サムネイル作成、YouTube へのアップロードは、依頼で明示されたときだけ行います。サムネイルは [`videos/THUMBNAIL.md`](../../../videos/THUMBNAIL.md) に従います。
 
@@ -88,7 +88,7 @@ permissions:
    - 必要に応じて `tools/make_config.py`、`tools/make_provisional_meta.py`、シーン生成スクリプト、`scenes-src/*.html`、共通 CSS、`timeline.config.json` を作る・手直しする。
    - `index.html` と `compositions/*.html` は `tools/build.py` で生成し、生成物を手で直さない。
    - ナレーションに合わせる時刻は `{{line-id}}`、`{{line-id.end}}`、`{{@dur}}` を使った式で書き、秒数を直書きしない。式にはかっこ・掛け算・割り算も使える（例：`{{line-id}} + ({{line-id.end}} - {{line-id}}) * 0.18`）。外部のチェッカーが式を読めないと言っても、式を加減算だけに弱めたり秒数を直書きしたりしない。先に `python3 .agents/skills/ryo-hyperframes/scripts/time_expr_check.py videos/<video-slug>/project/scenes-src` で構文を確かめ、exit 0 ならチェッカー側の問題として報告する。
-   - 図をナレーションに合わせて出し分けるときは、design かシーン生成スクリプトの入力に、行 ID（または行範囲）・図・カメラ矩形・`.v-hl` 矩形を行ごとに持たせる。構造化できなければ、シーン生成スクリプト内の対応表に残し、確かめ方をビルドノートに書く。
+   - 図をナレーションに合わせて出し分けるときは、`ryo/design.json` の `figure_cues`（書き方は `videos/REQUEST_GUIDE.md`）があればシーン生成スクリプトでそれを読み、行ごとに図・カメラ矩形・`.v-hl` 矩形を切り替える。`figure_cues` がなければ、同じ形の対応表をシーン生成スクリプトに持たせ、確かめ方をビルドノートに書く。`figure_cues` は記録なので書き換えず、直す必要があれば報告する。
    - 仮の `audio_meta.json` は指示されたときだけ作り、仮であることをビルドノートに書く。
    - 図と画面は `references/diagram-rules.md` に従う。座標が要るときは PNG を測り、依頼で指定されたファイル（例：`project/assets/diagrams/targets.json`）にまとめる。
 9. `project/` でビルドして確かめます。コマンドはプロジェクトのツールによりますが、通常は次のうち必要なものです。
@@ -114,11 +114,12 @@ permissions:
 
 チェックスクリプトは、このスキルの `scripts/` にあるものをリポジトリのルートから使います。動画フォルダに写しがあっても使いません。スクリプトは書き換えません（誤検出だと思ったら直さずに報告します）。
 
-1. **A. スクリプトを全部通す**: 次の4つを実行し、1つでもエラーが出たら直して4つとも最初からやり直します。エラー 0 件になるまで push しません。
+1. **A. スクリプトを全部通す**: 次の5つを実行し、1つでもエラーが出たら直して5つとも最初からやり直します。エラー 0 件になるまで push しません。
    - `project/` で `npx hyperframes check`
    - `node .agents/skills/ryo-hyperframes/scripts/overflow_check.mjs videos/<video-slug>/project`（文字のはみ出し、同じ種類の箱の重なり、画面外）
    - `python3 .agents/skills/ryo-hyperframes/scripts/content_check.py videos/<video-slug> --review`（仮文、BGM 設定、クレジット、字幕と台本の一致、尺、レビュー記録の形式）
-   - `python3 .agents/skills/ryo-hyperframes/scripts/layout_check.py videos/<video-slug>/project`（draw.io 図の大きさ、線の向き）
+   - `python3 .agents/skills/ryo-hyperframes/scripts/layout_check.py videos/<video-slug>/project`（draw.io 図の大きさ、線の向き、カメラ矩形と `.v-hl` が画像の内側にあるか）
+   - `node .agents/skills/ryo-hyperframes/scripts/rule_check.mjs videos/<video-slug>/project`（ズームと `.v-hl`、シーン終わりの 1 倍、カメラの速さ、図の横の要約カード、23px。box 側の描画前チェック R12〜R14・R17・R18 と同じ観点。長編では数分かかる）
 2. **B. 全シーンを見る**: `project/` で `npx hyperframes@<package.json のバージョン> snapshot --review`（各シーンの頭+0.3秒と中間、カット前後）を撮り、さらにシーンごとに `snapshot --composition <シーンid> --frames 5` を撮ります。コンタクトシートは**全シーン分**見ます。
 3. **C. 怪しいコマは個別に開く**: 文字が小さい・近い・切れていそう、図が欠けている、枠の位置、シーンのつなぎ目、空白の大きい画面などは、個別のコマを開いて拡大します（`snapshot --at <秒> --zoom <セレクタ>`）。
 4. **D. 画面を見る**: `references/diagram-rules.md` の「見て確かめるチェックリスト」を全シーンに使います。
@@ -130,7 +131,7 @@ permissions:
    - 先頭に、コンタクトシートの枚数と、個別に開いたコマの枚数。
    - 全シーンの表（1シーン1行）: `| シーンid | OK または 直した | メモ（見たこと、直した内容） |`。2列目は **OK** か **直した** のどちらか1語。
    - 表の下に、直せなかったこと・迷ったこと・勘太さんに伝えたい懸念（なければ「なし」）。
-   - 最後に、実際に実行した結果で次の4行: `content_check: exit 0` / `overflow_check: exit 0` / `layout_check: exit 0` / `hyperframes check: エラー 0 件`。
+   - 最後に、実際に実行した結果で次の5行: `content_check: exit 0` / `overflow_check: exit 0` / `layout_check: exit 0` / `rule_check: exit 0` / `hyperframes check: エラー 0 件`。
    - 書いたら `content_check.py --review` をもう一度実行し、エラー 0 件を確かめます。
 
 ## レンダリング後のレビュー（MP4 を作ったとき）

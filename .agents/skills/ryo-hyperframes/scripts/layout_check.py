@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""HyperFrames layout rule check: draw.io diagrams use the full canvas and connector arrows are orthogonal by default.
+"""HyperFrames layout rule check: draw.io diagrams use the full canvas, connector arrows are orthogonal by default,
+and camera / highlight rectangles stay inside the diagram image.
 Why: detailed draw.io diagrams become unreadable when compressed into a split panel, and diagonal connector arrows are harder to follow
-than horizontal/vertical elbow connectors. A diagonal segment is allowed only when the connector explicitly carries data-allow-diagonal and data-diagonal-reason. These are static source checks, so they run quickly before snapshot review.
+than horizontal/vertical elbow connectors. A camera rectangle (camP) or a .v-hl box that runs past the image edge shows
+blank canvas or a frame cut off at the edge; video04 hit this after re-exporting draw.io images that came out shorter. A diagonal segment is allowed only when the connector explicitly carries data-allow-diagonal and data-diagonal-reason. These are static source checks, so they run quickly before snapshot review.
 Usage: python3 layout_check.py [projectDir]   (projectDir = folder with scenes-src/; default: cwd)
 Exit: 0 = no findings, 1 = findings, 2 = could not run. Read-only. stdlib only.
 """
@@ -13,10 +15,14 @@ from pathlib import Path
 MIN_DIAGRAM_WIDTH = 1760
 MIN_DIAGRAM_HEIGHT = 700
 ORTHOGONAL_TOLERANCE_PX = 2.0
+RECT_TOLERANCE_PX = 2.0
+NUM = r"-?(?:\d+\.\d+|\.\d+|\d+)"
+CAMP = re.compile(r"camP\(\s*\[\s*(" + NUM + r")\s*,\s*(" + NUM + r")\s*,\s*(" + NUM + r")\s*,\s*(" + NUM + r")\s*\]\s*,\s*(" + NUM + r")\s*,\s*(" + NUM + r")\s*,\s*(" + NUM + r")\s*(?:,\s*(" + NUM + r")\s*)?\)")
 
 errors = []
 panel_count = 0
 connector_count = 0
+rect_count = 0
 
 
 def err(rule, where, msg):
@@ -40,6 +46,8 @@ class SceneParser(HTMLParser):
         self.div_stack = []
         self.panels = []
         self.connectors = []
+        self.cams = []  # {"id", "line", "img": (w, h) or None, "hls": [(id, style, line)]}
+        self.cam_stack = []
 
     def _start(self, tag, attrs, self_closing=False):
         attrs = dict(attrs)
@@ -55,7 +63,18 @@ class SceneParser(HTMLParser):
                     "has_diagram": False,
                 }
             self.div_stack.append(panel)
+            if "cam" in classes:
+                cam = {"id": attrs.get("id", "(no id)"), "line": line, "img": None, "hls": [], "depth": len(self.div_stack)}
+                self.cams.append(cam)
+                self.cam_stack.append(cam)
+            elif "v-hl" in classes and self.cam_stack:
+                self.cam_stack[-1]["hls"].append((attrs.get("id", "(no id)"), attrs.get("style", ""), line))
         elif tag == "img":
+            if self.cam_stack and self.cam_stack[-1]["img"] is None:
+                try:
+                    self.cam_stack[-1]["img"] = (float(attrs["width"]), float(attrs["height"]))
+                except (KeyError, ValueError):
+                    pass
             src = attrs.get("src", "")
             if src.startswith("assets/diagrams/"):
                 for panel in reversed(self.div_stack):
@@ -78,6 +97,8 @@ class SceneParser(HTMLParser):
     def _end(self, tag):
         if tag != "div" or not self.div_stack:
             return
+        if self.cam_stack and self.cam_stack[-1]["depth"] == len(self.div_stack):
+            self.cam_stack.pop()
         panel = self.div_stack.pop()
         if panel is not None:
             self.panels.append(panel)
@@ -167,6 +188,35 @@ def check_connector(scene, connector):
                 err("diagonal_arrow", where, f"{label} has diagonal segment ({x1:g},{y1:g}) → ({x2:g},{y2:g}); use a right-angle elbow or annotate the exception with data-allow-diagonal and data-diagonal-reason")
 
 
+def outside(x, y, w, h, iw, ih):
+    t = RECT_TOLERANCE_PX
+    return x < -t or y < -t or (iw is not None and x + w > iw + t) or (ih is not None and y + h > ih + t)
+
+
+def check_rects(scene, text, parser):
+    global rect_count
+    for m in CAMP.finditer(text):
+        x, y, w, h, _, _, iw = (float(v) for v in m.groups()[:7])
+        ih = float(m.group(8)) if m.group(8) else None
+        rect_count += 1
+        if outside(x, y, w, h, iw, ih):
+            line = text.count("\n", 0, m.start()) + 1
+            size = f"{iw:g}x{ih:g}" if ih is not None else f"width {iw:g}"
+            err("rect_outside_image", f"{scene}:{line}", f"camera rect [{x:g}, {y:g}, {w:g}, {h:g}] runs past the image ({size}); re-measure it on the current PNG")
+    for cam in parser.cams:
+        if cam["img"] is None:
+            continue
+        iw, ih = cam["img"]
+        for hid, style, line in cam["hls"]:
+            vals = [style_px(style, k) for k in ("left", "top", "width", "height")]
+            if None in vals:
+                continue
+            rect_count += 1
+            if outside(*vals, iw, ih):
+                x, y, w, h = vals
+                err("rect_outside_image", f"{scene}:{line}", f"{hid} [{x:g}, {y:g}, {w:g}, {h:g}] runs past the image in {cam['id']} ({iw:g}x{ih:g}); re-measure it on the current PNG")
+
+
 def main():
     global panel_count
     project = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path.cwd()
@@ -177,8 +227,10 @@ def main():
     files = sorted(scenes_dir.glob("*.html"))
     for path in files:
         parser = SceneParser()
-        parser.feed(path.read_text(encoding="utf-8", errors="replace"))
+        text = path.read_text(encoding="utf-8", errors="replace")
+        parser.feed(text)
         parser.close()
+        check_rects(path.name, text, parser)
         for panel in parser.panels:
             if not panel["has_diagram"]:
                 continue
@@ -197,7 +249,7 @@ def main():
             check_connector(path.name, connector)
     for e in errors:
         print(e)
-    print(f"layout_check: {len(files)} scenes, {panel_count} diagram panels, {connector_count} connectors, {len(errors)} errors")
+    print(f"layout_check: {len(files)} scenes, {panel_count} diagram panels, {connector_count} connectors, {rect_count} camera/highlight rects, {len(errors)} errors")
     return 1 if errors else 0
 
 
