@@ -5,6 +5,8 @@ Inputs (short folder, e.g. videos/shorts/s01-xxx/):
   script.md                    §2 カット一覧 with an 「id」 column and an 「効果音」 column
   project/timeline.built.json  scene starts and absolute line starts (written by the project's build.py)
   voice/words/<line_id>.json   word timings from synth_voice.py (for 「カナ」 anchors)
+  sfx_extra.json (optional)    {"c01": "`ding` @c01-02+0.45", ...}: cues added during implementation, same syntax;
+                               the script's cues are the minimum and the script itself is not edited
 
 効果音 cell: entries separated by 、 or ,  Each entry is `kind` then where:
   頭              start of the cut          尾             end of the cut
@@ -70,6 +72,7 @@ def main(argv=None) -> int:
     ap.add_argument("--script", default="script.md")
     ap.add_argument("--timeline", default="project/timeline.built.json")
     ap.add_argument("--words", default="voice/words")
+    ap.add_argument("--extra", default="sfx_extra.json")
     ap.add_argument("--out", default="sfx_plan.json")
     args = ap.parse_args(argv)
 
@@ -80,13 +83,17 @@ def main(argv=None) -> int:
     except (OSError, ValueError) as e:
         print(f"plan_sfx: {e}", file=sys.stderr)
         return 2
+    extra_path = d / args.extra
+    if extra_path.is_file():
+        extra = load_json(extra_path)
+        rows += [(cut, cell, f"{args.extra}:{cut}") for cut, cell in extra.items()]
     scenes = {s["id"]: s for s in timeline["scenes"]}
     line_abs = timeline["lines"]
     total = float(timeline["total_s"])
 
     errors, placements = [], []
     for cut, cell, ln in rows:
-        where = f"script.md:{ln}"
+        where = ln if isinstance(ln, str) else f"script.md:{ln}"
         if cut not in scenes:
             errors.append(f"{where}: cut {cut} is not in {args.timeline}")
             continue

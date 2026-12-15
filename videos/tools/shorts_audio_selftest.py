@@ -156,6 +156,15 @@ def main():
         want = [(0.0, "hit"), (3.0, "whoosh"), (3.5, "pop"), (round(mword, 3), "buzz"), (6.2, "ding"), (9.0, "hit"), (11.5, "pop")]
         check("plan_sfx times (頭 / @line / 「カナ」 / .end+0.2 / 尾-0.5)", got == want, f"got {got}")
 
+        (d / "sfx_extra.json").write_text(json.dumps({"c01": "`ding` @c01-01+0.5, `zoom` 頭+1"}), encoding="utf-8")
+        r = run(TOOLS / "plan_sfx.py", d, "--out", "extra.json")
+        ex = json.loads((d / "extra.json").read_text()) if r.returncode == 0 else {"placements": []}
+        check("plan_sfx adds the cues in sfx_extra.json", (4.0, "ding") in [(p["t"], p["kind"]) for p in ex["placements"]]
+              and (4.0, "zoom") in [(p["t"], p["kind"]) for p in ex["placements"]] and len(ex["placements"]) == len(want) + 2, r.stdout)
+        (d / "sfx_extra.json").write_text(json.dumps({"c09": "`pop` 頭"}), encoding="utf-8")
+        r = run(TOOLS / "plan_sfx.py", d, "--out", "bad.json")
+        check("plan_sfx reports a bad sfx_extra.json entry with its key", r.returncode == 1 and "sfx_extra.json:c09" in r.stdout, r.stdout)
+        (d / "sfx_extra.json").unlink()
         for bad, label in (("`boom` 頭", "unknown kind"), ("`pop` @c09-01", "unknown line"), ("`pop` @c01-01「ナイ」", "word not in the line"),
                            ("`pop` 尾+20", "outside the video"), ("pop at start", "unreadable cue")):
             (d / "script.md").write_text(script.replace("`hit` 頭 |\n| c01", f"{bad} |\n| c01", 1), encoding="utf-8")
