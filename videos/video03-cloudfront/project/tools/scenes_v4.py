@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """video03（CloudFront）のシーンを scenes-src/ に書き出す（python3 tools/scenes_v4.py）。
-構成図は虫眼鏡の PNG（VPC・サブネット・ENI 入り）と KB の概念図（S3・KMS・CloudFront だけ、VPC なし）。
+構成図は draw.io の PNG（VPC・サブネット・ENI 入り）と KB の概念図（S3・KMS・CloudFront だけ、VPC なし）。
 図はパネルの中でズーム／パンし、ハイライト枠は画像の座標で置く（カメラと一緒に動く）。
 セット番号はどこにも出さない。"""
 import json, html, sys, pathlib, re

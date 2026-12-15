@@ -57,7 +57,7 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 
 ## 台本精査
 
-動画制作（HyperFrames 実装、音声合成、レンダリング）へ入る前に、`script.md` を全体通読して内容を精査します。章立てと尺、問題・正解・深掘りの順序、数字や CIDR、サービス名、選択肢、図の出し分け、TODO・ダミー・個人名・セット番号の残りを確認します。問題があれば制作へ進まず、台本の修正方針と影響範囲を先に報告します。HyperFrames 実装での具体的な確認観点は `.agents/skills/ryo-hyperframes/SKILL.md` の「台本精査」に従います。
+実装だけでなく、音声合成やレンダリングに入る前にも `script.md` を全部読んで内容を確かめます。確かめる観点は `.agents/skills/ryo-hyperframes/SKILL.md` の手順 4「台本精査」と同じです。問題があれば制作に進まず、直し方と影響範囲を先に報告します。
 
 ## BGM 候補
 
@@ -87,6 +87,30 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 | 曲 | 作曲 | OpenTracks | 備考 |
 |---|---|---|---|
 | START!! | Regu | [2355](https://opentracks.com/bgm/detail/2355) | 約 16.12 秒のジングルをフル再生。参考動画: [youtu.be/yPbs__l4aZM](https://youtu.be/yPbs__l4aZM) |
+
+## box でのチェック（フルレンダー前・アップロード前）
+
+動画のルールは `.agents/skills/ryo-hyperframes/scripts/` の3つのスクリプトと `hyperframes check` で確かめます。りょうのレビュー（`ryo-hyperframes` スキルのレビュー A）と同じスクリプトで、box ではその上に `content_check.py --stage` で box 側のルールを足します。どれも読み取り専用で、エラーが出たら終了コード 1 です。
+
+| いつ | content_check の stage | 足されるルール |
+|---|---|---|
+| フルレンダーの前 | `--stage pre-render` | BGM と音声 wav の実ファイルと長さ、`index.html` が参照するファイル、クレジット、START!! の配置（問題数ぶん・16 秒・切れない）、音声設定（ずんだもん・1.32 倍）、章立て（タイトル→事前学習→Q1〜QN と正解→まとめ、題名に｜）、`script.md` と `voice/all_lines.json` にセット番号がない、作業フォルダのルール（この動画のフルレンダー 0 回、試作と本番は各 1 本まで、古い動画に動画・素材が残っていない、`bgm/samples` が空、BGM プールと START!! が残っている、古い動画の台本・ビルドノート・概要欄が残っている） |
+| アップロードの前と3日ごとの見回り | `--stage pre-upload` | pre-render のルール＋概要欄（章がタイムラインと同じ、使った BGM・START!!・VOICEVOX のクレジット、余計な BGM 行がない）、サムネイル（1280×720 の PNG、2MB 以下、`thumbnail.json`）、フルレンダーは 1 回まで |
+
+作業フォルダは、動画フォルダの親（`/workspace/hyperframes-aws`）として扱います。もう一度フルレンダーするときは、勘太さんが承認した理由を `videoNN/rerender_ok.txt` に1行（`YYYY-MM-DD 理由`）足すと、1行ごとに上限が1回増えます。KB の作業ツリーとブランチを変えずに origin/main の版を使うには、一時フォルダへ取り出して実行します。
+
+```bash
+KB=/home/box/study/aws-saa-kb; S=.agents/skills/ryo-hyperframes/scripts; T=$(mktemp -d)
+V=/workspace/hyperframes-aws/videoNN-xxx
+git -C $KB fetch -q origin
+for f in content_check.py layout_check.py overflow_check.mjs; do git -C $KB show origin/main:$S/$f > $T/$f; done
+python3 $T/content_check.py $V --stage pre-render   # アップロード前は --stage pre-upload
+python3 $T/layout_check.py $V/project              # 図の大きさ・線・矩形、ズーム 2 倍まで、1.2 倍超の強調枠、カメラ 0.8 秒以上と 1 倍への戻り、23px、図の横の要約カード
+node $T/overflow_check.mjs $V/project              # 文字のはみ出し、同じ種類の箱の重なり、画面外
+(cd $V/project && npx --yes hyperframes@0.10.15 check)   # 版は project/package.json に合わせる
+```
+
+見るのは今作っている動画だけです。古い動画はルールができる前に作ったものなので、エラーが出ても直しません。どれかでエラーが出たら、レンダーやアップロードはせずに直すか報告します。
 
 ## 長編レンダリング前の事前確認
 

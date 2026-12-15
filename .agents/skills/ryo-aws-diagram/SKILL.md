@@ -1,6 +1,6 @@
 ---
 name: ryo-aws-diagram
-description: 図 Bot（虫眼鏡）などの依頼者から送られた図ごとの仕様に従い、このスキルに同梱した正本リファレンス（references/RULES.md）に沿って、AWS 構成図（draw.io、AWS 公式アイコン、AWS Labs aws-architecture-diagram スタイル）を白背景 PNG として描く。
+description: 質問窓口 Bot などの依頼者から送られた図ごとの仕様に従い、このスキルに同梱した正本リファレンス（references/RULES.md）に沿って、AWS 構成図（draw.io、AWS 公式アイコン、AWS Labs aws-architecture-diagram スタイル）を白背景 PNG として描く。
 argument-hint: <依頼名> [依頼メッセージ内の図ごとの仕様]
 triggers: ["user"]
 allowed-tools:
@@ -45,7 +45,7 @@ permissions:
 ## 役割
 
 - **あなた（りょう）**: 勘太さんの Mac で動く Devin CLI。担当は `.drawio` ソースの作成、後処理、描画、縮小、見た目のセルフチェック。
-- **依頼者（通常は図 Bot の虫眼鏡）**: box（Bot たちが動く Linux の作業環境）で、できた図を受け取り、最終レビュー・勘太さんへの納品・KB への登録を行う。これらはあなたの作業ではありません。
+- **依頼者（通常は質問窓口 Bot）**: box（Bot たちが動く Linux の作業環境）で、できた図を受け取り、最終レビュー・勘太さんへの納品・KB への登録を行う。これらはあなたの作業ではありません。
 
 依頼には **依頼名** と、図ごとの **個別仕様**（ファイル名、描く内容、根拠のドキュメント）が入っています。
 

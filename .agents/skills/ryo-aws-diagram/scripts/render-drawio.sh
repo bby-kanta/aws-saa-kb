@@ -8,7 +8,7 @@
 #   DRAWIO              draw.io desktop CLI の実行ファイル（自動検出を上書き）
 #   DRAWIO_USE_XVFB     auto（既定） | always | never
 #                       auto: Linux では DISPLAY がないとき、または実行ファイルが AppImage のときに
-#                       xvfb-run を使う（Grok Bot box では Electron AppImage に必要）。
+#                       xvfb-run を使う（box では Electron AppImage に必要）。
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then
@@ -57,7 +57,7 @@ find_drawio() {
       "$HOME/Applications/draw.io.app/Contents/MacOS/draw.io"
     )
   fi
-  # AppImage の場所（Linux）: 呼び出されたスクリプトの隣（Grok Bot box では
+  # AppImage の場所（Linux）: 呼び出されたスクリプトの隣（box では
   # /home/box/tools/drawio/drawio.AppImage）、実体スクリプトの隣、KB clone の隣。
   local d f
   for d in "$INVOKED_DIR" "$REAL_DIR" "$REAL_DIR/.." "$KB_ROOT" "$KB_ROOT/.." "$HOME/tools" "$HOME/.local/bin"; do
