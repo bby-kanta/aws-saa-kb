@@ -29,8 +29,6 @@ Python の依存: `python3 -m pip install 'defusedxml>=0.7.1'`（システム管
 draw.io desktop CLI: macOS では `/Applications/draw.io.app/Contents/MacOS/draw.io`（`brew install --cask drawio`）、Linux では desktop AppImage。`render-drawio.sh` はどちらも自動で探します。見つからなければ `DRAWIO=/path/to/binary` を設定します。
 日本語フォント: `Noto Sans CJK JP`（macOS では `brew install --cask font-noto-sans-cjk-jp`、Debian/Ubuntu では `fonts-noto-cjk`）。
 
-Grok Bot box の例: agent-plugins は `/home/box/tools/agent-plugins`、draw.io desktop 32.7.4 AppImage は `/home/box/tools/drawio/drawio.AppImage` にあり、スクリプトは `/home/box/tools/render-drawio.sh` と `/home/box/tools/drawio-postprocess.sh` として使えます（このスキル内のファイルへのシンボリックリンク）。
-
 ## XML の書き方
 
 公式スキルに従います。特に重要なルールは次のとおりです。
@@ -44,7 +42,7 @@ Grok Bot box の例: agent-plugins は `/home/box/tools/agent-plugins`、draw.io
 7. 属性内では `&amp;`、`&lt;`、`&gt;`、`&quot;` をエスケープします。XML コメントの中に `--` を入れません。
 8. **日本語ラベル:** 公式スキルの既定は `fontFamily=Helvetica` ですが、Helvetica には CJK グリフがありません。日本語の教材用図では、テキストを持つすべての style（タイトル、グループ、コンテナ、アイコン、edge、凡例）に `fontFamily=Noto Sans CJK JP` を指定します。ラテン文字だけの図は Helvetica のままでよいです。
 
-ソースは依頼で指定された出力フォルダ（Grok Bot box では `/workspace/diagrams/`）に、kebab-case の名前で保存します。例: `scp-vs-identity-vs-resource-policy.drawio`。
+ソースは依頼で指定された出力フォルダに、kebab-case の名前で保存します。例: `scp-vs-identity-vs-resource-policy.drawio`。
 
 ## 検証と後処理
 
@@ -114,14 +112,9 @@ SVG を書き出したあとは、root の `style` に `background-color: #fffff
 
 PNG は目視で確認します（アイコンが空白の四角になっていないか、日本語が豆腐になっていないか、ラベルが重なっていないか）。コンタクトシートを使います。RULES.md を見て、必要なら XML を直して繰り返します。
 
-## 出力例
+## 出力先
 
-Grok Bot box の例（例示です）:
-
-- 教材用図: `/workspace/diagrams/scp-vs-identity-vs-resource-policy.drawio` と `.png`
-- 公式スキルサンプルの描画（アイコン確認）: `/workspace/diagrams/example-saas-backend.png`
-
-完成した図はこのリポジトリでは `diagrams/` に `.drawio.svg` として置きます。
+完成した図は、KB では `diagrams/` に `.drawio.svg` として置きます（KB への登録は KB を書く bot の作業です。`AGENTS.md` の「図のルール」）。
 
 ## 制限事項
 

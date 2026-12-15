@@ -11,7 +11,7 @@ AWS 公式アイコン入りの draw.io 構成図（AWS Labs `aws-architecture-d
 
 | ファイル | 内容 |
 |---|---|
-| [RULES.md](RULES.md) | 勘太さんの図の決まり（何を描くか、リージョン枠と VPC 枠、確認、納品サイズ、KB への反映）。**最初に読む。** |
+| [RULES.md](RULES.md) | 図の決まりの正本（何を描くか、リージョン枠と VPC 枠、描き方、納品サイズ、確認）。**最初に読む。** |
 | [HOWTO.md](HOWTO.md) | 公式スキルとの違い（白背景、日本語フォント）、XML の書き方、後処理、描画コマンド、よくあるミス |
 | [scripts/render-drawio.sh](../scripts/render-drawio.sh) | `.drawio` を白背景の PNG / 編集できる `.drawio.svg` にする |
 | [scripts/drawio-postprocess.sh](../scripts/drawio-postprocess.sh) | 公式スキルの後処理（post_process_drawio.py）と検証（validate_drawio.py）を続けて実行する |
@@ -85,9 +85,9 @@ cp "$AGENT_PLUGINS_DIR/plugins/deploy-on-aws/skills/aws-architecture-diagram/ref
 
 PNG を開いて、アイコンが白い四角になっていないか、文字が読めるかを見ます。
 
-## Grok Bot の box での使い方（参考）
+## box での使い方
 
-Grok Bot の box では、`/home/box/tools/` の次のファイルを、このリポジトリ内の対応ファイルへのシンボリックリンクにします。以前からの呼び出し方（`/home/box/tools/render-drawio.sh` など）はそのまま使えます。`diagram-guide/` から移動したあとは、リンク先を次のパスに張り直してください。
+box（Bot たちが動く Linux の作業環境）では、`/home/box/tools/` の次のファイルが、このリポジトリ内の対応ファイルへのシンボリックリンクになっています。`/home/box/tools/render-drawio.sh` のような呼び方でも、同じスクリプトが動きます。agent-plugins は `/home/box/tools/agent-plugins`、draw.io desktop の AppImage は `/home/box/tools/drawio/drawio.AppImage`、図の作業フォルダは `/workspace/diagrams/` です。
 
 - `/home/box/tools/DIAGRAM_RULES.md` → `.agents/skills/ryo-aws-diagram/references/RULES.md`
 - `/home/box/tools/aws-diagram-HOWTO.md` → `.agents/skills/ryo-aws-diagram/references/HOWTO.md`
