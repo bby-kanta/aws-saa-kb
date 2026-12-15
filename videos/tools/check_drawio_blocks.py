@@ -263,7 +263,8 @@ def inspect_orange_geometry(path: pathlib.Path, cells: list[ET.Element]) -> list
         style_map = parse_style(cell.attrib.get("style", ""))
         fill = style_map.get("fillColor", "").lower()
         x, y, width, height = absolute_geometry(cell, cells_by_id)
-        if width >= 20 and height >= 10 and fill in {"", "none", "transparent"} and not cell.attrib.get("style", "").startswith("line;"):
+        is_aws_group = "shape=mxgraph.aws4.group" in cell.attrib.get("style", "")
+        if width >= 20 and height >= 10 and fill in {"", "none", "transparent"} and not is_aws_group and not cell.attrib.get("style", "").startswith("line;"):
             orange_outlines.append(cell)
 
     candidate_inners = [cell for cell in vertices if not orange_stroke(cell) and not cell.attrib.get("style", "").startswith("line;")]
