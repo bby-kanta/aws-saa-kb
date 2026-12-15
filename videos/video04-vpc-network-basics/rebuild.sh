@@ -16,6 +16,12 @@ if [ -x "$HOME/.local/ffmpeg9/bin/ffmpeg" ]; then
 fi
 
 cd "$REPO_ROOT"
+PREFLIGHT_ARGS=(--require-bgm-dir)
+if [ "${SKIP_VOICE:-0}" != "1" ]; then
+  PREFLIGHT_ARGS+=(--require-voicevox)
+fi
+python3 videos/tools/preflight_video_env.py "${PREFLIGHT_ARGS[@]}"
+
 if [ "${SKIP_VOICE:-0}" != "1" ]; then
   python3 videos/tools/run_audio_pipeline.py videos/video04-vpc-network-basics --only voice
 fi

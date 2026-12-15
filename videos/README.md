@@ -80,6 +80,17 @@ AWS SAA 学習の解説動画（HyperFrames のソースと YouTube の URL）�
 |---|---|---|---|
 | START!! | Regu | [2355](https://opentracks.com/bgm/detail/2355) | 約 16.12 秒のジングルをフル再生。参考動画: [youtu.be/yPbs__l4aZM](https://youtu.be/yPbs__l4aZM) |
 
+## 長編レンダリング前の事前確認
+
+長編の HyperFrames render や音声パイプラインを始める前に、リポジトリルートで `videos/tools/preflight_video_env.py` を実行します。ffmpeg と Node.js が PATH 上で必要なバージョンか、VOICEVOX engine に接続できるか、BGM 音源ディレクトリがあるか、VOICEVOX engine やほかの処理が CPU を使い続けていないかを確かめます。
+
+```bash
+# 例: VOICEVOX と BGM を使う動画
+python3 videos/tools/preflight_video_env.py --require-voicevox --require-bgm-dir
+```
+
+preflight では長編render用に ffmpeg 9 系と Node.js 22 系を既定の最低バージョンにしています。手元で別の場所に入っているときは、先に PATH を通してから実行してください。
+
 ## YouTube アップロード
 
 `videos/tools/upload_youtube.py` を使うと、各動画フォルダの `youtube.md`・レンダー済み MP4・サムネイルを YouTube Data API v3 の再開可能アップロードで送信できます。実行には OAuth 2.0 の環境変数（`YOUTUBE_OAUTH_CLIENT_ID`、`YOUTUBE_OAUTH_CLIENT_SECRET`、`YOUTUBE_OAUTH_REFRESH_TOKEN`）が必要です。
@@ -96,3 +107,11 @@ python3 videos/tools/upload_youtube.py upload videos/<slug>
 ```
 
 初回またはリフレッシュトークン再発行時は、`auth-url` で認可 URL を出力し、遷移後の URL を `exchange-code --code <URL>` に渡します。未審査の OAuth アプリから送信した動画は API の仕様で非公開に固定されるため、公開切替は YouTube Studio で行います。
+
+公開までの流れは次の順にします。
+
+1. API で非公開のままアップロードし、タイトル・説明文・チャプター・サムネイルを確かめる
+2. YouTube Studio で処理完了と映像・音声を確認し、人間が公開へ切り替える
+3. 公開後の URL を `videos/<slug>/README.md`、`videos/README.md`、`data/videos.json`、関連する `topics/` に反映する
+
+同じ回の旧公開版があるときは、再構築版を公開するまで旧公開版と非公開の再構築版を併記します。一覧やトピックから非公開版だけへリンクしないようにします。
