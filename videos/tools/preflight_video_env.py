@@ -16,6 +16,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.request
 
 
@@ -98,6 +99,32 @@ def is_voicevox_process(pid: str, args: str) -> bool:
     return False
 
 
+def read_proc_cpu_seconds(pid: str) -> float | None:
+    try:
+        stat = pathlib.Path(f"/proc/{pid}/stat").read_text()
+        after_name = stat.rsplit(")", 1)[1].split()
+        ticks = int(after_name[11]) + int(after_name[12])
+        return ticks / os.sysconf("SC_CLK_TCK")
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def current_cpu_percents(pids: list[str], interval: float = 0.4) -> dict[str, float]:
+    start = time.monotonic()
+    first = {pid: read_proc_cpu_seconds(pid) for pid in pids}
+    time.sleep(interval)
+    elapsed = time.monotonic() - start
+    usage: dict[str, float] = {}
+    for pid, first_seconds in first.items():
+        if first_seconds is None:
+            continue
+        second_seconds = read_proc_cpu_seconds(pid)
+        if second_seconds is None or elapsed <= 0:
+            continue
+        usage[pid] = max(0.0, (second_seconds - first_seconds) / elapsed * 100)
+    return usage
+
+
 def check_voicevox(results: list[dict], url: str, required: bool, cpu_threshold: float) -> None:
     if required:
         try:
@@ -118,17 +145,16 @@ def check_voicevox(results: list[dict], url: str, required: bool, cpu_threshold:
         )
     except (OSError, subprocess.TimeoutExpired):
         return
-    busy: list[str] = []
+    candidates: list[str] = []
     for line in proc.stdout.splitlines():
         parts = line.split(None, 2)
-        if len(parts) < 3 or not is_voicevox_process(parts[0], parts[2]):
-            continue
-        try:
-            cpu = float(parts[1])
-        except ValueError:
-            continue
+        if len(parts) >= 3 and is_voicevox_process(parts[0], parts[2]):
+            candidates.append(parts[0])
+
+    busy: list[str] = []
+    for pid, cpu in current_cpu_percents(candidates).items():
         if cpu >= cpu_threshold:
-            busy.append(f"pid {parts[0]} cpu {cpu:.1f}%")
+            busy.append(f"pid {pid} cpu {cpu:.1f}%")
     if busy:
         add(results, "warn", "voicevox-cpu", "合成後の engine が CPU を使い続けています: " + ", ".join(busy))
 
