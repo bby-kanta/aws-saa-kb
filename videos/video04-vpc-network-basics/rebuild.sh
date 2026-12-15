@@ -46,6 +46,7 @@ python3 tools/build.py
 npx --yes hyperframes@0.10.15 check
 
 if [ "${RENDER:-0}" = "1" ]; then
+  python3 "$REPO_ROOT/videos/tools/preflight_video_env.py" --strict
   mkdir -p "$VIDEO_DIR/renders"
   HF_SEGMENTED_CAPTURE=true npx --yes hyperframes@0.10.15 render --output "$VIDEO_DIR/renders/video04_full.mp4"
   cd "$REPO_ROOT"
