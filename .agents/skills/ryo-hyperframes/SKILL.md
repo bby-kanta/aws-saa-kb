@@ -12,6 +12,7 @@ permissions:
     - Read(videos/**)
     - Read(.agents/skills/ryo-hyperframes/scripts/**)
     - Read(.agents/skills/ryo-hyperframes/references/**)
+    - Read(.agents/skills/ryo-hyperframes/assets/**)
     - Read(.agents/skills/ryo-aws-diagram/**)
     - Read(.agents/skills/video-script/references/**)
     - Write(videos/**)
@@ -55,7 +56,8 @@ permissions:
 2. [`references/diagram-rules.md`](references/diagram-rules.md)：画面と図のルール、用語、見た目のチェックリスト
 3. [`references/pitfalls.md`](references/pitfalls.md)：過去の動画で詰まった点
 4. [`references/design-json.md`](references/design-json.md)：手順5で書く `ryo/design.json` の形
-5. [`videos/README.md`](../../../videos/README.md)：動画フォルダの置き方、BGM と START!!、振り返りの書き方
+5. [`assets/design/README.md`](assets/design/README.md)：共通デザイン（部品・色・画面の割り付け）。部品の見本は同じフォルダの `catalog.html`
+6. [`videos/README.md`](../../../videos/README.md)：動画フォルダの置き方、BGM と START!!、振り返りの書き方
 
 `AGENTS.md` は学習 bot 向けの KB の運用ルールなので、この作業では読まなくてかまいません。
 
@@ -93,7 +95,7 @@ permissions:
 7. コンポジションを作る・変える前に、`/hyperframes` と `/hyperframes-cli` のスキルが使えるなら呼び出します。使えなければ、対象か参照プロジェクトの `AGENTS.md` に従います。
 8. ブランチを用意します。`git fetch origin` のあと `git status --short` を見て、関係ないローカル変更を上書きしないようにします。指定ブランチがあれば切り替えます。作るのは、依頼で名前と基点を指定して作るよう言われたときだけです。ブランチがない、または安全に切り替えられないときは止まって報告します。
 9. 対象の動画フォルダに実装します。
-   - プロジェクトの構造（ツール、`build.py`、共通 CSS）は参照プロジェクトの `project/` をコピーまたは手直しして使い、画面は手順5の `design.json` のとおりに組む。HyperFrames のバージョンは、依頼で指定がなければ参照プロジェクトのピンを保つ。
+   - プロジェクトの構造（ツール、`build.py`）は参照プロジェクトの `project/` をコピーまたは手直しして使い、画面は手順5の `design.json` のとおりに組む。共通 CSS と矢印のマーカーは参照プロジェクトからではなく、`assets/design/` の `common.css` と `defs.svg.txt` をコピーし、部品は `catalog.html` の見本から選ぶ（置き場所の決まりは `assets/design/README.md`）。HyperFrames のバージョンは、依頼で指定がなければ参照プロジェクトのピンを保つ。
    - 必要に応じて `tools/make_config.py`、`tools/make_provisional_meta.py`、シーン生成スクリプト、`scenes-src/*.html`、共通 CSS、`timeline.config.json` を作る・手直しする。
    - `index.html` と `compositions/*.html` は `tools/build.py` で生成し、生成物を手で直さない。
    - ナレーションに合わせる時刻は `{{line-id}}`、`{{line-id.end}}`、`{{@dur}}` を使った式で書き、秒数を直書きしない。式にはかっこ・掛け算・割り算も使える（例：`{{line-id}} + ({{line-id.end}} - {{line-id}}) * 0.18`）。外部のチェッカーが式を読めないと言っても、式を加減算だけに弱めたり秒数を直書きしたりしない。先に `python3 .agents/skills/ryo-hyperframes/scripts/time_expr_check.py videos/<video-slug>/project/scenes-src` で構文を確かめ、exit 0 ならチェッカー側の問題として報告する。
