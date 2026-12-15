@@ -181,6 +181,15 @@ def inspect_orange_geometry(path: pathlib.Path, cells: list[ET.Element]) -> list
 
     cells_by_id = {cell.attrib.get("id", ""): cell for cell in cells}
     cell_ids = set(cells_by_id)
+    edge_adjacency: dict[str, set[str]] = {}
+    for edge_cell in cells:
+        if edge_cell.tag != "mxCell" or edge_cell.attrib.get("edge") != "1":
+            continue
+        source = edge_cell.attrib.get("source")
+        target = edge_cell.attrib.get("target")
+        if source and target:
+            edge_adjacency.setdefault(source, set()).add(target)
+            edge_adjacency.setdefault(target, set()).add(source)
     for cell in cells:
         if cell.tag != "mxCell" or not orange_stroke(cell):
             continue
@@ -240,22 +249,49 @@ def inspect_orange_geometry(path: pathlib.Path, cells: list[ET.Element]) -> list
         x, y, width, height = absolute_geometry(cell, cells_by_id)
         if style.startswith("line;") and width >= 500 and height <= 20 and y < 130:
             line_right = x + width
-            sidebar_panels = []
+            vertex_rects = {other: absolute_geometry(other, cells_by_id) for other in vertices}
+            content_cells = []
             for other in vertices:
                 if other is cell:
                     continue
-                ox, oy, ow, oh = absolute_geometry(other, cells_by_id)
-                if ox > line_right + 24 and oy < 130 and ow >= 300 and oh >= 400:
-                    sidebar_panels.append((ox, oy, ow, oh))
+                ox, oy, ow, _ = vertex_rects[other]
+                if oy >= 110 and ow > 0 and ox < line_right + 24:
+                    content_cells.append(other)
+
+            content_ids = {other.attrib.get("id", "") for other in content_cells if other.attrib.get("id", "")}
+            stack = list(content_ids)
+            while stack:
+                current = stack.pop()
+                for connected_id in edge_adjacency.get(current, set()):
+                    if connected_id in content_ids:
+                        continue
+                    connected = cells_by_id.get(connected_id)
+                    if connected is None or connected.attrib.get("vertex") != "1":
+                        continue
+                    content_ids.add(connected_id)
+                    content_cells.append(connected)
+                    stack.append(connected_id)
+
+            attached_cells = []
+            for other in vertices:
+                if other is cell or other in content_cells:
+                    continue
+                ox, oy, ow, oh = vertex_rects[other]
+                if oy < 110 or ow <= 0:
+                    continue
+                for content in content_cells:
+                    cx, cy, cw, ch = vertex_rects[content]
+                    horizontal_overlap = min(ox + ow, cx + cw) - max(ox, cx)
+                    vertical_gap = max(oy - (cy + ch), cy - (oy + oh), 0)
+                    if horizontal_overlap > 0 and vertical_gap <= 40:
+                        attached_cells.append(other)
+                        break
+            content_cells.extend(attached_cells)
 
             baseline_right = 0.0
-            for other in vertices:
-                if other is cell:
-                    continue
-                other_rect = absolute_geometry(other, cells_by_id)
-                ox, oy, ow, _ = other_rect
-                in_sidebar = any(contains_with_padding(panel, other_rect)[1] for panel in sidebar_panels)
-                if not in_sidebar and oy >= 110 and ow > 0:
+            for content in content_cells:
+                ox, oy, ow, _ = vertex_rects[content]
+                if oy >= 110 and ow > 0:
                     baseline_right = max(baseline_right, ox + ow)
 
             shortfall = baseline_right - line_right
