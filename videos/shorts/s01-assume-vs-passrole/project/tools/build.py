@@ -114,7 +114,7 @@ hosts = "\n".join(
     f'data-start="{sc["start"]}" data-duration="{sc["dur"]}" data-track-index="1" data-width="{W}" data-height="{H}" style="z-index:10"></div>'
     for sc in scenes)
 cap_html = "\n".join(
-    f'      <div id="cap-{lid}" class="clip cap" data-start="{st}" data-duration="{d}" data-track-index="4" data-track-kind="captions"><span><em>{cap_markup(x)}</em></span></div>'
+    f'      <div id="cap-{lid}" class="clip cap" data-start="{st}" data-duration="{d}" data-track-index="4" data-track-kind="captions"><span><em data-layout-allow-safe-zone>{cap_markup(x)}</em></span></div>'
     for lid, st, d, x in caps)
 vo_html = "\n".join(
     f'      <audio id="vo-{lid}" src="{voices[lid]["path"]}" data-start="{lines_abs[lid][0]}" data-duration="{voices[lid]["duration_s"]}" data-track-index="6" data-volume="1"></audio>'
@@ -134,7 +134,7 @@ index = f'''<!doctype html>
       #root {{ width: 100%; height: 100%; position: relative; font-family: "Noto Sans JP", sans-serif; }}
       #bg {{ position: absolute; inset: 0; background: #F5F7FA; z-index: 0; }}
       .cap {{ z-index: 31; }}
-      .cap span {{ position: absolute; left: 48px; right: 192px; top: 1040px; height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; }}
+      .cap span {{ position: absolute; left: 140px; right: 140px; top: 1040px; height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; }}
       .cap em {{ font-style: normal; font-size: 56px; font-weight: 900; color: #fff; line-height: 1.32; background: rgba(35,47,62,.92); border-radius: 18px;
                 padding: 8px 26px; text-wrap: balance; -webkit-box-decoration-break: clone; box-decoration-break: clone; }}
     </style>

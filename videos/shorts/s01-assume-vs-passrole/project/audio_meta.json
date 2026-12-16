@@ -1,6 +1,6 @@
 {
  "tts_provider": "recording",
- "voice_id": "zundamon (VOICEVOX speaker 3, speedScale 1.32; hook ささやき 1.0)",
+ "voice_id": "zundamon (VOICEVOX speaker 3, speedScale 1.32; hook ささやき 1.32)",
  "voice_credit": "VOICEVOX:ずんだもん",
  "bgm": null,
  "bgm_pending": false,
@@ -16,31 +16,31 @@
   {
    "id": "hook-01",
    "path": "assets/voice/hook-01.wav",
-   "duration_s": 3.659,
+   "duration_s": 2.784,
    "words": [
     {
      "id": "w0",
      "text": "アシユウムロオルト",
-     "start": 0.12,
-     "end": 1.159
+     "start": 0.091,
+     "end": 0.878
     },
     {
      "id": "w1",
      "text": "パスロオル",
-     "start": 1.159,
-     "end": 1.758
+     "start": 0.878,
+     "end": 1.332
     },
     {
      "id": "w2",
      "text": "ナニガ",
-     "start": 2.461,
-     "end": 2.814
+     "start": 1.864,
+     "end": 2.132
     },
     {
      "id": "w3",
      "text": "チガウ",
-     "start": 2.814,
-     "end": 3.324
+     "start": 2.132,
+     "end": 2.518
     }
    ],
    "source": "recording"
@@ -649,5 +649,5 @@
   }
  ],
  "sfx": [],
- "total_duration_s": 50.178
+ "total_duration_s": 49.303
 }

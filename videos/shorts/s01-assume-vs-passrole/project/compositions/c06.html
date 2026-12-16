@@ -5,10 +5,10 @@
     #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; overflow: hidden; }
     .s-bg { position: absolute; inset: 0; background: #F5F7FA; }
     /* 見出し（y=300〜420）。カットの話題を一言で */
-    .s-title { position: absolute; left: 48px; right: 192px; top: 300px; font-size: 72px; font-weight: 900; line-height: 1.2; text-align: center; }
+    .s-title { position: absolute; left: 200px; width: 680px; top: 300px; font-size: 64px; font-weight: 900; line-height: 1.15; text-align: center; }
     .s-title b { color: #C25A12; }
     /* テーマ（hook）の大きな一言。画面の中央寄り */
-    .s-hook { position: absolute; left: 48px; right: 192px; top: 470px; font-size: 104px; font-weight: 900; line-height: 1.22; text-align: center; letter-spacing: 0.01em; }
+    .s-hook { position: absolute; left: 192px; width: 696px; top: 470px; font-size: 104px; font-weight: 900; line-height: 1.22; text-align: center; letter-spacing: 0.01em; }
     .s-hook b { color: #C25A12; }
     .s-chip { position: absolute; padding: 10px 26px; border-radius: 999px; background: #232F3E; color: #fff; font-size: 44px; font-weight: 800; }
     .s-chip.warn { background: #C25A12; }
@@ -34,25 +34,40 @@
     .s-stage img { position: absolute; display: block; }
     .mono { font-family: "DejaVu Sans Mono", "Noto Sans JP", monospace; }
 
-    .scard{position:absolute;left:40px;width:760px;border:5px solid #232F3E;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 24px;line-height:1.28;font-weight:900;box-shadow:0 8px 22px rgba(35,47,62,.12);opacity:0;overflow-wrap:anywhere}
+    .scard{position:absolute;left:144px;width:696px;border:5px solid #232F3E;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 20px;line-height:1.22;font-weight:900;box-shadow:0 8px 22px rgba(35,47,62,.12);opacity:0;overflow-wrap:anywhere}
     .scard.o{border-color:#E8772E}.scard.g{border-color:#2E8B57}.scard.r{border-color:#C0392B}
-    .scard .small{font-size:36px;color:#5B6572;display:block;margin-top:6px}
+    .scard .small{font-size:32px;color:#5B6572;display:block;margin-top:6px}
     .scard .mono{font-size:.9em}
-    .y1{top:20px;height:150px;font-size:40px}
-    .hy1{left:32px;top:12px;width:776px;height:166px}
-    .ny1{left:690px;top:48px;width:104px;height:104px;font-size:70px}
-    .y2{top:210px;height:150px;font-size:40px}
-    .hy2{left:32px;top:202px;width:776px;height:166px}
-    .ny2{left:690px;top:238px;width:104px;height:104px;font-size:70px}
-    .y3{top:400px;height:150px;font-size:40px}
-    .hy3{left:32px;top:392px;width:776px;height:166px}
-    .ny3{left:690px;top:428px;width:104px;height:104px;font-size:70px}
+    .dnode{position:absolute;border:4px solid #232F3E;border-radius:18px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:32px;font-weight:900;line-height:1.16;padding:8px;box-shadow:0 5px 16px rgba(35,47,62,.1)}
+    .dnode.o{border-color:#E8772E}.dnode.g{border-color:#2E8B57}.dnode.r{border-color:#C0392B}.dnode.b{border-color:#3D6E9E}
+    .dhead{position:absolute;text-align:center;font-size:34px;font-weight:900;line-height:1.1;color:#232F3E}
+    .dlabel{position:absolute;text-align:center;font-size:32px;font-weight:800;line-height:1.15;color:#5B6572;background:#F5F7FA;border-radius:10px;padding:2px 8px}
+    .darrow{position:absolute;text-align:center;font-size:46px;font-weight:900;line-height:1;color:#5B6572}
+    .dline{position:absolute;width:6px;background:#5B6572;border-radius:3px}
+    .dmono{font-family:"DejaVu Sans Mono","Noto Sans JP",monospace;font-size:.88em}
+    .y1{top:305px;height:78px;font-size:32px}
+    .hy1{left:136px;top:297px;width:712px;height:94px}
+    .ny1{left:720px;top:315px;width:92px;height:92px;font-size:62px}
+    .y2{top:392px;height:78px;font-size:32px}
+    .hy2{left:136px;top:384px;width:712px;height:94px}
+    .ny2{left:720px;top:402px;width:92px;height:92px;font-size:62px}
+    .y3{top:479px;height:78px;font-size:32px}
+    .hy3{left:136px;top:471px;width:712px;height:94px}
+    .ny3{left:720px;top:489px;width:92px;height:92px;font-size:62px}
   </style>
   <div id="root" data-composition-id="c06" data-width="1080" data-height="1920">
     <div class="s-bg"></div>
     <div id="c06-title" class="s-title">2か所の許可</div>
-    <div id="c06-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:440px;width:840px;height:570px">
+    <div id="c06-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
       <div class="s-stage" style="width:840px;height:570px">
+        <div class="dhead" style="left:144px;top:8px;width:300px;color:#C25A12;font-size:38px">AssumeRole</div>
+        <div class="dhead" style="left:540px;top:8px;width:300px;color:#2E8B57;font-size:38px">PassRole</div>
+        <div class="dnode o" style="left:144px;top:62px;width:300px;height:72px;font-size:36px">人・サービス</div>
+        <div class="darrow" style="left:258px;top:136px;width:72px;height:46px">↓</div>
+        <div class="dnode o" style="left:144px;top:188px;width:300px;height:84px;font-size:36px">ロールになる</div>
+        <div class="dnode g" style="left:540px;top:62px;width:300px;height:72px;font-size:36px">開発者</div>
+        <div class="darrow" style="left:654px;top:136px;width:72px;height:46px">↓</div>
+        <div class="dnode g" style="left:540px;top:188px;width:300px;height:84px;font-size:34px">サービスに渡す</div>
         <div id="c06-card1" class="scard y1 o" style="opacity:0"><div>サービスに付けるときは、2か所の許可です。</div></div>
         <div id="c06-card2" class="scard y2 g" style="opacity:0"><div>渡す人のポリシーに、iam:PassRole。</div></div>
         <div id="c06-card3" class="scard y3 r" style="opacity:0"><div>ロールの信頼ポリシーには、そのサービス。</div></div>
@@ -95,7 +110,7 @@
       tl.to(st, { scale: k, x: -x * k + (c.clientWidth - w * k) / 2, y: -y * k + (c.clientHeight - h * k) / 2, duration: d, ease: "power3.inOut" }, t);
     };
     /*shorts-js:end*/
-    enterCut("#root", 0);
+    enterRise("#root", 0);
     pop("#c06-card3", 6.364);
     hl("#c06-hl1", 0.15 + 2);
     hl("#c06-hl2", 3.049 + 2);

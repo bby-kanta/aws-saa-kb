@@ -1,6 +1,6 @@
 {
  "tts_provider": "recording",
- "voice_id": "zundamon (VOICEVOX speaker 3, speedScale 1.32; hook ささやき 1.0)",
+ "voice_id": "zundamon (VOICEVOX speaker 3, speedScale 1.32; hook ささやき 1.32)",
  "voice_credit": "VOICEVOX:ずんだもん",
  "bgm": null,
  "bgm_pending": false,
@@ -16,25 +16,25 @@
   {
    "id": "hook-01",
    "path": "assets/voice/hook-01.wav",
-   "duration_s": 2.453,
+   "duration_s": 1.877,
    "words": [
     {
      "id": "w0",
      "text": "パスロオルワ",
-     "start": 0.12,
-     "end": 0.906
+     "start": 0.091,
+     "end": 0.686
     },
     {
      "id": "w1",
      "text": "ドコニ",
-     "start": 1.562,
-     "end": 1.905
+     "start": 1.183,
+     "end": 1.444
     },
     {
      "id": "w2",
      "text": "カク",
-     "start": 1.905,
-     "end": 2.283
+     "start": 1.444,
+     "end": 1.73
     }
    ],
    "source": "recording"
@@ -629,5 +629,5 @@
   }
  ],
  "sfx": [],
- "total_duration_s": 48.971
+ "total_duration_s": 48.395
 }

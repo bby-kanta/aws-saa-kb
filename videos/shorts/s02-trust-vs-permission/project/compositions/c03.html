@@ -5,10 +5,10 @@
     #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; overflow: hidden; }
     .s-bg { position: absolute; inset: 0; background: #F5F7FA; }
     /* 見出し（y=300〜420）。カットの話題を一言で */
-    .s-title { position: absolute; left: 48px; right: 192px; top: 300px; font-size: 72px; font-weight: 900; line-height: 1.2; text-align: center; }
+    .s-title { position: absolute; left: 200px; width: 680px; top: 300px; font-size: 64px; font-weight: 900; line-height: 1.15; text-align: center; }
     .s-title b { color: #C25A12; }
     /* テーマ（hook）の大きな一言。画面の中央寄り */
-    .s-hook { position: absolute; left: 48px; right: 192px; top: 470px; font-size: 104px; font-weight: 900; line-height: 1.22; text-align: center; letter-spacing: 0.01em; }
+    .s-hook { position: absolute; left: 192px; width: 696px; top: 470px; font-size: 104px; font-weight: 900; line-height: 1.22; text-align: center; letter-spacing: 0.01em; }
     .s-hook b { color: #C25A12; }
     .s-chip { position: absolute; padding: 10px 26px; border-radius: 999px; background: #232F3E; color: #fff; font-size: 44px; font-weight: 800; }
     .s-chip.warn { background: #C25A12; }
@@ -34,22 +34,32 @@
     .s-stage img { position: absolute; display: block; }
     .mono { font-family: "DejaVu Sans Mono", "Noto Sans JP", monospace; }
 
-    .scard{position:absolute;left:40px;width:760px;border:5px solid #232F3E;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 24px;line-height:1.28;font-weight:900;box-shadow:0 8px 22px rgba(35,47,62,.12);opacity:0;overflow-wrap:anywhere}
+    .scard{position:absolute;left:144px;width:696px;border:5px solid #232F3E;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 20px;line-height:1.22;font-weight:900;box-shadow:0 8px 22px rgba(35,47,62,.12);opacity:0;overflow-wrap:anywhere}
     .scard.o{border-color:#E8772E}.scard.g{border-color:#2E8B57}.scard.r{border-color:#C0392B}
-    .scard .small{font-size:36px;color:#5B6572;display:block;margin-top:6px}
+    .scard .small{font-size:32px;color:#5B6572;display:block;margin-top:6px}
     .scard .mono{font-size:.9em}
-    .y1{top:20px;height:210px;font-size:46px}
-    .hy1{left:32px;top:12px;width:776px;height:226px}
-    .ny1{left:690px;top:48px;width:104px;height:104px;font-size:70px}
-    .y2{top:330px;height:210px;font-size:46px}
-    .hy2{left:32px;top:322px;width:776px;height:226px}
-    .ny2{left:690px;top:358px;width:104px;height:104px;font-size:70px}
+    .dnode{position:absolute;border:4px solid #232F3E;border-radius:18px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:32px;font-weight:900;line-height:1.16;padding:8px;box-shadow:0 5px 16px rgba(35,47,62,.1)}
+    .dnode.o{border-color:#E8772E}.dnode.g{border-color:#2E8B57}.dnode.r{border-color:#C0392B}.dnode.b{border-color:#3D6E9E}
+    .dhead{position:absolute;text-align:center;font-size:34px;font-weight:900;line-height:1.1;color:#232F3E}
+    .dlabel{position:absolute;text-align:center;font-size:32px;font-weight:800;line-height:1.15;color:#5B6572;background:#F5F7FA;border-radius:10px;padding:2px 8px}
+    .darrow{position:absolute;text-align:center;font-size:46px;font-weight:900;line-height:1;color:#5B6572}
+    .dline{position:absolute;width:6px;background:#5B6572;border-radius:3px}
+    .dmono{font-family:"DejaVu Sans Mono","Noto Sans JP",monospace;font-size:.88em}
+    .y1{top:330px;height:105px;font-size:34px}
+    .hy1{left:136px;top:322px;width:712px;height:121px}
+    .ny1{left:720px;top:340px;width:92px;height:92px;font-size:62px}
+    .y2{top:455px;height:105px;font-size:34px}
+    .hy2{left:136px;top:447px;width:712px;height:121px}
+    .ny2{left:720px;top:465px;width:92px;height:92px;font-size:62px}
   </style>
   <div id="root" data-composition-id="c03" data-width="1080" data-height="1920">
     <div class="s-bg"></div>
     <div id="c03-title" class="s-title">信頼ポリシーの付く場所</div>
-    <div id="c03-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:440px;width:840px;height:570px">
+    <div id="c03-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
       <div class="s-stage" style="width:840px;height:570px">
+        <div class="dnode o" style="left:144px;top:20px;width:320px;height:246px;align-items:flex-start;padding-top:18px;font-size:34px"><div>権限ポリシー<br><span class="dmono">Action / Resource</span><br><span style="font-size:32px;color:#5B6572">人やロールに付く</span></div></div>
+        <div class="dnode g" style="left:520px;top:20px;width:320px;height:246px;align-items:flex-start;padding-top:18px;font-size:34px"><div>信頼ポリシー<br><span class="dmono">Principal / Action</span><br><span style="font-size:32px;color:#5B6572">ロールに付く</span></div></div>
+        <div class="dnode b" style="left:444px;top:100px;width:96px;height:76px;border-radius:50%;font-size:34px">VS</div>
         <div id="c03-card1" class="scard y1 o" style="opacity:0"><div>信頼ポリシーは、ロールに、1つだけ付きます。</div></div>
         <div id="c03-card2" class="scard y2 g" style="opacity:0"><div>Terraformはロールの中。</div></div>
         <div id="c03-hl1" class="s-hl hy1" data-layout-allow-overlap></div>
@@ -89,7 +99,7 @@
       tl.to(st, { scale: k, x: -x * k + (c.clientWidth - w * k) / 2, y: -y * k + (c.clientHeight - h * k) / 2, duration: d, ease: "power3.inOut" }, t);
     };
     /*shorts-js:end*/
-    enterCut("#root", 0);
+    enterRise("#root", 0);
     pop("#c03-card2", 3.518);
     hl("#c03-hl1", 0.15 + 2);
     pop("#c03-card1", 0.15);

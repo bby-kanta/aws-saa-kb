@@ -1,6 +1,6 @@
 {
  "tts_provider": "recording",
- "voice_id": "zundamon (VOICEVOX speaker 3, speedScale 1.32; hook ささやき 1.0)",
+ "voice_id": "zundamon (VOICEVOX speaker 3, speedScale 1.32; hook ささやき 1.32)",
  "voice_credit": "VOICEVOX:ずんだもん",
  "bgm": null,
  "bgm_pending": false,
@@ -16,25 +16,25 @@
   {
    "id": "hook-01",
    "path": "assets/voice/hook-01.wav",
-   "duration_s": 4.288,
+   "duration_s": 3.211,
    "words": [
     {
      "id": "w0",
      "text": "ケンゲンポリシイト",
-     "start": 0.12,
-     "end": 1.246
+     "start": 0.091,
+     "end": 0.944
     },
     {
      "id": "w1",
      "text": "シンライポリシイワ",
-     "start": 1.246,
-     "end": 2.498
+     "start": 0.944,
+     "end": 1.892
     },
     {
      "id": "w2",
      "text": "ベツモノデス",
-     "start": 3.263,
-     "end": 4.09
+     "start": 2.472,
+     "end": 3.099
     }
    ],
    "source": "recording"
@@ -581,5 +581,5 @@
   }
  ],
  "sfx": [],
- "total_duration_s": 51.786
+ "total_duration_s": 50.709
 }

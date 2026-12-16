@@ -7,18 +7,18 @@
    "prefix": "hook-",
    "character": "ずんだもん",
    "style": "ささやき",
-   "speed_scale": 1.0,
+   "speed_scale": 1.32,
    "speaker": 22
   }
  ],
- "target_lufs": -16.0,
+ "target_lufs": -10.0,
  "lines": [
   {
    "id": "hook-01",
-   "duration_s": 3.115,
+   "duration_s": 2.389,
    "text": "アバックは、タグの一致で許可します。",
    "speaker": 22,
-   "speed_scale": 1.0
+   "speed_scale": 1.32
   },
   {
    "id": "c01-01",
@@ -140,5 +140,5 @@
    "speed_scale": 1.32
   }
  ],
- "total_s": 48.109
+ "total_s": 47.383
 }

@@ -7,18 +7,18 @@
    "prefix": "hook-",
    "character": "ずんだもん",
    "style": "ささやき",
-   "speed_scale": 1.0,
+   "speed_scale": 1.32,
    "speaker": 22
   }
  ],
- "target_lufs": -16.0,
+ "target_lufs": -10.0,
  "lines": [
   {
    "id": "hook-01",
-   "duration_s": 4.288,
+   "duration_s": 3.211,
    "text": "権限ポリシーと信頼ポリシーは、べつものです。",
    "speaker": 22,
-   "speed_scale": 1.0
+   "speed_scale": 1.32
   },
   {
    "id": "c01-01",
@@ -147,5 +147,5 @@
    "speed_scale": 1.32
   }
  ],
- "total_s": 51.786
+ "total_s": 50.709
 }

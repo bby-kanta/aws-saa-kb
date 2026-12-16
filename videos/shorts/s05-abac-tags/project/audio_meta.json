@@ -1,6 +1,6 @@
 {
  "tts_provider": "recording",
- "voice_id": "zundamon (VOICEVOX speaker 3, speedScale 1.32; hook ささやき 1.0)",
+ "voice_id": "zundamon (VOICEVOX speaker 3, speedScale 1.32; hook ささやき 1.32)",
  "voice_credit": "VOICEVOX:ずんだもん",
  "bgm": null,
  "bgm_pending": false,
@@ -16,37 +16,37 @@
   {
    "id": "hook-01",
    "path": "assets/voice/hook-01.wav",
-   "duration_s": 3.115,
+   "duration_s": 2.389,
    "words": [
     {
      "id": "w0",
      "text": "アバックワ",
-     "start": 0.12,
-     "end": 0.778
+     "start": 0.091,
+     "end": 0.589
     },
     {
      "id": "w1",
      "text": "タグノ",
-     "start": 1.422,
-     "end": 1.788
+     "start": 1.077,
+     "end": 1.354
     },
     {
      "id": "w2",
      "text": "イッチデ",
-     "start": 1.788,
-     "end": 2.199
+     "start": 1.354,
+     "end": 1.666
     },
     {
      "id": "w3",
      "text": "キョカ",
-     "start": 2.199,
-     "end": 2.49
+     "start": 1.666,
+     "end": 1.886
     },
     {
      "id": "w4",
      "text": "シマス",
-     "start": 2.49,
-     "end": 2.941
+     "start": 1.886,
+     "end": 2.228
     }
    ],
    "source": "recording"
@@ -603,5 +603,5 @@
   }
  ],
  "sfx": [],
- "total_duration_s": 48.109
+ "total_duration_s": 47.383
 }

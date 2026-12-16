@@ -1,6 +1,6 @@
 {
  "tts_provider": "recording",
- "voice_id": "zundamon (VOICEVOX speaker 3, speedScale 1.32; hook ささやき 1.0)",
+ "voice_id": "zundamon (VOICEVOX speaker 3, speedScale 1.32; hook ささやき 1.32)",
  "voice_credit": "VOICEVOX:ずんだもん",
  "bgm": null,
  "bgm_pending": false,
@@ -16,25 +16,25 @@
   {
    "id": "hook-01",
    "path": "assets/voice/hook-01.wav",
-   "duration_s": 3.531,
+   "duration_s": 2.699,
    "words": [
     {
      "id": "w0",
      "text": "ガイブアイディイデ",
-     "start": 0.12,
-     "end": 1.125
+     "start": 0.091,
+     "end": 0.853
     },
     {
      "id": "w1",
      "text": "ナリスマシオ",
-     "start": 1.884,
-     "end": 2.667
+     "start": 1.428,
+     "end": 2.02
     },
     {
      "id": "w2",
      "text": "フセギマス",
-     "start": 2.667,
-     "end": 3.351
+     "start": 2.02,
+     "end": 2.538
     }
    ],
    "source": "recording"
@@ -639,5 +639,5 @@
   }
  ],
  "sfx": [],
- "total_duration_s": 47.585
+ "total_duration_s": 46.753
 }

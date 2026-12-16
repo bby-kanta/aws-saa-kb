@@ -20,24 +20,33 @@
 | c08 | OK | レンダー済み |
 | end | OK | レンダー済み |
 
+## 画面と音
+
+- 見出し・図・カードは画面中央に寄せた。
+- 説明カードに加えて、HTML のノードと矢印で関係図を置いた。
+- hook のささやきは本文と同じ 1.32 倍にした。
+- BGM を後から足す前提で、声は `target_lufs` -10.0、効果音は `peak_db` 0.0 にした。
+
 ## 尺と効果音
 
-- 総尺: 58.800 秒
-- 効果音: 台本 29 件、実装追加 15 件、合計 44 件
+- 総尺: 57.733 秒
+- 効果音: 44 件
 
 ## チェック
 
-- shorts_check: exit 0
-- hyperframes check: エラー 0 件
+- script_check: エラー 0 件
+- shorts_check: エラー 0 件
+- hyperframes check: エラー 0 件、レイアウト警告 0 件、コントラスト警告 0 件
 - review_rendered_mp4: エラー 0 件、警告 0 件
 
 ## mp4
 
 - パス: `~/aws-saa-kb-shorts/s02-trust-vs-permission.mp4`
-- 尺: 58.8 秒
-- 容量: 4.3 MiB
+- 尺: 57.7 秒
+- 音量: -9.7 LUFS
+- 容量: 5.2 MiB
 
 ## 気になったこと
 
-- 今回は 5 本を一通り作る試作として、画面は図解ではなく大きな文字カード中心にした。内容確認後、山場のカットは AWS 構成図や関係図に置き換える余地がある。
-- hyperframes check は timeline_track_too_dense と line_unread の警告が出る。line_unread は後半カードの表示時間が短いためで、次回は文字数をさらに減らすか、先に薄く出す構成に変えたい。
+- hyperframes check は timeline_track_too_dense の警告が出る。これは 1 本を 10 カットで構成しているためで、レイアウト・コントラストの警告はない。
+- line_unread: 「1つのロールに、いくつでも付けられます。」の表示が 2.77 秒で、hyperframes の目安より少し短い。
