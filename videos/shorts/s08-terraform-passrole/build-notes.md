@@ -8,7 +8,7 @@
 - 見た目: `snapshot --review` の beat sheet と phone sheet で全カットを確認し、タイトルの主語、図の文字サイズ、カードの収まり、字幕の安全領域を確認した。
 - レンダー: `~/aws-saa-kb-shorts/s08-terraform-passrole.mp4`。58.0 秒、1080×1920、30fps、AAC、4,856,450 bytes。`review_rendered_mp4.py` は errors 0、integrated loudness -9.6 LUFS、true peak -1.2 dBFS。
 - BGM: 「クッキング・ウォー」 / 稿屋 隆（OpenTracks）を -26 LUFS 目標でミックス。BGM の補正ゲインは -15.95 dB。出力は `~/aws-saa-kb-shorts/with-bgm/s08-terraform-passrole-bgm.mp4`。`review_rendered_mp4.py` は errors 0、integrated loudness -10.6 LUFS、true peak -1.7 dBFS。
-- YouTube: サムネイルは AWSロゴ・Terraformコード・具体例を使った静止画を作成済み。ただし動画 https://youtu.be/HBZvUG91RHY が公開URL・APIで見つからないため設定できていない。再アップロードするか確認中。
+- YouTube: 再アップロード版を https://youtu.be/Z47ssexfZoY として公開し、AWSロゴ・Terraformコード・具体例を使った静止画サムネイルを設定した。旧版 https://youtu.be/HBZvUG91RHY は公開URL・APIで見つからない状態。
 
 ## カットの確認
 
