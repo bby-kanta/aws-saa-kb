@@ -1,6 +1,7 @@
 # YouTube 投稿用
 
-- YouTube: https://youtu.be/WYj89qBOJdc（公開、チャンネル: たろう眼鏡）
+- YouTube: https://youtu.be/qRzQHwJ1EUI（公開、修正版、チャンネル: たろう眼鏡）
+- 旧版: https://youtu.be/WYj89qBOJdc（ENI の位置を修正する前の版。YouTube Studio で非公開にする）
 - 公開設定: 公開。子ども向けではない
 - サムネイル: 1秒時点の「AWS 1分 解説」とタイトルの画面
 - BGM: 「情動カタルシス」 / まんぼう二等兵（OpenTracks、トラック1）
