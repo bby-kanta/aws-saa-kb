@@ -84,4 +84,4 @@ python3 videos/tools/upload_youtube.py upload \
   --dry-run
 ```
 
-エラーがなければ `--dry-run` を外して同じコマンドを実行します。返ってきた `https://youtu.be/<id>` と Studio URL を `youtube.md` と最終報告に残します。1 日に送れる本数には API クォータの上限があるため、複数本を送る前に残り本数を意識します。
+エラーがなければ `--dry-run` を外して同じコマンドを実行します。返ってきた JSON の `privacy_status` が `public` であることも確かめ、`https://youtu.be/<id>` と Studio URL を `youtube.md` と最終報告に残します。OAuth アプリの審査状況によって `private` に固定される場合は、そのことを報告し、公開へ変えるには YouTube Studio での操作が要ることを伝えます。1 日に送れる本数には API クォータの上限があるため、複数本を送る前に残り本数を意識します。
