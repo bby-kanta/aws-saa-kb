@@ -6,8 +6,8 @@
 - 効果音: 45 個。行の頭だけでなく、長い行や読み上げ後の待ちにも `sfx_extra.json` の `ding` を足した。
 - チェック: `script_check.py` 0 errors、`shorts_check.py` 0 errors、`hyperframes check --safe-zone=shorts` 0 errors。Layout / Motion / Contrast / Craft / Audio の警告も 0。Lint には 10 カット構成の `timeline_track_too_dense` が残る。
 - 見た目: `snapshot --review` の beat sheet と phone sheet で全カットを確認し、タイトルの主語、図の文字サイズ、カードの収まり、字幕の安全領域を確認した。
-- レンダー: `~/aws-saa-kb-shorts/s07-mfa-condition.mp4`。57.9 秒、1080×1920、30fps、AAC、5,325,525 bytes。`review_rendered_mp4.py` は errors 0、integrated loudness -9.5 LUFS、true peak -1.3 dBFS。
-- BGM: 「かけっこ競争」 / ハヤシユウ（OpenTracks）を -26 LUFS 目標でミックス。BGM の補正ゲインは -11.37 dB。出力は `~/aws-saa-kb-shorts/with-bgm/s07-mfa-condition-bgm.mp4`、5,379,136 bytes。`review_rendered_mp4.py` は errors 0、integrated loudness -10.5 LUFS、true peak -1.2 dBFS。
+- レンダー: `~/aws-saa-kb-shorts/s07-mfa-condition.mp4`。57.9 秒、1080×1920、30fps、AAC、約5.3MB。`review_rendered_mp4.py` は errors 0、integrated loudness -9.5 LUFS、true peak -1.3 dBFS。
+- BGM: 「かけっこ競争」 / ハヤシユウ（OpenTracks）を -26 LUFS 目標でミックス。BGM の補正ゲインは -11.37 dB。出力は `~/aws-saa-kb-shorts/with-bgm/s07-mfa-condition-bgm.mp4`、約5.4MB。`review_rendered_mp4.py` は errors 0、integrated loudness -10.5 LUFS、true peak -1.2 dBFS。
 - YouTube: 公開中の https://youtu.be/oTxW5upF34Q は Terraform 試作の反映前の映像。サムネイルは 1 秒時点のタイトル画面を切り出し、動画処理の完了後に API で設定した。API では `processingStatus=succeeded`、`privacyStatus=public`、`shortsAspectRatio` のサムネイルを確認した。Terraform 試作版は未公開。
 
 ## カットの確認
