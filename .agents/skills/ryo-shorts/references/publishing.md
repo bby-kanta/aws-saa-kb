@@ -71,7 +71,7 @@ https://soundeffect-lab.info/
 python3 videos/tools/upload_youtube.py whoami
 ```
 
-必ず `--dry-run` でタイトル・説明文・公開設定を確かめてから送ります。ショートにサムネイルは要りません。子ども向けではないので `--no-made-for-kids` を付けます。
+必ず `--dry-run` でタイトル・説明文・公開設定を確かめてから送ります。アップロード直後は動画処理が終わっていないことがあるので、この段階では `--no-thumbnail` を付けます。子ども向けではないので `--no-made-for-kids` を付けます。
 
 ```bash
 python3 videos/tools/upload_youtube.py upload \
@@ -86,3 +86,18 @@ python3 videos/tools/upload_youtube.py upload \
 ```
 
 エラーがなければ `--dry-run` を外して同じコマンドを実行します。返ってきた JSON の `privacy_status` が `public` であることも確かめ、`https://youtu.be/<id>` と Studio URL を `youtube.md` と最終報告に残します。OAuth アプリの審査状況によって `private` に固定される場合は、そのことを報告し、公開へ変えるには YouTube Studio での操作が要ることを伝えます。1 日に送れる本数には API クォータの上限があるため、複数本を送る前に残り本数を意識します。
+
+## ショートのサムネイルを設定する
+
+サムネイルには序盤の「AWS 1分 解説」バッジとタイトルが出ている画面を使います。通常は 1 秒時点のフレームで足ります。mp4 から 1080×1920 の PNG を切り出し、動画処理が `succeeded` になってから `set-shorts-thumbnail` で設定します。処理中で失敗したときは、数分置いて同じコマンドをもう一度実行します。
+
+```bash
+mkdir -p ~/aws-saa-kb-shorts/thumbnails
+ffmpeg -hide_banner -loglevel error -y \
+  -ss 1.0 -i ~/aws-saa-kb-shorts/with-bgm/sNN-<topic>-bgm.mp4 \
+  -frames:v 1 ~/aws-saa-kb-shorts/thumbnails/sNN-<topic>-thumbnail.png
+
+python3 videos/tools/upload_youtube.py set-shorts-thumbnail \
+  --video-id <id> \
+  --thumbnail ~/aws-saa-kb-shorts/thumbnails/sNN-<topic>-thumbnail.png
+```

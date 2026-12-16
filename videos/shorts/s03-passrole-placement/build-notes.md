@@ -58,3 +58,4 @@
 - BGM の音量: -26 LUFS に合わせ、ミックス後に 2 dB 下げた
 - YouTube: https://youtu.be/8iDjo8X0nqo（公開）
 - Studio: https://studio.youtube.com/video/8iDjo8X0nqo/edit
+- サムネイル: 1秒時点の「AWS 1分 解説」とタイトルの画面を API で設定した
