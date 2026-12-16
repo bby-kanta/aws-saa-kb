@@ -8,7 +8,7 @@
 - 見た目: `snapshot --review` の beat sheet と phone sheet で全カットを確認し、タイトルの主語、図の文字サイズ、カードの収まり、字幕の安全領域を確認した。
 - レンダー: `~/aws-saa-kb-shorts/s09-principal-vs-condition.mp4`。58.7 秒、1080×1920、30fps、AAC、5,077,770 bytes。`review_rendered_mp4.py` は errors 0、integrated loudness -10.5 LUFS、true peak -1.0 dBFS。
 - BGM: 「ちゅーとりある！」 / Make a field Music（OpenTracks）を -26 LUFS 目標でミックス。BGM の補正ゲインは -10.48 dB。出力は `~/aws-saa-kb-shorts/with-bgm/s09-principal-vs-condition-bgm.mp4`。`review_rendered_mp4.py` は errors 0、integrated loudness -11.4 LUFS、true peak -2.4 dBFS。
-- YouTube: YouTube へのアップロード開始時にチャンネル側の `uploadLimitExceeded` が返り、まだ公開できていない。BGM 付き mp4 と投稿文は作成済み。上限が戻ったあとに同じファイルをアップロードし、1 秒時点のタイトル画面をサムネイルに設定する。
+- YouTube: YouTube へのアップロード開始時にチャンネル側の `uploadLimitExceeded` が返り、まだ公開できていない。BGM 付き mp4 と投稿文は作成済み。上限が戻ったあとに同じファイルをアップロードし、AWSロゴ・Terraformコード・具体例を使った静止画をサムネイルに設定する。
 
 ## カットの確認
 

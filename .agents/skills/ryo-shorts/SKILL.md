@@ -118,7 +118,7 @@ permissions:
     1080×1920、尺、声と効果音が無音でないこと、デコードエラーがないことを確かめます。抜き出したコマでカットの切り替わりと最後のフレームを見ます。
 11. **BGM**: [`references/publishing.md`](references/publishing.md) に従って OpenTracks の曲を選び、公式ダウンロードページから取り、BGM 付き mp4 を作ります。`review_rendered_mp4.py` を通し、ナレーションが BGM に負けないことを確かめます。
 12. **`youtube.md`**: タイトルに `#AWS #SAA` を付け、説明文に元の長尺動画へのリンク、`#Shorts #AWS #SAA`、BGM・効果音・VOICEVOX のクレジットを書きます。形は `publishing.md` の例に合わせます。
-13. **YouTube アップロード**: `publishing.md` に従って `videos/tools/upload_youtube.py` の `--dry-run` を通し、問題がなければ公開設定で送ります。返ってきた URL を `youtube.md` に残します。Shorts の「関連動画」は API では設定できないので、説明文のリンクを必ず入れます。
+13. **YouTube アップロード**: `publishing.md` に従って `videos/tools/upload_youtube.py` の `--dry-run` を通し、問題がなければ公開設定で送ります。返ってきた URL を `youtube.md` に残します。Shorts の「関連動画」は API では設定できないので、説明文のリンクを必ず入れます。サムネイルは動画の 1 コマではなく、`publishing.md` の型で作った静止画を設定します。
 14. **`build-notes.md`**: 台本で確かめたこと、カットごとの表 `| カットid | OK または 直した | メモ |`、尺、効果音の数（台本の分と `sfx_extra.json` の分）、チェックの結果 2 行（`shorts_check: exit 0`、`hyperframes check: エラー 0 件`）、mp4 のパス・尺・容量、使った BGM、アップロード URL、気になったことを書きます。
 15. **コミットと push**: `git status` と diff を見て、`$S` の中のソース（`script.md` 以外の自分が作ったもの）だけをコミットし、`shorts/sNN-<topic>` を通常の `git push` で push します。
 

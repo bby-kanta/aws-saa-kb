@@ -3,7 +3,7 @@
 - YouTube: https://youtu.be/HBZvUG91RHY（公開、チャンネル: たろう眼鏡）
 - Studio: https://studio.youtube.com/video/HBZvUG91RHY/edit
 - 公開設定: 公開。子ども向けではない
-- サムネイル: 1秒時点の「AWS 1分 解説」とタイトルの画面
+- サムネイル: AWSロゴ・Terraformコード・具体例を使った静止画を作成済み。YouTube のサムネイル投稿レート制限解除後に設定する
 - BGM: 「クッキング・ウォー」 / 稿屋 隆（OpenTracks）
 
 ## タイトル

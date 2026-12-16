@@ -87,16 +87,27 @@ python3 videos/tools/upload_youtube.py upload \
 
 エラーがなければ `--dry-run` を外して同じコマンドを実行します。返ってきた JSON の `privacy_status` が `public` であることも確かめ、`https://youtu.be/<id>` と Studio URL を `youtube.md` と最終報告に残します。OAuth アプリの審査状況によって `private` に固定される場合は、そのことを報告し、公開へ変えるには YouTube Studio での操作が要ることを伝えます。1 日に送れる本数には API クォータの上限があるため、複数本を送る前に残り本数を意識します。
 
-## ショートのサムネイルを設定する
+## ショートのサムネイルを作って設定する
 
-サムネイルには序盤の「AWS 1分 解説」バッジとタイトルが出ている画面を使います。通常は 1 秒時点のフレームで足ります。mp4 から 1080×1920 の PNG を切り出し、動画処理が `succeeded` になってから `set-shorts-thumbnail` で設定します。処理中で失敗したときは、数分置いて同じコマンドをもう一度実行します。
+サムネイルは動画の 1 コマをそのまま使わず、1080×1920 の静止画として作ります。次の型を使います。
+
+- 上部には AWS ロゴを置き、ロゴ画像の黒い背景は抜きます。右に「1分解説」をテキストで置き、ボタンや黒い帯にしません。
+- タイトルは `MFAなしの操作を許可しない方法` のように、何を防ぐか、どう設定するかが分かる文にします。`Terraformなら` のように手段だけを題名にしません。
+- 中央には Terraform のコードを暗いコードパネルで見せます。完全な IaC ではなく、その動画で説明する設定が分かる行に絞ります。
+- 下部には `例：MFAなしなら本番S3削除は Deny` のような具体例を入れ、最後に条件キーやリソース名を帯で見せます。
+- 白または薄い色を背景にし、AWS ロゴ・タイトル・コード・具体例を大きく使います。動画の安全領域ではなく、静止画としての読みやすさを優先します。
+
+生成には `.agents/skills/ryo-shorts/scripts/make_thumbnail.py` を使います。JSON には `title1`、`title2`、`label`、`code`、`example1`、`example2`、`key` を書きます。AWS ロゴは `.agents/skills/ryo-shorts/assets/aws-logo-transparent.png` に入っています。
 
 ```bash
-mkdir -p ~/aws-saa-kb-shorts/thumbnails
-ffmpeg -hide_banner -loglevel error -y \
-  -ss 1.0 -i ~/aws-saa-kb-shorts/with-bgm/sNN-<topic>-bgm.mp4 \
-  -frames:v 1 ~/aws-saa-kb-shorts/thumbnails/sNN-<topic>-thumbnail.png
+python3 .agents/skills/ryo-shorts/scripts/make_thumbnail.py \
+  <spec.json> \
+  -o ~/aws-saa-kb-shorts/thumbnails/sNN-<topic>-thumbnail.png
+```
 
+動画処理が `succeeded` になってから `set-shorts-thumbnail` で設定します。処理中で失敗したときは、数分置いて同じコマンドをもう一度実行します。
+
+```bash
 python3 videos/tools/upload_youtube.py set-shorts-thumbnail \
   --video-id <id> \
   --thumbnail ~/aws-saa-kb-shorts/thumbnails/sNN-<topic>-thumbnail.png
