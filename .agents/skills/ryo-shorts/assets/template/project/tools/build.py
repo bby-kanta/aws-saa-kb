@@ -15,6 +15,7 @@ import html
 import json
 import pathlib
 import re
+import unicodedata
 
 P = pathlib.Path(__file__).resolve().parent.parent
 cfg = json.loads((P / "timeline.config.json").read_text())
@@ -84,13 +85,28 @@ def split_caption(text):
     return parts
 
 
+def caption_width(text):
+    """Approximate caption width in full-width characters; Latin letters are narrower."""
+    return sum(1.0 if unicodedata.east_asian_width(ch) in "WF" else 0.55 for ch in text)
+
+
 def cap_markup(text):
     """Escape, and break a long caption at the 、 nearest its middle so a word is not split across lines."""
     if len(text) <= 14:
         return html.escape(text)
     cands = [i + 1 for i, ch in enumerate(text) if ch in "、。" and 4 <= i < len(text) - 3]
     if not cands:
-        return html.escape(text)
+        runs = [m for m in re.finditer(r"[A-Za-z0-9:_-]+", text) if caption_width(m.group(0)) > 14]
+        if not runs:
+            return html.escape(text)
+        run = max(runs, key=lambda m: caption_width(m.group(0)))
+        camel = [i for i in range(run.start() + 1, run.end()) if text[i].isupper() and text[i - 1].islower()]
+        camel = [i for i in camel if caption_width(text[run.start():i]) <= 14 and caption_width(text[i:run.end()]) <= 14]
+        if not camel:
+            return html.escape(text)
+        middle = caption_width(run.group(0)) / 2
+        i = min(camel, key=lambda i: abs(caption_width(text[run.start():i]) - middle))
+        return html.escape(text[:i]) + "<br>" + html.escape(text[i:])
     i = min(cands, key=lambda i: abs(i - len(text) / 2))
     return html.escape(text[:i]) + "<br>" + html.escape(text[i:])
 
