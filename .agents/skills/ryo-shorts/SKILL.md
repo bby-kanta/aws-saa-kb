@@ -73,6 +73,7 @@ permissions:
 - VOICEVOX エンジンが `127.0.0.1:50021` で動いている。ささやき声の id は `/speakers` から名前で引くので、エンジンにずんだもん「ささやき」があること。
 - 効果音の音源: `export AWS_SAA_SFX_DIR=~/aws-saa-kb-sfx`（中に `soundeffect-lab/*.mp3`。ファイル名は `videos/shorts/sfx_kit.json`）
 - フォント: `~/aws-saa-kb-fonts/NotoSansJP-VF.ttf`
+- Python に Pillow（なければ `python3 -m pip install --user Pillow`）。等幅フォントは JetBrains Mono があれば使い、なければ DejaVu Sans Mono に切り替わる
 - ffmpeg と Node（`npx --yes hyperframes@0.10.15` が動く。バージョンはテンプレートの `package.json` のピンに合わせる）
 - YouTube へ送るときは、チャンネル「燕プログラマー」の OAuth 情報（`YOUTUBE_OAUTH_CLIENT_ID`、`YOUTUBE_OAUTH_CLIENT_SECRET`、`YOUTUBE_OAUTH_REFRESH_TOKEN`）が環境変数にあること。
 
@@ -98,6 +99,8 @@ permissions:
 5. **カットを作る**: カットごとに `project/scenes-src/<カットid>.html` を書きます。割り付けは `layout.md`、動きと時刻は `motion.md` に従います。
    - 台本の効果音の合図ごとに、同じ時刻の書き方で動きを付けます（`pop` @c01-02 なら `pop("#x", {{c01-02}})`）。
    - 図は元動画の HTML の図を持ってきて縦に組み直すか、`.drawio.svg` を置きます。寄るときは `.s-cam`／`.s-stage` と `zoomTo` を使います。
+   - 台本に具体例がなくても、そのトピックの典型的なサービス活用例を制作側で考え、図やカードに入れます。例は「MFAなしなら本番S3の削除をDeny」のように、サービス名・操作・結果が分かる形にします。ナレーションは変えず、画面で補います。
+   - ポリシーや設定の書き方を説明するカットでは、Terraformで書くならどうなるかをコードブロック風UIで見せます。HCLの `data`・`resource`・`module` の形を残しつつ、画面用に行数を絞ります。
    - 動きを足したら、合わせる効果音を `$S/sfx_extra.json` に書きます。
 6. **組み立てと尺**: `python3 $S/project/tools/build.py`。総尺が 55〜59.5 秒に入るよう、`timeline.config.json` の `lead`・`tail`・`gaps`・`extra` を調整します。2 秒以上ずれるなら台本の問題として報告します。
 7. **効果音**: `python3 videos/tools/run_audio_pipeline.py $S --only sfx`（`sfx_plan.json` と `project/assets/sfx/bed.wav` ができる）。効果音も BGM に負けないよう、キットの `peak_db` は 0.0 にします。カットや尺を変えたら、6 と 7 をやり直します。
@@ -116,7 +119,7 @@ permissions:
     1080×1920、尺、声と効果音が無音でないこと、デコードエラーがないことを確かめます。抜き出したコマでカットの切り替わりと最後のフレームを見ます。
 11. **BGM**: [`references/publishing.md`](references/publishing.md) に従って OpenTracks の曲を選び、公式ダウンロードページから取り、BGM 付き mp4 を作ります。`review_rendered_mp4.py` を通し、ナレーションが BGM に負けないことを確かめます。
 12. **`youtube.md`**: タイトルに `#AWS #SAA` を付け、説明文に元の長尺動画へのリンク、`#Shorts #AWS #SAA`、BGM・効果音・VOICEVOX のクレジットを書きます。形は `publishing.md` の例に合わせます。
-13. **YouTube アップロード**: `publishing.md` に従って `videos/tools/upload_youtube.py` の `--dry-run` を通し、問題がなければ公開設定で送ります。返ってきた URL を `youtube.md` に残します。Shorts の「関連動画」は API では設定できないので、説明文のリンクを必ず入れます。
+13. **YouTube アップロード**: `publishing.md` に従って `videos/tools/upload_youtube.py` の `--dry-run` を通し、問題がなければ公開設定で送ります。返ってきた URL を `youtube.md` に残します。Shorts の「関連動画」は API では設定できないので、説明文のリンクを必ず入れます。サムネイルは動画の 1 コマではなく、`publishing.md` の型で作った静止画を設定します。
 14. **`build-notes.md`**: 台本で確かめたこと、カットごとの表 `| カットid | OK または 直した | メモ |`、尺、効果音の数（台本の分と `sfx_extra.json` の分）、チェックの結果 2 行（`shorts_check: exit 0`、`hyperframes check: エラー 0 件`）、mp4 のパス・尺・容量、使った BGM、アップロード URL、気になったことを書きます。
 15. **コミットと push**: `git status` と diff を見て、`$S` の中のソース（`script.md` 以外の自分が作ったもの）だけをコミットし、`shorts/sNN-<topic>` を通常の `git push` で push します。
 

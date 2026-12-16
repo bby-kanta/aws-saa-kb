@@ -1,0 +1,128 @@
+{
+ "_note": "tools/make_config.py が script.md から作る。lead / tail / gaps / extra だけ手で直してよい",
+ "fps": 30,
+ "gap": 0.2,
+ "width": 1080,
+ "height": 1920,
+ "title": "MFA条件はaws:MultiFactorAuthPresentで見る",
+ "scenes": [
+  {
+   "id": "hook",
+   "src": "scenes-src/hook.html",
+   "lines": [
+    "hook-01"
+   ],
+   "lead": 0.1,
+   "tail": 0.25
+  },
+  {
+   "id": "c01",
+   "src": "scenes-src/c01.html",
+   "lines": [
+    "c01-01",
+    "c01-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c02",
+   "src": "scenes-src/c02.html",
+   "lines": [
+    "c02-01",
+    "c02-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c03",
+   "src": "scenes-src/c03.html",
+   "lines": [
+    "c03-01",
+    "c03-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c04",
+   "src": "scenes-src/c04.html",
+   "lines": [
+    "c04-01",
+    "c04-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c05",
+   "src": "scenes-src/c05.html",
+   "lines": [
+    "c05-01",
+    "c05-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c06",
+   "src": "scenes-src/c06.html",
+   "lines": [
+    "c06-01",
+    "c06-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c07",
+   "src": "scenes-src/c07.html",
+   "lines": [
+    "c07-01",
+    "c07-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c08",
+   "src": "scenes-src/c08.html",
+   "lines": [
+    "c08-01",
+    "c08-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "end",
+   "src": "scenes-src/end.html",
+   "lines": [
+    "end-01"
+   ],
+   "lead": 0.15,
+   "tail": 1.5
+  }
+ ],
+ "captions": {
+  "hook-01": "IAMのMFA条件、どう書く？",
+  "c01-01": "条件キーは、aws:MultiFactorAuthPresent。",
+  "c01-02": "意味は、MFAで入ったかだけです。",
+  "c02-01": "Allow型は、MFAがtrueのときだけ許可。",
+  "c02-02": "削除系の操作に向いています。",
+  "c03-01": "Deny型は、MFAがfalseなら拒否します。",
+  "c03-02": "BoolIfExistsを使うのが定番です。",
+  "c04-01": "長期キーでは、この条件キーが入りません。",
+  "c04-02": "単純なBoolでは、拒否できないためです。",
+  "c05-01": "OktaなどのIdPでも、このキーは入りません。",
+  "c05-02": "IdP側でMFAを必須にします。",
+  "c06-01": "これはIAMポリシーの条件です。",
+  "c06-02": "ルートユーザーのMFAとは別の話です。",
+  "c07-01": "本番の削除系は、MFA付きだけに絞ります。",
+  "c07-02": "AllowとDeny、目的で選びます。",
+  "c08-01": "trueで許可するか、falseを拒否するか。",
+  "c08-02": "キー名だけは共通です。",
+  "end-01": "MFA条件は、aws:MultiFactorAuthPresent。"
+ }
+}

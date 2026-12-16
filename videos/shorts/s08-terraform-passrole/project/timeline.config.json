@@ -1,0 +1,128 @@
+{
+ "_note": "tools/make_config.py が script.md から作る。lead / tail / gaps / extra だけ手で直してよい",
+ "fps": 30,
+ "gap": 0.2,
+ "width": 1080,
+ "height": 1920,
+ "title": "terraform applyでは実行側のPassRoleが効く",
+ "scenes": [
+  {
+   "id": "hook",
+   "src": "scenes-src/hook.html",
+   "lines": [
+    "hook-01"
+   ],
+   "lead": 0.1,
+   "tail": 0.25
+  },
+  {
+   "id": "c01",
+   "src": "scenes-src/c01.html",
+   "lines": [
+    "c01-01",
+    "c01-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c02",
+   "src": "scenes-src/c02.html",
+   "lines": [
+    "c02-01",
+    "c02-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c03",
+   "src": "scenes-src/c03.html",
+   "lines": [
+    "c03-01",
+    "c03-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c04",
+   "src": "scenes-src/c04.html",
+   "lines": [
+    "c04-01",
+    "c04-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c05",
+   "src": "scenes-src/c05.html",
+   "lines": [
+    "c05-01",
+    "c05-02"
+   ],
+   "lead": 0.15,
+   "tail": 1.45
+  },
+  {
+   "id": "c06",
+   "src": "scenes-src/c06.html",
+   "lines": [
+    "c06-01",
+    "c06-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c07",
+   "src": "scenes-src/c07.html",
+   "lines": [
+    "c07-01",
+    "c07-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c08",
+   "src": "scenes-src/c08.html",
+   "lines": [
+    "c08-01",
+    "c08-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "end",
+   "src": "scenes-src/end.html",
+   "lines": [
+    "end-01"
+   ],
+   "lead": 0.15,
+   "tail": 1.5
+  }
+ ],
+ "captions": {
+  "hook-01": "TerraformでPassRole、誰に必要？",
+  "c01-01": "TerraformでLambdaにロールを付けると、",
+  "c01-02": "作成APIにそのARNが渡されます。",
+  "c02-01": "必要なのは、実行する側のPassRoleです。",
+  "c02-02": "開発者やCIのロールに書きます。",
+  "c03-01": "ない場合は、AccessDeniedで失敗します。",
+  "c03-02": "Lambda実行ロール側だけでは足りません。",
+  "c04-01": "PowerUserAccessでも失敗しやすいです。",
+  "c04-02": "IAM操作がほとんど入っていないためです。",
+  "c05-01": "AdministratorAccessならPassRoleも入ります。",
+  "c05-02": "CIに誰かが付けていることもあります。",
+  "c06-01": "Resourceは、渡してよいロールARNに絞ります。",
+  "c06-02": "ワイルドカードでapp-だけにもできます。",
+  "c07-01": "iam:PassedToServiceで渡し先も絞ります。",
+  "c07-02": "lambda.amazonaws.comだけにできます。",
+  "c08-01": "CIロールがapplyし、Lambdaへロールを渡す。",
+  "c08-02": "実行側のPassRoleが効きます。",
+  "end-01": "Terraformでは、実行側にPassRole。"
+ }
+}

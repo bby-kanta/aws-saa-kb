@@ -1,0 +1,595 @@
+{
+ "tts_provider": "recording",
+ "voice_id": "zundamon (VOICEVOX speaker 3, speedScale 1.32; hook ささやき 1.32)",
+ "voice_credit": "VOICEVOX:ずんだもん",
+ "bgm": null,
+ "bgm_pending": false,
+ "bgm_provider": null,
+ "bgm_pid": null,
+ "bgm_log": null,
+ "bgm_mode": null,
+ "bgm_target_duration_s": null,
+ "bgm_seed_duration_s": null,
+ "bgm_loop_count": null,
+ "bgm_replaces": null,
+ "voices": [
+  {
+   "id": "hook-01",
+   "path": "assets/voice/hook-01.wav",
+   "duration_s": 2.56,
+   "words": [
+    {
+     "id": "w0",
+     "text": "アイアムノ",
+     "start": 0.091,
+     "end": 0.581
+    },
+    {
+     "id": "w1",
+     "text": "エムエフエエジョオケン",
+     "start": 0.581,
+     "end": 1.547
+    },
+    {
+     "id": "w2",
+     "text": "ドオカク",
+     "start": 1.984,
+     "end": 2.43
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c01-01",
+   "path": "assets/voice/c01-01.wav",
+   "duration_s": 4.245,
+   "words": [
+    {
+     "id": "w0",
+     "text": "ジョオケンキイワ",
+     "start": 0.091,
+     "end": 0.93
+    },
+    {
+     "id": "w1",
+     "text": "エエダブリュウエス",
+     "start": 1.229,
+     "end": 2.115
+    },
+    {
+     "id": "w2",
+     "text": "マルチファクタアオオスプレゼント",
+     "start": 2.445,
+     "end": 4.094
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c01-02",
+   "path": "assets/voice/c01-02.wav",
+   "duration_s": 2.549,
+   "words": [
+    {
+     "id": "w0",
+     "text": "イミワ",
+     "start": 0.091,
+     "end": 0.477
+    },
+    {
+     "id": "w1",
+     "text": "エムエフエエデ",
+     "start": 0.765,
+     "end": 1.495
+    },
+    {
+     "id": "w2",
+     "text": "ハイッタカダケデス",
+     "start": 1.495,
+     "end": 2.415
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c02-01",
+   "path": "assets/voice/c02-01.wav",
+   "duration_s": 3.083,
+   "words": [
+    {
+     "id": "w0",
+     "text": "アロオガタワ",
+     "start": 0.091,
+     "end": 0.773
+    },
+    {
+     "id": "w1",
+     "text": "エムエフエエガ",
+     "start": 1.039,
+     "end": 1.784
+    },
+    {
+     "id": "w2",
+     "text": "トゥルウノ",
+     "start": 1.784,
+     "end": 2.156
+    },
+    {
+     "id": "w3",
+     "text": "トキダケ",
+     "start": 2.156,
+     "end": 2.57
+    },
+    {
+     "id": "w4",
+     "text": "キョカ",
+     "start": 2.57,
+     "end": 2.915
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c02-02",
+   "path": "assets/voice/c02-02.wav",
+   "duration_s": 2.005,
+   "words": [
+    {
+     "id": "w0",
+     "text": "サクジョケエノ",
+     "start": 0.091,
+     "end": 0.788
+    },
+    {
+     "id": "w1",
+     "text": "ソオサニ",
+     "start": 0.788,
+     "end": 1.202
+    },
+    {
+     "id": "w2",
+     "text": "ムイテ",
+     "start": 1.202,
+     "end": 1.527
+    },
+    {
+     "id": "w3",
+     "text": "イマス",
+     "start": 1.527,
+     "end": 1.853
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c03-01",
+   "path": "assets/voice/c03-01.wav",
+   "duration_s": 3.072,
+   "words": [
+    {
+     "id": "w0",
+     "text": "ディナイガタワ",
+     "start": 0.091,
+     "end": 0.778
+    },
+    {
+     "id": "w1",
+     "text": "エムエフエエガ",
+     "start": 1.044,
+     "end": 1.801
+    },
+    {
+     "id": "w2",
+     "text": "フォオルスナラ",
+     "start": 1.801,
+     "end": 2.379
+    },
+    {
+     "id": "w3",
+     "text": "キョヒ",
+     "start": 2.379,
+     "end": 2.582
+    },
+    {
+     "id": "w4",
+     "text": "シマス",
+     "start": 2.582,
+     "end": 2.953
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c03-02",
+   "path": "assets/voice/c03-02.wav",
+   "duration_s": 2.581,
+   "words": [
+    {
+     "id": "w0",
+     "text": "ブウルイフエグジスツオ",
+     "start": 0.091,
+     "end": 1.254
+    },
+    {
+     "id": "w1",
+     "text": "ツカウ",
+     "start": 1.254,
+     "end": 1.558
+    },
+    {
+     "id": "w2",
+     "text": "ノガ",
+     "start": 1.558,
+     "end": 1.778
+    },
+    {
+     "id": "w3",
+     "text": "テエバンデス",
+     "start": 1.778,
+     "end": 2.426
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c04-01",
+   "path": "assets/voice/c04-01.wav",
+   "duration_s": 2.88,
+   "words": [
+    {
+     "id": "w0",
+     "text": "チョオキ",
+     "start": 0.091,
+     "end": 0.417
+    },
+    {
+     "id": "w1",
+     "text": "キイデワ",
+     "start": 0.417,
+     "end": 0.887
+    },
+    {
+     "id": "w2",
+     "text": "コノ",
+     "start": 1.132,
+     "end": 1.37
+    },
+    {
+     "id": "w3",
+     "text": "ジョオケンキイガ",
+     "start": 1.37,
+     "end": 2.09
+    },
+    {
+     "id": "w4",
+     "text": "ハイリマセン",
+     "start": 2.09,
+     "end": 2.737
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c04-02",
+   "path": "assets/voice/c04-02.wav",
+   "duration_s": 2.688,
+   "words": [
+    {
+     "id": "w0",
+     "text": "タンジュンナ",
+     "start": 0.091,
+     "end": 0.641
+    },
+    {
+     "id": "w1",
+     "text": "ブウルデワ",
+     "start": 0.641,
+     "end": 1.182
+    },
+    {
+     "id": "w2",
+     "text": "キョヒ",
+     "start": 1.447,
+     "end": 1.68
+    },
+    {
+     "id": "w3",
+     "text": "デキナイ",
+     "start": 1.68,
+     "end": 2.065
+    },
+    {
+     "id": "w4",
+     "text": "タメデス",
+     "start": 2.065,
+     "end": 2.531
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c05-01",
+   "path": "assets/voice/c05-01.wav",
+   "duration_s": 3.115,
+   "words": [
+    {
+     "id": "w0",
+     "text": "オクタナドノ",
+     "start": 0.091,
+     "end": 0.73
+    },
+    {
+     "id": "w1",
+     "text": "アイディイピイデモ",
+     "start": 0.73,
+     "end": 1.533
+    },
+    {
+     "id": "w2",
+     "text": "コノ",
+     "start": 1.76,
+     "end": 2.005
+    },
+    {
+     "id": "w3",
+     "text": "キイワ",
+     "start": 2.005,
+     "end": 2.325
+    },
+    {
+     "id": "w4",
+     "text": "ハイリマセン",
+     "start": 2.325,
+     "end": 2.988
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c05-02",
+   "path": "assets/voice/c05-02.wav",
+   "duration_s": 2.613,
+   "words": [
+    {
+     "id": "w0",
+     "text": "アイディイピイガワデ",
+     "start": 0.091,
+     "end": 1.042
+    },
+    {
+     "id": "w1",
+     "text": "エムエフエエオ",
+     "start": 1.042,
+     "end": 1.723
+    },
+    {
+     "id": "w2",
+     "text": "ヒッスニ",
+     "start": 1.723,
+     "end": 2.111
+    },
+    {
+     "id": "w3",
+     "text": "シマス",
+     "start": 2.111,
+     "end": 2.483
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c06-01",
+   "path": "assets/voice/c06-01.wav",
+   "duration_s": 2.176,
+   "words": [
+    {
+     "id": "w0",
+     "text": "コレワ",
+     "start": 0.091,
+     "end": 0.467
+    },
+    {
+     "id": "w1",
+     "text": "アイアムポリシイノ",
+     "start": 0.467,
+     "end": 1.376
+    },
+    {
+     "id": "w2",
+     "text": "ジョオケンデス",
+     "start": 1.376,
+     "end": 2.031
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c06-02",
+   "path": "assets/voice/c06-02.wav",
+   "duration_s": 2.773,
+   "words": [
+    {
+     "id": "w0",
+     "text": "ルウトユウザアノ",
+     "start": 0.091,
+     "end": 0.944
+    },
+    {
+     "id": "w1",
+     "text": "エムエフエエトワ",
+     "start": 0.944,
+     "end": 1.734
+    },
+    {
+     "id": "w2",
+     "text": "ベツノ",
+     "start": 1.734,
+     "end": 2.047
+    },
+    {
+     "id": "w3",
+     "text": "ハナシデス",
+     "start": 2.047,
+     "end": 2.616
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c07-01",
+   "path": "assets/voice/c07-01.wav",
+   "duration_s": 3.445,
+   "words": [
+    {
+     "id": "w0",
+     "text": "ホンバンノ",
+     "start": 0.091,
+     "end": 0.573
+    },
+    {
+     "id": "w1",
+     "text": "サクジョケエワ",
+     "start": 0.573,
+     "end": 1.313
+    },
+    {
+     "id": "w2",
+     "text": "エムエフエエツキダケニ",
+     "start": 1.618,
+     "end": 2.76
+    },
+    {
+     "id": "w3",
+     "text": "シボリマス",
+     "start": 2.76,
+     "end": 3.331
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c07-02",
+   "path": "assets/voice/c07-02.wav",
+   "duration_s": 2.261,
+   "words": [
+    {
+     "id": "w0",
+     "text": "アロオト",
+     "start": 0.091,
+     "end": 0.501
+    },
+    {
+     "id": "w1",
+     "text": "ディナイ",
+     "start": 0.501,
+     "end": 0.812
+    },
+    {
+     "id": "w2",
+     "text": "モクテキデ",
+     "start": 1.051,
+     "end": 1.597
+    },
+    {
+     "id": "w3",
+     "text": "エラビマス",
+     "start": 1.597,
+     "end": 2.133
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c08-01",
+   "path": "assets/voice/c08-01.wav",
+   "duration_s": 2.72,
+   "words": [
+    {
+     "id": "w0",
+     "text": "トゥルウデ",
+     "start": 0.091,
+     "end": 0.511
+    },
+    {
+     "id": "w1",
+     "text": "キョカ",
+     "start": 0.511,
+     "end": 0.738
+    },
+    {
+     "id": "w2",
+     "text": "スルカ",
+     "start": 0.738,
+     "end": 1.124
+    },
+    {
+     "id": "w3",
+     "text": "フォオルスオ",
+     "start": 1.396,
+     "end": 1.909
+    },
+    {
+     "id": "w4",
+     "text": "キョヒ",
+     "start": 1.909,
+     "end": 2.122
+    },
+    {
+     "id": "w5",
+     "text": "スルカ",
+     "start": 2.122,
+     "end": 2.557
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c08-02",
+   "path": "assets/voice/c08-02.wav",
+   "duration_s": 1.675,
+   "words": [
+    {
+     "id": "w0",
+     "text": "キイメエダケワ",
+     "start": 0.091,
+     "end": 0.847
+    },
+    {
+     "id": "w1",
+     "text": "キョオツウデス",
+     "start": 0.847,
+     "end": 1.529
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "end-01",
+   "path": "assets/voice/end-01.wav",
+   "duration_s": 4.629,
+   "words": [
+    {
+     "id": "w0",
+     "text": "エムエフエエジョオケンワ",
+     "start": 0.091,
+     "end": 1.322
+    },
+    {
+     "id": "w1",
+     "text": "エエダブリュウエス",
+     "start": 1.627,
+     "end": 2.516
+    },
+    {
+     "id": "w2",
+     "text": "マルチファクタアオオスプレゼント",
+     "start": 2.846,
+     "end": 4.495
+    }
+   ],
+   "source": "recording"
+  }
+ ],
+ "sfx": [],
+ "total_duration_s": 51.07
+}

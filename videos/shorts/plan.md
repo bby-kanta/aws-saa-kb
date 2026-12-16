@@ -25,3 +25,10 @@
 ## ネットワーク系パイロット
 
 - s06-interface-endpoint-eni: video04-vpc-network-basics の q11 を元に、インターフェイス型 VPC エンドポイントがサブネットに ENI を作り、SG とプライベート DNS で使うことを確認する。簡略アーキ図（VPC・サブネット・ENI・EC2・SSM・通信矢印）を Shorts 用の縦配置に組み替える試作。
+
+## 追加で作る残り候補
+
+- s07-mfa-condition: 候補 F
+- s08-terraform-passrole: 候補 G
+- s09-principal-vs-condition: 候補 H
+- s10-trust-policy-service-only: 候補 I

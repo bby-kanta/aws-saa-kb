@@ -1,0 +1,128 @@
+{
+ "_note": "tools/make_config.py が script.md から作る。lead / tail / gaps / extra だけ手で直してよい",
+ "fps": 30,
+ "gap": 0.2,
+ "width": 1080,
+ "height": 1920,
+ "title": "信頼ポリシーに開発者は書かない",
+ "scenes": [
+  {
+   "id": "hook",
+   "src": "scenes-src/hook.html",
+   "lines": [
+    "hook-01"
+   ],
+   "lead": 0.1,
+   "tail": 0.25
+  },
+  {
+   "id": "c01",
+   "src": "scenes-src/c01.html",
+   "lines": [
+    "c01-01",
+    "c01-02"
+   ],
+   "lead": 0.15,
+   "tail": 1.45
+  },
+  {
+   "id": "c02",
+   "src": "scenes-src/c02.html",
+   "lines": [
+    "c02-01",
+    "c02-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c03",
+   "src": "scenes-src/c03.html",
+   "lines": [
+    "c03-01",
+    "c03-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c04",
+   "src": "scenes-src/c04.html",
+   "lines": [
+    "c04-01",
+    "c04-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c05",
+   "src": "scenes-src/c05.html",
+   "lines": [
+    "c05-01",
+    "c05-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c06",
+   "src": "scenes-src/c06.html",
+   "lines": [
+    "c06-01",
+    "c06-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c07",
+   "src": "scenes-src/c07.html",
+   "lines": [
+    "c07-01",
+    "c07-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c08",
+   "src": "scenes-src/c08.html",
+   "lines": [
+    "c08-01",
+    "c08-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "end",
+   "src": "scenes-src/end.html",
+   "lines": [
+    "end-01"
+   ],
+   "lead": 0.15,
+   "tail": 1.5
+  }
+ ],
+ "captions": {
+  "hook-01": "信頼ポリシーに開発者を書く？",
+  "c01-01": "サービスにロールを付けるには、2か所必要です。",
+  "c01-02": "渡す側とロール側を分けて見ます。",
+  "c02-01": "渡す側は、開発者の権限ポリシーです。",
+  "c02-02": "iam:PassRoleが必要です。",
+  "c03-01": "ロール側は、信頼ポリシーです。",
+  "c03-02": "Principalにはサービスを書きます。",
+  "c04-01": "例は、ec2.amazonaws.comです。",
+  "c04-02": "サービスが後でAssumeRoleするためです。",
+  "c05-01": "ここに開発者を書くのは間違いです。",
+  "c05-02": "サービスに渡す設定ではないからです。",
+  "c06-01": "開発者にsts:AssumeRoleを付けるのも違います。",
+  "c06-02": "それは自分がロールになる設定です。",
+  "c07-01": "誰がロールの権限で動くかで見分けます。",
+  "c07-02": "自分ならAssumeRole、サービスならPassRoleです。",
+  "c08-01": "PassRoleは必要なロールARNだけに絞ります。",
+  "c08-02": "信頼ポリシーはサービスだけに保ちます。",
+  "end-01": "信頼ポリシーには、サービスを書く。"
+ }
+}

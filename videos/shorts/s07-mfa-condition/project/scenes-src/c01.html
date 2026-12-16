@@ -1,0 +1,50 @@
+<template>
+  <style>
+    /*@shorts*/
+    .tfcode{position:absolute;left:20px;top:8px;width:784px;height:452px;border-radius:20px;background:#17212B;color:#EAF2F8;font-family:"DejaVu Sans Mono","Noto Sans JP",monospace;font-size:32px;font-weight:700;line-height:1.05;white-space:pre;padding:8px;box-shadow:0 8px 22px rgba(35,47,62,.18);opacity:0;overflow:hidden}
+    .tfcode .tk{color:#FF9900;font-weight:900}
+    .tfcode .ts{color:#7DF9B9}
+    .tfcode .tp{color:#8CC8FF}
+    .tfkey{position:absolute;left:20px;top:470px;width:784px;height:82px;border:5px solid #E8772E;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:32px;font-weight:900;line-height:1.12;padding:4px 8px;box-shadow:0 8px 22px rgba(35,47,62,.12);opacity:0}
+    .tfkey .dmono{font-family:"DejaVu Sans Mono","Noto Sans JP",monospace;font-size:32px;color:#C25A12}
+    .hytf{left:12px;top:0;width:800px;height:468px}
+    .hykey{left:12px;top:462px;width:800px;height:98px}
+  </style>
+  <div id="root" data-composition-id="c01" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c01-title" class="s-title">Terraformでの書き方</div>
+    <div id="c01-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c01-tf" class="tfcode"><span class="tk">locals</span> {
+  <span class="tp">mfa_key</span> = <span class="ts">"aws:MultiFactorAuthPresent"</span>
+}
+<span class="tk">data</span> <span class="ts">"aws_iam_policy_document"</span> <span class="ts">"mfa"</span> {
+  <span class="tp">statement</span> {
+    <span class="tp">effect</span>    = <span class="ts">"Deny"</span>
+    <span class="tp">actions</span>   = [<span class="ts">"s3:DeleteObject"</span>]
+    <span class="tp">condition</span> {
+      <span class="tp">test</span>     = <span class="ts">"BoolIfExists"</span>
+      <span class="tp">variable</span> = <span class="ts">local.mfa_key</span>
+      <span class="tp">values</span>   = [<span class="ts">"false"</span>]
+    }
+  }
+}</div>
+        <div id="c01-key" class="tfkey"><div>条件キー<br><span class="dmono">aws:MultiFactorAuthPresent</span></div></div>
+        <div id="c01-hl1" class="s-hl hykey" data-layout-allow-overlap></div>
+        <div id="c01-hl2" class="s-hl hytf" data-layout-allow-overlap></div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterRise("#root", 0);
+    pop("#c01-tf", 0.2);
+    pop("#c01-key", {{c01-01}});
+    hl("#c01-hl1", {{c01-01}} + 2);
+    hl("#c01-hl1", {{c01-01}} + 3.8);
+    hl("#c01-hl2", {{c01-02}});
+    hl("#c01-hl2", {{c01-02}} + 2);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c01"] = tl;
+  </script>
+</template>
