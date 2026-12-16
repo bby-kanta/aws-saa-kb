@@ -36,17 +36,20 @@ def load_args():
     return parser.parse_args()
 
 
-def first_existing(*paths):
+def first_usable_font(*paths):
     for path in paths:
-        if path.is_file():
+        try:
+            ImageFont.truetype(str(path), 12)
             return path
+        except OSError:
+            pass
     raise FileNotFoundError(paths[0])
 
 
 def main():
     args = load_args()
     spec = json.loads(args.spec.read_text(encoding='utf-8'))
-    mono_font = first_existing(
+    mono_font = first_usable_font(
         args.mono_font,
         Path('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf'),
         args.jp_font,
