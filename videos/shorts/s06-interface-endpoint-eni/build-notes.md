@@ -7,7 +7,7 @@
 - チェック: `script_check.py` 0 errors、`shorts_check.py` 0 errors、`hyperframes check --safe-zone=shorts` 0 errors。Layout / Motion / Contrast / Craft / Audio の警告も 0。Lint には 10 カット構成の `timeline_track_too_dense` が残る。
 - レンダー: `~/aws-saa-kb-shorts/s06-interface-endpoint-eni.mp4`。59.3 秒、1080×1920、30fps、AAC。`review_rendered_mp4.py` は errors 0、integrated loudness -10.1 LUFS、true peak -1.8 dBFS。
 - BGM: 「情動カタルシス」 / まんぼう二等兵（OpenTracks、トラック1）を -26 LUFS 目標でミックス。出力は `~/aws-saa-kb-shorts/with-bgm/s06-interface-endpoint-eni-bgm.mp4`。`review_rendered_mp4.py` は errors 0、integrated loudness -11.0 LUFS、true peak -2.3 dBFS。音声確認ではナレーションが BGM に負けていないことを確認した。
-- YouTube: https://youtu.be/qRzQHwJ1EUI（公開、修正版）。Studio: https://studio.youtube.com/video/qRzQHwJ1EUI/edit 。最初に公開した https://youtu.be/WYj89qBOJdc は ENI をサブネットの外に描いていたため差し替えた。現在の OAuth スコープ（`youtube.readonly` と `youtube.upload`）では旧版を非公開にできないので、YouTube Studio で非公開にする。サムネイルは 1 秒時点のタイトル画面を切り出し、動画処理の完了後に API で設定した。API では `processingStatus=succeeded`、`privacyStatus=public`、`shortsAspectRatio` のサムネイルを確認した。
+- YouTube: https://youtu.be/Yra_qYGyw2c（公開、主語入り修正版）。Studio: https://studio.youtube.com/video/Yra_qYGyw2c/edit 。https://youtu.be/qRzQHwJ1EUI は冒頭タイトルに主語がなく、https://youtu.be/WYj89qBOJdc は ENI をサブネットの外に描いていたため差し替えた。現在の OAuth スコープ（`youtube.readonly` と `youtube.upload`）では旧版を非公開にできないので、YouTube Studio で非公開にする。サムネイルは 1 秒時点のタイトル画面を切り出し、動画処理の完了後に API で設定した。API では `processingStatus=succeeded`、`privacyStatus=public`、`shortsAspectRatio` のサムネイルを確認した。
 
 ## カットの確認
 

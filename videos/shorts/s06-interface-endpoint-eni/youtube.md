@@ -1,6 +1,7 @@
 # YouTube 投稿用
 
-- YouTube: https://youtu.be/qRzQHwJ1EUI（公開、修正版、チャンネル: たろう眼鏡）
+- YouTube: https://youtu.be/Yra_qYGyw2c（公開、主語入り修正版、チャンネル: たろう眼鏡）
+- 旧版: https://youtu.be/qRzQHwJ1EUI（冒頭タイトルに主語がない版。YouTube Studio で非公開にする）
 - 旧版: https://youtu.be/WYj89qBOJdc（ENI の位置を修正する前の版。YouTube Studio で非公開にする）
 - 公開設定: 公開。子ども向けではない
 - サムネイル: 1秒時点の「AWS 1分 解説」とタイトルの画面
