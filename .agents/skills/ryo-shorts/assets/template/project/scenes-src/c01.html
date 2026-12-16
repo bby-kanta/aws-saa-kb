@@ -1,0 +1,33 @@
+<template>
+  <style>
+/*@shorts*/
+    /* この cut だけの図（元動画の部品を持ってきて、縦の大きさに直したもの） */
+    .vpc { position: absolute; width: 720px; height: 220px; border: 6px solid #8C4FFF; border-radius: 26px; background: rgba(140,79,255,.06); }
+    .vpc > span { position: absolute; left: 24px; top: 14px; font-size: 44px; font-weight: 900; color: #6A3BD1; }
+    .vpc > b { position: absolute; left: 24px; bottom: 18px; font-size: 56px; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="c01" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c01-title" class="s-title">CIDR が<b>重なる</b>と？</div>
+    <div id="c01-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:440px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c01-a" class="vpc" style="left:60px;top:30px"><span>VPC A</span><b class="mono">10.0.0.0/16</b></div>
+        <div id="c01-b" class="vpc" style="left:60px;top:310px"><span>VPC B</span><b class="mono">10.0.0.0/16</b></div>
+        <div id="c01-hl" class="s-hl r" style="left:66px;top:160px;width:452px;height:372px"></div>
+      </div>
+    </div>
+    <div id="c01-ng" class="s-mark ng" data-layout-allow-overlap style="left:660px;top:800px;width:200px;height:200px;font-size:130px">×</div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterSlide("#root", 0);                       // whoosh 頭
+    pop("#c01-a", {{c01-01}});                    // pop @c01-01
+    pop("#c01-b", {{c01-01}} + 0.4);
+    zoomTo("#c01-cam", [46, 140, 492, 412], {{c01-02}});   // zoom @c01-02: 2 つの CIDR に寄る（強調の枠も図の中に置くので一緒に拡大される）
+    hl("#c01-hl", {{c01-02}} + 0.45);
+    pop("#c01-ng", {{c01-02.end}});              // buzz @c01-02.end
+    shake("#c01-ng", {{c01-02.end}} + 0.28);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c01"] = tl;
+  </script>
+</template>

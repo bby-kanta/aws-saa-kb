@@ -10,7 +10,7 @@
 | 勉強 Bot | 出題・採点・レッスン、KB の更新 | box |
 | 質問窓口 Bot | AWS の質問への回答、draw.io の構成図、KB の更新 | box |
 | 動画 Bot | 動画の企画・台本（実務パートの指定を含む）・依頼文、音声・BGM・レンダー・公開 | box |
-| りょう | 依頼された構成図の作図、動画の画面と図の設計・実装（Devin CLI）。KB の運用ルールは使わない | 勘太さんの Mac |
+| りょう | 依頼された構成図の作図、動画の画面と図の設計・実装、ショート動画の制作（Devin CLI）。KB の運用ルールは使わない | 勘太さんの Mac |
 
 box は Bot たちが動く Linux の作業環境です（`/home/box/`、`/workspace/`）。過去の制作記録では、box の Bot を個別の名前で呼んでいます（勉強 Bot＝てつや、質問窓口 Bot＝虫眼鏡、動画 Bot＝としみつ）。
 
@@ -21,6 +21,7 @@ box は Bot たちが動く Linux の作業環境です（`/home/box/`、`/works
 | KB を読み書きする（勉強 Bot、質問窓口 Bot） | このファイル全部 |
 | 構成図を描く（りょう、質問窓口 Bot） | `.agents/skills/ryo-aws-diagram/references/RULES.md`（りょうはスキル `ryo-aws-diagram`） |
 | 動画を実装する（りょう） | スキル `ryo-hyperframes` |
+| ショート動画を作る（りょう） | スキル `ryo-shorts` |
 | 動画を企画し、台本と依頼文を書く（動画 Bot） | スキル `video-script`、`videos/README.md`、`videos/REQUEST_GUIDE.md` |
 
 ## フォルダ構成
@@ -40,7 +41,7 @@ box は Bot たちが動く Linux の作業環境です（`/home/box/`、`/works
 | `videos/` | 解説動画の HyperFrames ソースと YouTube URL。一覧は `videos/README.md` | AI（主に動画作成 bot）。新しい動画のたびに追加 |
 | `data/videos.json` | セット ID → 解説動画（`export_kb.py` が `sets/` の「解説動画」欄に出す） | AI |
 | `tools/export_kb.py` | 再生成スクリプトの控え（正本は box の `/home/box/study/export_kb.py`） | 自動コピー |
-| `.agents/skills/` | 作業スキル（AWS構成図、HyperFrames動画実装、動画の企画・台本） | AI（変更は勘太さんと合意したときだけ） |
+| `.agents/skills/` | 作業スキル（AWS構成図、HyperFrames動画実装、ショート動画、動画の企画・台本） | AI（変更は勘太さんと合意したときだけ） |
 
 ## スキル
 
@@ -50,6 +51,7 @@ box は Bot たちが動く Linux の作業環境です（`/home/box/`、`/works
 |---|---|---|
 | `.agents/skills/ryo-aws-diagram/SKILL.md` | AWS 構成図の作成を依頼されたとき | 出力は `~/aws-diagrams/<依頼名>/` に限定し、KB の変更・コミット・push はしない。描き方の正本は `references/RULES.md` |
 | `.agents/skills/ryo-hyperframes/SKILL.md` | `videos/<video-slug>/ryo_request.md` で HyperFrames 実装を依頼されたとき | 指定ブランチで対象動画フォルダ内だけを編集し、5つのチェックと全シーンの見た目レビューを済ませてから指定ブランチだけを push する。画面と図のルールは `references/diagram-rules.md` |
+| `.agents/skills/ryo-shorts/SKILL.md` | `videos/shorts/sNN-<topic>/script.md` からショート動画を作るとき | 勘太さんの Mac で声・縦の画面・効果音を作り、`shorts_check.py` と `hyperframes check --safe-zone=shorts` をエラー 0 にして、BGM なしの mp4 を `~/aws-saa-kb-shorts/` に保存する。mp4 と効果音の音源はコミットしない。割り付けと動きは `references/layout.md`・`references/motion.md` |
 | `.agents/skills/video-script/SKILL.md` | 動画の企画書（`plan.md`）と台本（`script.md`）を書くとき、直すとき。ショート動画の候補と台本を書くとき | 形は `references/plan-format.md` と `references/script-format.md`（ショートは `references/short-format.md`）。台本は `scripts/script_check.py` でエラー 0 にしてから依頼する。画面の設計（図の種類・配置・ズーム）は書かない |
 
 ## 読む順番

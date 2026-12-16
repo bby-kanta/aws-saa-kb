@@ -1,0 +1,16 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="end-card" class="s-card o" style="left:48px;top:480px;width:840px;height:400px;font-size:64px"><div>VPC の CIDR は<br><b style="color:#C25A12">重ならないよう</b><br>最初に決める</div></div>
+  </div>
+  <script>
+/*@shorts-js*/
+    slam("#end-card", 0);                         // hit 頭
+    punch("#end-card", {{end-01.end}});           // 読み終わりでもう一度弾ませる（最後まで画面を止めない）
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["end"] = tl;
+  </script>
+</template>
