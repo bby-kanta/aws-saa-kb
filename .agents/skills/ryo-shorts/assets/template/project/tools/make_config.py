@@ -4,8 +4,8 @@
 Writes:
   ../voice/all_lines.json        [[line_id, VOICEVOX text], ...] for synth_voice.py
   ../voice/synth_settings.json   only if missing: ずんだもん 1.32x, hook-* lines in ささやき 1.32x
-  timeline.config.json           cuts, their lines and captions. Per-cut "lead", "tail", "gaps" and "extra"
-                                 already in the file are kept, so timing tweaks survive a re-run.
+  timeline.config.json           cuts, their lines and captions. The top-level "gap" and per-cut "lead", "tail",
+                                 "gaps" and "extra" already in the file are kept, so timing tweaks survive a re-run.
 Usage: python3 tools/make_config.py      (run from anywhere; paths are relative to this project)
 """
 import json
@@ -47,7 +47,8 @@ def main():
         sys.exit("make_config: no cuts in script.md §3")
 
     cfg_path = P / "timeline.config.json"
-    old = {s["id"]: s for s in json.loads(cfg_path.read_text()).get("scenes", [])} if cfg_path.exists() else {}
+    old_cfg = json.loads(cfg_path.read_text()) if cfg_path.exists() else {}
+    old = {s["id"]: s for s in old_cfg.get("scenes", [])}
     scenes = []
     for c in cuts:
         sc = {"id": c["id"], "src": f"scenes-src/{c['id']}.html", "lines": c["lines"]}
@@ -55,7 +56,7 @@ def main():
         sc.update({k: v for k, v in old.get(c["id"], {}).items() if k in ("lead", "tail", "gaps", "extra")})
         scenes.append(sc)
     cfg = {"_note": "tools/make_config.py が script.md から作る。lead / tail / gaps / extra だけ手で直してよい",
-           "fps": 30, "gap": 0.2, "width": 1080, "height": 1920,
+           "fps": 30, "gap": old_cfg.get("gap", 0.2), "width": 1080, "height": 1920,
            "title": title.group(1) if title else "", "scenes": scenes, "captions": captions}
     cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
