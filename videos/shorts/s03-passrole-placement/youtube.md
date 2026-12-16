@@ -2,7 +2,7 @@
 
 - YouTube: https://youtu.be/8iDjo8X0nqo（公開、チャンネル: 燕プログラマー）
 - 公開設定: 公開。子ども向けではない
-- サムネイル: AWSロゴ・Terraformコード・具体例を使った静止画を作成済み。YouTube のサムネイル投稿レート制限解除後に設定する
+- サムネイル: AWSロゴ・Terraformコード・具体例を使った静止画を設定済み
 - BGM: 「かけっこ競争」 / ハヤシユウ（OpenTracks）
 
 ## タイトル

@@ -1,9 +1,9 @@
 # YouTube 投稿用
 
-- YouTube: https://youtu.be/HBZvUG91RHY（公開、チャンネル: たろう眼鏡）
+- YouTube: https://youtu.be/HBZvUG91RHY（現在は公開URL・APIで見つからない。再アップロードするか確認中）
 - Studio: https://studio.youtube.com/video/HBZvUG91RHY/edit
 - 公開設定: 公開。子ども向けではない
-- サムネイル: AWSロゴ・Terraformコード・具体例を使った静止画を作成済み。YouTube のサムネイル投稿レート制限解除後に設定する
+- サムネイル: AWSロゴ・Terraformコード・具体例を使った静止画を作成済み。動画が見つからないため未設定
 - BGM: 「クッキング・ウォー」 / 稿屋 隆（OpenTracks）
 
 ## タイトル
