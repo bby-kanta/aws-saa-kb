@@ -1,14 +1,30 @@
 # YouTube 投稿用
 
+- YouTube: https://youtu.be/hlK2cNMrNro（公開、チャンネル: 燕プログラマー）
+- 公開設定: 公開。子ども向けではない
+- BGM: 「はりきっちゃう時のテーマ」 / こおろぎ（OpenTracks）
+
 ## タイトル
-外部 ID は「誰の依頼か」を見分ける
+外部 ID は「誰の依頼か」を見分ける #AWS #SAA
 
 ## 説明文
 外部 SaaS にロールを引き受けてもらうとき、外部 ID が混乱した代理問題をどう防ぐかを 1 分で整理します。
 
-元の解説動画: https://youtu.be/Was1xjUdi5g
+関連動画（元の解説動画）
+https://youtu.be/Was1xjUdi5g
 
-#Shorts #AWS #AWSSAA
+#Shorts #AWS #SAA
+
+---
+使用したフリー素材
+
+BGM: 「はりきっちゃう時のテーマ」 / こおろぎ（OpenTracks）
+https://opentracks.com/bgm/detail/465
+
+効果音: 効果音ラボ
+https://soundeffect-lab.info/
+
+音声: VOICEVOX:ずんだもん
 
 ## ハッシュタグ
-#Shorts #AWS #AWSSAA
+#Shorts #AWS #SAA

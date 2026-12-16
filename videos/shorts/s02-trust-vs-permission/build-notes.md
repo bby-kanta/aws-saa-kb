@@ -50,3 +50,11 @@
 
 - hyperframes check は timeline_track_too_dense の警告が出る。これは 1 本を 10 カットで構成しているためで、レイアウト・コントラストの警告はない。
 - line_unread: 「1つのロールに、いくつでも付けられます。」の表示が 2.77 秒で、hyperframes の目安より少し短い。
+
+## BGM と公開
+
+- BGM: 「クッキング・ウォー」 / 稿屋 隆（OpenTracks） https://opentracks.com/bgm/detail/320
+- BGM 付き mp4: `~/aws-saa-kb-shorts/with-bgm/s02-trust-vs-permission-bgm.mp4`
+- BGM の音量: -26 LUFS に合わせ、ミックス後に 2 dB 下げた
+- YouTube: https://youtu.be/86FY-P_MfoI（公開）
+- Studio: https://studio.youtube.com/video/86FY-P_MfoI/edit

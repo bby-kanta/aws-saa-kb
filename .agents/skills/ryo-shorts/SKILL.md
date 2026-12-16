@@ -1,6 +1,6 @@
 ---
 name: ryo-shorts
-description: aws-saa-kb リポジトリの videos/shorts/sNN-<topic>/script.md（ショート台本）から、縦 1080×1920 の YouTube ショートを作る。声の合成、縦の画面・カット・ズーム・アニメーション、効果音の配置、チェック、BGM なしの mp4 のレンダーまでを勘太さんの Mac で行う。
+description: aws-saa-kb リポジトリの videos/shorts/sNN-<topic>/script.md（ショート台本）から、縦 1080×1920 の YouTube ショートを作る。声の合成、縦の画面・カット・ズーム・アニメーション、効果音、BGM のミックス、チェック、YouTube へのアップロードまでを行う。
 argument-hint: <videos/shorts/sNN-<topic> へのパス>
 triggers: ["user"]
 allowed-tools:
@@ -41,21 +41,22 @@ permissions:
 
 # ryo-shorts
 
-`$1` はショートのフォルダ（`videos/shorts/sNN-<topic>`）です。台本（`script.md`）は動画 Bot が [`short-format.md`](../video-script/references/short-format.md) の形で書き、勘太さんが OK したものです。このスキルでは、台本から声・画面・効果音を作り、BGM なしの mp4 を勘太さんの Mac に保存するところまでを行います。
+`$1` はショートのフォルダ（`videos/shorts/sNN-<topic>`）です。台本（`script.md`）は動画 Bot が [`short-format.md`](../video-script/references/short-format.md) の形で書き、勘太さんが OK したものです。このスキルでは台本から声・画面・効果音を作り、BGM 付き mp4 を作り、YouTube へアップロードするところまでを行います。
 
 ## 役割
 
-- **あなた**: 勘太さんの Mac で動くセッション。声の合成、縦の画面とカットの設計・実装、効果音の配置、チェック、見た目のレビュー、レンダーを受け持つ。
+- **あなた**: 声の合成、縦の画面とカットの設計・実装、効果音の配置、チェック、見た目のレビュー、レンダー、BGM のミックス、YouTube へのアップロードを受け持つ。
 - **動画 Bot**: 候補出し（`videos/shorts/plan.md`）と台本。台本の中身（何を言うか、カットの分け方、効果音の合図）は勘太さんと詰め終わっている。
-- **勘太さん**: mp4 をスマホの YouTube アプリで上げ、Shorts のオーディオライブラリから曲を付けて公開する。BGM はあなたは入れない。API でのアップロードもしない。
+- **勘太さん**: 内容と公開結果を確認する。Shorts プレーヤーの「関連動画」を付けるときだけ、YouTube Studio で手動設定する。
 
 ## 読むもの
 
 1. `$1/script.md` と、`- 元動画:` の行にある元動画の `script.md`・`project/scenes-src/`（流用する図を探すため）
 2. [`references/layout.md`](references/layout.md)：縦の画面の割り付け、文字の大きさ、色、字幕
 3. [`references/motion.md`](references/motion.md)：時刻の書き方、動きの部品と効果音の組み合わせ、決まり
-4. [`../video-script/references/short-format.md`](../video-script/references/short-format.md)：台本の形と効果音の語彙
-5. draw.io の図を使うときだけ [`../ryo-hyperframes/references/diagram-rules.md`](../ryo-hyperframes/references/diagram-rules.md) の描き方と、色・部品の [`../ryo-hyperframes/assets/design/README.md`](../ryo-hyperframes/assets/design/README.md)
+4. [`references/publishing.md`](references/publishing.md)：BGM の選び方、ミックス、タイトルと説明文、YouTube アップロード
+5. [`../video-script/references/short-format.md`](../video-script/references/short-format.md)：台本の形と効果音の語彙
+6. draw.io の図を使うときだけ [`../ryo-hyperframes/references/diagram-rules.md`](../ryo-hyperframes/references/diagram-rules.md) の描き方と、色・部品の [`../ryo-hyperframes/assets/design/README.md`](../ryo-hyperframes/assets/design/README.md)
 
 長尺の決まり（1920×1080、章立て、右側のカード、HTML の図はズームしない）はショートには当てはめません。
 
@@ -63,16 +64,17 @@ permissions:
 
 - `script.md`、`sources.md`、`plan.md` は記録です。書き換えません。効果音を足すときは `sfx_extra.json` に書きます。
 - 書き込むのは `$1` の中だけです。テンプレート（`assets/template/`）とチェックスクリプトは書き換えません（直したいときは報告します）。
-- mp4、wav、mp3、効果音の音源、フォント、`node_modules`、`.hyperframes/` はコミットしません（`.gitignore` で除いてあります）。効果音ラボの音源は再配布が禁止なので、リポジトリにも外部にも置きません。
+- mp4、wav、mp3、BGM と効果音の音源、フォント、`node_modules`、`.hyperframes/` はコミットしません（`.gitignore` で除いてあります）。効果音ラボと OpenTracks の音源は再配布が禁止なので、リポジトリにも外部にも置きません。
 - force-push、`--no-verify`、履歴の書き換えはしません。main に直接 push したり、merge したりしません。
 - リポジトリは公開です。トークンや秘密を書きません。
 
-## 前提（Mac）
+## 前提
 
 - VOICEVOX エンジンが `127.0.0.1:50021` で動いている。ささやき声の id は `/speakers` から名前で引くので、エンジンにずんだもん「ささやき」があること。
 - 効果音の音源: `export AWS_SAA_SFX_DIR=~/aws-saa-kb-sfx`（中に `soundeffect-lab/*.mp3`。ファイル名は `videos/shorts/sfx_kit.json`）
 - フォント: `~/aws-saa-kb-fonts/NotoSansJP-VF.ttf`
 - ffmpeg と Node（`npx --yes hyperframes@0.10.15` が動く。バージョンはテンプレートの `package.json` のピンに合わせる）
+- YouTube へ送るときは、チャンネル「燕プログラマー」の OAuth 情報（`YOUTUBE_OAUTH_CLIENT_ID`、`YOUTUBE_OAUTH_CLIENT_SECRET`、`YOUTUBE_OAUTH_REFRESH_TOKEN`）が環境変数にあること。
 
 始める前にリポジトリルートで `python3 videos/tools/preflight_video_env.py --require-voicevox` を実行します。足りないものがあれば、何が足りないかを報告して止まります。
 
@@ -82,7 +84,7 @@ permissions:
 
 1. **台本を確かめる**: `python3 .agents/skills/video-script/scripts/script_check.py $S` がエラー 0 件であること。そのうえで台本を全部読み、事実・数字・用語の食い違い、書きかけの言葉、元動画との食い違いを探します。問題があれば実装に進まず、直し方の案を付けて報告します。
 2. **ブランチ**: `git fetch origin` のあと、`shorts/sNN-<topic>` があれば切り替え、なければ `origin/main` から作ります。関係ないローカル変更は上書きしません。
-3. **テンプレートを置く**:
+3. **テンプレートを置く**
 
    ```bash
    cp -R .agents/skills/ryo-shorts/assets/template/. $S/
@@ -103,7 +105,7 @@ permissions:
    - `python3 .agents/skills/ryo-shorts/scripts/shorts_check.py $S`（尺、ささやきの頭出し、効果音と動きのずれ、3 秒以上止まらない、文字の大きさ）
    - `$S/project` で `npx --yes hyperframes@0.10.15 check --safe-zone=shorts`（安全領域、はみ出し、重なり、コントラスト）。レイアウトとコントラストの警告は残しません。意図した重なり・はみ出しは `layout.md` の属性で示します。
 9. **見た目のレビュー**: `$S/project` で `npx --yes hyperframes@0.10.15 snapshot --review` と、カットごとに `snapshot --composition <カットid> --frames 5` を撮り、全カットを見ます。寄った瞬間・NG・強調の枠・字幕の 2 行は個別のコマを開きます。スマホの大きさ（幅 360px 程度）に縮めても字幕と図の文字が読めるかも見ます。見ていないカットを OK にしません。
-10. **レンダー**:
+10. **レンダー**
 
     ```bash
     mkdir -p ~/aws-saa-kb-shorts
@@ -112,17 +114,19 @@ permissions:
     ```
 
     1080×1920、尺、声と効果音が無音でないこと、デコードエラーがないことを確かめます。抜き出したコマでカットの切り替わりと最後のフレームを見ます。
-11. **`youtube.md`**: アプリで貼るタイトル（台本の承認済みタイトル）、説明文（元の長尺動画への案内を入れる）、ハッシュタグ（`#Shorts` を含む）を書きます。
-12. **`build-notes.md`**: 台本で確かめたこと、カットごとの表 `| カットid | OK または 直した | メモ |`、尺、効果音の数（台本の分と `sfx_extra.json` の分）、チェックの結果 2 行（`shorts_check: exit 0`、`hyperframes check: エラー 0 件`）、mp4 のパス・尺・容量、気になったことを書きます。
-13. **コミットと push**: `git status` と diff を見て、`$S` の中のソース（`script.md` 以外の自分が作ったもの）だけをコミットし、`shorts/sNN-<topic>` を通常の `git push` で push します。
+11. **BGM**: [`references/publishing.md`](references/publishing.md) に従って OpenTracks の曲を選び、公式ダウンロードページから取り、BGM 付き mp4 を作ります。`review_rendered_mp4.py` を通し、ナレーションが BGM に負けないことを確かめます。
+12. **`youtube.md`**: タイトルに `#AWS #SAA` を付け、説明文に元の長尺動画へのリンク、`#Shorts #AWS #SAA`、BGM・効果音・VOICEVOX のクレジットを書きます。形は `publishing.md` の例に合わせます。
+13. **YouTube アップロード**: `publishing.md` に従って `videos/tools/upload_youtube.py` の `--dry-run` を通し、問題がなければ公開設定で送ります。返ってきた URL を `youtube.md` に残します。Shorts の「関連動画」は API では設定できないので、説明文のリンクを必ず入れます。
+14. **`build-notes.md`**: 台本で確かめたこと、カットごとの表 `| カットid | OK または 直した | メモ |`、尺、効果音の数（台本の分と `sfx_extra.json` の分）、チェックの結果 2 行（`shorts_check: exit 0`、`hyperframes check: エラー 0 件`）、mp4 のパス・尺・容量、使った BGM、アップロード URL、気になったことを書きます。
+15. **コミットと push**: `git status` と diff を見て、`$S` の中のソース（`script.md` 以外の自分が作ったもの）だけをコミットし、`shorts/sNN-<topic>` を通常の `git push` で push します。
 
 ## 最終報告
 
 勘太さんに、次だけを日本語で伝えます。
 
-- mp4 のパス、尺、カット数、効果音の数
+- YouTube URL と Studio URL、mp4 のパス、尺、カット数、効果音の数
+- 使った BGM とクレジットを説明文に入れたこと
 - チェック 2 つの結果と、見たコマの枚数
-- アプリでの手順: mp4 をスマホに送る → YouTube アプリで上げる → Shorts のオーディオライブラリで曲を付ける → `youtube.md` のタイトルと説明文を貼る → 公開後、YouTube Studio で「関連動画」に元の長尺を設定する
 - ブランチと push の状態、直せなかったことや迷ったこと
 
-耳で聴いていない場合は「耳では未確認」と書きます。
+耳で聴いていない場合は「耳では未確認」と書きます。Shorts の関連動画を Studio で手動設定していない場合は、そのことも書きます。
