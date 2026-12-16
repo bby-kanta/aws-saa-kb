@@ -33,6 +33,7 @@ import requests
 OAUTH_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 OAUTH_TOKEN_URL = "https://oauth2.googleapis.com/token"
 YT_CHANNELS_URL = "https://www.googleapis.com/youtube/v3/channels"
+YT_VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos"
 YT_VIDEOS_UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
 YT_THUMBNAIL_UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
 
@@ -287,6 +288,21 @@ def fetch_channel_info(access_token: str) -> list[dict]:
     if not resp.ok:
         raise SystemExit(f"チャンネル情報取得に失敗しました (HTTP {resp.status_code}): {resp.text}")
     return resp.json().get("items", [])
+
+
+def fetch_processing_status(access_token: str, video_id: str) -> str:
+    resp = requests.get(
+        YT_VIDEOS_URL,
+        params={"part": "processingDetails", "id": video_id},
+        headers={"Authorization": f"Bearer {access_token}"},
+        timeout=30,
+    )
+    if not resp.ok:
+        raise SystemExit(f"動画の処理状態取得に失敗しました (HTTP {resp.status_code}): {resp.text}")
+    items = resp.json().get("items", [])
+    if not items:
+        raise SystemExit(f"動画が見つかりません: {video_id}")
+    return items[0].get("processingDetails", {}).get("processingStatus", "unknown")
 
 
 def _initiate_resumable_upload(
@@ -683,6 +699,33 @@ def cmd_upload(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_set_shorts_thumbnail(args: argparse.Namespace) -> int:
+    thumbnail_path = args.thumbnail.resolve()
+    if not thumbnail_path.is_file():
+        raise SystemExit(f"サムネイルが見つかりません: {thumbnail_path}")
+
+    client_id = require_env("YOUTUBE_OAUTH_CLIENT_ID", args.client_id)
+    client_secret = require_env("YOUTUBE_OAUTH_CLIENT_SECRET", args.client_secret)
+    refresh_token = require_env("YOUTUBE_OAUTH_REFRESH_TOKEN", args.refresh_token)
+    access_token = refresh_access_token(client_id, client_secret, refresh_token)
+    processing_status = fetch_processing_status(access_token, args.video_id)
+    if processing_status != "succeeded" and not args.force:
+        print(json.dumps({
+            "video_id": args.video_id,
+            "processing_status": processing_status,
+            "thumbnail_uploaded": False,
+        }, ensure_ascii=False, indent=2))
+        return 1
+
+    upload_thumbnail(access_token, args.video_id, thumbnail_path)
+    print(json.dumps({
+        "video_id": args.video_id,
+        "processing_status": processing_status,
+        "thumbnail_uploaded": True,
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="AWS SAA 解説動画の YouTube アップロードツール")
     sub = ap.add_subparsers(dest="command", required=True)
@@ -734,6 +777,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_up.add_argument("--client-secret", default=None)
     p_up.add_argument("--refresh-token", default=None)
     p_up.set_defaults(func=cmd_upload)
+
+    p_short_thumb = sub.add_parser("set-shorts-thumbnail", help="処理済みの Shorts にカスタムサムネイルを設定する")
+    p_short_thumb.add_argument("--video-id", required=True)
+    p_short_thumb.add_argument("--thumbnail", type=pathlib.Path, required=True)
+    p_short_thumb.add_argument("--force", action="store_true", help="processingStatus を確かめずに送る")
+    p_short_thumb.add_argument("--client-id", default=None)
+    p_short_thumb.add_argument("--client-secret", default=None)
+    p_short_thumb.add_argument("--refresh-token", default=None)
+    p_short_thumb.set_defaults(func=cmd_set_shorts_thumbnail)
 
     return ap
 
