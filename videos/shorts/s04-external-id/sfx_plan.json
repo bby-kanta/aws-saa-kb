@@ -17,11 +17,11 @@
    "anchor": "`pop` @hook-01"
   },
   {
-   "t": 2.3,
+   "t": 1.6,
    "scene": "hook",
-   "scene_t": 2.3,
+   "scene_t": 1.6,
    "kind": "pop",
-   "anchor": "`pop` @hook-01+2.2"
+   "anchor": "`pop` @hook-01+1.5"
   },
   {
    "t": 3.033,
