@@ -1,0 +1,314 @@
+{
+ "version": 1,
+ "total_s": 57.733,
+ "placements": [
+  {
+   "t": 0.0,
+   "scene": "hook",
+   "scene_t": 0.0,
+   "kind": "hit",
+   "anchor": "`hit` 頭"
+  },
+  {
+   "t": 0.1,
+   "scene": "hook",
+   "scene_t": 0.1,
+   "kind": "pop",
+   "anchor": "`pop` @hook-01"
+  },
+  {
+   "t": 1.6,
+   "scene": "hook",
+   "scene_t": 1.6,
+   "kind": "pop",
+   "anchor": "`pop` @hook-01+1.5"
+  },
+  {
+   "t": 3.567,
+   "scene": "c01",
+   "scene_t": 0.0,
+   "kind": "whoosh",
+   "anchor": "`whoosh` 頭"
+  },
+  {
+   "t": 3.717,
+   "scene": "c01",
+   "scene_t": 0.15,
+   "kind": "pop",
+   "anchor": "`pop` @c01-01"
+  },
+  {
+   "t": 5.717,
+   "scene": "c01",
+   "scene_t": 2.15,
+   "kind": "ding",
+   "anchor": "`ding` @c01-01+2"
+  },
+  {
+   "t": 6.68,
+   "scene": "c01",
+   "scene_t": 3.113,
+   "kind": "ding",
+   "anchor": "`ding` @c01-02"
+  },
+  {
+   "t": 8.68,
+   "scene": "c01",
+   "scene_t": 5.113,
+   "kind": "ding",
+   "anchor": "`ding` @c01-02+2"
+  },
+  {
+   "t": 9.367,
+   "scene": "c02",
+   "scene_t": 0.0,
+   "kind": "whoosh",
+   "anchor": "`whoosh` 頭"
+  },
+  {
+   "t": 9.517,
+   "scene": "c02",
+   "scene_t": 0.15,
+   "kind": "hit",
+   "anchor": "`hit` @c02-01"
+  },
+  {
+   "t": 11.978,
+   "scene": "c02",
+   "scene_t": 2.611,
+   "kind": "ding",
+   "anchor": "`ding` @c02-02"
+  },
+  {
+   "t": 13.967,
+   "scene": "c03",
+   "scene_t": 0.0,
+   "kind": "whoosh",
+   "anchor": "`whoosh` 頭"
+  },
+  {
+   "t": 14.117,
+   "scene": "c03",
+   "scene_t": 0.15,
+   "kind": "pop",
+   "anchor": "`pop` @c03-01"
+  },
+  {
+   "t": 16.117,
+   "scene": "c03",
+   "scene_t": 2.15,
+   "kind": "ding",
+   "anchor": "`ding` @c03-01+2"
+  },
+  {
+   "t": 17.485,
+   "scene": "c03",
+   "scene_t": 3.518,
+   "kind": "ding",
+   "anchor": "`ding` @c03-02"
+  },
+  {
+   "t": 19.567,
+   "scene": "c04",
+   "scene_t": 0.0,
+   "kind": "whoosh",
+   "anchor": "`whoosh` 頭"
+  },
+  {
+   "t": 19.717,
+   "scene": "c04",
+   "scene_t": 0.15,
+   "kind": "pop",
+   "anchor": "`pop` @c04-01"
+  },
+  {
+   "t": 21.717,
+   "scene": "c04",
+   "scene_t": 2.15,
+   "kind": "ding",
+   "anchor": "`ding` @c04-01+2"
+  },
+  {
+   "t": 22.37,
+   "scene": "c04",
+   "scene_t": 2.803,
+   "kind": "pop",
+   "anchor": "`pop` @c04-02"
+  },
+  {
+   "t": 24.37,
+   "scene": "c04",
+   "scene_t": 4.803,
+   "kind": "ding",
+   "anchor": "`ding` @c04-02+2"
+  },
+  {
+   "t": 25.167,
+   "scene": "c05",
+   "scene_t": 0.0,
+   "kind": "whoosh",
+   "anchor": "`whoosh` 頭"
+  },
+  {
+   "t": 25.317,
+   "scene": "c05",
+   "scene_t": 0.15,
+   "kind": "ding",
+   "anchor": "`ding` @c05-01"
+  },
+  {
+   "t": 27.317,
+   "scene": "c05",
+   "scene_t": 2.15,
+   "kind": "ding",
+   "anchor": "`ding` @c05-01+2"
+  },
+  {
+   "t": 28.28,
+   "scene": "c05",
+   "scene_t": 3.113,
+   "kind": "pop",
+   "anchor": "`pop` @c05-02"
+  },
+  {
+   "t": 30.28,
+   "scene": "c05",
+   "scene_t": 5.113,
+   "kind": "ding",
+   "anchor": "`ding` @c05-02+2"
+  },
+  {
+   "t": 31.533,
+   "scene": "c06",
+   "scene_t": 0.0,
+   "kind": "whoosh",
+   "anchor": "`whoosh` 頭"
+  },
+  {
+   "t": 31.683,
+   "scene": "c06",
+   "scene_t": 0.15,
+   "kind": "ding",
+   "anchor": "`ding` @c06-01"
+  },
+  {
+   "t": 33.683,
+   "scene": "c06",
+   "scene_t": 2.15,
+   "kind": "ding",
+   "anchor": "`ding` @c06-01+2"
+  },
+  {
+   "t": 34.784,
+   "scene": "c06",
+   "scene_t": 3.251,
+   "kind": "pop",
+   "anchor": "`pop` @c06-02"
+  },
+  {
+   "t": 37.3,
+   "scene": "c07",
+   "scene_t": 0.0,
+   "kind": "whoosh",
+   "anchor": "`whoosh` 頭"
+  },
+  {
+   "t": 37.45,
+   "scene": "c07",
+   "scene_t": 0.15,
+   "kind": "zoom",
+   "anchor": "`zoom` @c07-01"
+  },
+  {
+   "t": 38.7,
+   "scene": "c07",
+   "scene_t": 1.4,
+   "kind": "zoom",
+   "anchor": "`zoom` @c07-01+1.25"
+  },
+  {
+   "t": 39.965,
+   "scene": "c07",
+   "scene_t": 2.665,
+   "kind": "ding",
+   "anchor": "`ding` @c07-02"
+  },
+  {
+   "t": 41.965,
+   "scene": "c07",
+   "scene_t": 4.665,
+   "kind": "ding",
+   "anchor": "`ding` @c07-02+2"
+  },
+  {
+   "t": 43.267,
+   "scene": "c08",
+   "scene_t": 0.0,
+   "kind": "whoosh",
+   "anchor": "`whoosh` 頭"
+  },
+  {
+   "t": 43.417,
+   "scene": "c08",
+   "scene_t": 0.15,
+   "kind": "buzz",
+   "anchor": "`buzz` @c08-01"
+  },
+  {
+   "t": 45.417,
+   "scene": "c08",
+   "scene_t": 2.15,
+   "kind": "ding",
+   "anchor": "`ding` @c08-01+2"
+  },
+  {
+   "t": 47.308,
+   "scene": "c08",
+   "scene_t": 4.041,
+   "kind": "buzz",
+   "anchor": "`buzz` @c08-02"
+  },
+  {
+   "t": 49.308,
+   "scene": "c08",
+   "scene_t": 6.041,
+   "kind": "ding",
+   "anchor": "`ding` @c08-02+2"
+  },
+  {
+   "t": 49.961,
+   "scene": "c08",
+   "scene_t": 6.694,
+   "kind": "ding",
+   "anchor": "`ding` @c08-03"
+  },
+  {
+   "t": 51.6,
+   "scene": "end",
+   "scene_t": 0.0,
+   "kind": "hit",
+   "anchor": "`hit` 頭"
+  },
+  {
+   "t": 51.75,
+   "scene": "end",
+   "scene_t": 0.15,
+   "kind": "pop",
+   "anchor": "`pop` @end-01"
+  },
+  {
+   "t": 53.25,
+   "scene": "end",
+   "scene_t": 1.65,
+   "kind": "ding",
+   "anchor": "`ding` @end-01+1.5"
+  },
+  {
+   "t": 56.241,
+   "scene": "end",
+   "scene_t": 4.641,
+   "kind": "hit",
+   "anchor": "`hit` @end-01.end"
+  }
+ ]
+}

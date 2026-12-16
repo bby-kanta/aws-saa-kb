@@ -1,0 +1,18 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="end-card" class="s-card o" style="left:192px;top:480px;width:696px;height:400px;font-size:56px"><div>信頼は「誰がなれるか」。<br>権限は「何ができるか」です。</div></div>
+  </div>
+  <script>
+/*@shorts-js*/
+    slam("#end-card", 0);
+    pop("#end-card", {{end-01}});
+    punch("#end-card", {{end-01}} + 1.5);
+    punch("#end-card", {{end-01.end}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["end"] = tl;
+  </script>
+</template>

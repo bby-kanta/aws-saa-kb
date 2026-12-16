@@ -92,13 +92,13 @@ permissions:
    ```
 
    テンプレートの `hook.html`・`c01.html`・`end.html` は見本です。台本のカットに合わせて書き直し、`c02` 以降は同じ形で足します。
-4. **声**: `python3 videos/tools/run_audio_pipeline.py $S --only voice --only audio-meta --only build-project`。`hook-` の行がささやき（等倍）、ほかがノーマル 1.32 倍になっていることを `voice/synth_manifest.json` で確かめます。
+4. **声**: `python3 videos/tools/run_audio_pipeline.py $S --only voice --only audio-meta --only build-project`。`hook-` の行がささやき 1.32 倍、ほかがノーマル 1.32 倍になっていることを `voice/synth_manifest.json` で確かめます。BGM を後から足すので、声は `target_lufs` -10.0 にします。
 5. **カットを作る**: カットごとに `project/scenes-src/<カットid>.html` を書きます。割り付けは `layout.md`、動きと時刻は `motion.md` に従います。
    - 台本の効果音の合図ごとに、同じ時刻の書き方で動きを付けます（`pop` @c01-02 なら `pop("#x", {{c01-02}})`）。
    - 図は元動画の HTML の図を持ってきて縦に組み直すか、`.drawio.svg` を置きます。寄るときは `.s-cam`／`.s-stage` と `zoomTo` を使います。
    - 動きを足したら、合わせる効果音を `$S/sfx_extra.json` に書きます。
 6. **組み立てと尺**: `python3 $S/project/tools/build.py`。総尺が 55〜59.5 秒に入るよう、`timeline.config.json` の `lead`・`tail`・`gaps`・`extra` を調整します。2 秒以上ずれるなら台本の問題として報告します。
-7. **効果音**: `python3 videos/tools/run_audio_pipeline.py $S --only sfx`（`sfx_plan.json` と `project/assets/sfx/bed.wav` ができる）。カットや尺を変えたら、6 と 7 をやり直します。
+7. **効果音**: `python3 videos/tools/run_audio_pipeline.py $S --only sfx`（`sfx_plan.json` と `project/assets/sfx/bed.wav` ができる）。効果音も BGM に負けないよう、キットの `peak_db` は 0.0 にします。カットや尺を変えたら、6 と 7 をやり直します。
 8. **チェック**: 次の 2 つをエラー 0 件にします。1 つでも直したら両方やり直します。
    - `python3 .agents/skills/ryo-shorts/scripts/shorts_check.py $S`（尺、ささやきの頭出し、効果音と動きのずれ、3 秒以上止まらない、文字の大きさ）
    - `$S/project` で `npx --yes hyperframes@0.10.15 check --safe-zone=shorts`（安全領域、はみ出し、重なり、コントラスト）。レイアウトとコントラストの警告は残しません。意図した重なり・はみ出しは `layout.md` の属性で示します。

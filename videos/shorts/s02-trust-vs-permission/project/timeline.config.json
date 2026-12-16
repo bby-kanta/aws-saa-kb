@@ -1,0 +1,130 @@
+{
+ "_note": "tools/make_config.py が script.md から作る。lead / tail / gaps / extra だけ手で直してよい",
+ "fps": 30,
+ "gap": 0.2,
+ "width": 1080,
+ "height": 1920,
+ "title": "権限ポリシーと信頼ポリシーは別もの",
+ "scenes": [
+  {
+   "id": "hook",
+   "src": "scenes-src/hook.html",
+   "lines": [
+    "hook-01"
+   ],
+   "lead": 0.1,
+   "tail": 0.25
+  },
+  {
+   "id": "c01",
+   "src": "scenes-src/c01.html",
+   "lines": [
+    "c01-01",
+    "c01-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c02",
+   "src": "scenes-src/c02.html",
+   "lines": [
+    "c02-01",
+    "c02-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c03",
+   "src": "scenes-src/c03.html",
+   "lines": [
+    "c03-01",
+    "c03-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c04",
+   "src": "scenes-src/c04.html",
+   "lines": [
+    "c04-01",
+    "c04-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c05",
+   "src": "scenes-src/c05.html",
+   "lines": [
+    "c05-01",
+    "c05-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c06",
+   "src": "scenes-src/c06.html",
+   "lines": [
+    "c06-01",
+    "c06-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c07",
+   "src": "scenes-src/c07.html",
+   "lines": [
+    "c07-01",
+    "c07-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c08",
+   "src": "scenes-src/c08.html",
+   "lines": [
+    "c08-01",
+    "c08-02",
+    "c08-03"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "end",
+   "src": "scenes-src/end.html",
+   "lines": [
+    "end-01"
+   ],
+   "lead": 0.15,
+   "tail": 1.5
+  }
+ ],
+ "captions": {
+  "hook-01": "権限ポリシーと信頼ポリシー。別ものです。",
+  "c01-01": "どちらも、同じ文法のJSONで書きます。",
+  "c01-02": "Effect、Action、Conditionです。",
+  "c02-01": "でも、別の種類です。",
+  "c02-02": "違いは、3つあります。",
+  "c03-01": "信頼ポリシーは、ロールに、1つだけ付きます。",
+  "c03-02": "Terraformはロールの中。",
+  "c04-01": "権限ポリシーは、別リソースです。",
+  "c04-02": "1つのロールに、いくつでも付けられます。",
+  "c05-01": "信頼ポリシーには、Principalを書きます。",
+  "c05-02": "ActionはAssumeRole。Resourceは不要。",
+  "c06-01": "権限ポリシーには、Principalを書きません。",
+  "c06-02": "Resourceに操作相手のARN。",
+  "c07-01": "信頼は、AssumeRoleのとき。",
+  "c07-02": "権限はAPIのたびに確認。",
+  "c08-01": "信頼ポリシーに、GetObjectは効きません。",
+  "c08-02": "権限ポリシーでは、Principalはエラー。",
+  "c08-03": "役割が違います。",
+  "end-01": "信頼は「誰がなれるか」。権限は「何ができるか」です。"
+ }
+}

@@ -3,7 +3,7 @@
 
 Writes:
   ../voice/all_lines.json        [[line_id, VOICEVOX text], ...] for synth_voice.py
-  ../voice/synth_settings.json   only if missing: ずんだもん 1.32x, hook-* lines in ささやき 1.0x
+  ../voice/synth_settings.json   only if missing: ずんだもん 1.32x, hook-* lines in ささやき 1.32x
   timeline.config.json           cuts, their lines and captions. Per-cut "lead", "tail", "gaps" and "extra"
                                  already in the file are kept, so timing tweaks survive a re-run.
 Usage: python3 tools/make_config.py      (run from anywhere; paths are relative to this project)
@@ -20,8 +20,8 @@ HEAD = re.compile(r"^###\s+(\S+)\s+(.+?)（推定")
 DEFAULT_TIMING = {"hook": {"lead": 0.1, "tail": 0.25}, "end": {"lead": 0.15, "tail": 1.5}, "*": {"lead": 0.15, "tail": 0.25}}
 SYNTH = {
     "speaker": 3, "speed_scale": 1.32, "pre_phoneme_length": 0.12, "post_phoneme_length": 0.18,
-    "sample_rate": 44100, "target_lufs": -16.0, "accent_merges": [],
-    "voice_overrides": [{"prefix": "hook-", "character": "ずんだもん", "style": "ささやき", "speed_scale": 1.0}],
+    "sample_rate": 44100, "target_lufs": -10.0, "accent_merges": [],
+    "voice_overrides": [{"prefix": "hook-", "character": "ずんだもん", "style": "ささやき", "speed_scale": 1.32}],
 }
 
 

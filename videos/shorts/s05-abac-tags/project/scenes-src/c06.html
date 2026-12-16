@@ -1,0 +1,52 @@
+<template>
+  <style>
+    /*@shorts*/
+    .scard{position:absolute;left:144px;width:696px;border:5px solid #232F3E;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 20px;line-height:1.22;font-weight:900;box-shadow:0 8px 22px rgba(35,47,62,.12);opacity:0;overflow-wrap:anywhere}
+    .scard.o{border-color:#E8772E}.scard.g{border-color:#2E8B57}.scard.r{border-color:#C0392B}
+    .scard .small{font-size:32px;color:#5B6572;display:block;margin-top:6px}
+    .scard .mono{font-size:.9em}
+    .dnode{position:absolute;border:4px solid #232F3E;border-radius:18px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:32px;font-weight:900;line-height:1.16;padding:8px;box-shadow:0 5px 16px rgba(35,47,62,.1)}
+    .dnode.o{border-color:#E8772E}.dnode.g{border-color:#2E8B57}.dnode.r{border-color:#C0392B}.dnode.b{border-color:#3D6E9E}
+    .dhead{position:absolute;text-align:center;font-size:34px;font-weight:900;line-height:1.1;color:#232F3E}
+    .dlabel{position:absolute;text-align:center;font-size:32px;font-weight:800;line-height:1.15;color:#5B6572;background:#F5F7FA;border-radius:10px;padding:2px 8px}
+    .darrow{position:absolute;text-align:center;font-size:46px;font-weight:900;line-height:1;color:#5B6572}
+    .dline{position:absolute;width:6px;background:#5B6572;border-radius:3px}
+    .dmono{font-family:"DejaVu Sans Mono","Noto Sans JP",monospace;font-size:.88em}
+    .y1{top:330px;height:105px;font-size:34px}
+    .hy1{left:136px;top:322px;width:712px;height:121px}
+    .ny1{left:720px;top:340px;width:92px;height:92px;font-size:62px}
+    .y2{top:455px;height:105px;font-size:34px}
+    .hy2{left:136px;top:447px;width:712px;height:121px}
+    .ny2{left:720px;top:465px;width:92px;height:92px;font-size:62px}
+  </style>
+  <div id="root" data-composition-id="c06" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c06-title" class="s-title">実務の流れ</div>
+    <div id="c06-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div class="dnode o" style="left:212px;top:16px;width:560px;height:62px;font-size:34px">人・セッション　project=A</div>
+        <div class="dline" style="left:489px;top:80px;height:30px"></div>
+        <div class="dnode b" style="left:212px;top:110px;width:560px;height:62px;font-size:34px">Condition　タグ一致</div>
+        <div class="dline" style="left:489px;top:174px;height:30px"></div>
+        <div class="dnode g" style="left:212px;top:204px;width:560px;height:62px;font-size:34px">EC2　project=A</div>
+        <div id="c06-card1" class="scard y1 o" style="opacity:0"><div>Oktaのグループを、セッションタグに渡す。</div></div>
+        <div id="c06-card2" class="scard y2 g" style="opacity:0"><div>EC2にも、同じprojectタグを付ける。</div></div>
+        <div id="c06-hl1" class="s-hl hy1" data-layout-allow-overlap></div>
+        <div id="c06-ng1" class="s-mark ng ny1" data-layout-allow-overlap>×</div>
+        <div id="c06-hl2" class="s-hl hy2" data-layout-allow-overlap></div>
+        <div id="c06-ng2" class="s-mark ng ny2" data-layout-allow-overlap>×</div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterRise("#root", 0);
+    pop("#c06-card2", {{c06-02}});
+    hl("#c06-hl1", {{c06-01}} + 2);
+    hl("#c06-hl2", {{c06-02}} + 2);
+    pop("#c06-card1", {{c06-01}});
+    hl("#c06-hl2", {{c06-02}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c06"] = tl;
+  </script>
+</template>

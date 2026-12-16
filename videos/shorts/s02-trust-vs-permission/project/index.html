@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans JP"; src: url("assets/fonts/NotoSansJP-VF.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F5F7FA; }
+      #root { width: 100%; height: 100%; position: relative; font-family: "Noto Sans JP", sans-serif; }
+      #bg { position: absolute; inset: 0; background: #F5F7FA; z-index: 0; }
+      .cap { z-index: 31; }
+      .cap span { position: absolute; left: 192px; right: 192px; top: 1040px; height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; }
+      .cap em { font-style: normal; font-size: 48px; font-weight: 900; color: #fff; line-height: 1.32; background: rgba(35,47,62,.92); border-radius: 18px;
+                padding: 8px 12px; text-wrap: balance; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57.733" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="3.567" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c01" data-composition-id="c01" data-composition-src="compositions/c01.html" data-start="3.567" data-duration="5.8" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c02" data-composition-id="c02" data-composition-src="compositions/c02.html" data-start="9.367" data-duration="4.6" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c03" data-composition-id="c03" data-composition-src="compositions/c03.html" data-start="13.967" data-duration="5.6" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c04" data-composition-id="c04" data-composition-src="compositions/c04.html" data-start="19.567" data-duration="5.6" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c05" data-composition-id="c05" data-composition-src="compositions/c05.html" data-start="25.167" data-duration="6.367" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c06" data-composition-id="c06" data-composition-src="compositions/c06.html" data-start="31.533" data-duration="5.767" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c07" data-composition-id="c07" data-composition-src="compositions/c07.html" data-start="37.3" data-duration="5.967" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c08" data-composition-id="c08" data-composition-src="compositions/c08.html" data-start="43.267" data-duration="8.333" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="51.6" data-duration="6.133" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="cap-hook-01-0" class="clip cap" data-start="0.1" data-duration="3.617" data-track-index="4" data-track-kind="captions"><span><em>権限ポリシーと信頼ポリシー。<br>別ものです。</em></span></div>
+      <div id="cap-c01-01-0" class="clip cap" data-start="3.717" data-duration="2.963" data-track-index="4" data-track-kind="captions"><span><em>どちらも、<br>同じ文法のJSONで書きます。</em></span></div>
+      <div id="cap-c01-02-0" class="clip cap" data-start="6.68" data-duration="2.837" data-track-index="4" data-track-kind="captions"><span><em>Effect、Action、<br>Conditionです。</em></span></div>
+      <div id="cap-c02-01-0" class="clip cap" data-start="9.517" data-duration="2.461" data-track-index="4" data-track-kind="captions"><span><em>でも、別の種類です。</em></span></div>
+      <div id="cap-c02-02-0" class="clip cap" data-start="11.978" data-duration="2.139" data-track-index="4" data-track-kind="captions"><span><em>違いは、3つあります。</em></span></div>
+      <div id="cap-c03-01-0" class="clip cap" data-start="14.117" data-duration="3.368" data-track-index="4" data-track-kind="captions"><span><em>信頼ポリシーは、ロールに、<br>1つだけ付きます。</em></span></div>
+      <div id="cap-c03-02-0" class="clip cap" data-start="17.485" data-duration="2.232" data-track-index="4" data-track-kind="captions"><span><em>Terraformはロールの中。</em></span></div>
+      <div id="cap-c04-01-0" class="clip cap" data-start="19.717" data-duration="2.653" data-track-index="4" data-track-kind="captions"><span><em>権限ポリシーは、<br>別リソースです。</em></span></div>
+      <div id="cap-c04-02-0" class="clip cap" data-start="22.37" data-duration="2.947" data-track-index="4" data-track-kind="captions"><span><em>1つのロールに、<br>いくつでも付けられます。</em></span></div>
+      <div id="cap-c05-01-0" class="clip cap" data-start="25.317" data-duration="2.963" data-track-index="4" data-track-kind="captions"><span><em>信頼ポリシーには、<br>Principalを書きます。</em></span></div>
+      <div id="cap-c05-02-0" class="clip cap" data-start="28.28" data-duration="1.798" data-track-index="4" data-track-kind="captions"><span><em>ActionはAssumeRole。</em></span></div>
+      <div id="cap-c05-02-1" class="clip cap" data-start="30.078" data-duration="1.605" data-track-index="4" data-track-kind="captions"><span><em>Resourceは不要。</em></span></div>
+      <div id="cap-c06-01-0" class="clip cap" data-start="31.683" data-duration="3.101" data-track-index="4" data-track-kind="captions"><span><em>権限ポリシーには、<br>Principalを書きません。</em></span></div>
+      <div id="cap-c06-02-0" class="clip cap" data-start="34.784" data-duration="2.666" data-track-index="4" data-track-kind="captions"><span><em>Resourceに操作相手のARN。</em></span></div>
+      <div id="cap-c07-01-0" class="clip cap" data-start="37.45" data-duration="2.515" data-track-index="4" data-track-kind="captions"><span><em>信頼は、AssumeRoleのとき。</em></span></div>
+      <div id="cap-c07-02-0" class="clip cap" data-start="39.965" data-duration="3.452" data-track-index="4" data-track-kind="captions"><span><em>権限はAPIのたびに確認。</em></span></div>
+      <div id="cap-c08-01-0" class="clip cap" data-start="43.417" data-duration="3.891" data-track-index="4" data-track-kind="captions"><span><em>信頼ポリシーに、<br>GetObjectは効きません。</em></span></div>
+      <div id="cap-c08-02-0" class="clip cap" data-start="47.308" data-duration="2.653" data-track-index="4" data-track-kind="captions"><span><em>権限ポリシーでは、<br>Principalはエラー。</em></span></div>
+      <div id="cap-c08-03-0" class="clip cap" data-start="49.961" data-duration="1.789" data-track-index="4" data-track-kind="captions"><span><em>役割が違います。</em></span></div>
+      <div id="cap-end-01-0" class="clip cap" data-start="51.75" data-duration="4.791" data-track-index="4" data-track-kind="captions"><span><em>信頼は「誰がなれるか」。<br>権限は「何ができるか」です。</em></span></div>
+      <audio id="vo-hook-01" src="assets/voice/hook-01.wav" data-start="0.1" data-duration="3.211" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c01-01" src="assets/voice/c01-01.wav" data-start="3.717" data-duration="2.763" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c01-02" src="assets/voice/c01-02.wav" data-start="6.68" data-duration="2.453" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c02-01" src="assets/voice/c02-01.wav" data-start="9.517" data-duration="2.261" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c02-02" src="assets/voice/c02-02.wav" data-start="11.978" data-duration="1.749" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c03-01" src="assets/voice/c03-01.wav" data-start="14.117" data-duration="3.168" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c03-02" src="assets/voice/c03-02.wav" data-start="17.485" data-duration="1.824" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c04-01" src="assets/voice/c04-01.wav" data-start="19.717" data-duration="2.453" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c04-02" src="assets/voice/c04-02.wav" data-start="22.37" data-duration="2.549" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c05-01" src="assets/voice/c05-01.wav" data-start="25.317" data-duration="2.763" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c05-02" src="assets/voice/c05-02.wav" data-start="28.28" data-duration="2.997" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c06-01" src="assets/voice/c06-01.wav" data-start="31.683" data-duration="2.901" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c06-02" src="assets/voice/c06-02.wav" data-start="34.784" data-duration="2.251" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c07-01" src="assets/voice/c07-01.wav" data-start="37.45" data-duration="2.315" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c07-02" src="assets/voice/c07-02.wav" data-start="39.965" data-duration="3.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c08-01" src="assets/voice/c08-01.wav" data-start="43.417" data-duration="3.691" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c08-02" src="assets/voice/c08-02.wav" data-start="47.308" data-duration="2.453" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c08-03" src="assets/voice/c08-03.wav" data-start="49.961" data-duration="1.376" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-end-01" src="assets/voice/end-01.wav" data-start="51.75" data-duration="4.491" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx" src="assets/sfx/bed.wav" data-start="0" data-duration="57.733" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 57.733 }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

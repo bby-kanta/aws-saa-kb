@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans JP"; src: url("assets/fonts/NotoSansJP-VF.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F5F7FA; }
+      #root { width: 100%; height: 100%; position: relative; font-family: "Noto Sans JP", sans-serif; }
+      #bg { position: absolute; inset: 0; background: #F5F7FA; z-index: 0; }
+      .cap { z-index: 31; }
+      .cap span { position: absolute; left: 192px; right: 192px; top: 1040px; height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; }
+      .cap em { font-style: normal; font-size: 48px; font-weight: 900; color: #fff; line-height: 1.32; background: rgba(35,47,62,.92); border-radius: 18px;
+                padding: 8px 12px; text-wrap: balance; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="55.033" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="3.033" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c01" data-composition-id="c01" data-composition-src="compositions/c01.html" data-start="3.033" data-duration="5.233" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c02" data-composition-id="c02" data-composition-src="compositions/c02.html" data-start="8.267" data-duration="6.4" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c03" data-composition-id="c03" data-composition-src="compositions/c03.html" data-start="14.667" data-duration="6.3" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c04" data-composition-id="c04" data-composition-src="compositions/c04.html" data-start="20.967" data-duration="5.4" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c05" data-composition-id="c05" data-composition-src="compositions/c05.html" data-start="26.367" data-duration="5.8" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c06" data-composition-id="c06" data-composition-src="compositions/c06.html" data-start="32.167" data-duration="5.8" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c07" data-composition-id="c07" data-composition-src="compositions/c07.html" data-start="37.967" data-duration="5.8" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c08" data-composition-id="c08" data-composition-src="compositions/c08.html" data-start="43.767" data-duration="5.0" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="48.767" data-duration="6.267" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="cap-hook-01-0" class="clip cap" data-start="0.1" data-duration="3.083" data-track-index="4" data-track-kind="captions"><span><em>外部IDで、<br>なりすましを防ぎます。</em></span></div>
+      <div id="cap-c01-01-0" class="clip cap" data-start="3.183" data-duration="2.611" data-track-index="4" data-track-kind="captions"><span><em>監視SaaSに、<br>ロールを引き受けてもらう。</em></span></div>
+      <div id="cap-c01-02-0" class="clip cap" data-start="5.794" data-duration="2.623" data-track-index="4" data-track-kind="captions"><span><em>SaaSは多数の顧客を扱う。</em></span></div>
+      <div id="cap-c02-01-0" class="clip cap" data-start="8.417" data-duration="3.272" data-track-index="4" data-track-kind="captions"><span><em>別の顧客が、<br>顧客AのARNを登録すると、</em></span></div>
+      <div id="cap-c02-02-0" class="clip cap" data-start="11.689" data-duration="3.128" data-track-index="4" data-track-kind="captions"><span><em>SaaSはそのARNで、<br>AssumeRoleを呼ぶ。</em></span></div>
+      <div id="cap-c03-01-0" class="clip cap" data-start="14.817" data-duration="2.952" data-track-index="4" data-track-kind="captions"><span><em>SaaSのアカウントだけでは、<br>足りません。</em></span></div>
+      <div id="cap-c03-02-0" class="clip cap" data-start="17.769" data-duration="3.348" data-track-index="4" data-track-kind="captions"><span><em>別の顧客の依頼でも、<br>成功してしまいます。</em></span></div>
+      <div id="cap-c04-01-0" class="clip cap" data-start="21.117" data-duration="2.675" data-track-index="4" data-track-kind="captions"><span><em>SaaSには、<br>誰の依頼か分かりません。</em></span></div>
+      <div id="cap-c04-02-0" class="clip cap" data-start="23.792" data-duration="2.725" data-track-index="4" data-track-kind="captions"><span><em>これが、混乱した代理問題です。</em></span></div>
+      <div id="cap-c05-01-0" class="clip cap" data-start="26.517" data-duration="3.101" data-track-index="4" data-track-kind="captions"><span><em>外部IDは、<br>SaaSが顧客ごとに発行。</em></span></div>
+      <div id="cap-c05-02-0" class="clip cap" data-start="29.618" data-duration="2.699" data-track-index="4" data-track-kind="captions"><span><em>顧客が選ぶ値ではない。</em></span></div>
+      <div id="cap-c06-01-0" class="clip cap" data-start="32.317" data-duration="2.259" data-track-index="4" data-track-kind="captions"><span><em>その値を、<br>信頼ポリシーに書く。</em></span></div>
+      <div id="cap-c06-02-0" class="clip cap" data-start="34.576" data-duration="3.541" data-track-index="4" data-track-kind="captions"><span><em>ExternalIdを確認します。</em></span></div>
+      <div id="cap-c07-01-0" class="clip cap" data-start="38.117" data-duration="2.845" data-track-index="4" data-track-kind="captions"><span><em>ARNと外部IDがそろえば成功。</em></span></div>
+      <div id="cap-c07-02-0" class="clip cap" data-start="40.962" data-duration="2.955" data-track-index="4" data-track-kind="captions"><span><em>正しい依頼は、<br>いつもどおり動きます。</em></span></div>
+      <div id="cap-c08-01-0" class="clip cap" data-start="43.917" data-duration="2.888" data-track-index="4" data-track-kind="captions"><span><em>同じARNでも、<br>外部IDが違えば、</em></span></div>
+      <div id="cap-c08-02-0" class="clip cap" data-start="46.805" data-duration="2.112" data-track-index="4" data-track-kind="captions"><span><em>一致しないので拒否されます。</em></span></div>
+      <div id="cap-end-01-0" class="clip cap" data-start="48.917" data-duration="3.404" data-track-index="4" data-track-kind="captions"><span><em>外部IDは、<br>誰の依頼かを見分ける印です。</em></span></div>
+      <audio id="vo-hook-01" src="assets/voice/hook-01.wav" data-start="0.1" data-duration="2.699" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c01-01" src="assets/voice/c01-01.wav" data-start="3.183" data-duration="2.411" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c01-02" src="assets/voice/c01-02.wav" data-start="5.794" data-duration="2.229" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c02-01" src="assets/voice/c02-01.wav" data-start="8.417" data-duration="3.072" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c02-02" src="assets/voice/c02-02.wav" data-start="11.689" data-duration="2.72" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c03-01" src="assets/voice/c03-01.wav" data-start="14.817" data-duration="2.752" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c03-02" src="assets/voice/c03-02.wav" data-start="17.769" data-duration="2.955" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c04-01" src="assets/voice/c04-01.wav" data-start="21.117" data-duration="2.475" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c04-02" src="assets/voice/c04-02.wav" data-start="23.792" data-duration="2.336" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c05-01" src="assets/voice/c05-01.wav" data-start="26.517" data-duration="2.901" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c05-02" src="assets/voice/c05-02.wav" data-start="29.618" data-duration="2.283" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c06-01" src="assets/voice/c06-01.wav" data-start="32.317" data-duration="2.059" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c06-02" src="assets/voice/c06-02.wav" data-start="34.576" data-duration="3.125" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c07-01" src="assets/voice/c07-01.wav" data-start="38.117" data-duration="2.645" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c07-02" src="assets/voice/c07-02.wav" data-start="40.962" data-duration="2.571" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c08-01" src="assets/voice/c08-01.wav" data-start="43.917" data-duration="2.688" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c08-02" src="assets/voice/c08-02.wav" data-start="46.805" data-duration="1.728" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-end-01" src="assets/voice/end-01.wav" data-start="48.917" data-duration="3.104" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx" src="assets/sfx/bed.wav" data-start="0" data-duration="55.033" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 55.033 }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

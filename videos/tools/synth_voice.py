@@ -9,7 +9,7 @@ Input layout is video-local:
 Per-line voices: "voice_overrides" in synth_settings.json lists entries with "prefix", "speed_scale" and either
 "speaker" (style id) or "character" + "style" (names, resolved through the engine's /speakers, since ids can
 change between engine versions). The first entry whose prefix the line id starts with wins. Shorts use
-{"prefix": "hook-", "character": "ずんだもん", "style": "ささやき", "speed_scale": 1.0}.
+{"prefix": "hook-", "character": "ずんだもん", "style": "ささやき", "speed_scale": 1.32}.
 
 Output layout:
   videos/<slug>/project/assets/voice/src/<line_id>.wav

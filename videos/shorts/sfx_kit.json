@@ -2,7 +2,7 @@
  "source": "効果音ラボ https://soundeffect-lab.info/ （規約: https://soundeffect-lab.info/agreement/ 商用・収益化 YouTube 可、クレジット不要。再配布・Content ID 登録は禁止）",
  "audio_root_env": "AWS_SAA_SFX_DIR",
  "picked_at": "2026-12-16",
- "peak_db": -6.0,
+ "peak_db": 0.0,
  "kinds": {
   "whoosh": [
    {

@@ -1,0 +1,129 @@
+{
+ "_note": "tools/make_config.py が script.md から作る。lead / tail / gaps / extra だけ手で直してよい",
+ "fps": 30,
+ "gap": 0.2,
+ "width": 1080,
+ "height": 1920,
+ "title": "外部 ID は「誰の依頼か」を見分ける",
+ "scenes": [
+  {
+   "id": "hook",
+   "src": "scenes-src/hook.html",
+   "lines": [
+    "hook-01"
+   ],
+   "lead": 0.1,
+   "tail": 0.25
+  },
+  {
+   "id": "c01",
+   "src": "scenes-src/c01.html",
+   "lines": [
+    "c01-01",
+    "c01-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c02",
+   "src": "scenes-src/c02.html",
+   "lines": [
+    "c02-01",
+    "c02-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c03",
+   "src": "scenes-src/c03.html",
+   "lines": [
+    "c03-01",
+    "c03-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c04",
+   "src": "scenes-src/c04.html",
+   "lines": [
+    "c04-01",
+    "c04-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c05",
+   "src": "scenes-src/c05.html",
+   "lines": [
+    "c05-01",
+    "c05-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c06",
+   "src": "scenes-src/c06.html",
+   "lines": [
+    "c06-01",
+    "c06-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c07",
+   "src": "scenes-src/c07.html",
+   "lines": [
+    "c07-01",
+    "c07-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c08",
+   "src": "scenes-src/c08.html",
+   "lines": [
+    "c08-01",
+    "c08-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "end",
+   "src": "scenes-src/end.html",
+   "lines": [
+    "end-01"
+   ],
+   "lead": 0.15,
+   "tail": 1.5,
+   "extra": 1.5
+  }
+ ],
+ "captions": {
+  "hook-01": "外部IDで、なりすましを防ぎます。",
+  "c01-01": "監視SaaSに、ロールを引き受けてもらう。",
+  "c01-02": "SaaSは多数の顧客を扱う。",
+  "c02-01": "別の顧客が、顧客AのARNを登録すると、",
+  "c02-02": "SaaSはそのARNで、AssumeRoleを呼ぶ。",
+  "c03-01": "SaaSのアカウントだけでは、足りません。",
+  "c03-02": "別の顧客の依頼でも、成功してしまいます。",
+  "c04-01": "SaaSには、誰の依頼か分かりません。",
+  "c04-02": "これが、混乱した代理問題です。",
+  "c05-01": "外部IDは、SaaSが顧客ごとに発行。",
+  "c05-02": "顧客が選ぶ値ではない。",
+  "c06-01": "その値を、信頼ポリシーに書く。",
+  "c06-02": "ExternalIdを確認します。",
+  "c07-01": "ARNと外部IDがそろえば成功。",
+  "c07-02": "正しい依頼は、いつもどおり動きます。",
+  "c08-01": "同じARNでも、外部IDが違えば、",
+  "c08-02": "一致しないので拒否されます。",
+  "end-01": "外部IDは、誰の依頼かを見分ける印です。"
+ }
+}
