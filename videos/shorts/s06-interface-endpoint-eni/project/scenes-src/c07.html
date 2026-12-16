@@ -1,0 +1,33 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c07" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c07-title" class="s-title">Gateway型は<b>別</b></div>
+    <div id="c07-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:440px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+
+        <div id="c07-gateway" class="arch-mini" style="left:150px;top:110px;width:250px;height:340px;opacity:0">Gateway型<small>ENIなし</small><br><span style="color:#C25A12">route table<br>に行を足す</span></div>
+        <div id="c07-interface" class="arch-mini" style="left:440px;top:110px;width:250px;height:340px;opacity:0">Interface型<small>ENIあり</small><br><span style="color:#2E8B57">localで届く</span></div>
+        <div id="c07-hl1" class="s-hl" data-layout-allow-overlap style="left:142px;top:102px;width:266px;height:356px"></div>
+        <div id="c07-hl2" class="s-hl g" data-layout-allow-overlap style="left:432px;top:102px;width:266px;height:356px"></div>
+
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+
+    enterSlide("#root", 0, -1);
+    pop("#c07-gateway", {{c07-01}});
+    hl("#c07-hl1", {{c07-01}});
+    pop("#c07-interface", {{c07-02}});
+    hl("#c07-hl2", {{c07-02}});
+
+    punch("#c07-gateway", {{c07-01}} + 2);
+    punch("#c07-interface", {{c07-02}} + 2);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c07"] = tl;
+  </script>
+</template>

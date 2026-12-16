@@ -1,0 +1,128 @@
+{
+ "_note": "tools/make_config.py が script.md から作る。lead / tail / gaps / extra だけ手で直してよい",
+ "fps": 30,
+ "gap": 0.05,
+ "width": 1080,
+ "height": 1920,
+ "title": "Interface型VPCエンドポイントはENIで届く",
+ "scenes": [
+  {
+   "id": "hook",
+   "src": "scenes-src/hook.html",
+   "lines": [
+    "hook-01"
+   ],
+   "lead": 0.1,
+   "tail": 0.25
+  },
+  {
+   "id": "c01",
+   "src": "scenes-src/c01.html",
+   "lines": [
+    "c01-01",
+    "c01-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c02",
+   "src": "scenes-src/c02.html",
+   "lines": [
+    "c02-01",
+    "c02-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c03",
+   "src": "scenes-src/c03.html",
+   "lines": [
+    "c03-01",
+    "c03-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c04",
+   "src": "scenes-src/c04.html",
+   "lines": [
+    "c04-01",
+    "c04-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c05",
+   "src": "scenes-src/c05.html",
+   "lines": [
+    "c05-01",
+    "c05-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c06",
+   "src": "scenes-src/c06.html",
+   "lines": [
+    "c06-01",
+    "c06-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c07",
+   "src": "scenes-src/c07.html",
+   "lines": [
+    "c07-01",
+    "c07-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c08",
+   "src": "scenes-src/c08.html",
+   "lines": [
+    "c08-01",
+    "c08-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "end",
+   "src": "scenes-src/end.html",
+   "lines": [
+    "end-01"
+   ],
+   "lead": 0.15,
+   "tail": 1.5
+  }
+ ],
+ "captions": {
+  "hook-01": "Interface型は、ENIで届く？",
+  "c01-01": "プライベートサブネットのEC2から、",
+  "c01-02": "SSMへインターネットに出ずに接続します。",
+  "c02-01": "Interface型のVPCエンドポイントは、",
+  "c02-02": "サブネットの中に、ENIを作ります。",
+  "c03-01": "通信はEC2から、そのENIへ向かいます。",
+  "c03-02": "VPCのローカルルートで届きます。",
+  "c04-01": "SGは、このエンドポイントENIに付きます。",
+  "c04-02": "EC2からの443を許可します。",
+  "c05-01": "VPCのDNS設定が有効なら、",
+  "c05-02": "プライベートDNSがSSMの名前をENIに向けます。",
+  "c06-01": "ルートテーブルの行は、足しません。",
+  "c06-02": "ENIはVPCの中にあるので、localで届きます。",
+  "c07-01": "行を足すのは、ゲートウェイ型です。",
+  "c07-02": "S3とDynamoDB専用の、別の型です。",
+  "c08-01": "つながらないときは、まず2か所。",
+  "c08-02": "SGの443と、プライベートDNSです。",
+  "end-01": "Interface型は、ENI・SG・プライベートDNS。"
+ }
+}

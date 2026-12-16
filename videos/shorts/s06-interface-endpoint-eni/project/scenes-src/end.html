@@ -1,0 +1,19 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="end-mini" class="s-chip ok" style="left:430px;top:405px;width:220px;text-align:center;opacity:0">3つで見る</div>
+    <div id="end-card" class="s-card o" style="left:96px;top:480px;width:792px;height:400px;font-size:58px"><div>Interface型は<br><b style="color:#C25A12">ENI・SG<br>プライベートDNS</b></div></div>
+  </div>
+  <script>
+/*@shorts-js*/
+    slam("#end-card", 0);
+    pop("#end-mini", {{end-01}});
+    punch("#end-mini", {{end-01}} + 2);
+    punch("#end-card", {{end-01.end}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["end"] = tl;
+  </script>
+</template>

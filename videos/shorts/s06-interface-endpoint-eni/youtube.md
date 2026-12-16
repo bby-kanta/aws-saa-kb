@@ -1,0 +1,31 @@
+# YouTube 投稿用
+
+- YouTube: https://youtu.be/WYj89qBOJdc（公開、チャンネル: たろう眼鏡）
+- 公開設定: 公開。子ども向けではない
+- サムネイル: 1秒時点の「AWS 1分 解説」とタイトルの画面
+- BGM: 「情動カタルシス」 / まんぼう二等兵（OpenTracks、トラック1）
+
+## タイトル
+Interface型VPCエンドポイントはENIで届く #AWS #SAA
+
+## 説明文
+インターフェイス型 VPC エンドポイントがサブネットに ENI を作り、SG とプライベート DNS で接続する流れを 1 分で整理します。
+
+関連動画（元の解説動画）
+https://youtu.be/-AvFs24zhHA
+
+#Shorts #AWS #SAA
+
+---
+使用したフリー素材
+
+BGM: 「情動カタルシス」 / まんぼう二等兵（OpenTracks）
+https://opentracks.com/bgm/detail/6391
+
+効果音: 効果音ラボ
+https://soundeffect-lab.info/
+
+音声: VOICEVOX:ずんだもん
+
+## ハッシュタグ
+#Shorts #AWS #SAA

@@ -1,0 +1,45 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c06" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c06-title" class="s-title">ルート行は<b>いらない</b></div>
+    <div id="c06-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:440px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+
+        <div class="arch-region" style="left:15px;top:8px;width:810px;height:552px"><span data-layout-allow-safe-zone>AWS リージョン</span></div>
+        <div class="arch-vpc" style="left:65px;top:70px;width:600px;height:460px"><span data-layout-allow-safe-zone>VPC</span></div>
+        <div class="arch-subnet" style="left:110px;top:165px;width:450px;height:280px"><span data-layout-allow-safe-zone>private subnet</span></div>
+        <div id="c06-arrow1" class="arch-arrow" style="left:320px;top:294px;width:70px"></div>
+        <div id="c06-arrow2" class="arch-arrow" style="left:585px;top:294px;width:85px"></div>
+        <div id="c06-ec2" class="arch-node b" style="left:140px;top:240px;width:180px;height:120px">EC2</div>
+        <div id="c06-ec2eni" class="arch-eni" style="left:325px;top:330px">ENI</div>
+        <div id="c06-endpoint" class="arch-node o" style="left:400px;top:240px;width:180px;height:120px">VPC<br>endpoint</div>
+        <div id="c06-epeni" class="arch-eni" style="left:585px;top:330px">ENI</div>
+        <div id="c06-sg" class="arch-sg" style="opacity:0;left:380px;top:212px;width:220px;height:170px"></div>
+        <div id="c06-ssm" class="arch-node g" data-layout-allow-safe-zone style="left:690px;top:250px;width:112px;height:105px">SSM</div>
+        <div id="c06-dns" class="arch-note o" style="opacity:0;left:365px;top:382px;width:230px;height:58px">Private DNS</div>
+        <div id="c06-rt" class="arch-rt" style="left:145px;top:460px;width:340px;height:56px">10.0.0.0/16 → <span style="color:#2E8B57">local</span></div>
+
+        <div id="c06-note" class="arch-note r" style="left:500px;top:460px;width:220px;height:58px;opacity:0">行は足さない</div>
+        <div id="c06-hl" class="s-hl g" data-layout-allow-overlap style="left:137px;top:452px;width:356px;height:74px"></div>
+
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+
+    enterRise("#root", 0);
+    zoomTo("#c06-cam", [15, 8, 810, 552], {{c06-01}});
+    pop("#c06-note", {{c06-01}});
+    punch("#c06-rt", {{c06-01}});
+    hl("#c06-hl", {{c06-02}});
+
+    punch("#c06-rt", {{c06-01}} + 2);
+    punch("#c06-note", {{c06-02}} + 2);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c06"] = tl;
+  </script>
+</template>

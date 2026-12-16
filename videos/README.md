@@ -146,14 +146,14 @@ python3 videos/tools/check_drawio_blocks.py diagrams/video04-*.drawio.svg
 
 ## ショートの音声（ささやき声と効果音）
 
-ショートは BGM を入れず、ナレーションと効果音だけの mp4 を作ります（BGM は勘太さんが YouTube アプリで付けます）。
+ショートはまず BGM なしの mp4 を作り、公開するときは `videos/tools/mix_bgm_into_video.py` で OpenTracks の BGM をミックスします。
 
 ショートは `videos/shorts/sNN-<topic>/` に置き、台本は `video-script` の `references/short-format.md`、制作（声・縦の画面・効果音・レンダー）はスキル `ryo-shorts` で行います。mp4 は勘太さんの Mac の `~/aws-saa-kb-shorts/` に保存し、リポジトリには置きません。
 
 - **ささやき声**: `voice/synth_settings.json` の `voice_overrides` で、テーマの行（`hook-*`）だけ声を変えます。スタイルは名前で書き、`synth_voice.py` が VOICEVOX の `/speakers` から id を引きます（id は engine の版で変わることがあるため）。
 
   ```json
-  "voice_overrides": [{"prefix": "hook-", "character": "ずんだもん", "style": "ささやき", "speed_scale": 1.0}]
+  "voice_overrides": [{"prefix": "hook-", "character": "ずんだもん", "style": "ささやき", "speed_scale": 1.32}]
   ```
 
 - **効果音**: 台本のカット一覧の「効果音」の列から `plan_sfx.py` が再生時刻を `sfx_plan.json` に書き、`make_sfx_bed.py` が 1 本の WAV（`project/assets/sfx/bed.wav`）にします。種類は `whoosh` `pop` `hit` `ding` `buzz` `zoom` で、種類ごとのファイルは効果音キット（JSON）に書きます。実装で動きを足したときの効果音は、台本を書き換えずに `sfx_extra.json`（`{"c02": "`ding` @c02-01+0.45"}` の形）に書きます。`audio_pipeline.json` の `sfx` で、`run_audio_pipeline.py` からまとめて動かせます。

@@ -21,3 +21,7 @@
 - s03-passrole-placement: 候補 C
 - s04-external-id: 候補 D
 - s05-abac-tags: 候補 E
+
+## ネットワーク系パイロット
+
+- s06-interface-endpoint-eni: video04-vpc-network-basics の q11 を元に、インターフェイス型 VPC エンドポイントがサブネットに ENI を作り、SG とプライベート DNS で使うことを確認する。簡略アーキ図（VPC・サブネット・ENI・EC2・SSM・通信矢印）を Shorts 用の縦配置に組み替える試作。
