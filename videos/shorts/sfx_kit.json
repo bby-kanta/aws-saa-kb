@@ -1,0 +1,113 @@
+{
+ "source": "効果音ラボ https://soundeffect-lab.info/ （規約: https://soundeffect-lab.info/agreement/ 商用・収益化 YouTube 可、クレジット不要。再配布・Content ID 登録は禁止）",
+ "audio_root_env": "AWS_SAA_SFX_DIR",
+ "picked_at": "2026-12-16",
+ "peak_db": -6.0,
+ "kinds": {
+  "whoosh": [
+   {
+    "path": "soundeffect-lab/punch-real-swing3.mp3",
+    "url": "https://soundeffect-lab.info/sound/battle/",
+    "file": "punch-real-swing3.mp3",
+    "title": "パンチの素振り3",
+    "trim_start_s": 0.03,
+    "gain_db": -2
+   },
+   {
+    "path": "soundeffect-lab/hyun1.mp3",
+    "url": "https://soundeffect-lab.info/sound/anime/",
+    "file": "hyun1.mp3",
+    "title": "ヒューン",
+    "trim_start_s": 0.13,
+    "max_s": 0.9,
+    "gain_db": -2
+   }
+  ],
+  "pop": [
+   {
+    "path": "soundeffect-lab/pa1.mp3",
+    "url": "https://soundeffect-lab.info/sound/anime/",
+    "file": "pa1.mp3",
+    "title": "パッ",
+    "trim_start_s": 0.015,
+    "gain_db": -1
+   },
+   {
+    "path": "soundeffect-lab/decision34.mp3",
+    "url": "https://soundeffect-lab.info/sound/button/",
+    "file": "decision34.mp3",
+    "title": "決定ボタンを押す34",
+    "gain_db": -1
+   }
+  ],
+  "hit": [
+   {
+    "path": "soundeffect-lab/blow3.mp3",
+    "url": "https://soundeffect-lab.info/sound/battle/",
+    "file": "blow3.mp3",
+    "title": "打撃3",
+    "trim_start_s": 0.015,
+    "gain_db": 2
+   },
+   {
+    "path": "soundeffect-lab/text-impact3.mp3",
+    "url": "https://soundeffect-lab.info/sound/anime/",
+    "file": "text-impact3.mp3",
+    "title": "文字表示の衝撃音3",
+    "trim_start_s": 0.1,
+    "max_s": 1.5,
+    "gain_db": 2
+   }
+  ],
+  "ding": [
+   {
+    "path": "soundeffect-lab/kira2.mp3",
+    "url": "https://soundeffect-lab.info/sound/anime/",
+    "file": "kira2.mp3",
+    "title": "キラッ2",
+    "trim_start_s": 0.04,
+    "max_s": 1.2
+   },
+   {
+    "path": "soundeffect-lab/decision37.mp3",
+    "url": "https://soundeffect-lab.info/sound/button/",
+    "file": "decision37.mp3",
+    "title": "決定ボタンを押す37",
+    "max_s": 1.2
+   }
+  ],
+  "buzz": [
+   {
+    "path": "soundeffect-lab/incorrect1.mp3",
+    "url": "https://soundeffect-lab.info/sound/anime/",
+    "file": "incorrect1.mp3",
+    "title": "クイズ不正解1"
+   },
+   {
+    "path": "soundeffect-lab/beep4.mp3",
+    "url": "https://soundeffect-lab.info/sound/button/",
+    "file": "beep4.mp3",
+    "title": "ビープ音4",
+    "trim_start_s": 0.01
+   }
+  ],
+  "zoom": [
+   {
+    "path": "soundeffect-lab/machdash1.mp3",
+    "url": "https://soundeffect-lab.info/sound/anime/",
+    "file": "machdash1.mp3",
+    "title": "超高速ダッシュ",
+    "trim_start_s": 0.08,
+    "max_s": 1.2,
+    "gain_db": -2
+   },
+   {
+    "path": "soundeffect-lab/booster1.mp3",
+    "url": "https://soundeffect-lab.info/sound/machine/",
+    "file": "booster1.mp3",
+    "title": "ブースタージャンプ1",
+    "gain_db": -2
+   }
+  ]
+ }
+}

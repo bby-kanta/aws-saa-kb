@@ -6,6 +6,11 @@ Input layout is video-local:
   videos/<slug>/voice/tts_fixes.json      optional replacements
   videos/<slug>/voice/synth_settings.json optional engine/voice settings
 
+Per-line voices: "voice_overrides" in synth_settings.json lists entries with "prefix", "speed_scale" and either
+"speaker" (style id) or "character" + "style" (names, resolved through the engine's /speakers, since ids can
+change between engine versions). The first entry whose prefix the line id starts with wins. Shorts use
+{"prefix": "hook-", "character": "ずんだもん", "style": "ささやき", "speed_scale": 1.0}.
+
 Output layout:
   videos/<slug>/project/assets/voice/src/<line_id>.wav
   videos/<slug>/voice/words/<line_id>.json
@@ -33,7 +38,32 @@ DEFAULTS = {
     "sample_rate": 44100,
     "target_lufs": -16.0,
     "accent_merges": [],
+    "voice_overrides": [],
 }
+
+
+def resolve_override_speakers(settings: dict, base: str, dry_run: bool):
+    rules = [r for r in settings.get("voice_overrides") or [] if "speaker" not in r]
+    if not rules or dry_run:
+        return
+    with urllib.request.urlopen(base + "/speakers") as res:
+        speakers = json.loads(res.read())
+    for rule in rules:
+        chara = next((sp for sp in speakers if sp["name"] == rule["character"]), None)
+        style = next((st for st in (chara or {}).get("styles", []) if st["name"] == rule["style"]), None)
+        if style is None:
+            known = [f"{st['name']}={st['id']}" for st in (chara or {}).get("styles", [])]
+            raise SystemExit(f"voice_overrides: {rule['character']} / {rule['style']} not found in /speakers ({' '.join(known) or 'no such character'})")
+        rule["speaker"] = int(style["id"])
+
+
+def voice_for(line_id: str, settings: dict) -> tuple[int, float]:
+    for rule in settings.get("voice_overrides") or []:
+        if line_id.startswith(rule["prefix"]):
+            if "speaker" not in rule:  # dry run: names not resolved
+                return rule.get("style", "?"), float(rule.get("speed_scale", settings["speed_scale"]))
+            return int(rule["speaker"]), float(rule.get("speed_scale", settings["speed_scale"]))
+    return int(settings["speaker"]), float(settings["speed_scale"])
 
 
 def load_json(path: pathlib.Path, default=None):
@@ -159,8 +189,7 @@ def main(argv=None) -> int:
         words_dir.mkdir(parents=True, exist_ok=True)
 
     base = settings["engine_url"].rstrip("/")
-    speaker = int(settings["speaker"])
-    speed = float(settings["speed_scale"])
+    resolve_override_speakers(settings, base, args.dry_run)
     pre = float(settings["pre_phoneme_length"])
     post = float(settings["post_phoneme_length"])
     sample_rate = int(settings["sample_rate"])
@@ -174,9 +203,10 @@ def main(argv=None) -> int:
         for old, new in fixes.get(line_id, []) + fixes.get("*", []):
             text = text.replace(old, new)
         if args.dry_run:
-            print(f"DRY {line_id}: {text}")
+            print(f"DRY {line_id} speaker={voice_for(line_id, settings)[0]} speed={voice_for(line_id, settings)[1]}: {text}")
             continue
 
+        speaker, speed = voice_for(line_id, settings)
         query = json.loads(post_json(base, "/audio_query", speaker=speaker, text=text))
         merge_accents(query, settings.get("accent_merges", []), base, speaker)
         query.update(
@@ -219,14 +249,15 @@ def main(argv=None) -> int:
             "words": words,
         }
         (words_dir / f"{line_id}.json").write_text(json.dumps(word_doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        manifest.append({"id": line_id, "duration_s": round(duration, 3), "text": text})
-        print(f"{line_id} {duration:.2f}s")
+        manifest.append({"id": line_id, "duration_s": round(duration, 3), "text": text, "speaker": speaker, "speed_scale": speed})
+        print(f"{line_id} {duration:.2f}s speaker={speaker} speed={speed}")
 
     if not args.dry_run:
         doc = {
             "engine_url": base,
-            "speaker": speaker,
-            "speed_scale": speed,
+            "speaker": int(settings["speaker"]),
+            "speed_scale": float(settings["speed_scale"]),
+            "voice_overrides": settings.get("voice_overrides") or [],
             "target_lufs": target_lufs,
             "lines": manifest,
             "total_s": round(sum(row["duration_s"] for row in manifest), 3),
