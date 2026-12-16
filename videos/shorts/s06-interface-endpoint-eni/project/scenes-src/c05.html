@@ -1,0 +1,46 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c05" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c05-title" class="s-title">名前は<b>ENI</b>に向く</div>
+    <div id="c05-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:440px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+
+        <div class="arch-region" style="left:15px;top:8px;width:810px;height:552px"><span data-layout-allow-safe-zone>AWS リージョン</span></div>
+        <div class="arch-vpc" style="left:65px;top:70px;width:600px;height:460px"><span data-layout-allow-safe-zone>VPC</span></div>
+        <div class="arch-subnet" style="left:110px;top:165px;width:500px;height:280px"><span data-layout-allow-safe-zone>private subnet</span></div>
+        <div id="c05-arrow1" class="arch-arrow" style="left:320px;top:294px;width:70px"></div>
+        <div id="c05-arrow2" class="arch-arrow" style="left:585px;top:294px;width:85px"></div>
+        <div id="c05-ec2" class="arch-node b" style="left:140px;top:240px;width:180px;height:120px">EC2</div>
+        <div id="c05-ec2eni" class="arch-eni" style="left:170px;top:365px">ENI</div>
+        <div id="c05-endpoint" class="arch-node o" style="left:400px;top:240px;width:180px;height:120px">VPC<br>endpoint</div>
+        <div id="c05-epeni" class="arch-eni" style="left:430px;top:365px">ENI</div>
+        <div id="c05-sg" class="arch-sg" style="opacity:0;left:380px;top:212px;width:220px;height:210px"></div>
+        <div id="c05-ssm" class="arch-node g" data-layout-allow-safe-zone style="left:690px;top:250px;width:112px;height:105px">SSM</div>
+        <div id="c05-dns" class="arch-note o" style="opacity:0;left:255px;top:460px;width:220px;height:58px">Private DNS</div>
+
+
+        <div id="c05-name" class="arch-note" style="left:145px;top:112px;width:250px;height:58px;opacity:0">SSM の名前</div>
+        <div id="c05-ip" class="arch-note g" style="left:485px;top:460px;width:180px;height:58px;opacity:0">private IP</div>
+        <div id="c05-hl" class="s-hl g" data-layout-allow-overlap style="left:250px;top:452px;width:425px;height:74px"></div>
+
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+
+    enterSlide("#root", 0);
+    pop("#c05-dns", {{c05-01}});
+    pop("#c05-name", {{c05-01}} + 0.2);
+    pop("#c05-ip", {{c05-02}});
+    hl("#c05-hl", {{c05-02}});
+
+    punch("#c05-dns", {{c05-01}} + 2);
+    punch("#c05-ip", {{c05-02}} + 2);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c05"] = tl;
+  </script>
+</template>

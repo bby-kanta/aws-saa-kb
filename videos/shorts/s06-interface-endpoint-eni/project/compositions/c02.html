@@ -1,0 +1,128 @@
+<template>
+  <style>
+    /* ---- ショートの共通部品（1080x1920）。割り付けは references/layout.md（文字は x 48〜888、y 288〜1248）。
+       色の意味は ryo-hyperframes/assets/design/README.md と同じ。オレンジの文字だけは読みやすさのため #C25A12 ---- */
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; overflow: hidden; }
+    .s-bg { position: absolute; inset: 0; background: #F5F7FA; }
+    /* 見出し（y=300〜420）。カットの話題を一言で */
+    .s-title { position: absolute; left: 200px; width: 680px; top: 300px; font-size: 64px; font-weight: 900; line-height: 1.15; text-align: center; }
+    .s-title b { color: #C25A12; }
+    /* テーマ（hook）の大きな一言。画面の中央寄り */
+    .s-hook { position: absolute; left: 192px; width: 696px; top: 470px; font-size: 104px; font-weight: 900; line-height: 1.22; text-align: center; letter-spacing: 0.01em; }
+    .s-hook b { color: #C25A12; }
+    .s-chip { position: absolute; padding: 10px 26px; border-radius: 999px; background: #232F3E; color: #fff; font-size: 44px; font-weight: 800; }
+    .s-chip.warn { background: #C25A12; }
+    .s-chip.ng { background: #C0392B; }
+    .s-chip.ok { background: #2E8B57; }
+    /* 白いカード。中の文字は 48px 以上。flex なので、文字は <div> 1 つに入れる（<b> などが別の列に分かれないように） */
+    .s-card { position: absolute; background: #fff; border: 5px solid #232F3E; border-radius: 28px; padding: 26px 32px; font-size: 52px; font-weight: 800; line-height: 1.35;
+              display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: 0 10px 28px rgba(35,47,62,.12); }
+    .s-card.o { border-color: #E8772E; } .s-card.r { border-color: #C0392B; } .s-card.g { border-color: #2E8B57; }
+    /* 要点の大きな文字・数字 */
+    .s-big { position: absolute; font-size: 140px; font-weight: 900; line-height: 1; text-align: center; }
+    .s-big.o { color: #C25A12; } .s-big.r { color: #C0392B; } .s-big.g { color: #2E8B57; }
+    /* 強調の枠。最初は見えない（_shorts.js の hl() で描く） */
+    .s-hl { position: absolute; border: 12px solid #E8772E; border-radius: 26px; box-shadow: 0 0 0 10px rgba(232,119,46,.22); opacity: 0; pointer-events: none; z-index: 20; }
+    .s-hl.r { border-color: #C0392B; box-shadow: 0 0 0 10px rgba(192,57,43,.2); }
+    .s-hl.g { border-color: #2E8B57; box-shadow: 0 0 0 10px rgba(46,139,87,.2); }
+    /* NG・OK の大きな印 */
+    .s-mark { position: absolute; width: 220px; height: 220px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 150px; font-weight: 900; color: #fff; opacity: 0; z-index: 25; }
+    .s-mark.ng { background: #C0392B; } .s-mark.ok { background: #2E8B57; }
+    /* カメラ: .s-cam の中の .s-stage を拡大・移動して寄る（_shorts.js の zoomTo）。図は .s-stage の中に図の座標で置く */
+    .s-cam { position: absolute; overflow: hidden; border-radius: 24px; }
+    .s-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .s-stage img { position: absolute; display: block; }
+
+    /* ---- この動画の簡略アーキ図（840x570 の .s-stage 用） ---- */
+    .arch-region { position: absolute; border: 5px solid #7B9BC7; border-radius: 24px; background: rgba(61,110,158,.045); }
+    .arch-region > span, .arch-vpc > span, .arch-subnet > span { position: absolute; left: 18px; top: 10px; font-size: 32px; font-weight: 900; line-height: 1.1; }
+    .arch-region > span { color: #3D6E9E; }
+    .arch-vpc { position: absolute; border: 6px solid #8C4FFF; border-radius: 24px; background: rgba(140,79,255,.055); }
+    .arch-vpc > span { color: #6A3BD1; }
+    .arch-subnet { position: absolute; border: 5px solid #2E8B57; border-radius: 20px; background: rgba(46,139,87,.055); }
+    .arch-subnet > span { color: #2E8B57; }
+    .arch-node { position: absolute; border: 5px solid #232F3E; border-radius: 18px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 38px; font-weight: 900; line-height: 1.12; padding: 6px; box-shadow: 0 6px 18px rgba(35,47,62,.12); z-index: 4; }
+    .arch-node small { display: block; font-size: 32px; font-weight: 800; color: #5B6572; line-height: 1.1; }
+    .arch-node.o { border-color: #E8772E; } .arch-node.g { border-color: #2E8B57; } .arch-node.b { border-color: #3D6E9E; }
+    .arch-eni { position: absolute; border: 4px solid #C25A12; border-radius: 12px; background: #FFF4EB; color: #C25A12; font-size: 32px; font-weight: 900; line-height: 1; padding: 6px 10px; z-index: 5; }
+    .arch-arrow { position: absolute; height: 8px; background: #5B6572; border-radius: 4px; z-index: 2; }
+    .arch-arrow:after { content: ""; position: absolute; right: -18px; top: -11px; border-left: 24px solid #5B6572; border-top: 15px solid transparent; border-bottom: 15px solid transparent; }
+    .arch-arrow.o { background: #E8772E; } .arch-arrow.o:after { border-left-color: #E8772E; }
+    .arch-arrow.g { background: #2E8B57; } .arch-arrow.g:after { border-left-color: #2E8B57; }
+    .arch-note { position: absolute; border-radius: 14px; background: #232F3E; color: #fff; font-size: 32px; font-weight: 900; line-height: 1.14; padding: 8px 12px; text-align: center; z-index: 6; }
+    .arch-note.o { background: #C25A12; } .arch-note.g { background: #2E8B57; } .arch-note.r { background: #C0392B; }
+    .arch-sg { position: absolute; border: 6px dashed #E8772E; border-radius: 22px; z-index: 3; }
+    .arch-rt { position: absolute; border: 4px solid #5B6572; border-radius: 16px; background: #fff; font-size: 32px; font-weight: 900; line-height: 1.12; padding: 8px 10px; text-align: center; z-index: 4; }
+    .arch-mini { position: absolute; border: 5px solid #232F3E; border-radius: 20px; background: #fff; font-size: 34px; font-weight: 900; line-height: 1.2; padding: 14px; text-align: center; box-shadow: 0 6px 18px rgba(35,47,62,.12); }
+    .arch-mini small { display: block; font-size: 32px; font-weight: 800; color: #5B6572; }
+
+    .mono { font-family: "DejaVu Sans Mono", "Noto Sans JP", monospace; }
+
+  </style>
+  <div id="root" data-composition-id="c02" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c02-title" class="s-title">サブネットに<b>ENI</b></div>
+    <div id="c02-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:440px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+
+        <div class="arch-region" style="left:15px;top:8px;width:810px;height:552px"><span data-layout-allow-safe-zone>AWS リージョン</span></div>
+        <div class="arch-vpc" style="left:65px;top:70px;width:600px;height:460px"><span data-layout-allow-safe-zone>VPC</span></div>
+        <div class="arch-subnet" style="left:110px;top:165px;width:500px;height:280px"><span data-layout-allow-safe-zone>private subnet</span></div>
+        <div id="c02-arrow1" class="arch-arrow" style="left:320px;top:294px;width:70px"></div>
+        <div id="c02-arrow2" class="arch-arrow" style="left:585px;top:294px;width:85px"></div>
+        <div id="c02-ec2" class="arch-node b" style="left:140px;top:240px;width:180px;height:120px">EC2</div>
+        <div id="c02-ec2eni" class="arch-eni" style="left:170px;top:365px">ENI</div>
+        <div id="c02-endpoint" class="arch-node o" style="opacity:0;left:400px;top:240px;width:180px;height:120px">VPC<br>endpoint</div>
+        <div id="c02-epeni" class="arch-eni" style="opacity:0;left:430px;top:365px">ENI</div>
+        <div id="c02-sg" class="arch-sg" style="opacity:0;left:380px;top:212px;width:220px;height:210px"></div>
+        <div id="c02-ssm" class="arch-node g" data-layout-allow-safe-zone style="left:690px;top:250px;width:112px;height:105px">SSM</div>
+        <div id="c02-dns" class="arch-note o" style="opacity:0;left:365px;top:382px;width:230px;height:58px">Private DNS</div>
+
+
+        <div id="c02-hl" class="s-hl" data-layout-allow-overlap style="left:388px;top:224px;width:204px;height:200px"></div>
+
+      </div>
+    </div>
+  </div>
+  <script>
+/*shorts-js:start*/
+    // ---- ショートの動きの部品（references/motion.md）。時刻はカットの中の秒。合図は行 id の置き換え（build.py の説明）で書く ----
+    const tl = gsap.timeline({ paused: true });
+    // カットの入り（whoosh と同時、t=0）: 横から入る / 下から入る / パッと出る
+    const enterSlide = (s, t = 0, from = 1) => tl.fromTo(s, { xPercent: 100 * from, opacity: 1 }, { xPercent: 0, duration: 0.28, ease: "power3.out" }, t);
+    const enterRise = (s, t = 0) => tl.fromTo(s, { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, t);
+    const enterCut = (s, t = 0) => tl.set(s, { opacity: 1 }, t);
+    // 部品が出る（pop と同時）
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, t);
+    const fadeIn = (s, t, d = 0.25) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d }, t);
+    const fadeOut = (s, t, d = 0.2) => tl.to(s, { opacity: 0, duration: d }, t);
+    // 最初から見えていて、弾む（hook の 0 秒。最初のフレームを空にしない）
+    const punch = (s, t) => tl.fromTo(s, { scale: 1.18 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, t);
+    // 要点がドンと出る（hit と同時）: 大きく出て少し戻る
+    const slam = (s, t) => tl.fromTo(s, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.in" }, t)
+      .fromTo(s, { scale: 1 }, { scale: 1.06, duration: 0.08, yoyo: true, repeat: 1 }, t + 0.22);
+    // 強調の枠（ding と同時）
+    const hl = (s, t, hold = 1.6) => tl.fromTo(s, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, t).to(s, { opacity: 0, duration: 0.2 }, t + hold);
+    // NG（buzz と同時）: 揺れる
+    const shake = (s, t) => tl.fromTo(s, { x: 0 }, { keyframes: { x: [-18, 16, -12, 8, 0] }, duration: 0.36, ease: "none" }, t);
+    // 数字が増える（例: countUp("#n", 0, 251, t)）
+    const countUp = (s, a, b, t, d = 0.8) => { const o = { v: a }; tl.to(o, { v: b, duration: d, ease: "power2.out", onUpdate: () => { document.querySelector(s).textContent = Math.round(o.v); } }, t); };
+    // 寄る・引く（zoom と同時）: .s-cam の中で、図の座標の矩形 [x, y, w, h] が枠いっぱいに見えるよう .s-stage を動かす
+    const zoomTo = (cam, rect, t, d = 0.45) => {
+      const c = document.querySelector(cam), st = c.querySelector(".s-stage");
+      const [x, y, w, h] = rect, k = Math.min(c.clientWidth / w, c.clientHeight / h);
+      tl.to(st, { scale: k, x: -x * k + (c.clientWidth - w * k) / 2, y: -y * k + (c.clientHeight - h * k) / 2, duration: d, ease: "power3.inOut" }, t);
+    };
+    /*shorts-js:end*/
+
+    enterRise("#root", 0);
+    pop("#c02-endpoint", 0.15);
+    pop("#c02-epeni", 2.963);
+    hl("#c02-hl", 2.963);
+
+    punch("#c02-endpoint", 0.15 + 2);
+    punch("#c02-epeni", 2.963 + 2);
+    tl.to({}, { duration: 6.1 }, 0);
+    window.__timelines["c02"] = tl;
+  </script>
+</template>
