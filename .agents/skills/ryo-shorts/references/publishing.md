@@ -7,9 +7,10 @@
 1. 勘太さんが候補の OpenTracks URL または曲 ID を指定したら、その中から本数ぶんをランダムに選びます。指定がなければ `videos/README.md` の BGM 候補から選びます。
 2. 音源は OpenTracks の公式ダウンロードページから取ります。試聴プレーヤーや YouTube からは取りません。
 3. 曲名・作曲者・OpenTracks URL・選んだトラック番号を記録します。説明文のクレジットに使います。
+4. `videos/README.md` の候補表にトラック番号の指定があるときは、`9386:2` のように曲 ID のあとへ付けます。番号を付けないときはトラック1を使います。
 
 ```bash
-python3 videos/tools/download_opentracks.py 6371 568 \
+python3 videos/tools/download_opentracks.py 6371 9386:2 \
   --out-dir ~/aws-saa-kb-shorts/bgm \
   --metadata-out ~/aws-saa-kb-shorts/bgm/selection.json
 ```

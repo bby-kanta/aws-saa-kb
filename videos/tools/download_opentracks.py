@@ -90,9 +90,22 @@ def download_one(session: requests.Session, track_id: str, track: str | None, ou
     }
 
 
+def parse_track_spec(raw: str) -> tuple[str, str | None]:
+    track_override = None
+    id_part = raw
+    if re.fullmatch(r"\d+:\d+", raw):
+        id_part, track_override = raw.split(":", 1)
+    url_match = re.search(r"/detail/(\d+)", id_part)
+    if url_match:
+        return url_match.group(1), track_override
+    if re.fullmatch(r"\d+", id_part):
+        return id_part, track_override
+    raise ValueError(f"track id looks invalid: {raw}")
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="OpenTracks の公式ダウンロードフォームから BGM mp3 を取得する")
-    parser.add_argument("track_ids", nargs="+", help="OpenTracks の曲 ID（例: 6371）")
+    parser.add_argument("track_ids", nargs="+", help="OpenTracks の曲 ID（例: 6371、トラック指定は 9386:2）")
     parser.add_argument("--out-dir", type=pathlib.Path, required=True)
     parser.add_argument("--track", default=None, help="全曲に使うトラック番号（既定: 1、なければ最初のトラック）")
     parser.add_argument("--metadata-out", type=pathlib.Path, help="曲名・作曲者・URL・保存先を書く JSON")
@@ -104,10 +117,11 @@ def main(argv=None) -> int:
     session.headers["User-Agent"] = USER_AGENT
     rows = []
     for index, raw_id in enumerate(args.track_ids):
-        track_id = re.sub(r"\D", "", raw_id)
-        if not track_id:
-            raise SystemExit(f"track id looks invalid: {raw_id}")
-        row = download_one(session, track_id, args.track, args.out_dir)
+        try:
+            track_id, track_override = parse_track_spec(raw_id)
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from exc
+        row = download_one(session, track_id, track_override or args.track, args.out_dir)
         rows.append(row)
         print(f"{track_id}: {row['title']} / {row['composer']} -> {row['file']}")
         if index + 1 < len(args.track_ids) and args.sleep_s > 0:
