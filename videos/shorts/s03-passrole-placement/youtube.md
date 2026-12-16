@@ -1,14 +1,30 @@
 # YouTube 投稿用
 
+- YouTube: https://youtu.be/8iDjo8X0nqo（公開、チャンネル: 燕プログラマー）
+- 公開設定: 公開。子ども向けではない
+- BGM: 「かけっこ競争」 / ハヤシユウ（OpenTracks）
+
 ## タイトル
-PassRole は渡す人のポリシーに書く
+PassRole は渡す人のポリシーに書く #AWS #SAA
 
 ## 説明文
 EC2 や Lambda にロールを渡すとき、iam:PassRole をどこに書き、何を絞るのかを 1 分で整理します。
 
-元の解説動画: https://youtu.be/Was1xjUdi5g
+関連動画（元の解説動画）
+https://youtu.be/Was1xjUdi5g
 
-#Shorts #AWS #AWSSAA
+#Shorts #AWS #SAA
+
+---
+使用したフリー素材
+
+BGM: 「かけっこ競争」 / ハヤシユウ（OpenTracks）
+https://opentracks.com/bgm/detail/1272
+
+効果音: 効果音ラボ
+https://soundeffect-lab.info/
+
+音声: VOICEVOX:ずんだもん
 
 ## ハッシュタグ
-#Shorts #AWS #AWSSAA
+#Shorts #AWS #SAA
