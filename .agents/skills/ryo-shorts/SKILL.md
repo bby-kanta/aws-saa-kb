@@ -98,6 +98,8 @@ permissions:
 5. **カットを作る**: カットごとに `project/scenes-src/<カットid>.html` を書きます。割り付けは `layout.md`、動きと時刻は `motion.md` に従います。
    - 台本の効果音の合図ごとに、同じ時刻の書き方で動きを付けます（`pop` @c01-02 なら `pop("#x", {{c01-02}})`）。
    - 図は元動画の HTML の図を持ってきて縦に組み直すか、`.drawio.svg` を置きます。寄るときは `.s-cam`／`.s-stage` と `zoomTo` を使います。
+   - 台本に具体例がなくても、そのトピックの典型的なサービス活用例を制作側で考え、図やカードに入れます。例は「MFAなしなら本番S3の削除をDeny」のように、サービス名・操作・結果が分かる形にします。ナレーションは変えず、画面で補います。
+   - ポリシーや設定の書き方を説明するカットでは、Terraformで書くならどうなるかをコードブロック風UIで見せます。HCLの `data`・`resource`・`module` の形を残しつつ、画面用に行数を絞ります。
    - 動きを足したら、合わせる効果音を `$S/sfx_extra.json` に書きます。
 6. **組み立てと尺**: `python3 $S/project/tools/build.py`。総尺が 55〜59.5 秒に入るよう、`timeline.config.json` の `lead`・`tail`・`gaps`・`extra` を調整します。2 秒以上ずれるなら台本の問題として報告します。
 7. **効果音**: `python3 videos/tools/run_audio_pipeline.py $S --only sfx`（`sfx_plan.json` と `project/assets/sfx/bed.wav` ができる）。効果音も BGM に負けないよう、キットの `peak_db` は 0.0 にします。カットや尺を変えたら、6 と 7 をやり直します。

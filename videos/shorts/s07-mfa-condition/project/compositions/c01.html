@@ -34,40 +34,37 @@
     .s-stage img { position: absolute; display: block; }
     .mono { font-family: "DejaVu Sans Mono", "Noto Sans JP", monospace; }
 
-    .scard{position:absolute;left:144px;width:696px;border:5px solid #232F3E;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 20px;line-height:1.22;font-weight:900;box-shadow:0 8px 22px rgba(35,47,62,.12);opacity:0;overflow-wrap:anywhere}
-    .scard.o{border-color:#E8772E}.scard.g{border-color:#2E8B57}.scard.r{border-color:#C0392B}
-    .scard .small{font-size:32px;color:#5B6572;display:block;margin-top:6px}
-    .scard .mono{font-size:.9em}
-    .dnode{position:absolute;border:4px solid #232F3E;border-radius:18px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:32px;font-weight:900;line-height:1.16;padding:8px;box-shadow:0 5px 16px rgba(35,47,62,.1)}
-    .dnode.o{border-color:#E8772E}.dnode.g{border-color:#2E8B57}.dnode.r{border-color:#C0392B}.dnode.b{border-color:#3D6E9E}
-    .dhead{position:absolute;text-align:center;font-size:34px;font-weight:900;line-height:1.1;color:#232F3E}
-    .dlabel{position:absolute;text-align:center;font-size:32px;font-weight:800;line-height:1.15;color:#5B6572;background:#F5F7FA;border-radius:10px;padding:2px 8px}
-    .darrow{position:absolute;text-align:center;font-size:46px;font-weight:900;line-height:1;color:#5B6572}
-    .dline{position:absolute;width:6px;background:#5B6572;border-radius:3px}
-    .dmono{font-family:"DejaVu Sans Mono","Noto Sans JP",monospace;font-size:.88em}
-    .y1{top:330px;height:105px;font-size:34px}
-    .hy1{left:136px;top:322px;width:712px;height:121px}
-    .ny1{left:720px;top:340px;width:92px;height:92px;font-size:62px}
-    .y2{top:455px;height:105px;font-size:34px}
-    .hy2{left:136px;top:447px;width:712px;height:121px}
-    .ny2{left:720px;top:465px;width:92px;height:92px;font-size:62px}
+    .tfcode{position:absolute;left:20px;top:8px;width:784px;height:442px;border-radius:20px;background:#17212B;color:#EAF2F8;font-family:"DejaVu Sans Mono","Noto Sans JP",monospace;font-size:32px;font-weight:700;line-height:1.08;white-space:pre;padding:8px;box-shadow:0 8px 22px rgba(35,47,62,.18);opacity:0;overflow:hidden}
+    .tfcode .tk{color:#FF9900;font-weight:900}
+    .tfcode .ts{color:#7DF9B9}
+    .tfcode .tp{color:#8CC8FF}
+    .tfkey{position:absolute;left:20px;top:470px;width:784px;height:82px;border:5px solid #E8772E;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:32px;font-weight:900;line-height:1.12;padding:4px 8px;box-shadow:0 8px 22px rgba(35,47,62,.12);opacity:0}
+    .tfkey .dmono{font-family:"DejaVu Sans Mono","Noto Sans JP",monospace;font-size:32px;color:#C25A12}
+    .hytf{left:12px;top:0;width:800px;height:458px}
+    .hykey{left:12px;top:462px;width:800px;height:98px}
   </style>
   <div id="root" data-composition-id="c01" data-width="1080" data-height="1920">
     <div class="s-bg"></div>
-    <div id="c01-title" class="s-title">見るキー</div>
+    <div id="c01-title" class="s-title">Terraformでの書き方</div>
     <div id="c01-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
       <div class="s-stage" style="width:840px;height:570px">
-        <div class="dhead" style="left:144px;top:8px;width:300px;color:#C25A12;font-size:38px">Allow型</div>
-        <div class="dhead" style="left:540px;top:8px;width:300px;color:#2E8B57;font-size:38px">Deny型</div>
-        <div class="dnode o" style="left:144px;top:62px;width:300px;height:205px;font-size:34px"><div>true のとき<br>だけ許可<br><span class="dmono" style="font-size:32px">MFA Present</span></div></div>
-        <div class="dnode g" style="left:540px;top:62px;width:300px;height:205px;font-size:34px"><div>false なら<br>拒否<br><span class="dmono" style="font-size:32px">BoolIfExists</span></div></div>
-        <div class="dnode b" style="left:444px;top:125px;width:96px;height:76px;border-radius:50%;font-size:34px">VS</div>
-        <div id="c01-card1" class="scard y1 o" style="opacity:0"><div>条件キーは、aws:MultiFactorAuthPresent。</div></div>
-        <div id="c01-card2" class="scard y2 g" style="opacity:0"><div>意味は、MFAで入ったかだけです。</div></div>
-        <div id="c01-hl1" class="s-hl hy1" data-layout-allow-overlap></div>
-        <div id="c01-ng1" class="s-mark ng ny1" data-layout-allow-overlap>×</div>
-        <div id="c01-hl2" class="s-hl hy2" data-layout-allow-overlap></div>
-        <div id="c01-ng2" class="s-mark ng ny2" data-layout-allow-overlap>×</div>
+        <div id="c01-tf" class="tfcode"><span class="tk">locals</span> {
+  <span class="tp">mfa_key</span> = <span class="ts">"aws:MultiFactorAuthPresent"</span>
+}
+<span class="tk">data</span> <span class="ts">"aws_iam_policy_document"</span> <span class="ts">"mfa"</span> {
+  <span class="tp">statement</span> {
+    <span class="tp">effect</span>    = <span class="ts">"Deny"</span>
+    <span class="tp">actions</span>   = [<span class="ts">"s3:DeleteObject"</span>]
+    <span class="tp">condition</span> {
+      <span class="tp">test</span>     = <span class="ts">"BoolIfExists"</span>
+      <span class="tp">variable</span> = <span class="ts">local.mfa_key</span>
+      <span class="tp">values</span>   = [<span class="ts">"false"</span>]
+    }
+  }
+}</div>
+        <div id="c01-key" class="tfkey"><div>条件キー<br><span class="dmono">aws:MultiFactorAuthPresent</span></div></div>
+        <div id="c01-hl1" class="s-hl hykey" data-layout-allow-overlap></div>
+        <div id="c01-hl2" class="s-hl hytf" data-layout-allow-overlap></div>
       </div>
     </div>
   </div>
@@ -102,12 +99,12 @@
     };
     /*shorts-js:end*/
     enterRise("#root", 0);
-    pop("#c01-card2", 4.595);
+    pop("#c01-tf", 0.2);
+    pop("#c01-key", 0.15);
     hl("#c01-hl1", 0.15 + 2);
     hl("#c01-hl1", 0.15 + 3.8);
-    hl("#c01-hl2", 4.595 + 2);
-    pop("#c01-card1", 0.15);
     hl("#c01-hl2", 4.595);
+    hl("#c01-hl2", 4.595 + 2);
     tl.to({}, { duration: 7.4 }, 0);
     window.__timelines["c01"] = tl;
   </script>
