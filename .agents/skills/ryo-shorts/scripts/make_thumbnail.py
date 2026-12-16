@@ -36,12 +36,24 @@ def load_args():
     return parser.parse_args()
 
 
+def first_existing(*paths):
+    for path in paths:
+        if path.is_file():
+            return path
+    raise FileNotFoundError(paths[0])
+
+
 def main():
     args = load_args()
     spec = json.loads(args.spec.read_text(encoding='utf-8'))
+    mono_font = first_existing(
+        args.mono_font,
+        Path('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf'),
+        args.jp_font,
+    )
 
     def font(size, mono=False):
-        return ImageFont.truetype(str(args.mono_font if mono else args.jp_font), int(size))
+        return ImageFont.truetype(str(mono_font if mono else args.jp_font), int(size))
 
     def center(draw, xy, text, fnt, fill, stroke=0, stroke_fill=None):
         draw.text(xy, text, font=fnt, fill=fill, anchor='mm', stroke_width=stroke, stroke_fill=stroke_fill or fill)

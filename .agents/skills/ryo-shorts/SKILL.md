@@ -73,6 +73,7 @@ permissions:
 - VOICEVOX エンジンが `127.0.0.1:50021` で動いている。ささやき声の id は `/speakers` から名前で引くので、エンジンにずんだもん「ささやき」があること。
 - 効果音の音源: `export AWS_SAA_SFX_DIR=~/aws-saa-kb-sfx`（中に `soundeffect-lab/*.mp3`。ファイル名は `videos/shorts/sfx_kit.json`）
 - フォント: `~/aws-saa-kb-fonts/NotoSansJP-VF.ttf`
+- Python に Pillow（なければ `python3 -m pip install --user Pillow`）。等幅フォントは JetBrains Mono があれば使い、なければ DejaVu Sans Mono に切り替わる
 - ffmpeg と Node（`npx --yes hyperframes@0.10.15` が動く。バージョンはテンプレートの `package.json` のピンに合わせる）
 - YouTube へ送るときは、チャンネル「燕プログラマー」の OAuth 情報（`YOUTUBE_OAUTH_CLIENT_ID`、`YOUTUBE_OAUTH_CLIENT_SECRET`、`YOUTUBE_OAUTH_REFRESH_TOKEN`）が環境変数にあること。
 
