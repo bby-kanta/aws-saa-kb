@@ -123,7 +123,10 @@ def main():
 
     rounded(draw, (55, 725, 1025, 1325), 34, WHITE, outline=NAVY, width=6)
     rounded(draw, (82, 752, 998, 1298), 24, DARK)
-    draw_code(draw, spec['code'], 112, 785, 850, 480)
+    code = spec['code']
+    if isinstance(code, str):
+        code = code.splitlines()
+    draw_code(draw, code, 112, 785, 850, 480)
 
     rounded(draw, (70, 1395, 1010, 1650), 32, OFF, outline=RED, width=8)
     example1 = fit_font(draw, spec['example1'], 860, 58, 40)
