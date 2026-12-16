@@ -1,0 +1,132 @@
+{
+ "_note": "tools/make_config.py が script.md から作る。lead / tail / gaps / extra だけ手で直してよい",
+ "fps": 30,
+ "gap": 0.2,
+ "width": 1080,
+ "height": 1920,
+ "title": "AssumeRole と PassRole は何が違う？",
+ "scenes": [
+  {
+   "id": "hook",
+   "src": "scenes-src/hook.html",
+   "lines": [
+    "hook-01"
+   ],
+   "lead": 0.1,
+   "tail": 0.25
+  },
+  {
+   "id": "c01",
+   "src": "scenes-src/c01.html",
+   "lines": [
+    "c01-01",
+    "c01-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c02",
+   "src": "scenes-src/c02.html",
+   "lines": [
+    "c02-01",
+    "c02-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c03",
+   "src": "scenes-src/c03.html",
+   "lines": [
+    "c03-01",
+    "c03-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c04",
+   "src": "scenes-src/c04.html",
+   "lines": [
+    "c04-01",
+    "c04-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c05",
+   "src": "scenes-src/c05.html",
+   "lines": [
+    "c05-01",
+    "c05-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c06",
+   "src": "scenes-src/c06.html",
+   "lines": [
+    "c06-01",
+    "c06-02",
+    "c06-03"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c07",
+   "src": "scenes-src/c07.html",
+   "lines": [
+    "c07-01",
+    "c07-02"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "c08",
+   "src": "scenes-src/c08.html",
+   "lines": [
+    "c08-01",
+    "c08-02",
+    "c08-03"
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "id": "end",
+   "src": "scenes-src/end.html",
+   "lines": [
+    "end-01"
+   ],
+   "lead": 0.15,
+   "tail": 1.5
+  }
+ ],
+ "captions": {
+  "hook-01": "AssumeRoleとPassRole、何が違う？",
+  "c01-01": "IAMロールは、ユーザーではありません。",
+  "c01-02": "権限をまとめたものです。",
+  "c02-01": "権限を使うときは、",
+  "c02-02": "AssumeRoleで、一時認証情報を取得。",
+  "c03-01": "なれる人を決めるのは、信頼ポリシーです。",
+  "c03-02": "Principalの相手だけです。",
+  "c04-01": "EC2にロールを付けるのは、PassRoleです。",
+  "c04-02": "開発者は、ロールに切り替わりません。",
+  "c05-01": "渡す操作に必要なのが、",
+  "c05-02": "iam:PassRoleです。",
+  "c06-01": "サービスに付けるときは、2か所の許可です。",
+  "c06-02": "渡す人のポリシーに、iam:PassRole。",
+  "c06-03": "ロールの信頼ポリシーには、そのサービス。",
+  "c07-01": "信頼ポリシーに、開発者は足しません。",
+  "c07-02": "sts:AssumeRoleも違います。",
+  "c08-01": "誰がロールの権限で動くか。",
+  "c08-02": "自分が動くなら、AssumeRole。",
+  "c08-03": "サービスに持たせるなら、PassRoleです。",
+  "end-01": "なるはAssumeRole、渡すはPassRole。"
+ }
+}

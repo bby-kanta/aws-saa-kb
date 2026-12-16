@@ -1,0 +1,41 @@
+<template>
+  <style>
+    /*@shorts*/
+    .scard{position:absolute;left:40px;width:760px;border:5px solid #232F3E;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 24px;line-height:1.28;font-weight:900;box-shadow:0 8px 22px rgba(35,47,62,.12);opacity:0;overflow-wrap:anywhere}
+    .scard.o{border-color:#E8772E}.scard.g{border-color:#2E8B57}.scard.r{border-color:#C0392B}
+    .scard .small{font-size:36px;color:#5B6572;display:block;margin-top:6px}
+    .scard .mono{font-size:.9em}
+    .y1{top:20px;height:210px;font-size:46px}
+    .hy1{left:32px;top:12px;width:776px;height:226px}
+    .ny1{left:690px;top:48px;width:104px;height:104px;font-size:70px}
+    .y2{top:330px;height:210px;font-size:46px}
+    .hy2{left:32px;top:322px;width:776px;height:226px}
+    .ny2{left:690px;top:358px;width:104px;height:104px;font-size:70px}
+  </style>
+  <div id="root" data-composition-id="c03" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c03-title" class="s-title">外部 ID がないと成功する</div>
+    <div id="c03-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:440px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c03-card1" class="scard y1 o" style="opacity:0"><div>SaaSのアカウントだけでは、足りません。</div></div>
+        <div id="c03-card2" class="scard y2 g" style="opacity:0"><div>別の顧客の依頼でも、成功してしまいます。</div></div>
+        <div id="c03-hl1" class="s-hl hy1" data-layout-allow-overlap></div>
+        <div id="c03-ng1" class="s-mark ng ny1" data-layout-allow-overlap>×</div>
+        <div id="c03-hl2" class="s-hl hy2" data-layout-allow-overlap></div>
+        <div id="c03-ng2" class="s-mark ng ny2" data-layout-allow-overlap>×</div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterCut("#root", 0);
+    pop("#c03-card2", {{c03-02}});
+    hl("#c03-hl1", {{c03-01}} + 2);
+    hl("#c03-hl2", {{c03-02}} + 2);
+    pop("#c03-card1", {{c03-01}});
+    pop("#c03-ng2", {{c03-02}});
+    shake("#c03-card2", {{c03-02}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c03"] = tl;
+  </script>
+</template>

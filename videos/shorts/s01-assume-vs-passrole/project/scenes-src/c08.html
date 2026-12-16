@@ -1,0 +1,48 @@
+<template>
+  <style>
+    /*@shorts*/
+    .scard{position:absolute;left:40px;width:760px;border:5px solid #232F3E;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 24px;line-height:1.28;font-weight:900;box-shadow:0 8px 22px rgba(35,47,62,.12);opacity:0;overflow-wrap:anywhere}
+    .scard.o{border-color:#E8772E}.scard.g{border-color:#2E8B57}.scard.r{border-color:#C0392B}
+    .scard .small{font-size:36px;color:#5B6572;display:block;margin-top:6px}
+    .scard .mono{font-size:.9em}
+    .y1{top:20px;height:150px;font-size:40px}
+    .hy1{left:32px;top:12px;width:776px;height:166px}
+    .ny1{left:690px;top:48px;width:104px;height:104px;font-size:70px}
+    .y2{top:210px;height:150px;font-size:40px}
+    .hy2{left:32px;top:202px;width:776px;height:166px}
+    .ny2{left:690px;top:238px;width:104px;height:104px;font-size:70px}
+    .y3{top:400px;height:150px;font-size:40px}
+    .hy3{left:32px;top:392px;width:776px;height:166px}
+    .ny3{left:690px;top:428px;width:104px;height:104px;font-size:70px}
+  </style>
+  <div id="root" data-composition-id="c08" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c08-title" class="s-title">見分け方</div>
+    <div id="c08-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:440px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c08-card1" class="scard y1 o" style="opacity:0"><div>誰がロールの権限で動くか。</div></div>
+        <div id="c08-card2" class="scard y2 g" style="opacity:0"><div>自分が動くなら、AssumeRole。</div></div>
+        <div id="c08-card3" class="scard y3 r" style="opacity:0"><div>サービスに持たせるなら、PassRoleです。</div></div>
+        <div id="c08-hl1" class="s-hl hy1" data-layout-allow-overlap></div>
+        <div id="c08-ng1" class="s-mark ng ny1" data-layout-allow-overlap>×</div>
+        <div id="c08-hl2" class="s-hl hy2" data-layout-allow-overlap></div>
+        <div id="c08-ng2" class="s-mark ng ny2" data-layout-allow-overlap>×</div>
+        <div id="c08-hl3" class="s-hl hy3" data-layout-allow-overlap></div>
+        <div id="c08-ng3" class="s-mark ng ny3" data-layout-allow-overlap>×</div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterRise("#root", 0);
+    pop("#c08-card1", {{c08-01}});
+    pop("#c08-card2", {{c08-02}});
+    hl("#c08-hl3", {{c08-03}} + 2);
+    zoomTo("#c08-cam", [20, 8, 800, 174], {{c08-01}});
+    zoomTo("#c08-cam", [0, 0, 840, 570], {{c08-01}} + 1.25);
+    hl("#c08-hl2", {{c08-02}});
+    pop("#c08-card3", {{c08-03}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c08"] = tl;
+  </script>
+</template>
