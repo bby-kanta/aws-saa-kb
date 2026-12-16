@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans JP"; src: url("assets/fonts/NotoSansJP-VF.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F5F7FA; }
+      #root { width: 100%; height: 100%; position: relative; font-family: "Noto Sans JP", sans-serif; }
+      #bg { position: absolute; inset: 0; background: #F5F7FA; z-index: 0; }
+      .cap { z-index: 31; }
+      .cap span { position: absolute; left: 192px; right: 192px; top: 1040px; height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; }
+      .cap em { font-style: normal; font-size: 48px; font-weight: 900; color: #fff; line-height: 1.32; background: rgba(35,47,62,.92); border-radius: 18px;
+                padding: 8px 12px; text-wrap: balance; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57.867" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="2.9" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c01" data-composition-id="c01" data-composition-src="compositions/c01.html" data-start="2.9" data-duration="7.4" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c02" data-composition-id="c02" data-composition-src="compositions/c02.html" data-start="10.3" data-duration="5.7" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c03" data-composition-id="c03" data-composition-src="compositions/c03.html" data-start="16.0" data-duration="6.267" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c04" data-composition-id="c04" data-composition-src="compositions/c04.html" data-start="22.267" data-duration="6.167" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c05" data-composition-id="c05" data-composition-src="compositions/c05.html" data-start="28.433" data-duration="6.333" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c06" data-composition-id="c06" data-composition-src="compositions/c06.html" data-start="34.767" data-duration="5.533" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c07" data-composition-id="c07" data-composition-src="compositions/c07.html" data-start="40.3" data-duration="6.3" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="c08" data-composition-id="c08" data-composition-src="compositions/c08.html" data-start="46.6" data-duration="5.0" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="51.6" data-duration="6.267" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="cap-hook-01-0" class="clip cap" data-start="0.1" data-duration="2.95" data-track-index="4" data-track-kind="captions"><span><em>IAMのMFA条件、<br>どう書く？</em></span></div>
+      <div id="cap-c01-01-0" class="clip cap" data-start="3.05" data-duration="0.772" data-track-index="4" data-track-kind="captions"><span><em>条件キーは、</em></span></div>
+      <div id="cap-c01-01-1" class="clip cap" data-start="3.822" data-duration="3.673" data-track-index="4" data-track-kind="captions"><span><em>aws:MultiFactor<br>AuthPresent。</em></span></div>
+      <div id="cap-c01-02-0" class="clip cap" data-start="7.495" data-duration="2.955" data-track-index="4" data-track-kind="captions"><span><em>意味は、MFAで入ったかだけです。</em></span></div>
+      <div id="cap-c02-01-0" class="clip cap" data-start="10.45" data-duration="3.283" data-track-index="4" data-track-kind="captions"><span><em>Allow型は、<br>MFAがtrueのときだけ許可。</em></span></div>
+      <div id="cap-c02-02-0" class="clip cap" data-start="13.733" data-duration="2.417" data-track-index="4" data-track-kind="captions"><span><em>削除系の操作に向いています。</em></span></div>
+      <div id="cap-c03-01-0" class="clip cap" data-start="16.15" data-duration="3.272" data-track-index="4" data-track-kind="captions"><span><em>Deny型は、<br>MFAがfalseなら拒否します。</em></span></div>
+      <div id="cap-c03-02-0" class="clip cap" data-start="19.422" data-duration="2.995" data-track-index="4" data-track-kind="captions"><span><em>BoolIfExistsを使うのが定番です。</em></span></div>
+      <div id="cap-c04-01-0" class="clip cap" data-start="22.417" data-duration="3.08" data-track-index="4" data-track-kind="captions"><span><em>長期キーでは、<br>この条件キーが入りません。</em></span></div>
+      <div id="cap-c04-02-0" class="clip cap" data-start="25.497" data-duration="3.086" data-track-index="4" data-track-kind="captions"><span><em>単純なBoolでは、<br>拒否できないためです。</em></span></div>
+      <div id="cap-c05-01-0" class="clip cap" data-start="28.583" data-duration="3.315" data-track-index="4" data-track-kind="captions"><span><em>OktaなどのIdPでも、<br>このキーは入りません。</em></span></div>
+      <div id="cap-c05-02-0" class="clip cap" data-start="31.898" data-duration="3.019" data-track-index="4" data-track-kind="captions"><span><em>IdP側でMFAを必須にします。</em></span></div>
+      <div id="cap-c06-01-0" class="clip cap" data-start="34.917" data-duration="2.376" data-track-index="4" data-track-kind="captions"><span><em>これはIAMポリシーの条件です。</em></span></div>
+      <div id="cap-c06-02-0" class="clip cap" data-start="37.293" data-duration="3.157" data-track-index="4" data-track-kind="captions"><span><em>ルートユーザーのMFAとは別の話です。</em></span></div>
+      <div id="cap-c07-01-0" class="clip cap" data-start="40.45" data-duration="3.645" data-track-index="4" data-track-kind="captions"><span><em>本番の削除系は、<br>MFA付きだけに絞ります。</em></span></div>
+      <div id="cap-c07-02-0" class="clip cap" data-start="44.095" data-duration="2.655" data-track-index="4" data-track-kind="captions"><span><em>AllowとDeny、<br>目的で選びます。</em></span></div>
+      <div id="cap-c08-01-0" class="clip cap" data-start="46.75" data-duration="2.92" data-track-index="4" data-track-kind="captions"><span><em>trueで許可するか、<br>falseを拒否するか。</em></span></div>
+      <div id="cap-c08-02-0" class="clip cap" data-start="49.67" data-duration="2.08" data-track-index="4" data-track-kind="captions"><span><em>キー名だけは共通です。</em></span></div>
+      <div id="cap-end-01-0" class="clip cap" data-start="51.75" data-duration="0.953" data-track-index="4" data-track-kind="captions"><span><em>MFA条件は、</em></span></div>
+      <div id="cap-end-01-1" class="clip cap" data-start="52.703" data-duration="3.976" data-track-index="4" data-track-kind="captions"><span><em>aws:MultiFactor<br>AuthPresent。</em></span></div>
+      <audio id="vo-hook-01" src="assets/voice/hook-01.wav" data-start="0.1" data-duration="2.56" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c01-01" src="assets/voice/c01-01.wav" data-start="3.05" data-duration="4.245" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c01-02" src="assets/voice/c01-02.wav" data-start="7.495" data-duration="2.549" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c02-01" src="assets/voice/c02-01.wav" data-start="10.45" data-duration="3.083" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c02-02" src="assets/voice/c02-02.wav" data-start="13.733" data-duration="2.005" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c03-01" src="assets/voice/c03-01.wav" data-start="16.15" data-duration="3.072" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c03-02" src="assets/voice/c03-02.wav" data-start="19.422" data-duration="2.581" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c04-01" src="assets/voice/c04-01.wav" data-start="22.417" data-duration="2.88" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c04-02" src="assets/voice/c04-02.wav" data-start="25.497" data-duration="2.688" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c05-01" src="assets/voice/c05-01.wav" data-start="28.583" data-duration="3.115" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c05-02" src="assets/voice/c05-02.wav" data-start="31.898" data-duration="2.613" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c06-01" src="assets/voice/c06-01.wav" data-start="34.917" data-duration="2.176" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c06-02" src="assets/voice/c06-02.wav" data-start="37.293" data-duration="2.773" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c07-01" src="assets/voice/c07-01.wav" data-start="40.45" data-duration="3.445" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c07-02" src="assets/voice/c07-02.wav" data-start="44.095" data-duration="2.261" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c08-01" src="assets/voice/c08-01.wav" data-start="46.75" data-duration="2.72" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-c08-02" src="assets/voice/c08-02.wav" data-start="49.67" data-duration="1.675" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-end-01" src="assets/voice/end-01.wav" data-start="51.75" data-duration="4.629" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx" src="assets/sfx/bed.wav" data-start="0" data-duration="57.867" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 57.867 }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

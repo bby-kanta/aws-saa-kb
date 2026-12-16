@@ -1,0 +1,144 @@
+{
+ "engine_url": "http://127.0.0.1:50021",
+ "speaker": 3,
+ "speed_scale": 1.32,
+ "voice_overrides": [
+  {
+   "prefix": "hook-",
+   "character": "ずんだもん",
+   "style": "ささやき",
+   "speed_scale": 1.32,
+   "speaker": 22
+  }
+ ],
+ "target_lufs": -10.0,
+ "lines": [
+  {
+   "id": "hook-01",
+   "duration_s": 2.656,
+   "text": "プリンシパルとコンディション、なにがちがう？",
+   "speaker": 22,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c01-01",
+   "duration_s": 2.347,
+   "text": "プリンシパルは、誰がを名指しします。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c01-02",
+   "duration_s": 2.965,
+   "text": "アカウント、ロール、サービスで指定します。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c02-01",
+   "duration_s": 2.336,
+   "text": "一部だけのワイルドカードは使えません。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c02-02",
+   "duration_s": 2.752,
+   "text": "使えるのは、全体のアスタリスクだけです。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c03-01",
+   "duration_s": 2.955,
+   "text": "ロールのアーンは保存時に固有アイディーへ変わります。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c03-02",
+   "duration_s": 3.029,
+   "text": "作り直すと、同じ名前でも信頼が切れます。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c04-01",
+   "duration_s": 2.581,
+   "text": "コンディションは、リクエストの値を比べます。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c04-02",
+   "duration_s": 3.637,
+   "text": "エーダブリューエス、プリンシパルアーンなら文字列で絞れます。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c05-01",
+   "duration_s": 2.549,
+   "text": "アップハイフンで始まるロールだけにできます。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c05-02",
+   "duration_s": 2.347,
+   "text": "同じ名前で作り直しても一致します。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c06-01",
+   "duration_s": 4.235,
+   "text": "エーダブリューエス、プリンシパルオーグアイディーなら組織全体を書けます。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c06-02",
+   "duration_s": 2.251,
+   "text": "アカウントが増えても書き換え不要です。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c07-01",
+   "duration_s": 4.32,
+   "text": "外部アイディー、ソースアーン、エムエフエー、タグも見られます。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c07-02",
+   "duration_s": 1.909,
+   "text": "誰か以外の条件も書けます。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c08-01",
+   "duration_s": 2.677,
+   "text": "決まった少数の相手はプリンシパルに書きます。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c08-02",
+   "duration_s": 2.528,
+   "text": "多い相手や組織はコンディションで絞ります。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "end-01",
+   "duration_s": 2.72,
+   "text": "名指しはプリンシパル、条件はコンディション。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  }
+ ],
+ "total_s": 50.794
+}
