@@ -33,7 +33,7 @@ domain: ネットワークセキュリティ
 | 2026-11-29 | [Set 22 Q5](../sets/2026-11-29-set22.md) | VPC フローログで記録されない通信 | ⭕ |
 | 2026-11-30 | [Set 23 Q4](../sets/2026-11-30-set23.md) | VPC フローログの TrafficType と出力先（ALL と S3） | ❌（B→C） |
 | 2026-11-30 | [Set 23 Q5](../sets/2026-11-30-set23.md) | 疎通できないときの調査の順番（フローログ REJECT → Reachability Analyzer → Config → CloudTrail） | ⭕ |
-| 2026-12-13 | [Set 32 Q8](../sets/2026-12-13-set32.md) | VPC フローログの TrafficType と出力先（ALL と S3） | 未回答 |
+| 2026-12-13 | [Set 32 Q8](../sets/2026-12-13-set32.md) | VPC フローログの TrafficType と出力先（ALL と S3） | ⭕ |
 <!-- AUTO:history:end -->
 
 ## 図

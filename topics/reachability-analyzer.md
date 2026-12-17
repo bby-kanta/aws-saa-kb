@@ -29,8 +29,8 @@ Okta からスイッチロールして本番を確認し、「Transit Gateway �
 | 2026-11-29 | [Set 22 Q3](../sets/2026-11-29-set22.md) | Reachability Analyzer による経路の検証 | ❌（C→D） |
 | 2026-11-30 | [Set 23 Q3](../sets/2026-11-30-set23.md) | Reachability Analyzer による経路の検証（パケットを流さない分析） | ❌（D→A） |
 | 2026-11-30 | [Set 23 Q5](../sets/2026-11-30-set23.md) | 疎通できないときの調査の順番（フローログ REJECT → Reachability Analyzer → Config → CloudTrail） | ⭕ |
-| 2026-12-13 | [Set 32 Q6](../sets/2026-12-13-set32.md) | Reachability Analyzer による経路の検証 | 未回答 |
-| 2026-12-13 | [Set 32 Q7](../sets/2026-12-13-set32.md) | Reachability Analyzer による経路の検証（パケットを流さない分析） | 未回答 |
+| 2026-12-13 | [Set 32 Q6](../sets/2026-12-13-set32.md) | Reachability Analyzer による経路の検証 | ⭕ |
+| 2026-12-13 | [Set 32 Q7](../sets/2026-12-13-set32.md) | Reachability Analyzer による経路の検証（パケットを流さない分析） | ⭕ |
 <!-- AUTO:history:end -->
 
 ## 図

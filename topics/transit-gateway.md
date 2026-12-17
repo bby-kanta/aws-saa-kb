@@ -27,7 +27,7 @@ domain: ネットワークセキュリティ
 |---|---|---|---|
 | 2026-11-25 | [Set 20 Q4](../sets/2026-11-25-set20.md) | Transit Gateway によるハブ＆スポーク | ⭕ |
 | 2026-11-30 | [Set 24 Q5](../sets/2026-11-30-set24.md) | Transit Gateway と VPN の ECMP | ❌（不明→C） |
-| 2026-12-13 | [Set 32 Q3](../sets/2026-12-13-set32.md) | 検査用 VPC と Transit Gateway の行きと戻りの AZ（アプライアンスモード） | 未回答 |
+| 2026-12-13 | [Set 32 Q3](../sets/2026-12-13-set32.md) | 検査用 VPC と Transit Gateway の行きと戻りの AZ（アプライアンスモード） | ❌（C→D） |
 <!-- AUTO:history:end -->
 
 ## 図

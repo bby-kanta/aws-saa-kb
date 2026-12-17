@@ -1,15 +1,13 @@
 {
- "generated_at": "2026-12-13 09:04 JST",
+ "generated_at": "2026-12-18 01:15 JST",
  "overall": {
-  "answered": 128,
-  "correct": 85,
-  "accuracy": 66.4,
+  "answered": 136,
+  "correct": 91,
+  "accuracy": 66.9,
   "questions": 139,
   "lessons": 29,
   "sets": 32,
-  "open_sets": [
-   32
-  ]
+  "open_sets": []
  },
  "domains": [
   {
@@ -29,10 +27,10 @@
    "weight": 10.0,
    "confidence": 1,
    "cleared_at": null,
-   "answered": 69,
-   "correct": 40,
-   "accuracy": 58.0,
-   "last_wrong": "2026-12-13"
+   "answered": 77,
+   "correct": 46,
+   "accuracy": 59.7,
+   "last_wrong": "2026-12-18"
   },
   {
    "id": 3,
@@ -197,7 +195,7 @@
     "正答率 0.0%",
     "直近の回答が誤答"
    ],
-   "priority": 3
+   "priority": 2
   },
   "aws-config": {
    "title": "AWS Config（設定履歴）",
@@ -245,7 +243,7 @@
     "正答率 40.0%",
     "直近の回答が誤答"
    ],
-   "priority": 4
+   "priority": 3
   },
   "cloudfront": {
    "title": "Amazon CloudFront",
@@ -280,7 +278,7 @@
     "正答率 66.7%",
     "直近の回答が誤答"
    ],
-   "priority": 4
+   "priority": 3
   },
   "cognito": {
    "title": "Amazon Cognito",
@@ -338,7 +336,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 10
+   "priority": 9
   },
   "directory-service": {
    "title": "AWS Directory Service",
@@ -444,15 +442,17 @@
   "gateway-load-balancer": {
    "title": "Gateway Load Balancer と検査用 VPC（GWLB エンドポイント・アプライアンスモード）",
    "domain": "ネットワークセキュリティ",
-   "answered": 0,
-   "correct": 0,
-   "accuracy": null,
-   "unknown_answers": 0,
-   "last_wrong": null,
+   "answered": 5,
+   "correct": 3,
+   "accuracy": 60.0,
+   "unknown_answers": 1,
+   "last_wrong": "2026-12-18",
    "self_reported": [],
-   "weak": false,
-   "weak_reasons": [],
-   "priority": 0
+   "weak": true,
+   "weak_reasons": [
+    "正答率 60.0%"
+   ],
+   "priority": 5
   },
   "global-accelerator": {
    "title": "AWS Global Accelerator",
@@ -494,7 +494,7 @@
     "正答率 33.3%",
     "直近の回答が誤答"
    ],
-   "priority": 3
+   "priority": 2
   },
   "iam-policy-evaluation": {
    "title": "ポリシーの評価と条件キー",
@@ -580,8 +580,8 @@
   "network-firewall": {
    "title": "AWS Network Firewall",
    "domain": "ネットワークセキュリティ",
-   "answered": 1,
-   "correct": 1,
+   "answered": 2,
+   "correct": 2,
    "accuracy": 100.0,
    "unknown_answers": 0,
    "last_wrong": null,
@@ -621,15 +621,15 @@
   "privatelink": {
    "title": "AWS PrivateLink（エンドポイントサービス）",
    "domain": "ネットワークセキュリティ",
-   "answered": 4,
-   "correct": 2,
-   "accuracy": 50.0,
+   "answered": 5,
+   "correct": 3,
+   "accuracy": 60.0,
    "unknown_answers": 0,
    "last_wrong": "2026-12-03",
    "self_reported": [],
    "weak": true,
    "weak_reasons": [
-    "正答率 50.0%"
+    "正答率 60.0%"
    ],
    "priority": 2
   },
@@ -651,9 +651,9 @@
   "reachability-analyzer": {
    "title": "VPC Reachability Analyzer",
    "domain": "ネットワークセキュリティ",
-   "answered": 3,
-   "correct": 1,
-   "accuracy": 33.3,
+   "answered": 5,
+   "correct": 3,
+   "accuracy": 60.0,
    "unknown_answers": 0,
    "last_wrong": "2026-11-30",
    "self_reported": [
@@ -661,7 +661,7 @@
    ],
    "weak": true,
    "weak_reasons": [
-    "正答率 33.3%",
+    "正答率 60.0%",
     "混同2回以上で確定: Reachability Analyzer と Trusted Advisor（2026-11-30 に2回）"
    ],
    "priority": 7
@@ -696,7 +696,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 16
+   "priority": 15
   },
   "route53-routing": {
    "title": "Route 53 のルーティングポリシー",
@@ -728,7 +728,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 9
+   "priority": 8
   },
   "s3-encryption": {
    "title": "S3 の暗号化（SSE-S3 と SSE-KMS）",
@@ -769,7 +769,7 @@
    "weak_reasons": [
     "正答率 60.0%"
    ],
-   "priority": 7
+   "priority": 6
   },
   "security-groups-nacl": {
    "title": "セキュリティグループとネットワーク ACL",
@@ -786,7 +786,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 6
+   "priority": 5
   },
   "ses": {
    "title": "Amazon SES",
@@ -916,9 +916,9 @@
   "traffic-mirroring": {
    "title": "VPC Traffic Mirroring",
    "domain": "ネットワークセキュリティ",
-   "answered": 4,
-   "correct": 1,
-   "accuracy": 25.0,
+   "answered": 5,
+   "correct": 2,
+   "accuracy": 40.0,
    "unknown_answers": 0,
    "last_wrong": "2026-12-13",
    "self_reported": [
@@ -926,8 +926,7 @@
    ],
    "weak": true,
    "weak_reasons": [
-    "正答率 25.0%",
-    "直近の回答が誤答",
+    "正答率 40.0%",
     "混同2回以上で確定: Traffic Mirroring とフローログ（ペイロードか／送り先は S3 ではなく ENI・NLB）"
    ],
    "priority": 9
@@ -935,21 +934,21 @@
   "transit-gateway": {
    "title": "Transit Gateway",
    "domain": "ネットワークセキュリティ",
-   "answered": 2,
+   "answered": 3,
    "correct": 1,
-   "accuracy": 50.0,
+   "accuracy": 33.3,
    "unknown_answers": 1,
-   "last_wrong": "2026-12-01",
+   "last_wrong": "2026-12-18",
    "self_reported": [
     "オンプレとの接続"
    ],
    "weak": true,
    "weak_reasons": [
-    "正答率 50.0%",
+    "正答率 33.3%",
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 5
+   "priority": 7
   },
   "vpc-basics": {
    "title": "VPC ネットワーク基礎（CIDR・サブネット・ENI・ルートテーブル・CIDR の重複）",
@@ -993,9 +992,9 @@
   "vpc-flow-logs": {
    "title": "VPC フローログ",
    "domain": "ネットワークセキュリティ",
-   "answered": 4,
-   "correct": 3,
-   "accuracy": 75.0,
+   "answered": 5,
+   "correct": 4,
+   "accuracy": 80.0,
    "unknown_answers": 0,
    "last_wrong": "2026-11-30",
    "self_reported": [

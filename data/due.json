@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-13 09:04 JST",
- "today": "2026-12-13",
+ "generated_at": "2026-12-18 01:15 JST",
+ "today": "2026-12-18",
  "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
  "items": [
   {
@@ -349,52 +349,6 @@
    "point": "SNS FIFO トピック＋SQS FIFO キュー（MessageGroupId）",
    "interval_days": 14,
    "streak": 1
-  },
-  {
-   "due": "2026-12-01",
-   "overdue": true,
-   "question_id": 91,
-   "set_id": 32,
-   "no": 6,
-   "set_file": "sets/2026-12-13-set32.md",
-   "topics": [
-    "reachability-analyzer"
-   ],
-   "domain": "ネットワークセキュリティ",
-   "point": "Reachability Analyzer による経路の検証",
-   "interval_days": 1,
-   "streak": 0
-  },
-  {
-   "due": "2026-12-01",
-   "overdue": true,
-   "question_id": 96,
-   "set_id": 32,
-   "no": 7,
-   "set_file": "sets/2026-12-13-set32.md",
-   "topics": [
-    "reachability-analyzer"
-   ],
-   "domain": "ネットワークセキュリティ",
-   "point": "Reachability Analyzer による経路の検証（パケットを流さない分析）",
-   "interval_days": 1,
-   "streak": 0
-  },
-  {
-   "due": "2026-12-01",
-   "overdue": true,
-   "question_id": 97,
-   "set_id": 32,
-   "no": 8,
-   "set_file": "sets/2026-12-13-set32.md",
-   "topics": [
-    "vpc-flow-logs",
-    "traffic-mirroring"
-   ],
-   "domain": "ネットワークセキュリティ",
-   "point": "VPC フローログの TrafficType と出力先（ALL と S3）",
-   "interval_days": 1,
-   "streak": 0
   },
   {
    "due": "2026-12-02",
@@ -1053,7 +1007,7 @@
   },
   {
    "due": "2026-12-13",
-   "overdue": false,
+   "overdue": true,
    "question_id": 65,
    "set_id": 27,
    "no": 5,
@@ -1068,7 +1022,7 @@
   },
   {
    "due": "2026-12-13",
-   "overdue": false,
+   "overdue": true,
    "question_id": 66,
    "set_id": 30,
    "no": 6,
@@ -1083,7 +1037,7 @@
   },
   {
    "due": "2026-12-13",
-   "overdue": false,
+   "overdue": true,
    "question_id": 71,
    "set_id": 30,
    "no": 7,
@@ -1098,7 +1052,7 @@
   },
   {
    "due": "2026-12-13",
-   "overdue": false,
+   "overdue": true,
    "question_id": 81,
    "set_id": 30,
    "no": 8,
@@ -1113,7 +1067,7 @@
   },
   {
    "due": "2026-12-13",
-   "overdue": false,
+   "overdue": true,
    "question_id": 84,
    "set_id": 21,
    "no": 1,
@@ -1128,7 +1082,7 @@
   },
   {
    "due": "2026-12-13",
-   "overdue": false,
+   "overdue": true,
    "question_id": 85,
    "set_id": 21,
    "no": 2,
@@ -1143,7 +1097,7 @@
   },
   {
    "due": "2026-12-13",
-   "overdue": false,
+   "overdue": true,
    "question_id": 86,
    "set_id": 21,
    "no": 3,
@@ -1158,7 +1112,7 @@
   },
   {
    "due": "2026-12-13",
-   "overdue": false,
+   "overdue": true,
    "question_id": 87,
    "set_id": 21,
    "no": 4,
@@ -1173,7 +1127,7 @@
   },
   {
    "due": "2026-12-14",
-   "overdue": false,
+   "overdue": true,
    "question_id": 83,
    "set_id": 31,
    "no": 6,
@@ -1188,7 +1142,7 @@
   },
   {
    "due": "2026-12-14",
-   "overdue": false,
+   "overdue": true,
    "question_id": 88,
    "set_id": 31,
    "no": 7,
@@ -1204,7 +1158,7 @@
   },
   {
    "due": "2026-12-14",
-   "overdue": false,
+   "overdue": true,
    "question_id": 89,
    "set_id": 22,
    "no": 1,
@@ -1219,7 +1173,7 @@
   },
   {
    "due": "2026-12-14",
-   "overdue": false,
+   "overdue": true,
    "question_id": 90,
    "set_id": 31,
    "no": 8,
@@ -1234,7 +1188,7 @@
   },
   {
    "due": "2026-12-14",
-   "overdue": false,
+   "overdue": true,
    "question_id": 92,
    "set_id": 22,
    "no": 4,
@@ -1249,7 +1203,7 @@
   },
   {
    "due": "2026-12-14",
-   "overdue": false,
+   "overdue": true,
    "question_id": 93,
    "set_id": 22,
    "no": 5,
@@ -1264,7 +1218,7 @@
   },
   {
    "due": "2026-12-14",
-   "overdue": false,
+   "overdue": true,
    "question_id": 94,
    "set_id": 23,
    "no": 1,
@@ -1280,7 +1234,7 @@
   },
   {
    "due": "2026-12-14",
-   "overdue": false,
+   "overdue": true,
    "question_id": 95,
    "set_id": 23,
    "no": 2,
@@ -1295,7 +1249,7 @@
   },
   {
    "due": "2026-12-14",
-   "overdue": false,
+   "overdue": true,
    "question_id": 98,
    "set_id": 23,
    "no": 5,
@@ -1313,7 +1267,7 @@
   },
   {
    "due": "2026-12-14",
-   "overdue": false,
+   "overdue": true,
    "question_id": 131,
    "set_id": 31,
    "no": 2,
@@ -1328,7 +1282,7 @@
   },
   {
    "due": "2026-12-14",
-   "overdue": false,
+   "overdue": true,
    "question_id": 133,
    "set_id": 31,
    "no": 4,
@@ -1343,7 +1297,7 @@
   },
   {
    "due": "2026-12-14",
-   "overdue": false,
+   "overdue": true,
    "question_id": 134,
    "set_id": 31,
    "no": 5,
@@ -1358,7 +1312,7 @@
   },
   {
    "due": "2026-12-15",
-   "overdue": false,
+   "overdue": true,
    "question_id": 99,
    "set_id": 24,
    "no": 1,
@@ -1373,7 +1327,7 @@
   },
   {
    "due": "2026-12-15",
-   "overdue": false,
+   "overdue": true,
    "question_id": 100,
    "set_id": 24,
    "no": 2,
@@ -1388,7 +1342,7 @@
   },
   {
    "due": "2026-12-15",
-   "overdue": false,
+   "overdue": true,
    "question_id": 102,
    "set_id": 24,
    "no": 4,
@@ -1403,7 +1357,7 @@
   },
   {
    "due": "2026-12-17",
-   "overdue": false,
+   "overdue": true,
    "question_id": 104,
    "set_id": 25,
    "no": 1,
@@ -1418,7 +1372,7 @@
   },
   {
    "due": "2026-12-17",
-   "overdue": false,
+   "overdue": true,
    "question_id": 105,
    "set_id": 25,
    "no": 2,
@@ -1434,7 +1388,7 @@
   },
   {
    "due": "2026-12-17",
-   "overdue": false,
+   "overdue": true,
    "question_id": 108,
    "set_id": 25,
    "no": 5,
@@ -1447,6 +1401,37 @@
    "point": "オンプレミスからの S3 プライベート接続（インターフェイス型エンドポイント）",
    "interval_days": 14,
    "streak": 1
+  },
+  {
+   "due": "2026-12-19",
+   "overdue": false,
+   "question_id": 136,
+   "set_id": 32,
+   "no": 2,
+   "set_file": "sets/2026-12-13-set32.md",
+   "topics": [
+    "gateway-load-balancer"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "インターネットからの受信をアプライアンスに通す（ゲートウェイルートテーブルと戻りの経路）",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-19",
+   "overdue": false,
+   "question_id": 137,
+   "set_id": 32,
+   "no": 3,
+   "set_file": "sets/2026-12-13-set32.md",
+   "topics": [
+    "gateway-load-balancer",
+    "transit-gateway"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "検査用 VPC と Transit Gateway の行きと戻りの AZ（アプライアンスモード）",
+   "interval_days": 1,
+   "streak": 0
   },
   {
    "due": "2026-12-20",
@@ -1493,6 +1478,52 @@
    "domain": "ネットワークセキュリティ",
    "point": "踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント）",
    "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-21",
+   "overdue": false,
+   "question_id": 91,
+   "set_id": 32,
+   "no": 6,
+   "set_file": "sets/2026-12-13-set32.md",
+   "topics": [
+    "reachability-analyzer"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Reachability Analyzer による経路の検証",
+   "interval_days": 3,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-21",
+   "overdue": false,
+   "question_id": 96,
+   "set_id": 32,
+   "no": 7,
+   "set_file": "sets/2026-12-13-set32.md",
+   "topics": [
+    "reachability-analyzer"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Reachability Analyzer による経路の検証（パケットを流さない分析）",
+   "interval_days": 3,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-21",
+   "overdue": false,
+   "question_id": 97,
+   "set_id": 32,
+   "no": 8,
+   "set_file": "sets/2026-12-13-set32.md",
+   "topics": [
+    "vpc-flow-logs",
+    "traffic-mirroring"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "VPC フローログの TrafficType と出力先（ALL と S3）",
+   "interval_days": 3,
    "streak": 1
   },
   {
@@ -1646,6 +1677,53 @@
    ],
    "domain": "ネットワークセキュリティ",
    "point": "VPN を通す通信を VPC 宛てだけにする（split_tunnel）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2027-01-01",
+   "overdue": false,
+   "question_id": 135,
+   "set_id": 32,
+   "no": 1,
+   "set_file": "sets/2026-12-13-set32.md",
+   "topics": [
+    "gateway-load-balancer"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "ベンダー製アプライアンスを冗長化して全通信を検査する（Gateway Load Balancer と GWLB エンドポイント）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2027-01-01",
+   "overdue": false,
+   "question_id": 138,
+   "set_id": 32,
+   "no": 4,
+   "set_file": "sets/2026-12-13-set32.md",
+   "topics": [
+    "network-firewall",
+    "gateway-load-balancer"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "運用を増やさずに外向きの通信をドメインと攻撃パターンで制限する（Network Firewall と GWLB の使い分け）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2027-01-01",
+   "overdue": false,
+   "question_id": 139,
+   "set_id": 32,
+   "no": 5,
+   "set_file": "sets/2026-12-13-set32.md",
+   "topics": [
+    "gateway-load-balancer",
+    "privatelink"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "別アカウントの VPC から検査用アプライアンスを使う（GWLB のエンドポイントサービスと allowed_principals）",
    "interval_days": 14,
    "streak": 1
   }
