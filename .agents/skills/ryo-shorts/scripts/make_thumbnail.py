@@ -107,39 +107,39 @@ def main():
     draw.ellipse((880, 1690, 1220, 2030), fill='#FFF0DF')
 
     logo = Image.open(args.logo).convert('RGBA')
-    logo_width = 390
+    logo_width = 360
     logo = logo.resize((logo_width, round(logo_width * logo.height / logo.width)), Image.Resampling.LANCZOS)
-    im.paste(logo, (55, 30), logo)
-    draw.line((490, 82, 490, 188), fill=ORANGE, width=8)
-    left(draw, (535, 91), '1分解説', font(72), NAVY)
+    im.paste(logo, (60, 120), logo)
+    draw.line((465, 162, 465, 268), fill=ORANGE, width=8)
+    left(draw, (505, 171), '1分解説', font(66), NAVY)
 
-    title1 = fit_font(draw, spec['title1'], 950, 88, 58)
-    center(draw, (540, 360), spec['title1'], title1, NAVY, stroke=1, stroke_fill=NAVY)
-    title2 = fit_font(draw, spec['title2'], 970, 122, 72)
-    center(draw, (540, 520), spec['title2'], title2, RED, stroke=2, stroke_fill=RED)
+    title1 = fit_font(draw, spec['title1'], 950, 82, 54)
+    center(draw, (540, 420), spec['title1'], title1, NAVY, stroke=1, stroke_fill=NAVY)
+    title2 = fit_font(draw, spec['title2'], 970, 112, 68)
+    center(draw, (540, 580), spec['title2'], title2, RED, stroke=2, stroke_fill=RED)
 
     label_font = fit_font(draw, spec['label'], 460, 38, 26)
     label_width = text_width(draw, spec['label'], label_font) + 80
     label_x = (W - label_width) // 2
-    rounded(draw, (label_x, 605, label_x + label_width, 675), 35, WHITE, outline=ORANGE, width=4)
-    center(draw, (540, 641), spec['label'], label_font, ORANGE_TEXT)
+    rounded(draw, (label_x, 655, label_x + label_width, 725), 35, WHITE, outline=ORANGE, width=4)
+    center(draw, (540, 691), spec['label'], label_font, ORANGE_TEXT)
 
-    rounded(draw, (55, 725, 1025, 1325), 34, WHITE, outline=NAVY, width=6)
-    rounded(draw, (82, 752, 998, 1298), 24, DARK)
+    rounded(draw, (55, 765, 1025, 1285), 34, WHITE, outline=NAVY, width=6)
+    rounded(draw, (82, 792, 998, 1258), 24, DARK)
     code = spec['code']
     if isinstance(code, str):
         code = code.splitlines()
-    draw_code(draw, code, 112, 785, 850, 480)
+    draw_code(draw, code, 112, 820, 850, 410)
 
-    rounded(draw, (70, 1395, 1010, 1650), 32, OFF, outline=RED, width=8)
+    rounded(draw, (70, 1365, 1010, 1575), 32, OFF, outline=RED, width=8)
     example1 = fit_font(draw, spec['example1'], 860, 58, 40)
-    center(draw, (540, 1465), spec['example1'], example1, NAVY)
+    center(draw, (540, 1432), spec['example1'], example1, NAVY)
     example2 = fit_font(draw, spec['example2'], 900, 68, 42)
-    center(draw, (540, 1560), spec['example2'], example2, RED, stroke=1, stroke_fill=RED)
+    center(draw, (540, 1518), spec['example2'], example2, RED, stroke=1, stroke_fill=RED)
 
-    rounded(draw, (140, 1715, 940, 1835), 24, NAVY)
+    rounded(draw, (140, 1645, 940, 1760), 24, NAVY)
     key_font = fit_font(draw, spec['key'], 740, 41, 24, mono=True)
-    center(draw, (540, 1775), spec['key'], key_font, MINT)
+    center(draw, (540, 1703), spec['key'], key_font, MINT)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     im.save(args.out)

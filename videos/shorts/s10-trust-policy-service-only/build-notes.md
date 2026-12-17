@@ -8,7 +8,7 @@
 - 見た目: `snapshot --review` の beat sheet と phone sheet で全カットを確認し、タイトルの主語、図の文字サイズ、カードの収まり、字幕の安全領域を確認した。
 - レンダー: `~/aws-saa-kb-shorts/s10-trust-policy-service-only.mp4`。57.033 秒、1080×1920、30fps、AAC、4,602,117 bytes。`review_rendered_mp4.py` は errors 0、integrated loudness -9.8 LUFS、true peak -1.6 dBFS。
 - BGM: 「追いかけっこキャッハー」 / 今川彰人オーケストラ（OpenTracks）を -26 LUFS 目標でミックス。BGM の補正ゲインは -17.08 dB。出力は `~/aws-saa-kb-shorts/with-bgm/s10-trust-policy-service-only-bgm.mp4`。`review_rendered_mp4.py` は errors 0、integrated loudness -10.7 LUFS、true peak -1.9 dBFS。
-- YouTube: YouTube へのアップロード開始時にチャンネル側の `uploadLimitExceeded` が返り、まだ公開できていない。BGM 付き mp4 と投稿文は作成済み。上限が戻ったあとに同じファイルをアップロードし、AWSロゴ・Terraformコード・具体例を使った静止画をサムネイルに設定する。
+- YouTube: https://youtu.be/Xm3qInAY8uA として公開し、AWSロゴ・Terraformコード・具体例を使った静止画サムネイルを設定した。
 
 ## カットの確認
 

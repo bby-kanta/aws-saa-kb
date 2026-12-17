@@ -1,8 +1,9 @@
 # YouTube 投稿用
 
-- YouTube: 未公開。チャンネル側のアップロード上限に達したため、上限が戻ったあとに投稿する
+- YouTube: https://youtu.be/rrSWL1SJ1EU（公開、チャンネル: たろう眼鏡）
+- Studio: https://studio.youtube.com/video/rrSWL1SJ1EU/edit
 - 公開設定: 公開。子ども向けではない
-- サムネイル: AWSロゴ・Terraformコード・具体例を使った静止画を作成済み。動画公開後に設定する
+- サムネイル: AWSロゴ・Terraformコード・具体例を使った静止画を設定済み
 - BGM: 「ちゅーとりある！」 / Make a field Music（OpenTracks）
 
 ## タイトル

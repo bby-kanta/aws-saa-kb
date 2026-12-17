@@ -1,9 +1,10 @@
 # YouTube 投稿用
 
-- YouTube: https://youtu.be/oTxW5upF34Q（公開、チャンネル: たろう眼鏡）
-- Studio: https://studio.youtube.com/video/oTxW5upF34Q/edit
+- YouTube: https://youtu.be/-am4VeltoEo（公開、Terraform試作版、チャンネル: たろう眼鏡）
+- Studio: https://studio.youtube.com/video/-am4VeltoEo/edit
+- 旧版: https://youtu.be/oTxW5upF34Q（現在は公開URL・APIで見つからない）
 - 公開設定: 公開。子ども向けではない
-- サムネイル: AWSロゴ・Terraformコード・具体例を使った静止画を作成済み。YouTube のサムネイル投稿レート制限解除後に設定する
+- サムネイル: AWSロゴ・Terraformコード・具体例を使った静止画を設定済み
 - BGM: 「かけっこ競争」 / ハヤシユウ（OpenTracks）
 
 ## タイトル
