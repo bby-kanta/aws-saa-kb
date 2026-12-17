@@ -148,6 +148,7 @@ Set 28 Q4 で、勘太さんは「プライベートホストゾーンをオン�
 | 2026-12-03 | [Set 26 Q3](../sets/2026-12-03-set26.md) | DHCP オプションセットを本社 DNS に変えたときの影響 | ❌（未回答→B） |
 | 2026-12-03 | [Set 26 Q4](../sets/2026-12-03-set26.md) | 転送ルールの VPC への関連付け | ❌（未回答→C） |
 | 2026-12-06 | [Set 28 Q4](../sets/2026-12-06-set28.md) | 本社からプライベートホストゾーンを引く（インバウンド Resolver エンドポイント） | ❌（B→D） |
+| 2026-12-18 | [Set 33 Q3](../sets/2026-12-18-set33.md) | Route 53 Resolver DNS Firewall の適用範囲と外部 DNS への直接問い合わせ対策 | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -177,3 +178,4 @@ Set 28 Q4（正解 D）の流れだけを抜き出した図です。本社 DNS �
 - [フェデレーションと IAM Identity Center](identity-federation.md)：Okta などの IdP はログイン（認証）を担当し、社内ドメインの名前解決は本社の Active Directory の DNS が担当する、という役割の違い
 - [RDS Multi-AZ とリードレプリカ](rds-multi-az-read-replica.md)：フェイルオーバー後もエンドポイント名は変わらず、IP だけが変わるため、接続先は名前で指定する
 - [マルチ AZ 構成（ALB ＋ Auto Scaling グループ）](multi-az-alb-asg.md)：ALB の IP は増減するため、接続先は名前で指定する
+- [Route 53 Resolver DNS Firewall（外向き DNS 名前解決のフィルタリング）](route53-dns-firewall.md)：VPC の既定 DNS（Amazon Provided DNS）上で外向き名前解決をドメイン単位でブロック・許可する

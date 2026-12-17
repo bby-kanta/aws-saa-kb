@@ -5,11 +5,11 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-18 01:15 JST（`export_kb.py`）_
+_自動生成: 2026-12-18 08:58 JST（`export_kb.py`）_
 
 - 全体の正答率: **66.9%**（91/136 問）
-- 問題数 139、レッスン 29 回、セット 32 個
-- 未回答のセット: なし
+- 問題数 144、レッスン 30 回、セット 33 個
+- 未回答のセット: [Set 33](sets/2026-12-18-set33.md)
 
 ### 分野ごとの正答率
 
@@ -120,6 +120,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 - [AWS Network Firewall](topics/network-firewall.md) — 100.0%（2/2）
 - [AWS PrivateLink（エンドポイントサービス）](topics/privatelink.md) — 60.0%（3/5） ⚠️苦手
 - [VPC Reachability Analyzer](topics/reachability-analyzer.md) — 60.0%（3/5） ⚠️苦手
+- [Route 53 Resolver DNS Firewall（外向き DNS 名前解決のフィルタリング）](topics/route53-dns-firewall.md) — 回答なし
 - [Route 53 Resolver（ハイブリッド DNS）](topics/route53-resolver.md) — 0.0%（0/5） ⚠️苦手
 - [S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md) — 42.9%（3/7） ⚠️苦手
 - [セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）](topics/security-detection-services.md) — 60.0%（3/5） ⚠️苦手

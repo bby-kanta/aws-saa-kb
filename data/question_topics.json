@@ -449,5 +449,22 @@
     "gateway-load-balancer",
     "privatelink"
   ],
+  "140": [
+    "route53-dns-firewall"
+  ],
+  "141": [
+    "route53-dns-firewall"
+  ],
+  "142": [
+    "route53-dns-firewall",
+    "route53-resolver"
+  ],
+  "143": [
+    "route53-dns-firewall"
+  ],
+  "144": [
+    "route53-dns-firewall",
+    "security-detection-services"
+  ],
   "_note": "問題 ID → topics/ のスラッグ。新しい問題を作ったら必ず追記する。"
 }

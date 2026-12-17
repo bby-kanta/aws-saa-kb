@@ -1,13 +1,15 @@
 {
- "generated_at": "2026-12-18 01:15 JST",
+ "generated_at": "2026-12-18 08:58 JST",
  "overall": {
   "answered": 136,
   "correct": 91,
   "accuracy": 66.9,
-  "questions": 139,
-  "lessons": 29,
-  "sets": 32,
-  "open_sets": []
+  "questions": 144,
+  "lessons": 30,
+  "sets": 33,
+  "open_sets": [
+   33
+  ]
  },
  "domains": [
   {
@@ -672,6 +674,19 @@
    "answered": 1,
    "correct": 1,
    "accuracy": 100.0,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
+  },
+  "route53-dns-firewall": {
+   "title": "Route 53 Resolver DNS Firewall（外向き DNS 名前解決のフィルタリング）",
+   "domain": "ネットワークセキュリティ",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
    "unknown_answers": 0,
    "last_wrong": null,
    "self_reported": [],

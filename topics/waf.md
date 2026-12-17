@@ -51,3 +51,4 @@ Q2 の深掘り。WAF は CloudFront と ALB の両方に置ける（WCU は Web
 - [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：ALB が復号したあとの L7 を WAF が見る。途中の TLS 区間では中身は見えない
 - [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](cloudfront-origin-protection.md)：オリジンへの直接アクセスは WAF を通らないので、オリジン側でも止める
 - [セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）](security-detection-services.md)：Firewall Manager で共通の Web ACL を組織全体に自動適用する
+- [Route 53 Resolver DNS Firewall（外向き DNS 名前解決のフィルタリング）](route53-dns-firewall.md)：内向き HTTP/HTTPS を守る WAF と、VPC からの外向き DNS 名前解決を制御する DNS Firewall の違い

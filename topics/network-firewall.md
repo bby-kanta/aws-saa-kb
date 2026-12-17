@@ -57,3 +57,4 @@ domain: ネットワークセキュリティ
 - [セキュリティグループとネットワーク ACL](security-groups-nacl.md)：セキュリティグループとネットワーク ACL は IP とポートだけを見る。ドメインリストは SNI を見られる
 - [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：TLS 検査なしでは SNI まで。中身を見るには検査（終端に近い処理）が必要
 - [Gateway Load Balancer と検査用 VPC（GWLB エンドポイント・アプライアンスモード）](gateway-load-balancer.md)：ベンダー製アプライアンスを使うなら GWLB、運用を減らすなら Network Firewall
+- [Route 53 Resolver DNS Firewall（外向き DNS 名前解決のフィルタリング）](route53-dns-firewall.md)：経路上のパケット・SNI 検査（Network Firewall）と、DNS 名前解決のフィルタリング（DNS Firewall）の使い分け
