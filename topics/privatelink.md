@@ -40,8 +40,8 @@ SaaS 事業者が顧客に API を非公開で提供するとき、NLB ＋ エ�
 
 ## 図
 
-- まだありません。
-- 作るなら：提供者 VPC の NLB ＋ エンドポイントサービス ← 顧客 VPC のインターフェイス型エンドポイントの図（VPC ピアリングとの対比付き）
+- [PrivateLink と VPC エンドポイント：ゲートウェイ型（ENI なし）とインターフェイス型（ENI あり）](../diagrams/privatelink-vs-vpc-endpoint.drawio.svg)
+- [PrivateLink のエンドポイントサービス：別アカウントの特定サービスだけを、同じ CIDR でも非公開でつなぐ](../diagrams/privatelink-endpoint-service.drawio.svg)
 
 ## 関連トピック
 
