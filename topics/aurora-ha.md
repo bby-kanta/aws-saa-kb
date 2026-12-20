@@ -41,3 +41,4 @@ Lambda から Aurora に接続するシステムでは RDS Proxy を挟み、接
 - [RDS Multi-AZ とリードレプリカ](rds-multi-az-read-replica.md)：Aurora のレプリカは読み取りとフェイルオーバーの両方に使える
 - [リージョン間の複製](cross-region-replication.md)：Aurora グローバルデータベース
 - [AWS Secrets Manager](secrets-manager.md)：DB のパスワードを自動ローテーション
+- [RDB の使い分け（Aurora MySQL / Aurora DSQL）](rdb-aurora-dsql.md)：特別版。エンジンの互換性、複数リージョンでの書き込み、料金の内訳による選び方

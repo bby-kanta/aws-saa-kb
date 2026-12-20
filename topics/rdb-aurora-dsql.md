@@ -1,0 +1,200 @@
+---
+slug: rdb-aurora-dsql
+title: RDB の使い分け（Aurora MySQL / Aurora DSQL）
+domain: 高可用性・災害対策
+---
+
+# RDB の使い分け（Aurora MySQL / Aurora DSQL）
+
+2026-12-21 に、勘太さんの依頼で、RDB を使うときの Aurora MySQL と Aurora DSQL の使い分けに特化した特別版として作成しました（復習なし・新しい問題 5 問）。通常の quiz_sets / set_items には登録していません。レッスン本文の控えは /home/box/study/special/rdb-aurora-dsql-lesson.md、問題・正解・解説は /home/box/study/special/rdb-aurora-dsql-quiz.json、Page は [AWS 特別版：RDB の使い分け（Aurora MySQL / Aurora DSQL）](https://cursor.com/canvas/store-b599d013-0b6d-46fd-8846-2769e83fbbe5/3e9f5f7a-065f-4c2d-8316-e7088339542a) です。
+
+## 特別レッスン本文
+
+RDB を使うときに、Aurora MySQL（プロビジョンド、Serverless、Global Database、I/O-Optimized）と Aurora DSQL をどう選ぶかを整理します。Aurora PostgreSQL、RDS for MySQL、RDS Proxy との違いもあわせて確認します。仕様は 2026-12-21 時点の AWS 公式ドキュメントで確認したものです。
+
+### 1. 最初に決めること：MySQL 互換か、PostgreSQL 互換か
+
+- **Aurora MySQL**（AWS::RDS::DBCluster / aws_rds_cluster の engine = 'aurora-mysql'）は MySQL 互換です。既存の MySQL アプリの SQL、ストアドプロシージャ、トリガー、外部キーをほぼそのまま使えます。
+- **Aurora DSQL**（AWS::DSQL::Cluster / aws_dsql_cluster）は PostgreSQL 互換（PostgreSQL 16 互換）で、**MySQL 互換ではありません**。MySQL のアプリを移す場合は、SQL やストアドプロシージャを PostgreSQL 向けに書き直す必要があります。
+- そのため、既存の MySQL アプリを少ない変更で移したい場合は、Aurora MySQL か RDS for MySQL が基本の候補になります。Aurora DSQL は、新しく設計するサービスや、PostgreSQL のアプリで検討します。
+
+### 2. Aurora MySQL の構成の選び方
+
+Aurora クラスターは、書き込みを受け付けるライター（プライマリ DB インスタンス）と、同じクラスターボリュームを読む最大 15 台のリーダー（Aurora レプリカ）で構成されます。リーダーを別の AZ に置くと、読み取りを分散でき、ライターの障害時には Aurora がリーダーを自動で昇格させます。
+
+- **プロビジョンド**：aws_rds_cluster_instance（クラスターの DB インスタンス）の instance_class に、db.r6g.large などのインスタンスクラスを指定します。負荷が一日を通してほぼ一定の本番に向いています。
+- **Aurora Serverless**（旧称 Serverless v2）：instance_class = 'db.serverless' にし、aws_rds_cluster の serverlessv2_scaling_configuration（Serverless の容量範囲）で min_capacity と max_capacity を指定します。容量は ACU 単位で自動的に増減し、0.5 ACU 刻みで変わります。min_capacity を 0 にすると、接続がない状態が続いたときに自動で一時停止し、一時停止中はインスタンス容量の料金がかかりません（再開時に少し待ち時間があります）。負荷の変動が大きい環境や dev 環境に向いています。
+- **Aurora I/O-Optimized**：aws_rds_cluster の storage_type = 'aurora-iopt1' で指定します。I/O の料金がなくなる代わりに、インスタンスとストレージの料金が高くなります。I/O の料金が Aurora 全体の料金の 25% 以上を占める場合は、費用を抑えられる可能性があります。Aurora Standard から Aurora I/O-Optimized への切り替えは 30 日に 1 回までです。
+- **Aurora Global Database**（AWS::RDS::GlobalCluster / aws_rds_global_cluster）：1 つのプライマリリージョンと、最大 10 個の読み取り専用のセカンダリリージョンで構成されます。書き込みはプライマリだけで受け付け、セカンダリへは専用の仕組みで複製されます（遅延は通常 1 秒未満）。セカンダリからの書き込み転送を有効にしても、書き込みはプライマリへ転送されます。計画的な切り替えはスイッチオーバー、プライマリリージョンの障害時はフェイルオーバーで行います。
+- **RDS Proxy**（AWS::RDS::DBProxy / aws_db_proxy）：データベース接続をプールして再利用します。Lambda のように接続が増えたり減ったりするアプリで、接続数の増加を抑えるために使います。SQL が行う読み書き（I/O）の回数は減りません。
+- **RDS for MySQL**（AWS::RDS::DBInstance / aws_db_instance の engine = 'mysql'）：シングル AZ 構成では AZ 障害時に自動でフェイルオーバーできません。Aurora のような共有ストレージのリーダーもありません。
+
+### 3. Aurora DSQL の仕組み
+
+- **サーバーレスの分散 SQL**：トランザクション処理（OLTP）向けで、コンピューティング、I/O、ストレージが自動でスケールします。インスタンスの用意、サイズ決め、パッチ当ては不要です。
+- **料金**：SQL の処理・読み取り・書き込みの作業量を表す DPU（分散処理ユニット）と、ストレージ（GB-月）で決まります。使われていない間は自動でスケールしてゼロになり、DPU の料金はかかりません。毎月 100,000 DPU と 1 GB のストレージが無料枠です。
+- **接続**：IAM で作る一時的な認証トークンを使います（既定の有効期限は 15 分）。VPC からプライベートに接続する場合は、AWS PrivateLink のインターフェイス型エンドポイント（接続用）を使います。
+- **楽観的同時実行制御（OCC）**：ロックを取らずにトランザクションを進め、コミット時に競合を判定します。同じ行を同時に更新した場合、先にコミットしたほうが成功し、もう片方は SQLSTATE 40001（OC000：データの競合）のエラーになります。スキーマが変わった場合は OC001 が返ります。そのため、アプリ側にリトライ処理が必要です。デッドロックは起きません。
+- **マルチリージョン（アクティブ・アクティブ）**：ピアリージョンごとに、クラスター、リージョンのエンドポイント、データの完全なコピーを持ちます。各エンドポイントは 1 つの論理的なデータベースとして同時に読み書きを受け付け、強い整合性を保ちます。書き込みはピアリージョン間で同期的にコミットされます。構成は「2 つのピアリージョン＋ウィットネスリージョン」と、2026-12-17 に追加された「3 つのピアリージョン（ウィットネスなし）」の 2 種類です。東京（ap-northeast-1）と大阪（ap-northeast-3）も使えます。可用性は単一リージョンで 99.99%、マルチリージョンで 99.999% です。
+- **Terraform**：単一リージョンは aws_dsql_cluster（Aurora DSQL クラスター）だけで作れます。マルチリージョンは、各リージョンの aws_dsql_cluster の multi_region_properties に witness_region（ウィットネスリージョン）を指定し、aws_dsql_cluster_peering（クラスターのピアリング）で結びます。
+
+### 4. Aurora DSQL の制限（2026-12-21 時点）
+
+以前は使えなかった外部キーとトリガーは、現在は使えるようになっています。
+
+| 項目 | 現在の状況 |
+|---|---|
+| 外部キー | 使える（2026-08-26 に対応） |
+| トリガー | 使える（2026-12-17 に対応。PL/pgSQL で書く） |
+| シーケンス・IDENTITY 列 | 使える。CACHE は 1 または 65536 以上を明示する。主キーには UUID が推奨されている |
+| 一時テーブル | 使えない（CTE やサブクエリで代わりにする） |
+| TRUNCATE | 使えない（DELETE FROM を使う） |
+| 1 トランザクションで変更できる行数 | 3,000 行まで |
+| 1 トランザクションで変更できるデータ量 | 10 MiB まで |
+| 1 トランザクションの時間 | 5 分まで |
+| DDL と DML | 同じトランザクションに入れられない。1 トランザクションに DDL は 1 つまで |
+| 分離レベル | Repeatable Read に固定 |
+| 接続時間 | 最大 60 分 |
+| データベース数 | 1 クラスターに 1 つ（postgres）。分けるときはスキーマか別クラスターを使う |
+
+### 5. 比較表
+
+| 選択肢 | 互換性 | 容量の決まり方 | 複数リージョン | 向いている場面 |
+|---|---|---|---|---|
+| Aurora MySQL プロビジョンド | MySQL | インスタンスクラスを固定 | Global Database は書き込みが 1 リージョン | 負荷が一定の本番、既存の MySQL アプリの移行 |
+| Aurora MySQL Serverless | MySQL | ACU で自動増減（0 まで一時停止可） | Global Database のセカンダリにも使える | 負荷の変動が大きい環境、dev 環境 |
+| Aurora MySQL + I/O-Optimized | MySQL | 上のどちらか | 同上 | I/O 料金が全体の 25% 以上のクラスター |
+| Aurora PostgreSQL | PostgreSQL | プロビジョンドまたは Serverless | Global Database は書き込みが 1 リージョン | PostgreSQL の機能を広く使いたい場合 |
+| RDS for MySQL | MySQL | インスタンスクラスを固定 | クロスリージョンリードレプリカ | 既存の MySQL をそのまま使いたい場合 |
+| Aurora DSQL | PostgreSQL のみ | サーバーレス（DPU 課金、未使用時はゼロ） | マルチリージョンで両方のリージョンから書き込み可 | 新しいサーバーレス構成、複数リージョンで書き込みたい場合 |
+
+### 6. 判断の順番
+
+1. **エンジンの互換性**：既存アプリが MySQL なら、まず Aurora MySQL か RDS for MySQL を検討します。Aurora DSQL は PostgreSQL 互換だけです。
+2. **複数リージョンでの書き込み**：両方のリージョンから書き込みたいなら Aurora DSQL のマルチリージョン構成です。書き込みは 1 リージョンでよく、別リージョンでは読み取りと災害対策ができればよいなら、Aurora Global Database です。
+3. **負荷の変動**：一定ならプロビジョンド、変動が大きい・使わない時間がある場合は Aurora Serverless か Aurora DSQL です。
+4. **Aurora DSQL の制限に収まるか**：1 トランザクション 3,000 行・10 MiB・5 分の上限、一時テーブルや TRUNCATE が使えないこと、競合時のリトライ処理が必要なことを確認します。
+5. **料金の内訳**：Aurora で I/O 料金の割合が 25% 以上なら I/O-Optimized を検討します。
+
+### 実際の会社だと
+
+- **既存の MySQL 基幹システム**：本番アカウントの Terraform で aws_rds_cluster（engine = 'aurora-mysql'）と、別 AZ の aws_rds_cluster_instance を作り、AWS DMS でオンプレミスの MySQL から移行します。アプリの変更を小さく抑えられます。
+- **SQS → EventBridge Pipes → Step Functions の新しい処理**：1 件ずつ短いトランザクションで書き込むなら、aws_dsql_cluster を Terraform で作り、処理を行う Lambda 関数などの実行ロールに dsql:DbConnect を付けて接続します。夜間や休日に処理がない分、DPU の料金を抑えられます。ただし、1 回のトランザクションで 3,000 行を超える一括更新があるなら、処理を分割するか、Aurora PostgreSQL を検討します。
+- **dev / 本番のマルチアカウント**：dev アカウントの Aurora MySQL は instance_class = 'db.serverless' にして min_capacity = 0 にし、使わない時間は自動で一時停止させます。本番アカウントは負荷に合わせて、プロビジョンドか Serverless を選びます。
+- **Lambda から Aurora MySQL への接続**：Lambda の同時実行数が増えると接続数も増えるため、aws_db_proxy（RDS Proxy）を間に置いて接続を再利用します。
+
+### 要点まとめ
+
+1. Aurora DSQL は PostgreSQL 互換だけで、MySQL 互換ではありません。既存の MySQL アプリを少ない変更で移すなら、Aurora MySQL が基本です。
+2. 複数リージョンで両方から書き込みたいなら Aurora DSQL のマルチリージョン構成、書き込みは 1 リージョンで別リージョンは読み取りと災害対策なら Aurora Global Database です。
+3. Aurora DSQL では、1 トランザクション 3,000 行・10 MiB・5 分の上限と、楽観的同時実行制御による競合時のリトライ処理（SQLSTATE 40001）を前提に設計します。外部キーとトリガーは現在使えます。
+
+### 確認問題（新しい問題 5 問・復習なし）
+
+#### Q1
+
+社内の基幹システムは、オンプレミスの MySQL 8.0 で動いています。ストアドプロシージャ、トリガー、外部キーを多用しており、アプリのコードはほとんど変更せずに AWS へ移したいと考えています。負荷は一日を通してほぼ一定で、書き込みは 1 つのリージョン（東京）で完結します。データベースの運用負荷を下げつつ、AZ 障害時のフェイルオーバーと読み取りの分散もしたいです。最も適切な構成はどれですか。
+
+- **A.** AWS::DSQL::Cluster / aws_dsql_cluster（Aurora DSQL クラスター）を東京リージョンに作り、PostgreSQL 互換のドライバーに切り替えてストアドプロシージャとトリガーを書き直す
+- **B.** AWS::RDS::DBCluster / aws_rds_cluster（Aurora クラスター）を engine = 'aurora-mysql' で作り、ライターと別 AZ のリーダーを置いて、アプリをほぼ変更せずに移行する
+- **C.** AWS::RDS::DBInstance / aws_db_instance（RDS DB インスタンス）を engine = 'mysql' のシングル AZ で作り、AZ 障害時はスナップショットから手動で復元して復旧する運用にする
+- **D.** AWS::RDS::GlobalCluster / aws_rds_global_cluster（Aurora Global Database）を作り、東京と大阪の両方のリージョンで書き込みを受け付けて、リージョン障害時も書き込みを止めない
+
+#### Q2
+
+新しく作る注文受付サービスを、SQS → EventBridge Pipes → Step Functions のサーバーレス構成で実装します。データベースは新しく設計するので PostgreSQL 向けの SQL で問題なく、処理は 1 件ずつ短いトランザクションで行います。平日の昼はアクセスが多い一方、夜間と休日はほとんどアクセスがありません。使っていない時間のデータベースの費用をできるだけ抑え、インスタンスのサイズ決めやパッチ当ての作業もしたくありません。最も適切な構成はどれですか。
+
+- **A.** AWS::RDS::DBInstance / aws_db_instance（RDS DB インスタンス）を engine = 'postgres' の最大クラスで作り、夜間と休日は毎日手動で停止して、アクセスが増える前に手動で起動する運用にする
+- **B.** AWS::RDS::DBCluster / aws_rds_cluster（Aurora クラスター）を engine = 'aurora-postgresql' のプロビジョンドで作り、昼のピークに合わせた大きなインスタンスクラスを一日中起動しておく
+- **C.** AWS::RDS::DBCluster / aws_rds_cluster（Aurora クラスター）を engine = 'aurora-postgresql' で作り、毎月のアクセス予測に合わせてインスタンスクラスを変更し、変更時の再起動はメンテナンス時間帯に行う
+- **D.** AWS::DSQL::Cluster / aws_dsql_cluster（Aurora DSQL クラスター）を作り、接続には IAM の認証トークンを使い、使った処理量とストレージの分だけ料金を払う
+
+#### Q3
+
+本番の Aurora MySQL クラスターを運用しています。夜間のバッチ処理で大量の読み書きが発生し、請求を確認すると、読み書き（I/O）の料金が Aurora 全体の料金の 40% ほどを占めていて、月によって大きく変動しています。アプリとエンジンはそのまま使い、停止時間を出さずに、料金を予測しやすくしたいです。最も適切な対応はどれですか。
+
+- **A.** aws_rds_cluster（Aurora クラスター）の storage_type を 'aurora-iopt1' に変更して、I/O の料金がなく、インスタンスとストレージの料金が高くなる構成にする
+- **B.** aws_rds_cluster（Aurora クラスター）の backup_retention_period を延ばして自動バックアップの保持期間を長くし、バックアップの保存先を切り替えて I/O の料金を抑える
+- **C.** AWS::RDS::DBProxy / aws_db_proxy（RDS Proxy）をクラスターの前に置き、夜間バッチの接続をまとめることで、バッチ処理が行う読み書き（I/O）の回数そのものを減らす
+- **D.** AWS::DSQL::Cluster / aws_dsql_cluster（Aurora DSQL クラスター）へ移行し、DPU とストレージだけで料金が決まる構成にして、I/O の料金の変動をなくす
+
+#### Q4
+
+東京リージョンで動いている Aurora MySQL のサービスを、大阪リージョンにも展開します。大阪の利用者の読み取りは大阪リージョンで処理して遅延を小さくしたい一方、書き込みは今までどおり東京リージョンの 1 か所で受け付け、データの整合性を保ちたいです。東京リージョン全体が使えなくなったときは、大阪リージョンを書き込み先に切り替えて復旧できるようにしたいです。最も適切な構成はどれですか。
+
+- **A.** AWS::DSQL::Cluster / aws_dsql_cluster（Aurora DSQL クラスター）のマルチリージョン構成を東京と大阪で作り、両方のリージョンのエンドポイントで書き込みを受け付けて、読み取りだけを大阪に寄せる
+- **B.** 東京の aws_rds_cluster（Aurora クラスター）から大阪の aws_s3_bucket（S3 バケット）へ毎日スナップショットをコピーし、東京リージョンの障害時は大阪でスナップショットから復元して、大阪の読み取りにも使う
+- **C.** AWS::RDS::GlobalCluster / aws_rds_global_cluster（Aurora Global Database）に東京のプライマリクラスターと大阪のセカンダリクラスターを置き、東京の障害時は大阪へフェイルオーバーする
+- **D.** 大阪リージョンに独立した aws_rds_cluster（Aurora クラスター）をもう 1 つ作り、アプリ側で東京と大阪の両方へ同じ書き込みを行い、片方だけが失敗したときはアプリで整合性を取り直し、大阪の読み取りは大阪のクラスターで処理して遅延を小さくする
+
+#### Q5
+
+東京と大阪の両方のリージョンでアプリを同時に動かし、どちらのリージョンからでも同じデータに書き込めるようにしたいと考えています。片方のリージョン全体が使えなくなっても、もう片方のリージョンで書き込みを続けられ、利用者が読むデータは常に最新であってほしいです。新しく作るサービスで、PostgreSQL 向けの SQL を使えます。データベースのフェイルオーバー手順は運用したくありません。最も適切な構成はどれですか。
+
+- **A.** AWS::DSQL::Cluster / aws_dsql_cluster（Aurora DSQL クラスター）と aws_dsql_cluster_peering（クラスターのピアリング）で東京と大阪を結び、両方のリージョンのエンドポイントで読み書きする
+- **B.** AWS::RDS::GlobalCluster / aws_rds_global_cluster（Aurora Global Database）に東京のプライマリと大阪のセカンダリを置き、大阪からの書き込みは書き込み転送の設定で東京のプライマリへ転送する
+- **C.** 東京と大阪にそれぞれ独立した AWS::RDS::DBCluster / aws_rds_cluster（Aurora クラスター）を作り、アプリ側で双方向にデータをコピーして、競合したときは更新時刻が新しいほうを残し、障害時はアプリの接続先を手動で切り替える
+- **D.** 東京の AWS::RDS::DBCluster / aws_rds_cluster（Aurora クラスター）に大阪リージョンのリーダーを追加し、大阪のアプリはそのリーダーから読み取り、書き込みは東京のライターへ送る
+
+### 確認問題の正解と解説
+
+#### Q1 の正解と解説
+
+**答えは B（engine = 'aurora-mysql' の Aurora クラスターにライターと別 AZ のリーダーを置き、アプリをほぼ変更せずに移行する）**
+AWS::RDS::DBCluster / aws_rds_cluster（Aurora クラスター）の engine = 'aurora-mysql' は MySQL 互換なので、MySQL 8.0 のストアドプロシージャ、トリガー、外部キーをそのまま使えます。Aurora クラスターは、書き込みを受け付けるライター（プライマリ DB インスタンス）と、同じクラスターボリュームを読む最大 15 台のリーダー（Aurora レプリカ）で構成されます。リーダーを別の AZ に置くと読み取りを分散でき、ライターが使えなくなったときは Aurora が自動でリーダーをライターに昇格させます。負荷が一日を通してほぼ一定なら、必要な性能のインスタンスクラスを固定して使うプロビジョンド構成が向いています。
+ほかの選択肢がダメな理由：
+- **A**：Aurora DSQL は PostgreSQL 互換で、MySQL 互換ではありません。外部キーとトリガーは Aurora DSQL でも使えますが（外部キーは 2026-08-26、トリガーは 2026-12-17 に対応）、MySQL のストアドプロシージャや SQL の書き方は PostgreSQL 向けに書き直す必要があり、「アプリをほとんど変更しない」という要件に合いません。
+- **C**：RDS for MySQL のシングル AZ 構成では、AZ 障害時に自動でフェイルオーバーできず、スナップショットからの手動復元では復旧に時間がかかります。読み取りを分散するリーダーもありません。
+- **D**：Aurora Global Database は、書き込みを受け付けるプライマリのリージョンが 1 つで、ほかのリージョンのセカンダリクラスターは読み取り専用です。両方のリージョンで書き込みを受け付けることはできず、書き込みが東京で完結する今回の要件では、複数リージョン構成も不要です。
+**実際の会社だと**、本番アカウントの Terraform で aws_rds_cluster（engine = 'aurora-mysql'）と、instance_class を固定した aws_rds_cluster_instance をライター用と別 AZ のリーダー用に作ります。アプリの接続先はクラスターエンドポイント（書き込み）とリーダーエンドポイント（読み取り）に分け、オンプレミスからの移行は AWS DMS で行います。
+
+#### Q2 の正解と解説
+
+**答えは D（Aurora DSQL クラスターを作り、接続には IAM の認証トークンを使い、使った処理量とストレージの分だけ払う）**
+AWS::DSQL::Cluster / aws_dsql_cluster（Aurora DSQL クラスター）はサーバーレスの分散 SQL データベースで、トランザクション処理（OLTP）向けに作られています。料金は、SQL の処理・読み取り・書き込みの作業量を表す DPU（分散処理ユニット）と、ストレージ（GB-月）で決まります。クラスターが使われていない間は自動でスケールしてゼロになり、DPU の料金はかかりません。インスタンスを用意しないので、サイズ決めやパッチ当ての作業も不要です。接続には IAM で作る一時的な認証トークンを使います。Aurora DSQL はマイクロサービス、サーバーレス、イベント駆動の構成に向いていると、公式ドキュメントにも書かれています。
+ほかの選択肢がダメな理由：
+- **A**：停止と起動を毎日手動で行う運用は手間がかかり、停止し忘れると料金がかかり続けます。ピークに合わせた最大クラスのインスタンスは、昼以外は性能が余ります。
+- **B**：プロビジョンドの Aurora は、ピークに合わせたインスタンスを起動している間、使っていなくても料金がかかります。夜間と休日の費用を抑えたいという要件に合いません。
+- **C**：インスタンスクラスの変更は月単位の予測に基づく手作業で、急なアクセス増には対応できません。変更時の再起動も必要です。
+**実際の会社だと**、dev アカウントで aws_dsql_cluster を Terraform で作り、処理を行う Lambda 関数などの実行ロールに dsql:DbConnect を付けて、注文メッセージごとに短いトランザクションで書き込みます。夜間と休日にアクセスがない分だけ DPU の料金が減るので、dev 環境や小規模なサービスで費用を抑えやすくなります。Aurora DSQL には毎月 100,000 DPU と 1 GB のストレージの無料枠もあります。
+
+#### Q3 の正解と解説
+
+**答えは A（storage_type を 'aurora-iopt1' に変更し、I/O の料金がなく、インスタンスとストレージの料金が高くなる構成にする）**
+Aurora のストレージ構成には、Aurora Standard と Aurora I/O-Optimized の 2 つがあります。Aurora Standard は、インスタンスとストレージの料金に加えて、I/O の回数ごとに料金がかかります。Aurora I/O-Optimized は、I/O の料金がかからない代わりに、インスタンスとストレージの料金が高くなります。I/O の料金が Aurora 全体の料金の 25% 以上を占める場合は、Aurora I/O-Optimized のほうが費用を抑えられる可能性があります。I/O の回数で料金が変わらなくなるので、月ごとの変動も小さくなります。Terraform では aws_rds_cluster（Aurora クラスター）の storage_type = 'aurora-iopt1' で指定します。Aurora Serverless のインスタンスは NVMe ベースではないため、切り替え時に停止や再起動は起きません。
+ほかの選択肢がダメな理由：
+- **B**：バックアップの保持期間は、バックアップストレージの料金に関わる設定で、読み書き（I/O）の料金には関係しません。
+- **C**：AWS::RDS::DBProxy / aws_db_proxy（RDS Proxy）は、データベース接続をプールして再利用する仕組みです。接続の数は減らせますが、SQL が行う読み書きの回数は減りません。
+- **D**：Aurora DSQL は PostgreSQL 互換で、MySQL 互換ではありません。エンジンをそのまま使いたいという要件に合わず、移行には停止やアプリの変更も伴います。
+**実際の会社だと**、本番アカウントの Cost Explorer で Aurora の I/O 料金の割合を毎月確認し、25% を超える状態が続くなら、Terraform の aws_rds_cluster に storage_type = 'aurora-iopt1' を書いて切り替えます。Aurora Standard から Aurora I/O-Optimized への切り替えは 30 日に 1 回までなので、切り替える前に両方の構成での料金を見積もっておきます。
+
+#### Q4 の正解と解説
+
+**答えは C（Aurora Global Database に東京のプライマリクラスターと大阪のセカンダリクラスターを置き、東京の障害時は大阪へフェイルオーバーする）**
+AWS::RDS::GlobalCluster / aws_rds_global_cluster（Aurora Global Database）は、1 つのプライマリリージョンと、最大 10 個の読み取り専用のセカンダリリージョンで構成されます。書き込みはプライマリクラスターだけで受け付け、変更は専用の仕組みでセカンダリへ複製されます（遅延は通常 1 秒未満）。大阪のセカンダリクラスターにリーダーを置けば、大阪の利用者の読み取りを大阪リージョンで処理できます。プライマリリージョンの障害時は、フェイルオーバーで大阪のセカンダリをプライマリに昇格させます。Terraform では aws_rds_global_cluster を作り、各リージョンの aws_rds_cluster の global_cluster_identifier に指定します。
+ほかの選択肢がダメな理由：
+- **A**：Aurora DSQL のマルチリージョン構成は、両方のピアリージョンのエンドポイントで書き込みを受け付けるアクティブ・アクティブ構成です。また、Aurora DSQL は PostgreSQL 互換で MySQL 互換ではないため、Aurora MySQL のサービスをそのまま展開する用途には合いません。
+- **B**：毎日のスナップショットコピーでは、障害時に最大 1 日分のデータが失われる可能性があり、大阪での読み取りもできません。
+- **D**：アプリ側で 2 つのクラスターへ書き込む方式では、片方だけ失敗したときに整合性を保つ処理をアプリで作る必要があり、運用と実装の負担が大きくなります。
+**実際の会社だと**、本番アカウントの Terraform で aws_rds_global_cluster（Aurora Global Database）を作り、東京の aws_rds_cluster をプライマリ、大阪の aws_rds_cluster をセカンダリとして登録します。大阪のアプリは大阪のリーダーエンドポイントで読み取り、書き込みは東京のライターへ送ります。計画的な切り替えにはスイッチオーバー、東京リージョンの障害時にはフェイルオーバーを使います。
+
+#### Q5 の正解と解説
+
+**答えは A（Aurora DSQL クラスターとクラスターのピアリングで東京と大阪を結び、両方のリージョンのエンドポイントで読み書きする）**
+Aurora DSQL のマルチリージョンクラスターは、ピアリージョンごとにクラスター、リージョンのエンドポイント、データの完全なコピーを持ちます。各エンドポイントは 1 つの論理的なデータベースとして、同時に読み書きを受け付け、強い整合性を保ちます。書き込みはピアリージョン間で同期的にコミットされるため、どちらのリージョンで読んでも同じデータが見えます。プライマリやセカンダリのノードがなく、障害時は正常な側へ自動で振り分けられるので、フェイルオーバーの手順を運用する必要がありません。マルチリージョンの可用性は 99.999% です。東京（ap-northeast-1）と大阪（ap-northeast-3）は、どちらもマルチリージョンクラスターに使えるリージョンです。Terraform では、各リージョンの aws_dsql_cluster（Aurora DSQL クラスター）に multi_region_properties の witness_region（ウィットネスリージョン）を指定し、aws_dsql_cluster_peering（クラスターのピアリング）で結びます。
+ほかの選択肢がダメな理由：
+- **B**：Aurora Global Database の書き込みはプライマリリージョンだけで受け付けます。書き込み転送を有効にしても、大阪のセカンダリは書き込みを東京のプライマリへ転送するだけで、大阪で書き込みを処理するわけではありません。東京リージョンが使えなくなると、フェイルオーバーの操作が必要です。
+- **C**：アプリ側の双方向コピーは結果整合になり、競合の解決も自作になります。「常に最新のデータを読む」という要件を満たしにくく、実装と運用の負担も大きくなります。
+- **D**：Aurora クラスターのストレージは 1 つのリージョン内にあるため、同じクラスターに別リージョンのリーダーは追加できません。別リージョンに読み取り用のクラスターを置くには Aurora Global Database を使います。
+**実際の会社だと**、本番アカウントの Terraform で、東京と大阪にそれぞれ aws_dsql_cluster を作り、witness_region に別のリージョン（例：ソウル ap-northeast-2）を指定します。そのうえで aws_dsql_cluster_peering を両方向に作ります。Aurora DSQL は楽観的同時実行制御を使うため、同じ行を同時に更新したトランザクションはコミット時に SQLSTATE 40001（OC000）のエラーになるので、アプリ側にリトライ処理を入れておきます。
+
+## 出題履歴
+<!-- AUTO:history:start -->
+（まだ出題されていません）
+<!-- AUTO:history:end -->
+
+## 図
+
+## 関連トピック
+- [Aurora の高可用性](aurora-ha.md)
+- [RDS Multi-AZ とリードレプリカ](rds-multi-az-read-replica.md)

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18 08:58 JST",
+ "generated_at": "2026-12-21 08:37 JST",
  "overall": {
   "answered": 136,
   "correct": 91,
@@ -229,7 +229,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 8
+   "priority": 7
   },
   "cloudfront-origin-protection": {
    "title": "CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）",
@@ -262,7 +262,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 7
+   "priority": 6
   },
   "cloudtrail": {
    "title": "AWS CloudTrail（API の操作履歴）",
@@ -413,7 +413,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 5
+   "priority": 4
   },
   "elb-nlb": {
    "title": "ELB の運用設定（NLB とターゲットグループ）",
@@ -634,6 +634,19 @@
     "正答率 60.0%"
    ],
    "priority": 2
+  },
+  "rdb-aurora-dsql": {
+   "title": "RDB の使い分け（Aurora MySQL / Aurora DSQL）",
+   "domain": "高可用性・災害対策",
+   "answered": 0,
+   "correct": 0,
+   "accuracy": null,
+   "unknown_answers": 0,
+   "last_wrong": null,
+   "self_reported": [],
+   "weak": false,
+   "weak_reasons": [],
+   "priority": 0
   },
   "rds-multi-az-read-replica": {
    "title": "RDS Multi-AZ とリードレプリカ",
@@ -944,7 +957,7 @@
     "正答率 40.0%",
     "混同2回以上で確定: Traffic Mirroring とフローログ（ペイロードか／送り先は S3 ではなく ENI・NLB）"
    ],
-   "priority": 9
+   "priority": 8
   },
   "transit-gateway": {
    "title": "Transit Gateway",
@@ -1036,7 +1049,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 7
+   "priority": 6
   }
  },
  "unmapped_questions": []

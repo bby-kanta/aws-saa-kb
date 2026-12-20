@@ -5,7 +5,7 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-18 08:58 JST（`export_kb.py`）_
+_自動生成: 2026-12-21 08:37 JST（`export_kb.py`）_
 
 - 全体の正答率: **66.9%**（91/136 問）
 - 問題数 144、レッスン 30 回、セット 33 個
@@ -37,21 +37,21 @@ _判定ルール: [rules/weak-topic-detection.md](rules/weak-topic-detection.md)
 | 優先度 | トピック | 正答率 | 直近の誤答 | 理由 | 自己申告 |
 |---|---|---|---|---|---|
 | 15 | [Route 53 Resolver（ハイブリッド DNS）](topics/route53-resolver.md) | 0.0%（0/5） | 2026-12-07 | 正答率 0.0%；直近の回答が誤答；「不明」で回答 | ハイブリッド DNS（Route 53 Resolver） |
-| 9 | [VPC Traffic Mirroring](topics/traffic-mirroring.md) | 40.0%（2/5） | 2026-12-13 | 正答率 40.0%；混同2回以上で確定: Traffic Mirroring とフローログ（ペイロードか／送り先は S3 ではなく ENI・NLB） | ログ・調査系 |
 | 9 | [AWS Direct Connect](topics/direct-connect.md) | 25.0%（1/4） | 2026-12-07 | 正答率 25.0%；直近の回答が誤答；「不明」で回答 | オンプレとの接続 |
-| 8 | [AWS Client VPN（在宅の社員の PC から VPC に接続する）](topics/client-vpn.md) | 40.0%（2/5） | 2026-12-13 | 正答率 40.0%；直近の回答が誤答；「不明」で回答 | - |
+| 8 | [VPC Traffic Mirroring](topics/traffic-mirroring.md) | 40.0%（2/5） | 2026-12-13 | 正答率 40.0%；混同2回以上で確定: Traffic Mirroring とフローログ（ペイロードか／送り先は S3 ではなく ENI・NLB） | ログ・調査系 |
 | 8 | [S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md) | 42.9%（3/7） | 2026-12-10 | 正答率 42.9%；直近の回答が誤答；「不明」で回答 | - |
 | 8 | [Site-to-Site VPN](topics/site-to-site-vpn.md) | 50.0%（2/4） | 2026-12-05 | 正答率 50.0%；直近の回答が誤答；「不明」で回答 | オンプレとの接続 |
 | 7 | [Transit Gateway](topics/transit-gateway.md) | 33.3%（1/3） | 2026-12-18 | 正答率 33.3%；直近の回答が誤答；「不明」で回答 | オンプレとの接続 |
-| 7 | [Amazon CloudFront](topics/cloudfront.md) | 50.0%（2/4） | 2026-12-13 | 正答率 50.0%；直近の回答が誤答；「不明」で回答 | - |
-| 7 | [AWS WAF](topics/waf.md) | 60.0%（3/5） | 2026-12-13 | 正答率 60.0%；直近の回答が誤答；「不明」で回答 | - |
+| 7 | [AWS Client VPN（在宅の社員の PC から VPC に接続する）](topics/client-vpn.md) | 40.0%（2/5） | 2026-12-13 | 正答率 40.0%；直近の回答が誤答；「不明」で回答 | - |
 | 7 | [VPC Reachability Analyzer](topics/reachability-analyzer.md) | 60.0%（3/5） | 2026-11-30 | 正答率 60.0%；混同2回以上で確定: Reachability Analyzer と Trusted Advisor（2026-11-30 に2回） | ログ・調査系 |
 | 7 | [ポリシーの評価と条件キー](topics/iam-policy-evaluation.md) | 60.0%（3/5） | 2026-11-15 | 正答率 60.0%；混同2回以上で確定: リソースベースポリシーの Principal と Action（2026-11-12・11-15） | - |
+| 6 | [Amazon CloudFront](topics/cloudfront.md) | 50.0%（2/4） | 2026-12-13 | 正答率 50.0%；直近の回答が誤答；「不明」で回答 | - |
+| 6 | [AWS WAF](topics/waf.md) | 60.0%（3/5） | 2026-12-13 | 正答率 60.0%；直近の回答が誤答；「不明」で回答 | - |
 | 6 | [セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）](topics/security-detection-services.md) | 60.0%（3/5） | 2026-12-10 | 正答率 60.0% | - |
 | 6 | [VPC フローログ](topics/vpc-flow-logs.md) | 80.0%（4/5） | 2026-11-30 | 混同2回以上で確定: フローログと Traffic Mirroring（メタデータを S3 に出せるのはフローログ） | ログ・調査系 |
 | 5 | [Gateway Load Balancer と検査用 VPC（GWLB エンドポイント・アプライアンスモード）](topics/gateway-load-balancer.md) | 60.0%（3/5） | 2026-12-18 | 正答率 60.0% | - |
-| 5 | [送信専用インターネットゲートウェイ（IPv6）](topics/egress-only-igw.md) | 0.0%（0/2） | 2026-12-13 | 正答率 0.0%；直近の回答が誤答；「不明」で回答 | - |
 | 5 | [セキュリティグループとネットワーク ACL](topics/security-groups-nacl.md) | 62.5%（5/8） | 2026-12-08 | 正答率 62.5%；直近の回答が誤答；「不明」で回答 | - |
+| 4 | [送信専用インターネットゲートウェイ（IPv6）](topics/egress-only-igw.md) | 0.0%（0/2） | 2026-12-13 | 正答率 0.0%；直近の回答が誤答；「不明」で回答 | - |
 | 3 | [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](topics/cloudfront-origin-protection.md) | 40.0%（2/5） | 2026-12-08 | 正答率 40.0%；直近の回答が誤答 | - |
 | 3 | [AWS CloudTrail（API の操作履歴）](topics/cloudtrail.md) | 66.7%（2/3） | 2026-12-06 | 正答率 66.7%；直近の回答が誤答 | ログ・調査系 |
 | 3 | [AWS Directory Service](topics/directory-service.md) | 0.0%（0/1） | 2026-11-14 | 正答率 0.0%；直近の回答が誤答；「不明」で回答 | - |
@@ -73,11 +73,6 @@ _期日順。全件は [data/due.json](data/due.json)。_
 
 | 期日 | 状態 | トピック | 論点 | 出題元 |
 |---|---|---|---|---|
-| 2026-12-19 | 予定 | [Gateway Load Balancer と検査用 VPC（GWLB エンドポイント・アプライアンスモード）](topics/gateway-load-balancer.md) | インターネットからの受信をアプライアンスに通す（ゲートウェイルートテーブルと戻りの経路） | [Set 32 Q2](sets/2026-12-13-set32.md) |
-| 2026-12-19 | 予定 | [Gateway Load Balancer と検査用 VPC（GWLB エンドポイント・アプライアンスモード）](topics/gateway-load-balancer.md)、[Transit Gateway](topics/transit-gateway.md) | 検査用 VPC と Transit Gateway の行きと戻りの AZ（アプライアンスモード） | [Set 32 Q3](sets/2026-12-13-set32.md) |
-| 2026-12-20 | 予定 | [踏み台なしのインスタンス接続（Session Manager）](topics/ssm-session-manager.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | [Set 27 Q1](sets/2026-12-05-set27.md) |
-| 2026-12-20 | 予定 | [踏み台なしのインスタンス接続（Session Manager）](topics/ssm-session-manager.md)、[VPC エンドポイント（ゲートウェイ型・インターフェイス型）](topics/vpc-endpoints.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | [Set 27 Q2](sets/2026-12-05-set27.md) |
-| 2026-12-20 | 予定 | [踏み台なしのインスタンス接続（Session Manager）](topics/ssm-session-manager.md)、[フェデレーションと IAM Identity Center](topics/identity-federation.md) | 踏み台なしのインスタンス接続（Systems Manager Session Manager、ssm 系インターフェイス型エンドポイント、EC2 Instance Connect エンドポイント） | [Set 27 Q4](sets/2026-12-05-set27.md) |
 | 2026-12-21 | 予定 | [VPC Reachability Analyzer](topics/reachability-analyzer.md) | Reachability Analyzer による経路の検証 | [Set 32 Q6](sets/2026-12-13-set32.md) |
 | 2026-12-21 | 予定 | [VPC Reachability Analyzer](topics/reachability-analyzer.md) | Reachability Analyzer による経路の検証（パケットを流さない分析） | [Set 32 Q7](sets/2026-12-13-set32.md) |
 | 2026-12-21 | 予定 | [VPC フローログ](topics/vpc-flow-logs.md)、[VPC Traffic Mirroring](topics/traffic-mirroring.md) | VPC フローログの TrafficType と出力先（ALL と S3） | [Set 32 Q8](sets/2026-12-13-set32.md) |
@@ -85,8 +80,13 @@ _期日順。全件は [data/due.json](data/due.json)。_
 | 2026-12-21 | 予定 | [TLS と終端する場所（中身を取れる場所）](topics/tls-termination.md)、[ELB の運用設定（NLB とターゲットグループ）](topics/elb-nlb.md) | ロードバランサーで復号しない構成（NLB の TCP リスナーで 443 を転送） | [Set 28 Q2](sets/2026-12-06-set28.md) |
 | 2026-12-21 | 予定 | [TLS と終端する場所（中身を取れる場所）](topics/tls-termination.md) | ACM 証明書の自動更新（DNS 検証と検証用 CNAME） | [Set 28 Q3](sets/2026-12-06-set28.md) |
 | 2026-12-22 | 予定 | [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](topics/cloudfront-origin-protection.md)、[S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md) | CloudFront 経由だけで S3 を読ませる（オリジンアクセスコントロールとバケットポリシー） | [Set 29 Q1](sets/2026-12-07-set29.md) |
+| 2026-12-22 | 予定 | [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](topics/cloudfront-origin-protection.md) | 国単位で配信を止める（CloudFront の地理的制限と price_class の違い） | [Set 29 Q4](sets/2026-12-07-set29.md) |
+| 2026-12-24 | 予定 | [セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）](topics/security-detection-services.md) | 既知の脆弱性（CVE）の継続スキャン（Inspector） | [Set 30 Q2](sets/2026-12-08-set30.md) |
+| 2026-12-24 | 予定 | [セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）](topics/security-detection-services.md) | 検出結果と設定チェックの一元管理（Security Hub） | [Set 30 Q4](sets/2026-12-08-set30.md) |
+| 2026-12-24 | 予定 | [セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）](topics/security-detection-services.md)、[AWS WAF](topics/waf.md) | 組織全体への WAF ルールの強制（Firewall Manager） | [Set 30 Q5](sets/2026-12-08-set30.md) |
+| 2026-12-27 | 予定 | [AWS Client VPN（在宅の社員の PC から VPC に接続する）](topics/client-vpn.md) | 在宅の社員の PC から VPC に入る（Client VPN と Okta の SAML 連携） | [Set 31 Q1](sets/2026-12-10-set31.md) |
 
-期日を過ぎた復習: 92 問（古い順の内訳は data/due.json）
+期日を過ぎた復習: 97 問（古い順の内訳は data/due.json）
 <!-- AUTO:due:end -->
 
 ## 分野ごとのトピック一覧
@@ -161,6 +161,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 - [ELB の運用設定（NLB とターゲットグループ）](topics/elb-nlb.md) — 100.0%（4/4）
 - [AWS Global Accelerator](topics/global-accelerator.md) — 100.0%（1/1）
 - [マルチ AZ 構成（ALB ＋ Auto Scaling グループ）](topics/multi-az-alb-asg.md) — 100.0%（2/2）
+- [RDB の使い分け（Aurora MySQL / Aurora DSQL）](topics/rdb-aurora-dsql.md) — 回答なし
 - [RDS Multi-AZ とリードレプリカ](topics/rds-multi-az-read-replica.md) — 66.7%（2/3） ⚠️苦手
 - [Route 53 のルーティングポリシー](topics/route53-routing.md) — 66.7%（2/3） ⚠️苦手
 
