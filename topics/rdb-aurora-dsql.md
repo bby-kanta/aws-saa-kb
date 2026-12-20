@@ -199,6 +199,13 @@ Aurora DSQL のマルチリージョンクラスターは、ピアリージョ�
 - 人が読む番号（注文番号など）が必要なら、UUID の主キーに表示用のシーケンス番号を足す（AWS の推奨パターン）。並び順には使わない。
 - 根拠：https://docs.aws.amazon.com/aurora-dsql/latest/userguide/sequences-identity-columns-working-with.html 、https://aws.amazon.com/blogs/database/working-with-identity-columns-and-sequences-in-aurora-dsql/
 
+### DSQL でカラムごとに IAM で読み書きを制御できる？（2026-12-21）
+
+- できない。DSQL の IAM が決めるのは接続まで：`dsql:DbConnect`（自分で作ったロール）／`dsql:DbConnectAdmin`（admin ロール）と、`AWS IAM GRANT <DBロール> TO '<IAMロールARN>'` でのひもづけ。テーブルやカラムの権限は、接続後に PostgreSQL の `GRANT` で付ける。
+- DynamoDB は、IAM の条件キー `dynamodb:Attributes`（属性）と `dynamodb:LeadingKeys`（パーティションキーの値）で、リクエストごとに IAM が判定する。DSQL では IAM が判定するのは接続のときだけ。
+- DSQL のドキュメントには「権限はスキーマ単位の GRANT で管理する」とある。カラム単位の `GRANT SELECT (列)` が使えるかは未確認。確実な方法は、必要なカラムだけのビューを別スキーマに作り、そのスキーマだけ `USAGE`/`SELECT` を付けること。
+- 根拠：https://docs.aws.amazon.com/aurora-dsql/latest/userguide/security_iam_service-with-iam.html 、https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-postgresql-compatibility-unsupported-features.html
+
 ## 出題履歴
 <!-- AUTO:history:start -->
 （まだ出題されていません）
