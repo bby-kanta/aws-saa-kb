@@ -188,6 +188,17 @@ Aurora DSQL のマルチリージョンクラスターは、ピアリージョ�
 - **D**：Aurora クラスターのストレージは 1 つのリージョン内にあるため、同じクラスターに別リージョンのリーダーは追加できません。別リージョンに読み取り用のクラスターを置くには Aurora Global Database を使います。
 **実際の会社だと**、本番アカウントの Terraform で、東京と大阪にそれぞれ aws_dsql_cluster を作り、witness_region に別のリージョン（例：ソウル ap-northeast-2）を指定します。そのうえで aws_dsql_cluster_peering を両方向に作ります。Aurora DSQL は楽観的同時実行制御を使うため、同じ行を同時に更新したトランザクションはコミット時に SQLSTATE 40001（OC000）のエラーになるので、アプリ側にリトライ処理を入れておきます。
 
+## 勘太さんの質問と回答
+
+### DSQL で「最新10件」を取るには？（2026-12-21）
+
+- 質問：普通の RDB なら `ORDER BY id DESC` で最新10件を取れるが、DSQL は UUID が多いと聞いた。id の列も作ってインデックスを張ればよいか。
+- DSQL でも 2026-02 から `GENERATED ... AS IDENTITY` とシーケンスが使える。ただし主キーの既定は UUID が推奨。連番はサーバー同士で次の番号を決め合う必要があり、書き込みが多いと遅くなる。UUID は調整なしで作れる。
+- 書き込みが多いときの推奨は `CACHE 65536` 以上。セッションごとに番号をまとめて先取りするので、番号の大小は入った順と一致しない。`ORDER BY id DESC` は最新順にならない。`CACHE 1` なら順番に近いが、書き込みが少ない表向き。
+- 最新N件は作成日時で取る。主キーは `id uuid PRIMARY KEY DEFAULT gen_random_uuid()`、`created_at timestamptz DEFAULT now()` に `CREATE INDEX ASYNC` でインデックスを張り、`ORDER BY created_at DESC, id DESC LIMIT 10` で取る。
+- 人が読む番号（注文番号など）が必要なら、UUID の主キーに表示用のシーケンス番号を足す（AWS の推奨パターン）。並び順には使わない。
+- 根拠：https://docs.aws.amazon.com/aurora-dsql/latest/userguide/sequences-identity-columns-working-with.html 、https://aws.amazon.com/blogs/database/working-with-identity-columns-and-sequences-in-aurora-dsql/
+
 ## 出題履歴
 <!-- AUTO:history:start -->
 （まだ出題されていません）
