@@ -48,3 +48,4 @@ Multi-AZ スタンバイとリードレプリカの違いの図は、まだあ�
 - [Aurora の高可用性と RDS Proxy](aurora-ha.md)：Aurora のレプリカは読み取りとフェイルオーバーの両方に使える
 - [Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md)：フェイルオーバー後もエンドポイント名は変わらず、IP だけが変わるため、接続先は名前で指定する（DNS の基礎 Q&A）
 - [TLS と終端する場所（中身を取れる場所）](tls-termination.md)：PostgreSQL は `rds.force_ssl=1` でアプリからの接続を TLS 必須にできる
+- [RDB の使い分け（Aurora MySQL / Aurora DSQL）](rdb-aurora-dsql.md)：特別版。Aurora MySQL と Aurora DSQL の選び方
