@@ -206,6 +206,12 @@ Aurora DSQL のマルチリージョンクラスターは、ピアリージョ�
 - DSQL のドキュメントには「権限はスキーマ単位の GRANT で管理する」とある。カラム単位の `GRANT SELECT (列)` が使えるかは未確認。確実な方法は、必要なカラムだけのビューを別スキーマに作り、そのスキーマだけ `USAGE`/`SELECT` を付けること。
 - 根拠：https://docs.aws.amazon.com/aurora-dsql/latest/userguide/security_iam_service-with-iam.html 、https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-postgresql-compatibility-unsupported-features.html
 
+### DSQL は接続を張っているだけで料金がかかる？（2026-12-21）
+
+- 単位は DCU ではなく DPU（Distributed Processing Unit）。クエリの計算・ストレージの読み書き・CDC の仕事量で数える。アイドル時は0まで下がり DPU 料金はかからない（料金ページ）。接続を張っているだけの状態について直接書いた一文はないが、インスタンスがないので SQL が流れなければ仕事は発生しない。
+- 注意点：接続プールのヘルスチェック（`SELECT 1` など）は DPU を使う。ストレージ（GB-月）はアイドルでもかかり、マルチリージョンではリージョンごと（複製された書き込みも元と同じ DPU がかかる）。接続は1時間で切れる。無料枠は毎月 100,000 DPU と 1GB。
+- 根拠：https://aws.amazon.com/rds/aurora/dsql/pricing/
+
 ## 出題履歴
 <!-- AUTO:history:start -->
 （まだ出題されていません）
