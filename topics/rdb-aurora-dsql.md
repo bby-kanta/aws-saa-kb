@@ -235,6 +235,15 @@ Aurora DSQL のマルチリージョンクラスターは、ピアリージョ�
 - 判断軸：既存 MySQL をほぼ変えずに移す → Aurora MySQL。負荷が一定 → プロビジョンド。増減が大きい → Aurora Serverless v2（最小 0 ACU で自動一時停止もできるが、再開を待つ時間がある）。読み取りだけ別リージョン・DR だけ → aws_rds_global_cluster（Aurora Global Database、書き込みは1リージョン）。複数リージョンで書き込む、または短いトランザクション中心のイベント駆動の新規開発で制約に収まる → Aurora DSQL。
 - 実際の会社だと：SQS → EventBridge Pipes → Step Functions の注文受付のように1件ずつ短く書き込み、夜間は止まる処理は DSQL 向き。月末に数万行を一括更新する基幹系バッチは 3,000 行の制限に当たるので Aurora 向き。
 
+### Aurora Serverless v2 の自動一時停止と DSQL の比較（2026-12-21）
+- アイドル中の料金はどちらもほぼ同じで、インスタンス（または DPU）の料金がゼロ、ストレージ代だけになる。
+- Serverless v2 は aws_rds_cluster の serverlessv2_scaling_configuration で min_capacity = 0 にすると、ユーザーの接続がない状態が seconds_until_auto_pause（300〜86,400 秒、既定 300 秒）続いたあと一時停止する。止まる条件は「クエリがない」ではなく「ユーザーの接続がひとつもない」。
+- コネクションプールで接続を張りっぱなし、RDS Proxy あり、Global Database のプライマリ・セカンダリ、binlog・論理レプリケーション、Redshift への zero-ETL 連携のいずれかがあると、一時停止しない。
+- 再開は最初の接続でおよそ15秒（24時間以上停止していると30秒以上）。接続のタイムアウトとリトライが必要。動作中は ACU の時間単位で課金。MySQL・PostgreSQL の両方が使え、DSQL のような行数の制限はない。
+- DSQL は接続を張ったままでも、クエリがなければ DPU を消費せず、再開の待ち時間もない。そのかわり PostgreSQL 互換のみで、3,000 行などの制約と OCC のリトライがある。
+- 実際の会社だと：dev・検証環境や社内ツールのように、朝の最初のアクセスが15秒待っても困らない用途は Serverless v2 の自動一時停止が手軽（既存の MySQL アプリもそのまま使える）。お客様向けで最初のリクエストも待たせられず、常時プールで接続するサービスで夜間の料金を落としたいなら DSQL。
+- 根拠：https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html
+
 ## 出題履歴
 <!-- AUTO:history:start -->
 （まだ出題されていません）
@@ -250,6 +259,7 @@ Aurora DSQL のマルチリージョンクラスターは、ピアリージョ�
 - [Aurora I/O-Optimized の料金：I/O の料金なし、インスタンスとストレージの単価が高め](../diagrams/aurora-io-optimized.drawio.svg)
 - [プロビジョンドの Aurora：使っていない時間も料金がかかる](../diagrams/aurora-provisioned-cost-by-time.drawio.svg)
 - [Aurora DSQL：使った処理量（DPU）の分だけ料金がかかる](../diagrams/dsql-cost-by-time.drawio.svg)
+- [Aurora Serverless v2：接続がない間は自動で一時停止し、インスタンス料金ゼロ](../diagrams/aurora-serverless-v2-cost-by-time.drawio.svg)
 
 ## 関連トピック
 - [Aurora の高可用性](aurora-ha.md)
