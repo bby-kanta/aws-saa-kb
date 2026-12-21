@@ -219,6 +219,13 @@ Aurora DSQL のマルチリージョンクラスターは、ピアリージョ�
 
 ## 図
 
+- [RDB の選択フロー：互換性 → 複数リージョンで書き込むか → DSQL の制限 → 負荷の変動 → I/O 料金](../diagrams/rdb-selection-flow.drawio.svg)
+- [Aurora Global Database：書き込みは東京のプライマリだけ、大阪は読み取り専用](../diagrams/aurora-global-db-single-writer.drawio.svg)
+- [Aurora DSQL のマルチリージョン：東京と大阪の両方で読み書き、ソウルはウィットネス](../diagrams/dsql-multiregion-active-active.drawio.svg)
+- [Aurora DSQL の楽観的同時実行制御（OCC）：先にコミットしたほうが勝ち、負けたほうはリトライ](../diagrams/dsql-occ-conflict-retry.drawio.svg)
+- [Aurora Standard の料金：インスタンス＋ストレージ＋I/O（回数ごと）](../diagrams/aurora-io-standard.drawio.svg)
+- [Aurora I/O-Optimized の料金：I/O の料金なし、インスタンスとストレージの単価が高め](../diagrams/aurora-io-optimized.drawio.svg)
+
 ## 関連トピック
 - [Aurora の高可用性](aurora-ha.md)
 - [RDS Multi-AZ とリードレプリカ](rds-multi-az-read-replica.md)
