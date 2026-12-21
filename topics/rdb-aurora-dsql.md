@@ -244,6 +244,13 @@ Aurora DSQL のマルチリージョンクラスターは、ピアリージョ�
 - 実際の会社だと：dev・検証環境や社内ツールのように、朝の最初のアクセスが15秒待っても困らない用途は Serverless v2 の自動一時停止が手軽（既存の MySQL アプリもそのまま使える）。お客様向けで最初のリクエストも待たせられず、常時プールで接続するサービスで夜間の料金を落としたいなら DSQL。
 - 根拠：https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html
 
+### 深夜も少しだけ API が呼ばれる場合と、2AZ を前提にした比較（2026-12-21）
+- Serverless v2 の一時停止は、接続がない状態が最短でも 300 秒続いたときだけ。深夜も数分おきに呼ばれる API では止まらず、止まった場合は次の最初の呼び出しが約15秒待たされる。お客様向けの API では一時停止は実質使えず、min_capacity を 0.5 ACU などにして、最小容量で一晩中動かし続ける（その分は時間単位で課金）。DSQL なら、呼ばれた分の DPU だけで済む。
+- Aurora のストレージは、インスタンスの数に関係なく複数の AZ にコピーされる。計算を担当するインスタンスは1台なら1つの AZ だけで、ライター1台だけだと、障害時は復旧まで読み書きが止まる（公式では通常10分未満）。単一障害点をなくすには別の AZ にリーダーを追加し、promotion_tier を 0 か 1 にしてライターと同じ容量で動かす。そのかわり、ACU の料金はおよそ2倍になる。
+- Aurora DSQL は、単一リージョンのクラスターでも最初から複数の AZ でアクティブ・アクティブに動き、フェイルオーバーの操作がない。可用性は 99.99% で、AZ を増やすための追加料金もない。Serverless v2 は1台構成で試算されがちなので、2AZ にそろえて比べる。
+- 実際の会社だと：本番 API を2AZで、深夜も少しだけ呼ばれる場合、Serverless v2 はライターとリーダーの2台が最小 ACU で一晩中動く。DSQL は呼ばれた分の DPU とストレージ代だけ。制約に収まるなら、費用は DSQL が有利になりやすい。ただし、昼に高い負荷がずっと続くサービスでは、DPU の合計がインスタンス2台分を超えることもあるので、実際の負荷で試算する。
+- 根拠：https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html 、https://docs.aws.amazon.com/aurora-dsql/latest/userguide/disaster-recovery-resiliency.html
+
 ## 出題履歴
 <!-- AUTO:history:start -->
 （まだ出題されていません）
