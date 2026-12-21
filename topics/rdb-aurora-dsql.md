@@ -228,6 +228,13 @@ Aurora DSQL のマルチリージョンクラスターは、ピアリージョ�
 - Q2：正解ですが、本来の決め手はダウンタイムではなく、AWS::DSQL::Cluster / aws_dsql_cluster（Aurora DSQL クラスター）が使われていない間は自動でスケールしてゼロになり、DPU の料金がかからないことです。B・C のインスタンスクラス変更で再起動が起きるかどうかは、変更の内容や設定によって変わります。
 - Q4 と Q5 の見分け方：「書き込みは 1 か所、別リージョンは読み取りと災害対策」なら Aurora Global Database、「両方のリージョンから書き込みたい」なら Aurora DSQL のマルチリージョン構成です。
 
+### Q2 の補足：夜間・休日にアクセスがない DB の決め手は費用（2026-12-21）
+- プロビジョンドの aws_rds_cluster（Aurora クラスター）を一日中起動していれば、ダウンタイムは起きない。外す理由は、使っていない夜間・休日もインスタンスの時間単位の料金がかかること。
+- aws_dsql_cluster（Aurora DSQL クラスター）は、使った処理量の DPU とストレージ（GB-月）で料金が決まり、アクセスがない間は DPU がゼロになる。
+- DSQL を選ぶ前に確認する制約：1トランザクション 3,000 行・10 MiB・5 分まで／OCC のため同じ行の同時更新は後からコミットした側が SQLSTATE 40001 で失敗し、リトライが必須／DDL と DML を同じトランザクションに入れられない／PostgreSQL 互換のみ。
+- 判断軸：既存 MySQL をほぼ変えずに移す → Aurora MySQL。負荷が一定 → プロビジョンド。増減が大きい → Aurora Serverless v2（最小 0 ACU で自動一時停止もできるが、再開を待つ時間がある）。読み取りだけ別リージョン・DR だけ → aws_rds_global_cluster（Aurora Global Database、書き込みは1リージョン）。複数リージョンで書き込む、または短いトランザクション中心のイベント駆動の新規開発で制約に収まる → Aurora DSQL。
+- 実際の会社だと：SQS → EventBridge Pipes → Step Functions の注文受付のように1件ずつ短く書き込み、夜間は止まる処理は DSQL 向き。月末に数万行を一括更新する基幹系バッチは 3,000 行の制限に当たるので Aurora 向き。
+
 ## 出題履歴
 <!-- AUTO:history:start -->
 （まだ出題されていません）
@@ -241,6 +248,8 @@ Aurora DSQL のマルチリージョンクラスターは、ピアリージョ�
 - [Aurora DSQL の楽観的同時実行制御（OCC）：先にコミットしたほうが勝ち、負けたほうはリトライ](../diagrams/dsql-occ-conflict-retry.drawio.svg)
 - [Aurora Standard の料金：インスタンス＋ストレージ＋I/O（回数ごと）](../diagrams/aurora-io-standard.drawio.svg)
 - [Aurora I/O-Optimized の料金：I/O の料金なし、インスタンスとストレージの単価が高め](../diagrams/aurora-io-optimized.drawio.svg)
+- [プロビジョンドの Aurora：使っていない時間も料金がかかる](../diagrams/aurora-provisioned-cost-by-time.drawio.svg)
+- [Aurora DSQL：使った処理量（DPU）の分だけ料金がかかる](../diagrams/dsql-cost-by-time.drawio.svg)
 
 ## 関連トピック
 - [Aurora の高可用性](aurora-ha.md)
