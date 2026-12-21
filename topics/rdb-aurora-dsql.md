@@ -251,6 +251,35 @@ Aurora DSQL のマルチリージョンクラスターは、ピアリージョ�
 - 実際の会社だと：本番 API を2AZで、深夜も少しだけ呼ばれる場合、Serverless v2 はライターとリーダーの2台が最小 ACU で一晩中動く。DSQL は呼ばれた分の DPU とストレージ代だけ。制約に収まるなら、費用は DSQL が有利になりやすい。ただし、昼に高い負荷がずっと続くサービスでは、DPU の合計がインスタンス2台分を超えることもあるので、実際の負荷で試算する。
 - 根拠：https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html 、https://docs.aws.amazon.com/aurora-dsql/latest/userguide/disaster-recovery-resiliency.html
 
+### 2AZ・最小構成の月額試算：Serverless v2 と DSQL（インターフェース VPC エンドポイントあり）（2026-12-21）
+東京リージョン（ap-northeast-1）のオンデマンド定価（Price List API、2026-12-18 公開版）。前提は、1か月 730 時間、ストレージ 1 GB、Aurora の I/O は月 1,000 万回、エンドポイントを通るデータは月 10 GB。DSQL の DPU は、公式の目安（無料枠の 100,000 DPU で TPC-C のトランザクション約 70 万件、読み取り 95%）から 1 リクエストあたり約 0.143 DPU と換算した。
+
+**A）Aurora PostgreSQL Serverless v2（ライター＋別 AZ のリーダー、各 0.5 ACU、24 時間）**
+| 項目 | 計算 | 月額 |
+|---|---|---|
+| ACU | 2 台 × 0.5 ACU × 730 時間 × $0.15 | $109.50 |
+| ストレージ | 1 GB × $0.12 | $0.12 |
+| I/O | 1,000 万回 × $0.24/100 万回 | $2.40 |
+| 合計 | | 約 $112.02 |
+
+I/O-Optimized にすると $0.20/ACU 時・$0.27/GB-月で約 $146.27 になる。VPC の中なのでエンドポイントは不要。
+
+**B）Aurora DSQL（単一リージョン）＋ aws_vpc_endpoint（Interface、2 AZ）**
+エンドポイントの固定費は 2 AZ × 730 時間 × $0.014 = $20.44、データ処理は $0.01/GB。DPU は $0.00001/DPU、ストレージは $0.40/GB-月。
+| 月のリクエスト数 | DPU（換算） | 無料枠なし | 無料枠あり |
+|---|---|---|---|
+| 10 万 | 約 1.4 万 | $21.08 | $20.54 |
+| 100 万 | 約 14.3 万 | $22.37 | $20.97 |
+| 1,000 万 | 約 143 万 | $35.23 | $33.83 |
+| 5,000 万 | 約 715 万 | $92.37 | $90.97 |
+
+- 損益分岐点は月およそ 910 万 DPU（この換算で月約 6,400 万リクエスト）。それより少なければ DSQL、多ければ Serverless v2 が安い。
+- 接続用エンドポイントのサービス名はクラスターごとの com.amazonaws.<region>.dsql-xxxx。管理操作用の com.amazonaws.<region>.dsql も 2 AZ に置くと、さらに $20.44 かかる（DB への接続には不要）。
+- DSQL の PITR は東京で $0.12/GB-月（無料枠の対象外）。Aurora のバックアップは、クラスターサイズ分までは無料、超過分は $0.023/GB-月。
+- 1 リクエストあたりの DPU はクエリで大きく変わるので、CloudWatch の DPU メトリクスで実測する。
+- 実際の会社だと：dev に aws_dsql_cluster と aws_vpc_endpoint（Interface、2 サブネット）を Terraform で作り、本番に近いリクエストを流して1日の DPU を測る。それを 30 倍して、月 900 万 DPU を大きく下回るかを確認してから決める。
+- 根拠：https://aws.amazon.com/rds/aurora/pricing/ 、https://aws.amazon.com/rds/aurora/dsql/pricing/ 、https://aws.amazon.com/privatelink/pricing/ 、https://docs.aws.amazon.com/aurora-dsql/latest/userguide/privatelink-managing-clusters.html
+
 ## 出題履歴
 <!-- AUTO:history:start -->
 （まだ出題されていません）
