@@ -1,0 +1,155 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+    /* ==== aws-saa-kb 動画の共通デザイン（基準: video04）。使い方は README.md、見本は catalog.html ==== */
+
+    /* ---- 文字 ---- */
+    .v-title { position: absolute; font-size: 38px; font-weight: 800; color: #232F3E; white-space: nowrap; line-height: 52px; }
+    .k-t { position: absolute; font-size: 30px; font-weight: 600; color: #3B4B5F; line-height: 1.45; }
+    .k-mono { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; }
+    .k-mark { background-image: linear-gradient(transparent 58%, #FFE27A 58%); background-repeat: no-repeat; background-size: 0% 100%; }
+    .v-ct { position: absolute; left: 24px; top: 14px; font-size: 30px; font-weight: 800; white-space: nowrap; }
+
+    /* ---- 入れ物 ---- */
+    .k-card { box-sizing: border-box; position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 20px; overflow-wrap: anywhere; box-shadow: 0 6px 18px rgba(35,47,62,0.06); }
+    .k-principle { position: absolute; left: 80px; right: 80px; height: 104px; border-radius: 20px; background: #232F3E; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; }
+    .k-principle .o { color: #F5A15F; }
+    .v-code { position: absolute; background: #1E2733; color: #E6EDF3; border-radius: 14px; padding: 18px 24px; font-family: "DejaVu Sans Mono", monospace; font-weight: 700; line-height: 1.55; white-space: pre; }
+    .v-code .y { color: #FFE27A; } .v-code .g { color: #9FE3B4; } .v-code .c { color: #8FA3B8; }
+    .v-opt { box-sizing: border-box; position: absolute; background: #fff; border: 3px solid #D0D5DD; border-radius: 18px; padding: 16px 26px 16px 100px; font-size: 27px; font-weight: 600; line-height: 1.45; color: #232F3E; }
+    .v-opt .k { position: absolute; left: 22px; top: 18px; width: 58px; height: 58px; border-radius: 12px; background: #232F3E; color: #fff; font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .v-tbl { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; overflow: hidden; }
+    .v-tbl .tr { display: grid; border-top: 1px solid #E4E7EC; }
+    .v-tbl .tr > div { padding: 12px 20px; font-size: 26px; font-weight: 600; line-height: 1.35; color: #232F3E; display: flex; align-items: center; }
+    .v-tbl .th > div { background: #232F3E; color: #fff; font-weight: 800; }
+    .v-tbl .tr > div:first-child { font-weight: 800; }
+
+    /* ---- ラベル・印 ---- */
+    .k-chip { position: absolute; border-radius: 999px; padding: 6px 22px; font-size: 28px; font-weight: 800; white-space: nowrap; }
+    .ok { background: #E3F4EA; color: #1F6B41; border: 2px solid #2E8B57; }
+    .ng { background: #FBE7E5; color: #A93226; border: 2px solid #C0392B; }
+    .warn { background: #FDEBDC; color: #A4501A; border: 2px solid #E8772E; }
+    .dark { background: #232F3E; color: #fff; }
+    .k-x { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #C0392B; color: #fff; font-size: 38px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-v { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #2E8B57; color: #fff; font-size: 34px; font-weight: 900; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .k-num { position: absolute; width: 76px; height: 76px; border-radius: 50%; background: #232F3E; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 900; }
+
+    /* ---- AWS の部品（HTML の図） ---- */
+    .k-box { position: absolute; border-radius: 16px; color: #fff; font-weight: 800; font-size: 28px; line-height: 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px 10px; }
+    .k-box small { font-size: 28px; font-weight: 700; opacity: 0.92; }
+    .c-op { background: #5A6B7F; } .c-ssm { background: #E7157B; } .c-ec2 { background: #ED7100; } .c-s3 { background: #3F8624; }
+    .c-cwl { background: #B0255E; } .c-ct { background: #2F6FB5; } .c-flow { background: #7A4FD8; } .c-tm { background: #5B3FA0; }
+    .c-alb { background: #8C4FFF; } .c-rds { background: #3B48CC; } .c-web { background: #5A6B7F; } .c-ep { background: #6B7C93; }
+    .c-ghost { background: #fff; color: #232F3E; border: 3px solid #232F3E; }
+    .c-gw { background: #fff; color: #3F8624; border: 4px dashed #3F8624; }
+    .c-gw small { color: #3F8624; }
+    .c-ep small { font-size: 28px; }
+    .v-cloud { border-radius: 60px; }
+    .v-vpc { position: absolute; border: 4px solid #8C4FFF; border-radius: 16px; background: rgba(140,79,255,0.035); }
+    .k-az { position: absolute; border: 2px solid #B8C2CC; border-radius: 14px; background: rgba(255,255,255,0.45); }
+    .k-az > span { position: absolute; right: 12px; top: -16px; background: #fff; padding: 4px 10px 3px; font-size: 24px; font-weight: 800; color: #5A6B7F; border-radius: 8px; }
+    .v-sub { position: absolute; border: 3px dashed #147EBA; border-radius: 12px; background: rgba(20,126,186,0.05); }
+    .v-sub.pub { border-color: #6A9A0E; background: rgba(122,161,22,0.06); }
+    .v-tag { position: absolute; left: 14px; top: 12px; background: #fff; padding: 4px 10px 3px; font-size: 24px; font-weight: 800; line-height: 30px; color: #6A3CC9; border-radius: 8px; white-space: nowrap; }
+    .v-sub .v-tag { color: #0F5E8C; }
+    .v-sub.pub .v-tag { color: #4D7209; }
+    .v-ec2f { position: absolute; border: 4px solid #ED7100; border-radius: 18px; background: #FFF6EE; }
+    .v-ec2f > span { position: absolute; left: 16px; top: 6px; font-size: 28px; font-weight: 800; color: #B85400; }
+    .v-eni { position: absolute; width: 84px; height: 48px; border-radius: 10px; background: #232F3E; color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 0 0 2px #232F3E; }
+    .v-eni.ep { background: #4B5B70; box-shadow: 0 0 0 2px #4B5B70; }
+    .v-rt { position: absolute; background: #fff; border: 2px solid #8C99AA; border-radius: 12px; overflow: hidden; font-size: 24px; font-weight: 700; color: #3B4B5F; }
+    .v-rt .h { background: #EEF1F5; padding: 4px 14px; font-weight: 800; color: #232F3E; }
+    .v-rt .r { padding: 4px 14px; border-top: 1px solid #E4E7EC; font-family: "DejaVu Sans Mono", "Noto Sans JP", monospace; white-space: nowrap; }
+    .v-rt .r.hl { background: #E3F4EA; color: #1F6B41; }
+    .v-rt .r.ng { background: #FBE7E5; color: #A93226; }
+
+    /* ---- 線と矢印（マーカーは defs.svg.txt） ---- */
+    .k-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+    .k-svg .ln { fill: none; stroke: #232F3E; stroke-width: 5; stroke-linecap: round; }
+    .k-svg .ln.g { stroke: #2E8B57; } .k-svg .ln.o { stroke: #E8772E; } .k-svg .ln.r { stroke: #C0392B; } .k-svg .ln.dash { stroke-dasharray: 14 12; }
+    .k-svg .ln.p { stroke: #5B3FA0; } .k-svg .ln.b { stroke: #2F6FB5; }
+
+    /* ---- 強調枠（HTML の図。ズームせず枠で示す。初めは隠しておき GSAP で出す） ---- */
+    .k-hl { position: absolute; border: 10px solid #E8772E; border-radius: 22px; box-shadow: 0 0 0 8px rgba(232,119,46,0.20); opacity: 0; z-index: 6; pointer-events: none; }
+    .k-hl.r { border-color: #C0392B; box-shadow: 0 0 0 8px rgba(192,57,43,0.18); }
+    .k-hl.g { border-color: #2E8B57; box-shadow: 0 0 0 8px rgba(46,139,87,0.18); }
+    .k-hl.b { border-color: #2F6FB5; box-shadow: 0 0 0 8px rgba(47,111,181,0.18); }
+    .k-hl.p { border-color: #8C4FFF; box-shadow: 0 0 0 8px rgba(140,79,255,0.18); }
+
+    /* ---- draw.io の図（実務パート）。.cam をズーム／パンし、.v-hl は画像の px 座標 ---- */
+    .v-panel { position: absolute; background: #fff; border: 2px solid #D0D5DD; border-radius: 18px; overflow: hidden; }
+    .v-panel .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .v-panel .cam img { display: block; }
+    .v-panel .src { position: absolute; right: 12px; top: 10px; z-index: 2; font-size: 28px; font-weight: 700; color: #fff; background: rgba(35,47,62,0.85); border-radius: 10px; padding: 2px 12px; }
+    .v-panel .cam .v-hl { position: absolute; border: 12px solid #E8772E; border-radius: 26px; box-shadow: 0 0 0 10px rgba(232,119,46,0.22); opacity: 0; }
+    .v-panel .cam .v-hl.r { border-color: #C0392B; box-shadow: 0 0 0 10px rgba(192,57,43,0.20); }
+    .v-panel .cam .v-hl.g { border-color: #2E8B57; box-shadow: 0 0 0 10px rgba(46,139,87,0.20); }
+
+    /* ---- 重なり順（入れ物 < 図の線 < 部品 < 強調枠） ---- */
+    #root > .k-card, #root > .v-vpc, #root > .k-az, #root > .v-sub, #root > .v-ec2f, #root > .v-panel { z-index: 1; }
+    #root > .v-opt, #root > .v-tbl { z-index: 2; }
+    #root > .k-box, #root > .k-chip, #root > .v-eni, #root > .k-x, #root > .k-v, #root > .k-num, #root > .k-t, #root > .v-rt, #root > .v-code, #root > .v-title { z-index: 4; }
+
+    /* ==== この動画だけの部品（下に足す。ほかの動画でも使いそうなら README の手順で共通に上げる） ==== */
+
+
+    .v-rail { padding: 30px 36px; display:flex; flex-direction:column; justify-content:center; }
+    .v-rail .rh { font-size: 28px; font-weight: 900; color:#B84E0B; margin-bottom:20px; }
+    .v-rail .rt { font-size: 31px; font-weight: 700; line-height:1.55; color:#232F3E; overflow-wrap:anywhere; }
+    .v-rail .rt b.o, .v-mini b.o { color:#D95F12; } .v-rail .rt b.r, .v-mini b.r { color:#C0392B; }
+    .v-rail .rt b.g, .v-mini b.g { color:#23724A; } .v-rail .rt b.b, .v-mini b.b { color:#2F6FB5; }
+    .v-note { position:absolute; font-size:27px; font-weight:800; color:#3B4B5F; line-height:1.4; }
+    .v-mini { position:absolute; background:#fff; border-radius:16px; padding:18px 24px; font-size:27px; font-weight:700; line-height:1.45; color:#232F3E; box-shadow:0 6px 18px rgba(35,47,62,.08); }
+    .v-big { position:absolute; font-size:52px; font-weight:900; color:#232F3E; line-height:1.35; }
+    .v-big .o { color:#B84E0B; } .v-big .r { color:#C0392B; } .v-big .g { color:#2E8B57; } .v-big .b { color:#2F6FB5; }
+    .v-lbl { position:absolute; font-size:24px; font-weight:800; color:#5A6B7F; white-space:nowrap; }
+    .v-scan { position:absolute; height:6px; width:1760px; background:#E8772E; border-radius:4px; transform-origin:0 50%; opacity:.8; }
+    .v-flowlbl { position:absolute; font-size:24px; font-weight:900; color:#B84E0B; white-space:nowrap; background:#fff; padding:0 8px; }
+    
+  </style>
+  <div id="root" data-composition-id="q04d1" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+      <defs>
+        <marker id="q04d1-ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker>
+        <marker id="q04d1-ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker>
+        <marker id="q04d1-ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8772E"/></marker>
+        <marker id="q04d1-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
+        <marker id="q04d1-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B3FA0"/></marker>
+        <marker id="q04d1-ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FB5"/></marker>
+      </defs>
+
+
+    </svg>
+    <div id="q04d1-e1" class="k-chip dark" style="left:80px;top:96px">DNS Firewall</div>
+    <div id="q04d1-e2" class="v-title" style="left:409px;top:98px">既定はフェイル、クローズ</div>
+    <div id="q04d1-e3" class="v-scan" style="left:80px;top:150px"></div>
+    <div id="q04d1-e4" class="v-tbl" style="left:100px;top:260px;width:900px;font-size:26px"><div class="tr" style="grid-template-columns:280px 330px 290px"><div>設定</div><div>障害時の名前解決</div><div>向く場面</div></div><div class="tr" style="grid-template-columns:280px 330px 290px"><div><b class="r">DISABLED</b>（既定）</div><div>止まる（fail-close）</div><div>機密性優先</div></div><div class="tr" style="grid-template-columns:280px 330px 290px"><div><b class="g">ENABLED</b></div><div>通る（fail-open）</div><div>可用性優先</div></div></div>
+    <div id="q04d1-e5" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 1</div><div class="rt">深掘りです。<b class="o">DNSファイアウォール</b>設定は、<b class="o">DNS Firewall</b>のルールグループを1つ以上関連付けているVPCで効きます。</div></div>
+    <div id="q04d1-e6" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 2</div><div class="rt">既定の障害時の動きは、<b class="r">フェイル、クローズ</b>です。<b class="b">Route 53 Resolver</b>が、<b class="o">DNS Firewall</b>から応答を受け取らないと、その問い合わせをブロックし、失敗を示す応答を返します。セキュリティを、可用性より優先する動きです。</div></div>
+    <div id="q04d1-e7" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 3</div><div class="rt"><b class="g">フェイルオープン</b>を有効にすると、応答を受け取らないときは、問い合わせを通します。可用性を、セキュリティより優先する動きです。</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q04d1-e1", 0.1);
+    fi("#q04d1-e2", 0.15);
+    fa("#q04d1-e3", 0.05);
+    tl.fromTo("#q04d1-e3", { scaleX: 0 }, { scaleX: 1, duration: 33.5 + 2.0, ease: "none" }, 0.05);
+    fi("#q04d1-e4", 0.5);
+    fi("#q04d1-e5", 0.8);
+    fo("#q04d1-e5", 9.168-0.38);
+    fi("#q04d1-e6", 9.168);
+    fo("#q04d1-e6", 24.597-0.38);
+    fi("#q04d1-e7", 24.597);
+    tl.to({}, { duration: 33.5 }, 0);
+    window.__timelines["q04d1"] = tl;
+  </script>
+</template>

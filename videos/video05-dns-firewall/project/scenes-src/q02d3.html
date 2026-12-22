@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+    .v-rail { padding: 30px 36px; display:flex; flex-direction:column; justify-content:center; }
+    .v-rail .rh { font-size: 28px; font-weight: 900; color:#B84E0B; margin-bottom:20px; }
+    .v-rail .rt { font-size: 31px; font-weight: 700; line-height:1.55; color:#232F3E; overflow-wrap:anywhere; }
+    .v-rail .rt b.o, .v-mini b.o { color:#D95F12; } .v-rail .rt b.r, .v-mini b.r { color:#C0392B; }
+    .v-rail .rt b.g, .v-mini b.g { color:#23724A; } .v-rail .rt b.b, .v-mini b.b { color:#2F6FB5; }
+    .v-note { position:absolute; font-size:27px; font-weight:800; color:#3B4B5F; line-height:1.4; }
+    .v-mini { position:absolute; background:#fff; border-radius:16px; padding:18px 24px; font-size:27px; font-weight:700; line-height:1.45; color:#232F3E; box-shadow:0 6px 18px rgba(35,47,62,.08); }
+    .v-big { position:absolute; font-size:52px; font-weight:900; color:#232F3E; line-height:1.35; }
+    .v-big .o { color:#B84E0B; } .v-big .r { color:#C0392B; } .v-big .g { color:#2E8B57; } .v-big .b { color:#2F6FB5; }
+    .v-lbl { position:absolute; font-size:24px; font-weight:800; color:#5A6B7F; white-space:nowrap; }
+    .v-scan { position:absolute; height:6px; width:1760px; background:#E8772E; border-radius:4px; transform-origin:0 50%; opacity:.8; }
+    .v-flowlbl { position:absolute; font-size:24px; font-weight:900; color:#B84E0B; white-space:nowrap; background:#fff; padding:0 8px; }
+    
+  </style>
+  <div id="root" data-composition-id="q02d3" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="q02d3-e8" class="ln o" pathLength="1" d="M320 437 L410 437 L410 317 L520 317" marker-end="url(#q02d3-ao)" style="opacity:0;"/>
+<path id="q02d3-e9" class="ln o" pathLength="1" d="M320 437 L410 437 L410 497 L520 497" marker-end="url(#q02d3-ao)" style="opacity:0;"/>
+<path id="q02d3-e10" class="ln r" pathLength="1" d="M320 437 L410 437 L410 677 L520 677" marker-end="url(#q02d3-ar)" style="opacity:0;"/>
+    </svg>
+    <div id="q02d3-e1" class="k-chip dark" style="left:80px;top:96px">DNS Firewall</div>
+    <div id="q02d3-e2" class="v-title" style="left:409px;top:98px">DNSトンネリングによるデータ持ち出しを防ぐ</div>
+    <div id="q02d3-e3" class="v-scan" style="left:80px;top:150px"></div>
+    <div id="q02d3-e4" class="k-box c-ec2" style="left:100px;top:380px;width:220px;height:115px;">EC2<small>悪意ある処理</small></div>
+    <div id="q02d3-e5" class="k-box c-flow" style="left:520px;top:270px;width:380px;height:95px;font-size:27px;">暗号化した断片<small>dnza==.bad.example</small></div>
+    <div id="q02d3-e6" class="k-box c-ep" style="left:520px;top:450px;width:380px;height:95px;font-size:27px;">DNSクエリに乗せる<small>TXT/SVCB など</small></div>
+    <div id="q02d3-e7" class="k-box c-ghost" style="left:520px;top:630px;width:380px;height:95px;font-size:28px;">外部の権威DNS<small>攻撃者側</small></div>
+    <div id="q02d3-e11" class="v-big" style="left:100px;top:770px;">許可リストで<br>必要な名前だけに絞る</div>
+    <div id="q02d3-e12" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 1</div><div class="rt">実際の会社だと、決済データや個人情報を扱う本番のVPCで、この許可リスト方式を使います。</div></div>
+    <div id="q02d3-e13" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 2</div><div class="rt">業務で使う外部APIのドメインだけを、優先度100の<b class="g">ALLOW</b>に登録し、それ以外を、優先度200のアスタリスクで<b class="r">BLOCK</b>します。</div></div>
+    <div id="q02d3-e14" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 3</div><div class="rt">DNSの問い合わせにデータを紛れ込ませて外へ送り出す、DNSトンネリングによるデータ持ち出しを防ぐためです。</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q02d3-e1", 0.1);
+    fi("#q02d3-e2", 0.15);
+    fa("#q02d3-e3", 0.05);
+    tl.fromTo("#q02d3-e3", { scaleX: 0 }, { scaleX: 1, duration: {{@dur}} + 2.0, ease: "none" }, 0.05);
+    fi("#q02d3-e4", 0.5);
+    fi("#q02d3-e5", 0.75);
+    fi("#q02d3-e6", 0.95);
+    fi("#q02d3-e7", 1.15);
+    draw("#q02d3-e8", 1.2000000000000002, 0.5);
+    draw("#q02d3-e9", 1.3, 0.5);
+    draw("#q02d3-e10", 1.5, 0.5);
+    fi("#q02d3-e11", 1.35);
+    fi("#q02d3-e12", {{q02d3-01}});
+    fo("#q02d3-e12", {{q02d3-02}}-0.38);
+    fi("#q02d3-e13", {{q02d3-02}});
+    fo("#q02d3-e13", {{q02d3-03}}-0.38);
+    fi("#q02d3-e14", {{q02d3-03}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q02d3"] = tl;
+  </script>
+</template>

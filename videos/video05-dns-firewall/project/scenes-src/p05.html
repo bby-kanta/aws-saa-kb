@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+    .v-rail { padding: 30px 36px; display:flex; flex-direction:column; justify-content:center; }
+    .v-rail .rh { font-size: 28px; font-weight: 900; color:#B84E0B; margin-bottom:20px; }
+    .v-rail .rt { font-size: 31px; font-weight: 700; line-height:1.55; color:#232F3E; overflow-wrap:anywhere; }
+    .v-rail .rt b.o, .v-mini b.o { color:#D95F12; } .v-rail .rt b.r, .v-mini b.r { color:#C0392B; }
+    .v-rail .rt b.g, .v-mini b.g { color:#23724A; } .v-rail .rt b.b, .v-mini b.b { color:#2F6FB5; }
+    .v-note { position:absolute; font-size:27px; font-weight:800; color:#3B4B5F; line-height:1.4; }
+    .v-mini { position:absolute; background:#fff; border-radius:16px; padding:18px 24px; font-size:27px; font-weight:700; line-height:1.45; color:#232F3E; box-shadow:0 6px 18px rgba(35,47,62,.08); }
+    .v-big { position:absolute; font-size:52px; font-weight:900; color:#232F3E; line-height:1.35; }
+    .v-big .o { color:#B84E0B; } .v-big .r { color:#C0392B; } .v-big .g { color:#2E8B57; } .v-big .b { color:#2F6FB5; }
+    .v-lbl { position:absolute; font-size:24px; font-weight:800; color:#5A6B7F; white-space:nowrap; }
+    .v-scan { position:absolute; height:6px; width:1760px; background:#E8772E; border-radius:4px; transform-origin:0 50%; opacity:.8; }
+    .v-flowlbl { position:absolute; font-size:24px; font-weight:900; color:#B84E0B; white-space:nowrap; background:#fff; padding:0 8px; }
+    
+  </style>
+  <div id="root" data-composition-id="p05" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="p05-e1" class="k-chip dark" style="left:80px;top:96px">DNS Firewall</div>
+    <div id="p05-e2" class="v-title" style="left:409px;top:98px">周辺サービスとの使い分け</div>
+    <div id="p05-e3" class="v-scan" style="left:80px;top:150px"></div>
+    <div id="p05-e4" class="v-tbl" style="left:90px;top:230px;width:930px;font-size:26px"><div class="tr" style="grid-template-columns:220px 330px 380px"><div>サービス</div><div>見る通信</div><div>主な用途</div></div><div class="tr" style="grid-template-columns:220px 330px 380px"><div><b class="b">WAF</b></div><div>内向き HTTP/HTTPS</div><div>Web攻撃の防御</div></div><div class="tr" style="grid-template-columns:220px 330px 380px"><div>Network Firewall</div><div>VPC内外の通信全般</div><div>FW/IPS</div></div><div class="tr" style="grid-template-columns:220px 330px 380px"><div><b class="o">DNS Firewall</b></div><div>外向き DNS</div><div>悪性ドメインの名前解決を止める</div></div></div>
+    <div id="p05-e5" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 1</div><div class="rt">4つ目、周辺のサービスとの使い分けです。</div></div>
+    <div id="p05-e6" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 2</div><div class="rt">AWS <b class="b">WAF</b>は、CloudFront、ALB、API Gatewayなどへの、内向きのHTTP、HTTPSのリクエストを守ります。</div></div>
+    <div id="p05-e7" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 3</div><div class="rt">GuardDutyは、DNSログを分析して、悪意あるドメインへの問い合わせを検知し、通知します。ブロックはしません。</div></div>
+    <div id="p05-e8" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 4</div><div class="rt">Network Firewallは、VPCの経路上を通るパケットを検査して、遮断します。IPアドレスやポート番号のほか、HTTPSの接続先を示すSNIなども見られます。DNSの名前解決だけでなく、IPアドレスを直接指定した通信や、アプリケーション層の検査が必要なときに使います。</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#p05-e1", 0.1);
+    fi("#p05-e2", 0.15);
+    fa("#p05-e3", 0.05);
+    tl.fromTo("#p05-e3", { scaleX: 0 }, { scaleX: 1, duration: {{@dur}} + 2.0, ease: "none" }, 0.05);
+    fi("#p05-e4", 0.5);
+    fi("#p05-e5", {{p05-01}});
+    fo("#p05-e5", {{p05-02}}-0.38);
+    fi("#p05-e6", {{p05-02}});
+    fo("#p05-e6", {{p05-03}}-0.38);
+    fi("#p05-e7", {{p05-03}});
+    fo("#p05-e7", {{p05-04}}-0.38);
+    fi("#p05-e8", {{p05-04}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["p05"] = tl;
+  </script>
+</template>

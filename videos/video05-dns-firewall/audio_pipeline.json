@@ -1,0 +1,35 @@
+{
+ "voice": {
+  "enabled": true,
+  "lines": "voice/all_lines.json",
+  "settings": "voice/synth_settings.json",
+  "build_audio_meta": true
+ },
+ "bgm": {
+  "enabled": true,
+  "audio_root": "${AWS_SAA_BGM_DIR}",
+  "sting_path": "${AWS_SAA_BGM_DIR}/opentracks/2355/track1.mp3",
+  "playlist": "bgm_playlist.json",
+  "stings": "sting_plan.json",
+  "out": "project/assets/bgm/bed.wav",
+  "catalog": "bgm_catalog.json",
+  "seed": "video05-dns-firewall-2026-12-23",
+  "crossfade_s": 2.5,
+  "plan_stings": true,
+  "output_total_from_timeline": true
+ },
+ "review": {
+  "enabled": true,
+  "mp4": "{video_dir}/renders/video05_dns_firewall_full.mp4",
+  "duration_tolerance": 0.5,
+  "frames_dir": "/tmp/aws-saa-kb-video05-render-frames",
+  "interval_s": 30,
+  "sting_plan": "{video_dir}/sting_plan.json",
+  "sting_reference": "${AWS_SAA_BGM_DIR}/opentracks/2355/track1.mp3",
+  "bed": "{video_dir}/project/assets/bgm/bed.wav",
+  "timeline_built": "{video_dir}/project/timeline.built.json",
+  "json_out": "/tmp/aws-saa-kb-video05-render-review.json",
+  "fail_on_warning": false,
+  "expected_duration_from_timeline": true
+ }
+}

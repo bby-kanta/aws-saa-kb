@@ -1,0 +1,90 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+    .v-rail { padding: 30px 36px; display:flex; flex-direction:column; justify-content:center; }
+    .v-rail .rh { font-size: 28px; font-weight: 900; color:#B84E0B; margin-bottom:20px; }
+    .v-rail .rt { font-size: 31px; font-weight: 700; line-height:1.55; color:#232F3E; overflow-wrap:anywhere; }
+    .v-rail .rt b.o, .v-mini b.o { color:#D95F12; } .v-rail .rt b.r, .v-mini b.r { color:#C0392B; }
+    .v-rail .rt b.g, .v-mini b.g { color:#23724A; } .v-rail .rt b.b, .v-mini b.b { color:#2F6FB5; }
+    .v-note { position:absolute; font-size:27px; font-weight:800; color:#3B4B5F; line-height:1.4; }
+    .v-mini { position:absolute; background:#fff; border-radius:16px; padding:18px 24px; font-size:27px; font-weight:700; line-height:1.45; color:#232F3E; box-shadow:0 6px 18px rgba(35,47,62,.08); }
+    .v-big { position:absolute; font-size:52px; font-weight:900; color:#232F3E; line-height:1.35; }
+    .v-big .o { color:#B84E0B; } .v-big .r { color:#C0392B; } .v-big .g { color:#2E8B57; } .v-big .b { color:#2F6FB5; }
+    .v-lbl { position:absolute; font-size:24px; font-weight:800; color:#5A6B7F; white-space:nowrap; }
+    .v-scan { position:absolute; height:6px; width:1760px; background:#E8772E; border-radius:4px; transform-origin:0 50%; opacity:.8; }
+    .v-flowlbl { position:absolute; font-size:24px; font-weight:900; color:#B84E0B; white-space:nowrap; background:#fff; padding:0 8px; }
+    
+  </style>
+  <div id="root" data-composition-id="p02" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="p02-e9" class="ln" pathLength="1" d="M420 285 L470 285 L470 240 L520 240" marker-end="url(#p02-ak)" style="opacity:0;"/>
+<path id="p02-e10" class="ln" pathLength="1" d="M420 285 L470 285 L470 400 L520 400" marker-end="url(#p02-ak)" style="opacity:0;"/>
+<path id="p02-e11" class="ln" pathLength="1" d="M670 290 L670 350" marker-end="url(#p02-ak)" style="opacity:0;"/>
+<path id="p02-e12" class="ln" pathLength="1" d="M670 450 L670 510" marker-end="url(#p02-ak)" style="opacity:0;"/>
+<path id="p02-e13" class="ln" pathLength="1" d="M670 610 L670 670" marker-end="url(#p02-ak)" style="opacity:0;"/>
+    </svg>
+    <div id="p02-e1" class="k-chip dark" style="left:80px;top:96px">DNS Firewall</div>
+    <div id="p02-e2" class="v-title" style="left:409px;top:98px">仕組みと主要リソース</div>
+    <div id="p02-e3" class="v-scan" style="left:80px;top:150px"></div>
+    <div id="p02-e4" class="k-box c-flow" style="left:120px;top:230px;width:300px;height:115px;font-size:30px;">ルールグループ<small>VPCに関連付け</small></div>
+    <div id="p02-e5" class="k-box c-ep" style="left:520px;top:190px;width:300px;height:100px;font-size:29px;">ルール 1<small>優先度 100</small></div>
+    <div id="p02-e6" class="k-box c-ep" style="left:520px;top:350px;width:300px;height:100px;font-size:29px;">ルール 2<small>優先度 200</small></div>
+    <div id="p02-e7" class="k-box c-s3" style="left:520px;top:510px;width:300px;height:100px;font-size:28px;">ドメインリスト<small>example.org / *</small></div>
+    <div id="p02-e8" class="k-box c-ghost" style="left:520px;top:670px;width:300px;height:100px;font-size:27px;">アクション<small><span style="font-size:23px">ALLOW / BLOCK / ALERT</span></small></div>
+    <div id="p02-e14" class="v-note" style="left:150px;top:400px;width:240px;">VPCごとに<br>関連付ける</div>
+    <div id="p02-e15" class="v-flowlbl" style="left:850px;top:535px;">評価は優先度の小さい順</div>
+    <div id="p02-e16" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 1</div><div class="rt">1つ目、仕組みと、主なリソースです。</div></div>
+    <div id="p02-e17" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 2</div><div class="rt"><b class="b">Route 53 Resolver</b> <b class="o">DNS Firewall</b>は、<b class="b">Route 53 Resolver</b>を通る外向きのDNS問い合わせを、ドメイン名単位で検査して、遮断できる機能です。</div></div>
+    <div id="p02-e18" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 3</div><div class="rt">ドメインリストは、許可または拒否したいドメインの一覧です。自分で作るリストのほかに、マルウェアやボットネットなどの、既知の悪意あるドメインを、AWSが更新するAWSマネージドドメインリストも使えます。</div></div>
+    <div id="p02-e19" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 4</div><div class="rt">ルールグループの中に、ルールを並べます。ルールごとに、どのドメインリストを見るか、優先度、アクションを決めます。優先度は、数値が小さいほど先に評価されます。</div></div>
+    <div id="p02-e20" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 5</div><div class="rt">アクションは、3つです。<b class="g">ALLOW</b>は許可、<b class="o">ALERT</b>は記録したうえで許可、<b class="r">BLOCK</b>はブロックです。</div></div>
+    <div id="p02-e21" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 6</div><div class="rt"><b class="r">BLOCK</b>したときに返す応答は、NODATA、NXDOMAIN、OVERRIDEから選べます。OVERRIDEは、指定した値を返す応答です。</div></div>
+    <div id="p02-e22" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 7</div><div class="rt">作ったルールグループは、VPCに関連付けて使います。関連付けの変更保護を<b class="g">ENABLED</b>にすると、関連付けが変更されたり、外されたりしなくなります。</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#p02-e1", 0.1);
+    fi("#p02-e2", 0.15);
+    fa("#p02-e3", 0.05);
+    tl.fromTo("#p02-e3", { scaleX: 0 }, { scaleX: 1, duration: {{@dur}} + 2.0, ease: "none" }, 0.05);
+    fi("#p02-e4", 0.5);
+    fi("#p02-e5", 0.7);
+    fi("#p02-e6", 0.85);
+    fi("#p02-e7", 1.0);
+    fi("#p02-e8", 1.15);
+    draw("#p02-e9", 0.8, 0.5);
+    draw("#p02-e10", 0.9, 0.5);
+    draw("#p02-e11", 1.0, 0.5);
+    draw("#p02-e12", 1.1, 0.5);
+    draw("#p02-e13", 1.2, 0.5);
+    fi("#p02-e14", 0.7);
+    fi("#p02-e15", 1.3);
+    fi("#p02-e16", {{p02-01}});
+    fo("#p02-e16", {{p02-02}}-0.38);
+    fi("#p02-e17", {{p02-02}});
+    fo("#p02-e17", {{p02-03}}-0.38);
+    fi("#p02-e18", {{p02-03}});
+    fo("#p02-e18", {{p02-04}}-0.38);
+    fi("#p02-e19", {{p02-04}});
+    fo("#p02-e19", {{p02-05}}-0.38);
+    fi("#p02-e20", {{p02-05}});
+    fo("#p02-e20", {{p02-06}}-0.38);
+    fi("#p02-e21", {{p02-06}});
+    fo("#p02-e21", {{p02-07}}-0.38);
+    fi("#p02-e22", {{p02-07}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["p02"] = tl;
+  </script>
+</template>

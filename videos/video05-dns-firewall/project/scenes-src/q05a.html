@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+    .v-rail { padding: 30px 36px; display:flex; flex-direction:column; justify-content:center; }
+    .v-rail .rh { font-size: 28px; font-weight: 900; color:#B84E0B; margin-bottom:20px; }
+    .v-rail .rt { font-size: 31px; font-weight: 700; line-height:1.55; color:#232F3E; overflow-wrap:anywhere; }
+    .v-rail .rt b.o, .v-mini b.o { color:#D95F12; } .v-rail .rt b.r, .v-mini b.r { color:#C0392B; }
+    .v-rail .rt b.g, .v-mini b.g { color:#23724A; } .v-rail .rt b.b, .v-mini b.b { color:#2F6FB5; }
+    .v-note { position:absolute; font-size:27px; font-weight:800; color:#3B4B5F; line-height:1.4; }
+    .v-mini { position:absolute; background:#fff; border-radius:16px; padding:18px 24px; font-size:27px; font-weight:700; line-height:1.45; color:#232F3E; box-shadow:0 6px 18px rgba(35,47,62,.08); }
+    .v-big { position:absolute; font-size:52px; font-weight:900; color:#232F3E; line-height:1.35; }
+    .v-big .o { color:#B84E0B; } .v-big .r { color:#C0392B; } .v-big .g { color:#2E8B57; } .v-big .b { color:#2F6FB5; }
+    .v-lbl { position:absolute; font-size:24px; font-weight:800; color:#5A6B7F; white-space:nowrap; }
+    .v-scan { position:absolute; height:6px; width:1760px; background:#E8772E; border-radius:4px; transform-origin:0 50%; opacity:.8; }
+    .v-flowlbl { position:absolute; font-size:24px; font-weight:900; color:#B84E0B; white-space:nowrap; background:#fff; padding:0 8px; }
+    
+  </style>
+  <div id="root" data-composition-id="q05a" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q05a-e1" class="k-chip dark" style="left:80px;top:96px">問題 5</div>
+    <div id="q05a-e2" class="v-title" style="left:233px;top:98px">次の構成として最も適切なものはどれか</div>
+    <div id="q05a-e3" class="v-scan" style="left:80px;top:150px"></div>
+    <div id="q05a-e4" class="k-card" style="left:80px;top:165px;width:1760px;height:220px;padding:28px 36px"><div style="font-size:26px;font-weight:750;line-height:1.42;color:#232F3E">AWS Organizations で管理している 30 個の AWS アカウント（dev / staging / 本番など）のすべての VPC に、共通の aws_route53_resolver_firewall_rule_group（DNS ファイアウォールルールグループ）を適用したいと考えています。今後新しく作成されるアカウントや VPC にも、手作業なしで自動的に同じルールグループが関連付けられ、各アカウント側で勝手に関連付けを外せないようにしたいです。最も運用負荷の低い方法はどれですか。</div></div>
+    <div id="q05a-e5" class="v-opt" id-x="A" style="left:80px;top:420px;width:1760px;height:102px;font-size:24px;line-height:1.35;padding:10px 20px 10px 90px"><span class="k">A</span>各アカウントの VPC ごとに aws_route53_resolver_firewall_rule_group（ルールグループ）を個別に作成し、AWS Config のカスタムルールで未設定の VPC を毎月チェックして手動で修正する</div>
+    <div id="q05a-e6" class="v-opt" id-x="B" style="left:80px;top:535px;width:1760px;height:102px;font-size:24px;line-height:1.35;padding:10px 20px 10px 90px"><span class="k">B</span>AWS::FMS::Policy / aws_fms_policy（Firewall Manager ポリシー）で DNS ファイアウォール用のポリシーを作成し、Organizations 全体の VPC へ自動で関連付ける</div>
+    <div id="q05a-e7" class="v-opt" id-x="C" style="left:80px;top:650px;width:1760px;height:102px;font-size:24px;line-height:1.35;padding:10px 20px 10px 90px"><span class="k">C</span>AWS::RAM::ResourceShare / aws_ram_resource_share（リソース共有）でルールグループを組織全体へ共有すれば、新規 VPC が作られたタイミングで関連付けまで自動的に完了する</div>
+    <div id="q05a-e8" class="v-opt" id-x="D" style="left:80px;top:765px;width:1760px;height:102px;font-size:24px;line-height:1.35;padding:10px 20px 10px 90px"><span class="k">D</span>aws_ec2_transit_gateway（Transit Gateway）で全アカウントの VPC を中央の検査用 VPC に接続し、検査用 VPC のみにルールグループを関連付ければ全 VPC の名前解決を自動で保護できる</div>
+    <div id="q05a-e9" class="v-big" style="left:80px;top:895px;">5秒考えてみてください</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q05a-e1", 0.1);
+    fi("#q05a-e2", 0.15);
+    fa("#q05a-e3", 0.05);
+    tl.fromTo("#q05a-e3", { scaleX: 0 }, { scaleX: 1, duration: {{@dur}} + 2.0, ease: "none" }, 0.05);
+    fi("#q05a-e4", {{q05a-02}});
+    fi("#q05a-e5", {{q05a-04}});
+    tl.fromTo("#q05a-e5", { boxShadow: "0 0 0 0 rgba(232,119,46,0)" }, { boxShadow: "0 0 0 12px rgba(232,119,46,0.40)", duration: 0.35, yoyo: true, repeat: 1 }, {{q05a-04}}+0.1);
+    fi("#q05a-e6", {{q05a-05}});
+    tl.fromTo("#q05a-e6", { boxShadow: "0 0 0 0 rgba(232,119,46,0)" }, { boxShadow: "0 0 0 12px rgba(232,119,46,0.40)", duration: 0.35, yoyo: true, repeat: 1 }, {{q05a-05}}+0.1);
+    fi("#q05a-e7", {{q05a-06}});
+    tl.fromTo("#q05a-e7", { boxShadow: "0 0 0 0 rgba(232,119,46,0)" }, { boxShadow: "0 0 0 12px rgba(232,119,46,0.40)", duration: 0.35, yoyo: true, repeat: 1 }, {{q05a-06}}+0.1);
+    fi("#q05a-e8", {{q05a-07}});
+    tl.fromTo("#q05a-e8", { boxShadow: "0 0 0 0 rgba(232,119,46,0)" }, { boxShadow: "0 0 0 12px rgba(232,119,46,0.40)", duration: 0.35, yoyo: true, repeat: 1 }, {{q05a-07}}+0.1);
+    fi("#q05a-e9", {{q05a-08}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q05a"] = tl;
+  </script>
+</template>

@@ -1,0 +1,89 @@
+{
+ "tag": "AWS 解説｜SAA",
+ "questions": "Q1〜Q5",
+ "headline1": "外向きDNSを守る",
+ "headline2": "DNS Firewall",
+ "subtitle": "許可リスト・すり抜け対策・Organizations一元管理",
+ "diagram": {
+  "containers": [
+   {
+    "kind": "vpc",
+    "x": 60,
+    "y": 424,
+    "w": 620,
+    "h": 216,
+    "label": "VPC 10.0.0.0/16"
+   },
+   {
+    "kind": "subnet",
+    "x": 80,
+    "y": 456,
+    "w": 540,
+    "h": 170,
+    "label": "プライベート 10.0.1.0/24"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "ec2",
+    "text": "EC2",
+    "style": "orange",
+    "x": 130,
+    "y": 512,
+    "w": 200,
+    "h": 80,
+    "eni": true,
+    "align": "left"
+   },
+   {
+    "id": "resolver",
+    "text": "Route 53 Resolver",
+    "style": "gray",
+    "x": 736,
+    "y": 512,
+    "w": 224,
+    "h": 80,
+    "eni": false,
+    "align": "center"
+   },
+   {
+    "id": "firewall",
+    "text": "DNS Firewall",
+    "style": "purple",
+    "x": 1046,
+    "y": 512,
+    "w": 174,
+    "h": 80,
+    "eni": false,
+    "align": "center"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "ec2",
+    "to": "resolver",
+    "from_side": "right",
+    "to_side": "left"
+   },
+   {
+    "from": "resolver",
+    "to": "firewall",
+    "from_side": "right",
+    "to_side": "left"
+   }
+  ],
+  "labels": [],
+  "badges": [
+   {
+    "text": "VPC +2",
+    "x": 728,
+    "y": 458
+   },
+   {
+    "text": "悪性ドメイン BLOCK",
+    "x": 1018,
+    "y": 458
+   }
+  ]
+ }
+}

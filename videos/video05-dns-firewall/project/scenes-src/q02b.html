@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+    .v-rail { padding: 30px 36px; display:flex; flex-direction:column; justify-content:center; }
+    .v-rail .rh { font-size: 28px; font-weight: 900; color:#B84E0B; margin-bottom:20px; }
+    .v-rail .rt { font-size: 31px; font-weight: 700; line-height:1.55; color:#232F3E; overflow-wrap:anywhere; }
+    .v-rail .rt b.o, .v-mini b.o { color:#D95F12; } .v-rail .rt b.r, .v-mini b.r { color:#C0392B; }
+    .v-rail .rt b.g, .v-mini b.g { color:#23724A; } .v-rail .rt b.b, .v-mini b.b { color:#2F6FB5; }
+    .v-note { position:absolute; font-size:27px; font-weight:800; color:#3B4B5F; line-height:1.4; }
+    .v-mini { position:absolute; background:#fff; border-radius:16px; padding:18px 24px; font-size:27px; font-weight:700; line-height:1.45; color:#232F3E; box-shadow:0 6px 18px rgba(35,47,62,.08); }
+    .v-big { position:absolute; font-size:52px; font-weight:900; color:#232F3E; line-height:1.35; }
+    .v-big .o { color:#B84E0B; } .v-big .r { color:#C0392B; } .v-big .g { color:#2E8B57; } .v-big .b { color:#2F6FB5; }
+    .v-lbl { position:absolute; font-size:24px; font-weight:800; color:#5A6B7F; white-space:nowrap; }
+    .v-scan { position:absolute; height:6px; width:1760px; background:#E8772E; border-radius:4px; transform-origin:0 50%; opacity:.8; }
+    .v-flowlbl { position:absolute; font-size:24px; font-weight:900; color:#B84E0B; white-space:nowrap; background:#fff; padding:0 8px; }
+    
+  </style>
+  <div id="root" data-composition-id="q02b" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q02b-e1" class="k-chip dark" style="left:80px;top:96px">問題 2</div>
+    <div id="q02b-e2" class="v-title" style="left:233px;top:98px">正解と理由</div>
+    <div id="q02b-e3" class="v-scan" style="left:80px;top:150px"></div>
+    <div id="q02b-e4" class="k-chip ok" style="left:90px;top:170px;font-size:36px">正解 D</div>
+    <div id="q02b-e5" class="v-opt" style="left:90px;top:245px;width:1740px;height:130px;border-color:#2E8B57;font-size:24px;line-height:1.35"><span class="k" style="background:#2E8B57">D</span>承認済みドメインを登録した aws_route53_resolver_firewall_domain_list（ドメインリスト）のルールを優先度 100 の ALLOW、* を登録したリストを優先度 200 の BLOCK に設定する</div>
+    <div id="q02b-e6" class="k-card v-rail" style="left:1120px;top:430px;width:720px;height:450px"><div class="rh">ポイント 1</div><div class="rt">承認済みドメインを、優先度100の<b class="g">ALLOW</b>にし、アスタリスクを、優先度200の<b class="r">BLOCK</b>にします。</div></div>
+    <div id="q02b-e7" class="k-card v-rail" style="left:1120px;top:430px;width:720px;height:450px"><div class="rh">ポイント 2</div><div class="rt">優先度は、数値が小さいルールから先に評価されます。承認済みドメインは先に<b class="g">ALLOW</b>され、それ以外は、あとのアスタリスクの<b class="r">BLOCK</b>で止まります。</div></div>
+    <div id="q02b-e8" class="k-principle" style="top:430px;width:980px;left:90px;right:auto;font-size:37px"><b class="g">ALLOW</b> を先、* の <b class="r">BLOCK</b> を後</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q02b-e1", 0.1);
+    fi("#q02b-e2", 0.15);
+    fa("#q02b-e3", 0.05);
+    tl.fromTo("#q02b-e3", { scaleX: 0 }, { scaleX: 1, duration: {{@dur}} + 2.0, ease: "none" }, 0.05);
+    fi("#q02b-e4", {{q02b-01}});
+    fi("#q02b-e5", {{q02b-01}});
+    fi("#q02b-e6", {{q02b-02}});
+    fo("#q02b-e6", {{q02b-03}}-0.38);
+    fi("#q02b-e7", {{q02b-03}});
+    fi("#q02b-e8", {{q02b-02}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q02b"] = tl;
+  </script>
+</template>

@@ -1,0 +1,78 @@
+{
+ "sfx_id": "2355",
+ "title": "START!!",
+ "composer": "Regu",
+ "credit": "BGM（正解パート）：Regu『START!!』（OpenTracks） https://opentracks.com/bgm/detail/2355",
+ "opentracks_url": "https://opentracks.com/bgm/detail/2355",
+ "mix": {
+  "play_s": 16.118,
+  "target_lufs": -16,
+  "narration_delay_s": 0,
+  "playlist_fade_s": 0.4,
+  "speech_volume": 0.125,
+  "idle_volume": 0.2
+ },
+ "placements": [
+  {
+   "scene_id": "q01b",
+   "start_s": 383.5,
+   "end_s": 399.618,
+   "play_s": 16.118,
+   "clipped_for_next": false,
+   "playlist_pause_at_s": 383.5,
+   "playlist_resume_at_s": 399.618,
+   "first_line": "q01b-01",
+   "first_caption": "正解は、Bです。",
+   "narration_delay_s": 0
+  },
+  {
+   "scene_id": "q02b",
+   "start_s": 650.9,
+   "end_s": 667.018,
+   "play_s": 16.118,
+   "clipped_for_next": false,
+   "playlist_pause_at_s": 650.9,
+   "playlist_resume_at_s": 667.018,
+   "first_line": "q02b-01",
+   "first_caption": "正解は、Dです。",
+   "narration_delay_s": 0
+  },
+  {
+   "scene_id": "q03b",
+   "start_s": 890.0,
+   "end_s": 906.118,
+   "play_s": 16.118,
+   "clipped_for_next": false,
+   "playlist_pause_at_s": 890.0,
+   "playlist_resume_at_s": 906.118,
+   "first_line": "q03b-01",
+   "first_caption": "正解は、Aです。",
+   "narration_delay_s": 0
+  },
+  {
+   "scene_id": "q04b",
+   "start_s": 1514.633,
+   "end_s": 1530.751,
+   "play_s": 16.118,
+   "clipped_for_next": false,
+   "playlist_pause_at_s": 1514.633,
+   "playlist_resume_at_s": 1530.751,
+   "first_line": "q04b-01",
+   "first_caption": "正解は、Cです。",
+   "narration_delay_s": 0
+  },
+  {
+   "scene_id": "q05b",
+   "start_s": 1709.133,
+   "end_s": 1725.251,
+   "play_s": 16.118,
+   "clipped_for_next": false,
+   "playlist_pause_at_s": 1709.133,
+   "playlist_resume_at_s": 1725.251,
+   "first_line": "q05b-01",
+   "first_caption": "正解は、Bです。",
+   "narration_delay_s": 0
+  }
+ ],
+ "note": "各正解パートの先頭で START!! をフル再生する（切らない）。プレイリスト BGM はフェードアウトして一時停止し、START!! 終了後に停止位置から再開する。ナレーションは追加遅延しない。"
+}

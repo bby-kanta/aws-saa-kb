@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+    .v-rail { padding: 30px 36px; display:flex; flex-direction:column; justify-content:center; }
+    .v-rail .rh { font-size: 28px; font-weight: 900; color:#B84E0B; margin-bottom:20px; }
+    .v-rail .rt { font-size: 31px; font-weight: 700; line-height:1.55; color:#232F3E; overflow-wrap:anywhere; }
+    .v-rail .rt b.o, .v-mini b.o { color:#D95F12; } .v-rail .rt b.r, .v-mini b.r { color:#C0392B; }
+    .v-rail .rt b.g, .v-mini b.g { color:#23724A; } .v-rail .rt b.b, .v-mini b.b { color:#2F6FB5; }
+    .v-note { position:absolute; font-size:27px; font-weight:800; color:#3B4B5F; line-height:1.4; }
+    .v-mini { position:absolute; background:#fff; border-radius:16px; padding:18px 24px; font-size:27px; font-weight:700; line-height:1.45; color:#232F3E; box-shadow:0 6px 18px rgba(35,47,62,.08); }
+    .v-big { position:absolute; font-size:52px; font-weight:900; color:#232F3E; line-height:1.35; }
+    .v-big .o { color:#B84E0B; } .v-big .r { color:#C0392B; } .v-big .g { color:#2E8B57; } .v-big .b { color:#2F6FB5; }
+    .v-lbl { position:absolute; font-size:24px; font-weight:800; color:#5A6B7F; white-space:nowrap; }
+    .v-scan { position:absolute; height:6px; width:1760px; background:#E8772E; border-radius:4px; transform-origin:0 50%; opacity:.8; }
+    .v-flowlbl { position:absolute; font-size:24px; font-weight:900; color:#B84E0B; white-space:nowrap; background:#fff; padding:0 8px; }
+    
+  </style>
+  <div id="root" data-composition-id="q03d8" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+
+    </svg>
+    <div id="q03d8-e1" class="k-chip dark" style="left:80px;top:96px">実務の構成</div>
+    <div id="q03d8-e2" class="v-title" style="left:255px;top:98px">届いた draw.io 構成図を読む</div>
+    <div id="q03d8-e3" class="v-scan" style="left:80px;top:150px"></div>
+    <div class="v-panel" id="q03d8-e4" style="left:80px;top:155px;width:1760px;height:770px"><div class="cam" id="q03d8-e4c"><img src="assets/diagrams/set33-q3-dns-firewall-bypass.drawio.svg" width="1514" height="838" alt=""><div class="v-hl" id="q03d8-e4ch0" style="left:120px;top:210px;width:1120px;height:570px"></div><div class="v-hl" id="q03d8-e4ch2" style="left:600px;top:430px;width:880px;height:330px"></div><div class="v-hl" id="q03d8-e4ch4" style="left:350px;top:420px;width:500px;height:250px"></div><div class="v-hl" id="q03d8-e4ch6" style="left:120px;top:760px;width:750px;height:60px"></div></div><div class="src">draw.io構成図</div></div>
+    <div id="q03d8-e5" class="k-chip dark" data-annotation-for="diagram" style="left:110px;top:885px">ログで確認</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q03d8-e1", 0.1);
+    fi("#q03d8-e2", 0.15);
+    fa("#q03d8-e3", 0.05);
+    tl.fromTo("#q03d8-e3", { scaleX: 0 }, { scaleX: 1, duration: {{@dur}} + 2.0, ease: "none" }, 0.05);
+    tl.set("#q03d8-e4c", camP([0, 0, 1514, 838], 1760, 770, 1514, 838), 0);
+    fi("#q03d8-e4", 0.2);
+    tl.to("#q03d8-e4c", { ...camP([100, 190, 1220, 620], 1760, 770, 1514, 838), duration: 1.0, ease: "power2.inOut" }, {{q03d8-02}}+0.35);
+    tl.to("#q03d8-e4c", { ...camP([450, 390, 1060, 430], 1760, 770, 1514, 838), duration: 1.0, ease: "power2.inOut" }, {{q03d8-03}}+0.35);
+    tl.to("#q03d8-e4c", { ...camP([300, 380, 650, 420], 1760, 770, 1514, 838), duration: 1.0, ease: "power2.inOut" }, {{q03d8-04}}+0.35);
+    tl.to("#q03d8-e4c", { ...camP([80, 180, 1240, 640], 1760, 770, 1514, 838), duration: 1.0, ease: "power2.inOut" }, {{q03d8-05}}+0.35);
+    tl.to("#q03d8-e4c", { ...camP([0, 0, 1514, 838], 1760, 770, 1514, 838), duration: 1.0, ease: "power2.inOut" }, {{q03d8-06}}+0.35);
+    tl.set("#q03d8-e4ch0", { opacity: 1 }, {{q03d8-02}}+0.1);
+    fo("#q03d8-e4ch0", {{q03d8-03}}+1.45, 0.2);
+    tl.set("#q03d8-e4ch2", { opacity: 1 }, {{q03d8-03}}+0.1);
+    fo("#q03d8-e4ch2", {{q03d8-04}}+1.45, 0.2);
+    tl.set("#q03d8-e4ch4", { opacity: 1 }, {{q03d8-04}}+0.1);
+    fo("#q03d8-e4ch4", {{q03d8-05}}+1.45, 0.2);
+    tl.set("#q03d8-e4ch6", { opacity: 1 }, {{q03d8-05}}+0.1);
+    fo("#q03d8-e4ch6", {{q03d8-06}}+1.45, 0.2);
+    fi("#q03d8-e5", {{q03d8-06}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q03d8"] = tl;
+  </script>
+</template>

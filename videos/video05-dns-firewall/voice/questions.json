@@ -1,0 +1,57 @@
+{
+ "q01a": {
+  "stem": "本番アカウントの VPC 内にある aws_instance（EC2 インスタンス）が、マルウェアの感染や設定ミスによって既知の悪意ある外部ドメインへ名前解決を行うのを防ぎたいと考えています。通信経路に検査用の仮想アプライアンスを増やさず、ドメイン一覧の更新も AWS に任せて運用負荷を抑えつつ、該当する名前解決をブロックする構成として最も適切なものはどれですか。",
+  "choices": {
+   "A": "AWS::WAFv2::WebACL / aws_wafv2_web_acl（Web ACL）を作成してマネージドルールグループを有効にし、VPC 内の各プライベートサブネットのルートテーブルへ直接関連付けて外向きの名前解決を遮断する",
+   "B": "aws_route53_resolver_firewall_rule_group（DNS ファイアウォールルールグループ）で AWS マネージドドメインリストを BLOCK に設定し、VPC に関連付ける",
+   "C": "AWS::GuardDuty::Detector / aws_guardduty_detector（GuardDuty の検出器）を本番アカウントで有効化し、VPC の DNS ログの自動分析機能によって悪意あるドメインへの名前解決そのものをリアルタイムに遮断する",
+   "D": "AWS::EC2::NetworkAcl / aws_network_acl（ネットワーク ACL）のアウトバウンドルールに悪意ある外部ドメインのホスト名を拒否ルールとして登録し、サブネット単位で外向きの名前解決通信を遮断する"
+  },
+  "correct": "B",
+  "topic": ""
+ },
+ "q02a": {
+  "stem": "機密データを扱うプライベートサブネットの VPC から、業務で事前に承認した外部ドメイン（例：example.org やそのサブドメイン）以外の名前解決をすべて拒否したいと考えています。aws_route53_resolver_firewall_rule_group（DNS ファイアウォールルールグループ）で許可リスト方式を実現するためのルール設計として最も適切なものはどれですか。",
+  "choices": {
+   "A": "承認済みドメインを登録した aws_route53_resolver_firewall_domain_list（ドメインリスト）のルールを優先度 200 の ALLOW、* を登録したリストを優先度 100 の BLOCK に順番どおり設定する",
+   "B": "承認済みドメインを登録した aws_route53_resolver_firewall_domain_list（ドメインリスト）のルールを優先度 100 の ALERT に設定し、その他のドメインは既定の暗黙的拒否で自動ブロックさせる",
+   "C": "承認済みドメインを登録した aws_route53_resolver_firewall_domain_list（ドメインリスト）のルールを優先度 100 の ALLOW に設定し、ルールグループの既定アクションを BLOCK に変更する",
+   "D": "承認済みドメインを登録した aws_route53_resolver_firewall_domain_list（ドメインリスト）のルールを優先度 100 の ALLOW、* を登録したリストを優先度 200 の BLOCK に設定する"
+  },
+  "correct": "D",
+  "topic": ""
+ },
+ "q03a": {
+  "stem": "VPC に aws_route53_resolver_firewall_rule_group（DNS ファイアウォールルールグループ）を関連付け、禁止ドメインへの名前解決をブロックする設定を入れました。ところが監査チームから、「VPC 内のインスタンスが 8.8.8.8 などの外部パブリック DNS サーバーへ直接問い合わせる設定に変えられると、このブロックをすり抜けてしまう」と指摘されました。すり抜けを防ぐ追加対策として最も適切なものはどれですか。",
+  "choices": {
+   "A": "aws_security_group（セキュリティグループ）や aws_network_acl（ネットワーク ACL）のアウトバウンドで、VPC 外への UDP / TCP 53 番ポートの通信を拒否する",
+   "B": "aws_vpc_dhcp_options（DHCP オプションセット）の domain_name_servers を 8.8.8.8 に書き換え、すべての名前解決を外部 DNS サーバー経由で DNS ファイアウォールに通す",
+   "C": "aws_route53_resolver_endpoint（アウトバウンド Resolver エンドポイント）を作成して 8.8.8.8 への転送ルールを追加し、外部 DNS 宛ての通信を強制的に検査対象にする",
+   "D": "aws_vpc（VPC）の enable_dns_support（DNS 解決）を false に変更して、インスタンスが Amazon Provided DNS 以外の外部 DNS サーバーへ問い合わせできないようにする"
+  },
+  "correct": "A",
+  "topic": ""
+ },
+ "q04a": {
+  "stem": "可用性を最優先にする本番 VPC に aws_route53_resolver_firewall_rule_group（DNS ファイアウォールルールグループ）を適用しています。万が一 DNS ファイアウォール側で一時的な障害が発生して応答できなくなった場合でも、業務アプリケーションの名前解決を止めずに継続したいと考えています。どの設定を行うのが適切ですか。",
+  "choices": {
+   "A": "aws_route53_resolver_firewall_rule（ファイアウォールルール）の block_response（ブロック応答）を NXDOMAIN から OVERRIDE に変更し、障害時のフォールバック先 IP を指定しておく",
+   "B": "aws_route53_resolver_firewall_rule（ファイアウォールルール）のアクションをすべて BLOCK から ALERT に変更し、障害発生時にも名前解決が拒否されないように設定しておく",
+   "C": "aws_route53_resolver_firewall_config（DNS ファイアウォール設定）の firewall_fail_open（フェイルオープン）を ENABLED に変更して対象 VPC に適用する",
+   "D": "aws_route53_resolver_firewall_rule_group_association（ルールグループの関連付け）の mutation_protection（変更保護）を ENABLED にして障害時の通信断を防ぐ"
+  },
+  "correct": "C",
+  "topic": ""
+ },
+ "q05a": {
+  "stem": "AWS Organizations で管理している 30 個の AWS アカウント（dev / staging / 本番など）のすべての VPC に、共通の aws_route53_resolver_firewall_rule_group（DNS ファイアウォールルールグループ）を適用したいと考えています。今後新しく作成されるアカウントや VPC にも、手作業なしで自動的に同じルールグループが関連付けられ、各アカウント側で勝手に関連付けを外せないようにしたいです。最も運用負荷の低い方法はどれですか。",
+  "choices": {
+   "A": "各アカウントの VPC ごとに aws_route53_resolver_firewall_rule_group（ルールグループ）を個別に作成し、AWS Config のカスタムルールで未設定の VPC を毎月チェックして手動で修正する",
+   "B": "AWS::FMS::Policy / aws_fms_policy（Firewall Manager ポリシー）で DNS ファイアウォール用のポリシーを作成し、Organizations 全体の VPC へ自動で関連付ける",
+   "C": "AWS::RAM::ResourceShare / aws_ram_resource_share（リソース共有）でルールグループを組織全体へ共有すれば、新規 VPC が作られたタイミングで関連付けまで自動的に完了する",
+   "D": "aws_ec2_transit_gateway（Transit Gateway）で全アカウントの VPC を中央の検査用 VPC に接続し、検査用 VPC のみにルールグループを関連付ければ全 VPC の名前解決を自動で保護できる"
+  },
+  "correct": "B",
+  "topic": ""
+ }
+}

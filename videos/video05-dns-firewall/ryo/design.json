@@ -1,0 +1,614 @@
+{
+ "scenes": [
+  {
+   "id": "ttl",
+   "on_screen_text": [
+    "外向きのDNSは DNS Firewall で守る",
+    "Route 53 Resolver DNS Firewall の許可リスト・すり抜け対策・一元管理"
+   ],
+   "assets": [],
+   "notes": "タイトルと基本経路。"
+  },
+  {
+   "id": "p01",
+   "on_screen_text": [
+    "VPC・EC2/ENI・Resolver・DNS Firewallの基本経路",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのVPC・EC2/ENI・Resolver・DNS Firewallの基本経路、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "p02",
+   "on_screen_text": [
+    "ルールグループ→ルール→ドメインリスト→アクションの構成",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのルールグループ→ルール→ドメインリスト→アクションの構成、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "p03",
+   "on_screen_text": [
+    "優先度100 ALLOW / 優先度200 * BLOCK の表",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSの優先度100 ALLOW / 優先度200 * BLOCK の表、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "p04",
+   "on_screen_text": [
+    "OrganizationsとFirewall Managerの展開図",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのOrganizationsとFirewall Managerの展開図、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "p05",
+   "on_screen_text": [
+    "WAF/Network Firewall/DNS Firewallの比較表",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのWAF/Network Firewall/DNS Firewallの比較表、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "p06",
+   "on_screen_text": [
+    "内向きはWAF、外向きDNSはDNS Firewall",
+    "評価は優先度順。許可リストは末尾に * のBLOCK",
+    "適用はVPCごと。組織展開はFirewall Manager"
+   ],
+   "assets": [],
+   "notes": "3行まとめ。"
+  },
+  {
+   "id": "brg",
+   "on_screen_text": [
+    "外向きDNSは Route 53 Resolver と DNS Firewall で守る"
+   ],
+   "assets": [],
+   "notes": "橋渡しの大きな原則カード。"
+  },
+  {
+   "id": "q01a",
+   "on_screen_text": [
+    "台本の問題文を一字一句どおり表示",
+    "A〜Dの選択肢を読む行に合わせて表示",
+    "最後に思考時間の案内"
+   ],
+   "assets": [],
+   "notes": "問題カード＋4枚の選択肢カード。カウントダウンは下帯のoverlay。"
+  },
+  {
+   "id": "q01t",
+   "on_screen_text": [
+    "5秒考えてみてください",
+    "5・4・3・2・1"
+   ],
+   "assets": [],
+   "notes": "問題シーンを隠さない下端だけのカウントダウン。"
+  },
+  {
+   "id": "q01b",
+   "on_screen_text": [
+    "正解の文字",
+    "正解選択肢を一字一句どおり表示",
+    "理由の要点"
+   ],
+   "assets": [],
+   "notes": "正解カードを緑で示し、下段に要点カード。正解パートなのでanswer_reveal。"
+  },
+  {
+   "id": "q01c",
+   "on_screen_text": [
+    "3つの誤答選択肢",
+    "各行で、どこが違うか"
+   ],
+   "assets": [],
+   "notes": "左に誤答カードと✕、右に行ごとの説明カード。"
+  },
+  {
+   "id": "q01d1",
+   "on_screen_text": [
+    "内向きWAFと外向きDNS Firewallの担当分離",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSの内向きWAFと外向きDNS Firewallの担当分離、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q01d2",
+   "on_screen_text": [
+    "ルールグループ→ルール→ドメインリスト→アクションの構成",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのルールグループ→ルール→ドメインリスト→アクションの構成、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q01d3",
+   "on_screen_text": [
+    "実務の構成図",
+    "最後に1点の注釈"
+   ],
+   "assets": [
+    "set33-q1-waf-vs-dns-firewall.drawio.svg"
+   ],
+   "notes": "届いた.drawio.svgをそのまま全幅パネルに表示し、行に合わせてカメラと強調枠を切り替える。図の横に要約カードは置かない。",
+   "figure_cues": [
+    {
+     "lines": [
+      "q01d3-01"
+     ],
+     "figure": "set33-q1-waf-vs-dns-firewall.drawio.svg",
+     "camera": [
+      0,
+      0,
+      1529,
+      858
+     ],
+     "highlight": null
+    },
+    {
+     "lines": [
+      "q01d3-02"
+     ],
+     "figure": "set33-q1-waf-vs-dns-firewall.drawio.svg",
+     "camera": [
+      20,
+      135,
+      1060,
+      680
+     ],
+     "highlight": [
+      20,
+      140,
+      1000,
+      650
+     ]
+    },
+    {
+     "lines": [
+      "q01d3-03"
+     ],
+     "figure": "set33-q1-waf-vs-dns-firewall.drawio.svg",
+     "camera": [
+      420,
+      360,
+      1100,
+      490
+     ],
+     "highlight": [
+      430,
+      370,
+      1080,
+      480
+     ]
+    },
+    {
+     "lines": [
+      "q01d3-04"
+     ],
+     "figure": "set33-q1-waf-vs-dns-firewall.drawio.svg",
+     "camera": [
+      0,
+      0,
+      1529,
+      858
+     ],
+     "highlight": null
+    }
+   ]
+  },
+  {
+   "id": "q02a",
+   "on_screen_text": [
+    "台本の問題文を一字一句どおり表示",
+    "A〜Dの選択肢を読む行に合わせて表示",
+    "最後に思考時間の案内"
+   ],
+   "assets": [],
+   "notes": "問題カード＋4枚の選択肢カード。カウントダウンは下帯のoverlay。"
+  },
+  {
+   "id": "q02t",
+   "on_screen_text": [
+    "5秒考えてみてください",
+    "5・4・3・2・1"
+   ],
+   "assets": [],
+   "notes": "問題シーンを隠さない下端だけのカウントダウン。"
+  },
+  {
+   "id": "q02b",
+   "on_screen_text": [
+    "正解の文字",
+    "正解選択肢を一字一句どおり表示",
+    "理由の要点"
+   ],
+   "assets": [],
+   "notes": "正解カードを緑で示し、下段に要点カード。正解パートなのでanswer_reveal。"
+  },
+  {
+   "id": "q02c",
+   "on_screen_text": [
+    "3つの誤答選択肢",
+    "各行で、どこが違うか"
+   ],
+   "assets": [],
+   "notes": "左に誤答カードと✕、右に行ごとの説明カード。"
+  },
+  {
+   "id": "q02d1",
+   "on_screen_text": [
+    "優先度100 ALLOW / 優先度200 * BLOCK の表",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSの優先度100 ALLOW / 優先度200 * BLOCK の表、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q02d2",
+   "on_screen_text": [
+    "優先度100 ALLOW / 優先度200 * BLOCK の表",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSの優先度100 ALLOW / 優先度200 * BLOCK の表、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q02d3",
+   "on_screen_text": [
+    "DNSトンネリングでデータが出る流れ",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのDNSトンネリングでデータが出る流れ、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q03a",
+   "on_screen_text": [
+    "台本の問題文を一字一句どおり表示",
+    "A〜Dの選択肢を読む行に合わせて表示",
+    "最後に思考時間の案内"
+   ],
+   "assets": [],
+   "notes": "問題カード＋4枚の選択肢カード。カウントダウンは下帯のoverlay。"
+  },
+  {
+   "id": "q03t",
+   "on_screen_text": [
+    "5秒考えてみてください",
+    "5・4・3・2・1"
+   ],
+   "assets": [],
+   "notes": "問題シーンを隠さない下端だけのカウントダウン。"
+  },
+  {
+   "id": "q03b",
+   "on_screen_text": [
+    "正解の文字",
+    "正解選択肢を一字一句どおり表示",
+    "理由の要点"
+   ],
+   "assets": [],
+   "notes": "正解カードを緑で示し、下段に要点カード。正解パートなのでanswer_reveal。"
+  },
+  {
+   "id": "q03c",
+   "on_screen_text": [
+    "3つの誤答選択肢",
+    "各行で、どこが違うか"
+   ],
+   "assets": [],
+   "notes": "左に誤答カードと✕、右に行ごとの説明カード。"
+  },
+  {
+   "id": "q03d1",
+   "on_screen_text": [
+    "8.8.8.8への直接53番のすり抜け経路",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSの8.8.8.8への直接53番のすり抜け経路、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q03d2",
+   "on_screen_text": [
+    "サブネット予約IPとVPC+2の表",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのサブネット予約IPとVPC+2の表、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q03d3",
+   "on_screen_text": [
+    "UDP/TCP 53とTCP 443の対比",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのUDP/TCP 53とTCP 443の対比、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q03d4",
+   "on_screen_text": [
+    "DHCPオプションセットとOS側設定の関係",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのDHCPオプションセットとOS側設定の関係、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q03d5",
+   "on_screen_text": [
+    "DHCPオプションセットとOS側設定の関係",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのDHCPオプションセットとOS側設定の関係、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q03d6",
+   "on_screen_text": [
+    "NACL拒否とSG未許可で53番を塞ぐ経路",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのNACL拒否とSG未許可で53番を塞ぐ経路、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q03d7",
+   "on_screen_text": [
+    "通常DNSとDNS over HTTPSの対比",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSの通常DNSとDNS over HTTPSの対比、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q03d8",
+   "on_screen_text": [
+    "実務の構成図",
+    "最後に1点の注釈"
+   ],
+   "assets": [
+    "set33-q3-dns-firewall-bypass.drawio.svg"
+   ],
+   "notes": "届いた.drawio.svgをそのまま全幅パネルに表示し、行に合わせてカメラと強調枠を切り替える。図の横に要約カードは置かない。",
+   "figure_cues": [
+    {
+     "lines": [
+      "q03d8-01"
+     ],
+     "figure": "set33-q3-dns-firewall-bypass.drawio.svg",
+     "camera": [
+      0,
+      0,
+      1514,
+      838
+     ],
+     "highlight": null
+    },
+    {
+     "lines": [
+      "q03d8-02"
+     ],
+     "figure": "set33-q3-dns-firewall-bypass.drawio.svg",
+     "camera": [
+      100,
+      190,
+      1220,
+      620
+     ],
+     "highlight": [
+      120,
+      210,
+      1120,
+      570
+     ]
+    },
+    {
+     "lines": [
+      "q03d8-03"
+     ],
+     "figure": "set33-q3-dns-firewall-bypass.drawio.svg",
+     "camera": [
+      450,
+      390,
+      1060,
+      430
+     ],
+     "highlight": [
+      600,
+      430,
+      880,
+      330
+     ]
+    },
+    {
+     "lines": [
+      "q03d8-04"
+     ],
+     "figure": "set33-q3-dns-firewall-bypass.drawio.svg",
+     "camera": [
+      300,
+      380,
+      650,
+      420
+     ],
+     "highlight": [
+      350,
+      420,
+      500,
+      250
+     ]
+    },
+    {
+     "lines": [
+      "q03d8-05"
+     ],
+     "figure": "set33-q3-dns-firewall-bypass.drawio.svg",
+     "camera": [
+      80,
+      180,
+      1240,
+      640
+     ],
+     "highlight": [
+      120,
+      760,
+      750,
+      60
+     ]
+    },
+    {
+     "lines": [
+      "q03d8-06"
+     ],
+     "figure": "set33-q3-dns-firewall-bypass.drawio.svg",
+     "camera": [
+      0,
+      0,
+      1514,
+      838
+     ],
+     "highlight": null
+    }
+   ]
+  },
+  {
+   "id": "q04a",
+   "on_screen_text": [
+    "台本の問題文を一字一句どおり表示",
+    "A〜Dの選択肢を読む行に合わせて表示",
+    "最後に思考時間の案内"
+   ],
+   "assets": [],
+   "notes": "問題カード＋4枚の選択肢カード。カウントダウンは下帯のoverlay。"
+  },
+  {
+   "id": "q04t",
+   "on_screen_text": [
+    "5秒考えてみてください",
+    "5・4・3・2・1"
+   ],
+   "assets": [],
+   "notes": "問題シーンを隠さない下端だけのカウントダウン。"
+  },
+  {
+   "id": "q04b",
+   "on_screen_text": [
+    "正解の文字",
+    "正解選択肢を一字一句どおり表示",
+    "理由の要点"
+   ],
+   "assets": [],
+   "notes": "正解カードを緑で示し、下段に要点カード。正解パートなのでanswer_reveal。"
+  },
+  {
+   "id": "q04c",
+   "on_screen_text": [
+    "3つの誤答選択肢",
+    "各行で、どこが違うか"
+   ],
+   "assets": [],
+   "notes": "左に誤答カードと✕、右に行ごとの説明カード。"
+  },
+  {
+   "id": "q04d1",
+   "on_screen_text": [
+    "fail-close/fail-openの対比表",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのfail-close/fail-openの対比表、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q04d2",
+   "on_screen_text": [
+    "fail-close/fail-openの対比表",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのfail-close/fail-openの対比表、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q05a",
+   "on_screen_text": [
+    "台本の問題文を一字一句どおり表示",
+    "A〜Dの選択肢を読む行に合わせて表示",
+    "最後に思考時間の案内"
+   ],
+   "assets": [],
+   "notes": "問題カード＋4枚の選択肢カード。カウントダウンは下帯のoverlay。"
+  },
+  {
+   "id": "q05t",
+   "on_screen_text": [
+    "5秒考えてみてください",
+    "5・4・3・2・1"
+   ],
+   "assets": [],
+   "notes": "問題シーンを隠さない下端だけのカウントダウン。"
+  },
+  {
+   "id": "q05b",
+   "on_screen_text": [
+    "正解の文字",
+    "正解選択肢を一字一句どおり表示",
+    "理由の要点"
+   ],
+   "assets": [],
+   "notes": "正解カードを緑で示し、下段に要点カード。正解パートなのでanswer_reveal。"
+  },
+  {
+   "id": "q05c",
+   "on_screen_text": [
+    "3つの誤答選択肢",
+    "各行で、どこが違うか"
+   ],
+   "assets": [],
+   "notes": "左に誤答カードと✕、右に行ごとの説明カード。"
+  },
+  {
+   "id": "q05d1",
+   "on_screen_text": [
+    "RAMとFirewall Managerの役割比較表",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのRAMとFirewall Managerの役割比較表、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "q05d2",
+   "on_screen_text": [
+    "OrganizationsとFirewall Managerの展開図",
+    "ナレーション行ごとの説明カード"
+   ],
+   "assets": [],
+   "notes": "左にHTML/CSSのOrganizationsとFirewall Managerの展開図、右に行ごとの説明カード。draw.ioは使わない。"
+  },
+  {
+   "id": "sum",
+   "on_screen_text": [
+    "Q1〜Q5の一行まとめ"
+   ],
+   "assets": [],
+   "notes": "5問の対応付けを大きな文字で復習。"
+  },
+  {
+   "id": "crd",
+   "on_screen_text": [
+    "VOICEVOX:ずんだもん",
+    "bgm_playlist.jsonの曲",
+    "Regu『START!!』"
+   ],
+   "assets": [],
+   "notes": "クレジット。"
+  }
+ ]
+}

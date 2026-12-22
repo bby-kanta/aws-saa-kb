@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #232F3E; }
+/*@common*/
+
+    .v-rail { padding: 30px 36px; display:flex; flex-direction:column; justify-content:center; }
+    .v-rail .rh { font-size: 28px; font-weight: 900; color:#B84E0B; margin-bottom:20px; }
+    .v-rail .rt { font-size: 31px; font-weight: 700; line-height:1.55; color:#232F3E; overflow-wrap:anywhere; }
+    .v-rail .rt b.o, .v-mini b.o { color:#D95F12; } .v-rail .rt b.r, .v-mini b.r { color:#C0392B; }
+    .v-rail .rt b.g, .v-mini b.g { color:#23724A; } .v-rail .rt b.b, .v-mini b.b { color:#2F6FB5; }
+    .v-note { position:absolute; font-size:27px; font-weight:800; color:#3B4B5F; line-height:1.4; }
+    .v-mini { position:absolute; background:#fff; border-radius:16px; padding:18px 24px; font-size:27px; font-weight:700; line-height:1.45; color:#232F3E; box-shadow:0 6px 18px rgba(35,47,62,.08); }
+    .v-big { position:absolute; font-size:52px; font-weight:900; color:#232F3E; line-height:1.35; }
+    .v-big .o { color:#B84E0B; } .v-big .r { color:#C0392B; } .v-big .g { color:#2E8B57; } .v-big .b { color:#2F6FB5; }
+    .v-lbl { position:absolute; font-size:24px; font-weight:800; color:#5A6B7F; white-space:nowrap; }
+    .v-scan { position:absolute; height:6px; width:1760px; background:#E8772E; border-radius:4px; transform-origin:0 50%; opacity:.8; }
+    .v-flowlbl { position:absolute; font-size:24px; font-weight:900; color:#B84E0B; white-space:nowrap; background:#fff; padding:0 8px; }
+    
+  </style>
+  <div id="root" data-composition-id="q03d1" data-width="1920" data-height="1080">
+    <svg class="k-svg" viewBox="0 0 1920 1080" style="z-index:3">
+{{>defs}}
+<path id="q03d1-e12" class="ln g" pathLength="1" d="M380 445 L760 445 L760 340 L800 340" marker-end="url(#q03d1-ag)" style="opacity:0;"/>
+<path id="q03d1-e13" class="ln o" pathLength="1" d="M905 395 L905 520" marker-end="url(#q03d1-ao)" style="opacity:0;"/>
+<path id="q03d1-e14" class="ln r dash" pathLength="1" d="M275 500 L275 760 L800 760" marker-end="url(#q03d1-ar)"/>
+    </svg>
+    <div id="q03d1-e1" class="k-chip dark" style="left:80px;top:96px">DNS Firewall</div>
+    <div id="q03d1-e2" class="v-title" style="left:409px;top:98px">すり抜けの経路</div>
+    <div id="q03d1-e3" class="v-scan" style="left:80px;top:150px"></div>
+    <div id="q03d1-e4" class="v-vpc" style="left:90px;top:190px;width:650px;height:630px"><span class="v-tag">VPC（10.0.0.0/16）</span></div>
+    <div id="q03d1-e5" class="v-sub" style="left:130px;top:300px;width:570px;height:430px"><span class="v-tag">プライベートサブネット</span></div>
+    <div id="q03d1-e6" class="k-box c-ec2" style="left:170px;top:390px;width:210px;height:110px;">EC2<small>aws_instance</small></div>
+    <div id="q03d1-e7" class="v-eni " style="left:388px;top:420px">ENI</div>
+    <div id="q03d1-e8" class="v-lbl" style="left:390px;top:485px;">ENI</div>
+    <div id="q03d1-e9" class="k-box c-ep" style="left:800px;top:285px;width:210px;height:110px;font-size:27px;">Route 53<br>Resolver<small>VPC +2</small></div>
+    <div id="q03d1-e10" class="k-box c-flow" style="left:800px;top:520px;width:210px;height:110px;font-size:27px;">DNS Firewall<small>ルールグループ</small></div>
+    <div id="q03d1-e11" class="k-box c-ghost" style="left:800px;top:710px;width:210px;height:92px;font-size:27px;">外部DNS<small>8.8.8.8</small></div>
+    <div id="q03d1-e15" class="v-flowlbl" style="left:330px;top:735px;">すり抜け：直接 UDP/TCP 53</div>
+    <div id="q03d1-e16" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 1</div><div class="rt">深掘りです。ここからは、なぜすり抜けが起きるのかを、DNSの基礎から順に見ていきます。</div></div>
+    <div id="q03d1-e17" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 2</div><div class="rt">まず、すり抜けの経路です。<b class="o">DNS Firewall</b>が見るのは、<b class="o">VPCの先頭に2を足したアドレス</b>、または169.254.169.253にある、<b class="b">Route 53 Resolver</b>を通る問い合わせだけです。</div></div>
+    <div id="q03d1-e18" class="k-card v-rail" style="left:1120px;top:180px;width:720px;height:720px"><div class="rh">ポイント 3</div><div class="rt">EC2が、<b class="r">8.8.8.8</b>へ直接問い合わせると、そのパケットは<b class="b">Route 53 Resolver</b>を通らずに、VPCの外へ出ていきます。<b class="o">DNS Firewall</b>からは見えないので、禁止ドメインのブロックをすり抜けます。</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+    const fi = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, IN, t);
+    const fa = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35 }, t);
+    const fo = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d }, t);
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const draw = (s, t, d = 0.5) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: d, ease: "power1.inOut" }, t); };
+    const camP = (r, W, H, iw, ih) => { const s = Math.min(W / r[2], H / r[3]); let x = (W - r[2] * s) / 2 - r[0] * s, y = (H - r[3] * s) / 2 - r[1] * s;
+      if (ih) { const sw = iw * s, sh = ih * s; x = sw > W ? Math.min(0, Math.max(W - sw, x)) : (W - sw) / 2; y = sh > H ? Math.min(0, Math.max(H - sh, y)) : (H - sh) / 2; }
+      return { x: x, y: y, scale: s }; };
+        fi("#q03d1-e1", 0.1);
+    fi("#q03d1-e2", 0.15);
+    fa("#q03d1-e3", 0.05);
+    tl.fromTo("#q03d1-e3", { scaleX: 0 }, { scaleX: 1, duration: {{@dur}} + 2.0, ease: "none" }, 0.05);
+    fi("#q03d1-e4", 0.3);
+    fi("#q03d1-e5", 0.45);
+    fi("#q03d1-e6", 0.6);
+    fi("#q03d1-e7", 0.7);
+    fi("#q03d1-e8", 0.75);
+    fi("#q03d1-e9", 0.8);
+    fi("#q03d1-e10", 0.95);
+    fi("#q03d1-e11", 1.05);
+    draw("#q03d1-e12", 0.9, 0.5);
+    draw("#q03d1-e13", 1.0, 0.5);
+    fa("#q03d1-e14", 1.15);
+    fi("#q03d1-e15", 1.25);
+    fi("#q03d1-e16", {{q03d1-01}});
+    fo("#q03d1-e16", {{q03d1-02}}-0.38);
+    fi("#q03d1-e17", {{q03d1-02}});
+    fo("#q03d1-e17", {{q03d1-03}}-0.38);
+    fi("#q03d1-e18", {{q03d1-03}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["q03d1"] = tl;
+  </script>
+</template>

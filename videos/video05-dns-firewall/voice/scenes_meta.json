@@ -1,0 +1,756 @@
+{
+ "title": "外向きのDNSはDNS Firewallで守る｜Route 53 Resolver DNS Firewallの許可リスト・すり抜け対策・一元管理の5問",
+ "total_est": 1898.2,
+ "scenes": [
+  {
+   "id": "ttl",
+   "title": "タイトル",
+   "chapter": "タイトル",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": false,
+   "est_start": 0.0,
+   "est_dur": 14.3,
+   "lines": [
+    "ttl-01"
+   ]
+  },
+  {
+   "id": "p01",
+   "title": "事前学習0：この動画で使う地図",
+   "chapter": "事前学習：Route 53 Resolver DNS Firewallの仕組み・許可リスト・適用範囲・使い分け",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 14.3,
+   "est_dur": 46.5,
+   "lines": [
+    "p01-01",
+    "p01-02",
+    "p01-03",
+    "p01-04"
+   ]
+  },
+  {
+   "id": "p02",
+   "title": "事前学習1：仕組みと主要リソース",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 60.8,
+   "est_dur": 66.1,
+   "lines": [
+    "p02-01",
+    "p02-02",
+    "p02-03",
+    "p02-04",
+    "p02-05",
+    "p02-06",
+    "p02-07"
+   ]
+  },
+  {
+   "id": "p03",
+   "title": "事前学習2：許可リスト方式とフェイルオープン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 126.9,
+   "est_dur": 38.6,
+   "lines": [
+    "p03-01",
+    "p03-02",
+    "p03-03",
+    "p03-04"
+   ]
+  },
+  {
+   "id": "p04",
+   "title": "事前学習3：適用範囲と複数アカウントへの展開",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 165.5,
+   "est_dur": 43.7,
+   "lines": [
+    "p04-01",
+    "p04-02",
+    "p04-03",
+    "p04-04"
+   ]
+  },
+  {
+   "id": "p05",
+   "title": "事前学習4：周辺サービスとの使い分け",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 209.2,
+   "est_dur": 43.4,
+   "lines": [
+    "p05-01",
+    "p05-02",
+    "p05-03",
+    "p05-04"
+   ]
+  },
+  {
+   "id": "p06",
+   "title": "事前学習：まとめ3行",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 252.6,
+   "est_dur": 43.1,
+   "lines": [
+    "p06-01",
+    "p06-02",
+    "p06-03",
+    "p06-04"
+   ]
+  },
+  {
+   "id": "brg",
+   "title": "橋渡し",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 295.7,
+   "est_dur": 3.9,
+   "lines": [
+    "brg-01"
+   ]
+  },
+  {
+   "id": "q01a",
+   "title": "Q1 問題文",
+   "chapter": "Q1：既知の悪意あるドメインへの名前解決をブロックする",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 299.6,
+   "est_dur": 75.0,
+   "lines": [
+    "q01a-01",
+    "q01a-02",
+    "q01a-03",
+    "q01a-04",
+    "q01a-05",
+    "q01a-06",
+    "q01a-07",
+    "q01a-08"
+   ]
+  },
+  {
+   "id": "q01t",
+   "title": "Q1 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 374.6,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q01b",
+   "title": "Q1 正解 B",
+   "chapter": "Q1 正解：B",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 379.6,
+   "est_dur": 21.5,
+   "lines": [
+    "q01b-01",
+    "q01b-02",
+    "q01b-03"
+   ]
+  },
+  {
+   "id": "q01c",
+   "title": "Q1 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 401.1,
+   "est_dur": 39.6,
+   "lines": [
+    "q01c-01",
+    "q01c-02",
+    "q01c-03",
+    "q01c-04"
+   ]
+  },
+  {
+   "id": "q01d1",
+   "title": "Q1 深掘り①：WAFとDNS Firewallの担当の違い",
+   "chapter": "Q1 深掘り：WAFとの担当の違い、マネージドドメインリスト、実務の構成",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 440.7,
+   "est_dur": 48.8,
+   "lines": [
+    "q01d1-01",
+    "q01d1-02",
+    "q01d1-03",
+    "q01d1-04",
+    "q01d1-05"
+   ]
+  },
+  {
+   "id": "q01d2",
+   "title": "Q1 深掘り②：AWSマネージドドメインリストと独自のドメインリスト",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 489.5,
+   "est_dur": 34.6,
+   "lines": [
+    "q01d2-01",
+    "q01d2-02",
+    "q01d2-03",
+    "q01d2-04"
+   ]
+  },
+  {
+   "id": "q01d3",
+   "title": "Q1 深掘り③：実務では、こんな構成になることが多いです",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 524.1,
+   "est_dur": 47.1,
+   "lines": [
+    "q01d3-01",
+    "q01d3-02",
+    "q01d3-03",
+    "q01d3-04"
+   ]
+  },
+  {
+   "id": "q02a",
+   "title": "Q2 問題文",
+   "chapter": "Q2：承認済みドメイン以外の名前解決をすべて拒否する",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 571.2,
+   "est_dur": 67.1,
+   "lines": [
+    "q02a-01",
+    "q02a-02",
+    "q02a-03",
+    "q02a-04",
+    "q02a-05",
+    "q02a-06",
+    "q02a-07",
+    "q02a-08"
+   ]
+  },
+  {
+   "id": "q02t",
+   "title": "Q2 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 638.3,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q02b",
+   "title": "Q2 正解 D",
+   "chapter": "Q2 正解：D",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 643.3,
+   "est_dur": 18.9,
+   "lines": [
+    "q02b-01",
+    "q02b-02",
+    "q02b-03"
+   ]
+  },
+  {
+   "id": "q02c",
+   "title": "Q2 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 662.2,
+   "est_dur": 37.5,
+   "lines": [
+    "q02c-01",
+    "q02c-02",
+    "q02c-03",
+    "q02c-04"
+   ]
+  },
+  {
+   "id": "q02d1",
+   "title": "Q2 深掘り①：優先度の順番を、AとDで比べる",
+   "chapter": "Q2 深掘り：優先度の順番、既定は許可、DNSトンネリング対策",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 699.7,
+   "est_dur": 41.9,
+   "lines": [
+    "q02d1-01",
+    "q02d1-02",
+    "q02d1-03",
+    "q02d1-04"
+   ]
+  },
+  {
+   "id": "q02d2",
+   "title": "Q2 深掘り②：既定は許可なので、末尾にBLOCKが要る",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 741.6,
+   "est_dur": 31.9,
+   "lines": [
+    "q02d2-01",
+    "q02d2-02",
+    "q02d2-03"
+   ]
+  },
+  {
+   "id": "q02d3",
+   "title": "Q2 深掘り③：実際の会社だと：DNSトンネリングによるデータ持ち出しを防ぐ",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 773.5,
+   "est_dur": 24.4,
+   "lines": [
+    "q02d3-01",
+    "q02d3-02",
+    "q02d3-03"
+   ]
+  },
+  {
+   "id": "q03a",
+   "title": "Q3 問題文",
+   "chapter": "Q3：外部DNSへの直接問い合わせによるすり抜けを防ぐ",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 797.9,
+   "est_dur": 76.3,
+   "lines": [
+    "q03a-01",
+    "q03a-02",
+    "q03a-03",
+    "q03a-04",
+    "q03a-05",
+    "q03a-06",
+    "q03a-07",
+    "q03a-08"
+   ]
+  },
+  {
+   "id": "q03t",
+   "title": "Q3 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 874.2,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q03b",
+   "title": "Q3 正解 A",
+   "chapter": "Q3 正解：A",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 879.2,
+   "est_dur": 25.7,
+   "lines": [
+    "q03b-01",
+    "q03b-02",
+    "q03b-03"
+   ]
+  },
+  {
+   "id": "q03c",
+   "title": "Q3 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 904.9,
+   "est_dur": 47.6,
+   "lines": [
+    "q03c-01",
+    "q03c-02",
+    "q03c-03",
+    "q03c-04"
+   ]
+  },
+  {
+   "id": "q03d1",
+   "title": "Q3 深掘り①：すり抜けの経路",
+   "chapter": "Q3 深掘り：すり抜けの経路、DNSの基礎、対策、実務の構成",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 952.5,
+   "est_dur": 36.6,
+   "lines": [
+    "q03d1-01",
+    "q03d1-02",
+    "q03d1-03"
+   ]
+  },
+  {
+   "id": "q03d2",
+   "title": "Q3 深掘り②：サブネットの予約IPと、VPCの先頭に2を足したアドレス",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 989.1,
+   "est_dur": 60.1,
+   "lines": [
+    "q03d2-01",
+    "q03d2-02",
+    "q03d2-03",
+    "q03d2-04"
+   ]
+  },
+  {
+   "id": "q03d3",
+   "title": "Q3 深掘り③：ポート番号と、TCPとUDPの違い",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1049.2,
+   "est_dur": 88.5,
+   "lines": [
+    "q03d3-01",
+    "q03d3-02",
+    "q03d3-03",
+    "q03d3-04",
+    "q03d3-05",
+    "q03d3-06",
+    "q03d3-07"
+   ]
+  },
+  {
+   "id": "q03d4",
+   "title": "Q3 深掘り④：DHCPと、/etc/resolv.conf",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1137.7,
+   "est_dur": 64.2,
+   "lines": [
+    "q03d4-01",
+    "q03d4-02",
+    "q03d4-03",
+    "q03d4-04"
+   ]
+  },
+  {
+   "id": "q03d5",
+   "title": "Q3 深掘り⑤：DHCPオプションセットは、インスタンスの中の設定までは縛らない",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1201.9,
+   "est_dur": 86.5,
+   "lines": [
+    "q03d5-01",
+    "q03d5-02",
+    "q03d5-03",
+    "q03d5-04",
+    "q03d5-05"
+   ]
+  },
+  {
+   "id": "q03d6",
+   "title": "Q3 深掘り⑥：対策：NACLは拒否を書き、SGは許可に含めない",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1288.4,
+   "est_dur": 52.0,
+   "lines": [
+    "q03d6-01",
+    "q03d6-02",
+    "q03d6-03",
+    "q03d6-04"
+   ]
+  },
+  {
+   "id": "q03d7",
+   "title": "Q3 深掘り⑦：補足：DNS over HTTPS",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1340.4,
+   "est_dur": 30.0,
+   "lines": [
+    "q03d7-01",
+    "q03d7-02"
+   ]
+  },
+  {
+   "id": "q03d8",
+   "title": "Q3 深掘り⑧：実務では、こんな構成になることが多いです",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1370.4,
+   "est_dur": 63.8,
+   "lines": [
+    "q03d8-01",
+    "q03d8-02",
+    "q03d8-03",
+    "q03d8-04",
+    "q03d8-05",
+    "q03d8-06"
+   ]
+  },
+  {
+   "id": "q04a",
+   "title": "Q4 問題文",
+   "chapter": "Q4：DNS Firewallの障害時も名前解決を続ける",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1434.2,
+   "est_dur": 59.2,
+   "lines": [
+    "q04a-01",
+    "q04a-02",
+    "q04a-03",
+    "q04a-04",
+    "q04a-05",
+    "q04a-06",
+    "q04a-07"
+   ]
+  },
+  {
+   "id": "q04t",
+   "title": "Q4 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 1493.4,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q04b",
+   "title": "Q4 正解 C",
+   "chapter": "Q4 正解：C",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1498.4,
+   "est_dur": 18.5,
+   "lines": [
+    "q04b-01",
+    "q04b-02",
+    "q04b-03"
+   ]
+  },
+  {
+   "id": "q04c",
+   "title": "Q4 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1516.9,
+   "est_dur": 33.5,
+   "lines": [
+    "q04c-01",
+    "q04c-02",
+    "q04c-03",
+    "q04c-04"
+   ]
+  },
+  {
+   "id": "q04d1",
+   "title": "Q4 深掘り①：既定はフェイル、クローズ",
+   "chapter": "Q4 深掘り：フェイルクローズとフェイルオープン、使い分け",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1550.4,
+   "est_dur": 33.4,
+   "lines": [
+    "q04d1-01",
+    "q04d1-02",
+    "q04d1-03"
+   ]
+  },
+  {
+   "id": "q04d2",
+   "title": "Q4 深掘り②：実際の会社だと：可用性と機密性で使い分ける",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1583.8,
+   "est_dur": 23.5,
+   "lines": [
+    "q04d2-01",
+    "q04d2-02"
+   ]
+  },
+  {
+   "id": "q05a",
+   "title": "Q5 問題文",
+   "chapter": "Q5：Organizations全体にDNS Firewallを自動適用する",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1607.3,
+   "est_dur": 78.4,
+   "lines": [
+    "q05a-01",
+    "q05a-02",
+    "q05a-03",
+    "q05a-04",
+    "q05a-05",
+    "q05a-06",
+    "q05a-07",
+    "q05a-08"
+   ]
+  },
+  {
+   "id": "q05t",
+   "title": "Q5 カウントダウン",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 5.0,
+   "chrome": true,
+   "est_start": 1685.7,
+   "est_dur": 5.0,
+   "lines": []
+  },
+  {
+   "id": "q05b",
+   "title": "Q5 正解 B",
+   "chapter": "Q5 正解：B",
+   "answer_reveal": true,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1690.7,
+   "est_dur": 22.7,
+   "lines": [
+    "q05b-01",
+    "q05b-02",
+    "q05b-03"
+   ]
+  },
+  {
+   "id": "q05c",
+   "title": "Q5 陥りやすいポイント",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1713.4,
+   "est_dur": 39.9,
+   "lines": [
+    "q05c-01",
+    "q05c-02",
+    "q05c-03",
+    "q05c-04"
+   ]
+  },
+  {
+   "id": "q05d1",
+   "title": "Q5 深掘り①：RAMとFirewall Managerの役割の違い",
+   "chapter": "Q5 深掘り：RAMとFirewall Managerの違い、実務での一元適用",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1753.3,
+   "est_dur": 44.5,
+   "lines": [
+    "q05d1-01",
+    "q05d1-02",
+    "q05d1-03",
+    "q05d1-04"
+   ]
+  },
+  {
+   "id": "q05d2",
+   "title": "Q5 深掘り②：実際の会社だと：セキュリティ管理アカウントから全VPCへ",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1797.8,
+   "est_dur": 28.0,
+   "lines": [
+    "q05d2-01",
+    "q05d2-02",
+    "q05d2-03"
+   ]
+  },
+  {
+   "id": "sum",
+   "title": "まとめ",
+   "chapter": "まとめ",
+   "answer_reveal": false,
+   "fixed": null,
+   "chrome": true,
+   "est_start": 1825.8,
+   "est_dur": 62.4,
+   "lines": [
+    "sum-01",
+    "sum-02",
+    "sum-03",
+    "sum-04",
+    "sum-05",
+    "sum-06",
+    "sum-07"
+   ]
+  },
+  {
+   "id": "crd",
+   "title": "クレジット",
+   "chapter": null,
+   "answer_reveal": false,
+   "fixed": 10.0,
+   "chrome": false,
+   "est_start": 1888.2,
+   "est_dur": 10.0,
+   "lines": []
+  }
+ ]
+}
