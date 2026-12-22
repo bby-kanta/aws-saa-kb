@@ -20,6 +20,18 @@ domain: ネットワークセキュリティ
 
 共通基盤アカウントに Transit Gateway を置き、RAM（リソース共有）で dev / 本番アカウントの VPC を接続します。本社との VPN / Direct Connect も Transit Gateway に集約します。
 
+## 勘太さんの質問と回答
+
+### VPN の ECMP で帯域を増やす（Set 33 Q7）（2026-12-22）
+
+![Transit Gateway 終端の Site-to-Site VPN と ECMP](../diagrams/set33-q7-tgw-vpn-ecmp.drawio.svg)
+
+- aws_ec2_transit_gateway（Transit Gateway）に aws_vpn_connection（VPN 接続）を接続し、vpn_ecmp_support（VPN の ECMP サポート）を `enable` にして BGP の動的ルーティングを使うと、複数のトンネルに通信を分けて流せます。VPN 接続2本でトンネルは4本、理論上は約 5 Gbps です。1フローは約 1.25 Gbps が上限のままです。
+- aws_vpn_gateway（仮想プライベートゲートウェイ）に接続した VPN では ECMP は使えません。詳しい比較は [Site-to-Site VPN](site-to-site-vpn.md) の「Set 33 Q7：VPN の帯域を 1.25 Gbps より増やすには（Transit Gateway と ECMP）（2026-12-22）」を参照してください。
+- Transit Gateway と VPC は aws_ec2_transit_gateway_vpc_attachment（TGW の VPC アタッチメント）でつなぎます。アタッチメントを作ると、指定したサブネット（アベイラビリティーゾーンごとに1つ）に ENI が作られ、VPC と Transit Gateway のあいだの通信はこの ENI を通ります。
+- 実際の会社だと：共通基盤アカウントの Transit Gateway に本社との VPN 接続を2本つなぎ、dev と本番の VPC をそれぞれ aws_ec2_transit_gateway_vpc_attachment（TGW の VPC アタッチメント）で接続して、本社からの通信を複数のトンネルに分けて流します。
+- 根拠：https://docs.aws.amazon.com/vpn/latest/s2svpn/scaling-vpn-bandwidth.html 、https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html
+
 ## 出題履歴
 
 <!-- AUTO:history:start -->
@@ -37,7 +49,8 @@ domain: ネットワークセキュリティ
   - ![アプライアンスモードなし（事前学習）](../diagrams/set32-pre-tgw-inspection-no-appliance-mode.drawio.svg)
   - ![アプライアンスモードあり（事前学習）](../diagrams/set32-pre-tgw-inspection-appliance-mode.drawio.svg)
   - 解説は [Gateway Load Balancer と検査用 VPC](gateway-load-balancer.md) の「図」を参照
-- 作るなら：Transit Gateway を中心に、各アカウントの VPC・本社の VPN（ECMP の複数トンネル）・DX をつないだ図
+- ![Transit Gateway 終端の Site-to-Site VPN と ECMP：2本の VPN 接続、合計4本のトンネルへ分散する構成](../diagrams/set33-q7-tgw-vpn-ecmp.drawio.svg)
+  - 解説は「勘太さんの質問と回答」の「VPN の ECMP で帯域を増やす（Set 33 Q7）」を参照
 
 ## 関連トピック
 
