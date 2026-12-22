@@ -5,7 +5,7 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-22 22:57 JST（`export_kb.py`）_
+_自動生成: 2026-12-23 00:50 JST（`export_kb.py`）_
 
 - 全体の正答率: **67.4%**（97/144 問）
 - 問題数 149、レッスン 31 回、セット 34 個
@@ -73,8 +73,6 @@ _期日順。全件は [data/due.json](data/due.json)。_
 
 | 期日 | 状態 | トピック | 論点 | 出題元 |
 |---|---|---|---|---|
-| 2026-12-22 | 予定 | [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](topics/cloudfront-origin-protection.md)、[S3 バケットポリシーと経路の制限](topics/s3-bucket-policy.md) | CloudFront 経由だけで S3 を読ませる（オリジンアクセスコントロールとバケットポリシー） | [Set 29 Q1](sets/2026-12-07-set29.md) |
-| 2026-12-22 | 予定 | [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](topics/cloudfront-origin-protection.md) | 国単位で配信を止める（CloudFront の地理的制限と price_class の違い） | [Set 29 Q4](sets/2026-12-07-set29.md) |
 | 2026-12-23 | 予定 | [Transit Gateway](topics/transit-gateway.md)、[Site-to-Site VPN](topics/site-to-site-vpn.md) | Transit Gateway と VPN の ECMP | [Set 33 Q7](sets/2026-12-18-set33.md) |
 | 2026-12-23 | 予定 | [Route 53 Resolver DNS Firewall（外向き DNS 名前解決のフィルタリング）](topics/route53-dns-firewall.md)、[Route 53 Resolver（ハイブリッド DNS）](topics/route53-resolver.md) | Route 53 Resolver DNS Firewall の適用範囲と外部 DNS への直接問い合わせ対策 | [Set 33 Q3](sets/2026-12-18-set33.md) |
 | 2026-12-24 | 予定 | [セキュリティ検出・一元管理サービス（GuardDuty・Inspector・Macie・Security Hub・Detective・Firewall Manager）](topics/security-detection-services.md) | 既知の脆弱性（CVE）の継続スキャン（Inspector） | [Set 30 Q2](sets/2026-12-08-set30.md) |
@@ -85,8 +83,10 @@ _期日順。全件は [data/due.json](data/due.json)。_
 | 2026-12-27 | 予定 | [AWS Client VPN（在宅の社員の PC から VPC に接続する）](topics/client-vpn.md) | 在宅の社員の PC から VPC に入る（Client VPN と Okta の SAML 連携） | [Set 31 Q1](sets/2026-12-10-set31.md) |
 | 2026-12-27 | 予定 | [AWS Client VPN（在宅の社員の PC から VPC に接続する）](topics/client-vpn.md) | VPN を通す通信を VPC 宛てだけにする（split_tunnel） | [Set 31 Q3](sets/2026-12-10-set31.md) |
 | 2027-01-01 | 予定 | [Gateway Load Balancer と検査用 VPC（GWLB エンドポイント・アプライアンスモード）](topics/gateway-load-balancer.md) | ベンダー製アプライアンスを冗長化して全通信を検査する（Gateway Load Balancer と GWLB エンドポイント） | [Set 32 Q1](sets/2026-12-13-set32.md) |
+| 2027-01-01 | 予定 | [AWS Network Firewall](topics/network-firewall.md)、[Gateway Load Balancer と検査用 VPC（GWLB エンドポイント・アプライアンスモード）](topics/gateway-load-balancer.md) | 運用を増やさずに外向きの通信をドメインと攻撃パターンで制限する（Network Firewall と GWLB の使い分け） | [Set 32 Q4](sets/2026-12-13-set32.md) |
+| 2027-01-01 | 予定 | [Gateway Load Balancer と検査用 VPC（GWLB エンドポイント・アプライアンスモード）](topics/gateway-load-balancer.md)、[AWS PrivateLink（エンドポイントサービス）](topics/privatelink.md) | 別アカウントの VPC から検査用アプライアンスを使う（GWLB のエンドポイントサービスと allowed_principals） | [Set 32 Q5](sets/2026-12-13-set32.md) |
 
-期日を過ぎた復習: 100 問（古い順の内訳は data/due.json）
+期日を過ぎた復習: 102 問（古い順の内訳は data/due.json）
 <!-- AUTO:due:end -->
 
 ## 分野ごとのトピック一覧
@@ -169,6 +169,10 @@ _期日順。全件は [data/due.json](data/due.json)。_
 ### ストレージ
 
 - [Amazon EFS](topics/efs.md) — 50.0%（1/2） ⚠️苦手
+
+### コンピューティング
+
+- [ECS と EKS（Kubernetes）の違い](topics/ecs-vs-eks.md) — 回答なし
 
 ### 配信・データ取り込み
 

@@ -113,4 +113,4 @@ terraform apply は、lambda:CreateFunction のように role にロールの AR
 - [IAM ロールとインスタンスプロファイル](iam-roles.md)：ロールを EC2 や Lambda に渡すときの権限
 - [権限境界（Permissions Boundary）](permissions-boundary.md)：PassRole と権限境界で権限の昇格を防ぐ
 
-
+- [ECS と EKS（Kubernetes）の違い](ecs-vs-eks.md)：ECS のタスクロール・タスク実行ロールを ECS に渡すときにも iam:PassRole が必要
