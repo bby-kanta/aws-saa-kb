@@ -31,11 +31,11 @@ domain: ネットワークセキュリティ
 <!-- AUTO:history:start -->
 | 日付 | 問題 | 論点 | 結果 |
 |---|---|---|---|
-| 2026-12-18 | [Set 33 Q1](../sets/2026-12-18-set33.md) | Route 53 Resolver DNS Firewall（AWS マネージドドメインリストによる悪意あるドメインの遮断） | 未回答 |
-| 2026-12-18 | [Set 33 Q2](../sets/2026-12-18-set33.md) | Route 53 Resolver DNS Firewall（許可リスト方式と優先度の設定） | 未回答 |
-| 2026-12-18 | [Set 33 Q3](../sets/2026-12-18-set33.md) | Route 53 Resolver DNS Firewall の適用範囲と外部 DNS への直接問い合わせ対策 | 未回答 |
-| 2026-12-18 | [Set 33 Q4](../sets/2026-12-18-set33.md) | Route 53 Resolver DNS Firewall のフェイルオープン／フェイルクローズ設定 | 未回答 |
-| 2026-12-18 | [Set 33 Q5](../sets/2026-12-18-set33.md) | AWS Organizations 全体での DNS ファイアウォールの一元適用（Firewall Manager） | 未回答 |
+| 2026-12-18 | [Set 33 Q1](../sets/2026-12-18-set33.md) | Route 53 Resolver DNS Firewall（AWS マネージドドメインリストによる悪意あるドメインの遮断） | ⭕ |
+| 2026-12-18 | [Set 33 Q2](../sets/2026-12-18-set33.md) | Route 53 Resolver DNS Firewall（許可リスト方式と優先度の設定） | ⭕ |
+| 2026-12-18 | [Set 33 Q3](../sets/2026-12-18-set33.md) | Route 53 Resolver DNS Firewall の適用範囲と外部 DNS への直接問い合わせ対策 | ❌（D→A） |
+| 2026-12-18 | [Set 33 Q4](../sets/2026-12-18-set33.md) | Route 53 Resolver DNS Firewall のフェイルオープン／フェイルクローズ設定 | ⭕ |
+| 2026-12-18 | [Set 33 Q5](../sets/2026-12-18-set33.md) | AWS Organizations 全体での DNS ファイアウォールの一元適用（Firewall Manager） | ⭕ |
 <!-- AUTO:history:end -->
 
 ## 図

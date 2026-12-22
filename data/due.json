@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21 09:46 JST",
- "today": "2026-12-21",
+ "generated_at": "2026-12-22 17:30 JST",
+ "today": "2026-12-22",
  "note": "due（期日）順。overdue=true は期日を過ぎた復習。set_id/no はその問題が最後に出たセットと問題番号。",
  "items": [
   {
@@ -351,37 +351,6 @@
    "streak": 1
   },
   {
-   "due": "2026-12-02",
-   "overdue": true,
-   "question_id": 101,
-   "set_id": 33,
-   "no": 6,
-   "set_file": "sets/2026-12-18-set33.md",
-   "topics": [
-    "direct-connect"
-   ],
-   "domain": "ネットワークセキュリティ",
-   "point": "Direct Connect gateway",
-   "interval_days": 1,
-   "streak": 0
-  },
-  {
-   "due": "2026-12-02",
-   "overdue": true,
-   "question_id": 103,
-   "set_id": 33,
-   "no": 7,
-   "set_file": "sets/2026-12-18-set33.md",
-   "topics": [
-    "transit-gateway",
-    "site-to-site-vpn"
-   ],
-   "domain": "ネットワークセキュリティ",
-   "point": "Transit Gateway と VPN の ECMP",
-   "interval_days": 1,
-   "streak": 0
-  },
-  {
    "due": "2026-12-03",
    "overdue": true,
    "question_id": 42,
@@ -425,22 +394,6 @@
    "point": "AZ 障害を見込んだ台数設計",
    "interval_days": 14,
    "streak": 1
-  },
-  {
-   "due": "2026-12-04",
-   "overdue": true,
-   "question_id": 106,
-   "set_id": 33,
-   "no": 8,
-   "set_file": "sets/2026-12-18-set33.md",
-   "topics": [
-    "vpc-endpoints",
-    "privatelink"
-   ],
-   "domain": "ネットワークセキュリティ",
-   "point": "インターフェイス型エンドポイントのセキュリティグループとプライベート DNS",
-   "interval_days": 1,
-   "streak": 0
   },
   {
    "due": "2026-12-05",
@@ -1482,7 +1435,7 @@
   },
   {
    "due": "2026-12-21",
-   "overdue": false,
+   "overdue": true,
    "question_id": 91,
    "set_id": 32,
    "no": 6,
@@ -1497,7 +1450,7 @@
   },
   {
    "due": "2026-12-21",
-   "overdue": false,
+   "overdue": true,
    "question_id": 96,
    "set_id": 32,
    "no": 7,
@@ -1512,7 +1465,7 @@
   },
   {
    "due": "2026-12-21",
-   "overdue": false,
+   "overdue": true,
    "question_id": 97,
    "set_id": 32,
    "no": 8,
@@ -1528,7 +1481,7 @@
   },
   {
    "due": "2026-12-21",
-   "overdue": false,
+   "overdue": true,
    "question_id": 117,
    "set_id": 28,
    "no": 1,
@@ -1544,7 +1497,7 @@
   },
   {
    "due": "2026-12-21",
-   "overdue": false,
+   "overdue": true,
    "question_id": 118,
    "set_id": 28,
    "no": 2,
@@ -1560,7 +1513,7 @@
   },
   {
    "due": "2026-12-21",
-   "overdue": false,
+   "overdue": true,
    "question_id": 119,
    "set_id": 28,
    "no": 3,
@@ -1603,6 +1556,38 @@
    "point": "国単位で配信を止める（CloudFront の地理的制限と price_class の違い）",
    "interval_days": 14,
    "streak": 1
+  },
+  {
+   "due": "2026-12-23",
+   "overdue": false,
+   "question_id": 103,
+   "set_id": 33,
+   "no": 7,
+   "set_file": "sets/2026-12-18-set33.md",
+   "topics": [
+    "transit-gateway",
+    "site-to-site-vpn"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Transit Gateway と VPN の ECMP",
+   "interval_days": 1,
+   "streak": 0
+  },
+  {
+   "due": "2026-12-23",
+   "overdue": false,
+   "question_id": 142,
+   "set_id": 33,
+   "no": 3,
+   "set_file": "sets/2026-12-18-set33.md",
+   "topics": [
+    "route53-dns-firewall",
+    "route53-resolver"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Route 53 Resolver DNS Firewall の適用範囲と外部 DNS への直接問い合わせ対策",
+   "interval_days": 1,
+   "streak": 0
   },
   {
    "due": "2026-12-24",
@@ -1648,6 +1633,37 @@
    "domain": "ネットワークセキュリティ",
    "point": "組織全体への WAF ルールの強制（Firewall Manager）",
    "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-25",
+   "overdue": false,
+   "question_id": 101,
+   "set_id": 33,
+   "no": 6,
+   "set_file": "sets/2026-12-18-set33.md",
+   "topics": [
+    "direct-connect"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Direct Connect gateway",
+   "interval_days": 3,
+   "streak": 1
+  },
+  {
+   "due": "2026-12-25",
+   "overdue": false,
+   "question_id": 106,
+   "set_id": 33,
+   "no": 8,
+   "set_file": "sets/2026-12-18-set33.md",
+   "topics": [
+    "vpc-endpoints",
+    "privatelink"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "インターフェイス型エンドポイントのセキュリティグループとプライベート DNS",
+   "interval_days": 3,
    "streak": 1
   },
   {
@@ -1724,6 +1740,67 @@
    ],
    "domain": "ネットワークセキュリティ",
    "point": "別アカウントの VPC から検査用アプライアンスを使う（GWLB のエンドポイントサービスと allowed_principals）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2027-01-05",
+   "overdue": false,
+   "question_id": 140,
+   "set_id": 33,
+   "no": 1,
+   "set_file": "sets/2026-12-18-set33.md",
+   "topics": [
+    "route53-dns-firewall"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Route 53 Resolver DNS Firewall（AWS マネージドドメインリストによる悪意あるドメインの遮断）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2027-01-05",
+   "overdue": false,
+   "question_id": 141,
+   "set_id": 33,
+   "no": 2,
+   "set_file": "sets/2026-12-18-set33.md",
+   "topics": [
+    "route53-dns-firewall"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Route 53 Resolver DNS Firewall（許可リスト方式と優先度の設定）",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2027-01-05",
+   "overdue": false,
+   "question_id": 143,
+   "set_id": 33,
+   "no": 4,
+   "set_file": "sets/2026-12-18-set33.md",
+   "topics": [
+    "route53-dns-firewall"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "Route 53 Resolver DNS Firewall のフェイルオープン／フェイルクローズ設定",
+   "interval_days": 14,
+   "streak": 1
+  },
+  {
+   "due": "2027-01-05",
+   "overdue": false,
+   "question_id": 144,
+   "set_id": 33,
+   "no": 5,
+   "set_file": "sets/2026-12-18-set33.md",
+   "topics": [
+    "route53-dns-firewall",
+    "security-detection-services"
+   ],
+   "domain": "ネットワークセキュリティ",
+   "point": "AWS Organizations 全体での DNS ファイアウォールの一元適用（Firewall Manager）",
    "interval_days": 14,
    "streak": 1
   }

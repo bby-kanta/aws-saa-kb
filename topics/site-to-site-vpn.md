@@ -32,7 +32,7 @@ domain: ネットワークセキュリティ
 | 2026-11-30 | [Set 24 Q4](../sets/2026-11-30-set24.md) | VPN の経路伝播 | ⭕ |
 | 2026-11-30 | [Set 24 Q5](../sets/2026-11-30-set24.md) | Transit Gateway と VPN の ECMP | ❌（不明→C） |
 | 2026-12-03 | [Set 26 Q2](../sets/2026-12-03-set26.md) | VPC から社内ドメインを引く（アウトバウンドエンドポイントと転送ルール） | ❌（未回答→A） |
-| 2026-12-18 | [Set 33 Q7](../sets/2026-12-18-set33.md) | Transit Gateway と VPN の ECMP | 未回答 |
+| 2026-12-18 | [Set 33 Q7](../sets/2026-12-18-set33.md) | Transit Gateway と VPN の ECMP | ❌（A→C） |
 <!-- AUTO:history:end -->
 
 ## 図

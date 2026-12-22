@@ -39,7 +39,7 @@ Organizations の中にセキュリティ用のアカウントを 1 つ作り、
 | 2026-12-08 | [Set 30 Q3](../sets/2026-12-08-set30.md) | S3 の中の個人情報の洗い出し（Macie） | ❌（未回答→D） |
 | 2026-12-08 | [Set 30 Q4](../sets/2026-12-08-set30.md) | 検出結果と設定チェックの一元管理（Security Hub） | ⭕ |
 | 2026-12-08 | [Set 30 Q5](../sets/2026-12-08-set30.md) | 組織全体への WAF ルールの強制（Firewall Manager） | ⭕ |
-| 2026-12-18 | [Set 33 Q5](../sets/2026-12-18-set33.md) | AWS Organizations 全体での DNS ファイアウォールの一元適用（Firewall Manager） | 未回答 |
+| 2026-12-18 | [Set 33 Q5](../sets/2026-12-18-set33.md) | AWS Organizations 全体での DNS ファイアウォールの一元適用（Firewall Manager） | ⭕ |
 <!-- AUTO:history:end -->
 
 ## 図
