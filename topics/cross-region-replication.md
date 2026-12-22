@@ -31,6 +31,7 @@ domain: 高可用性・災害対策
 | 2026-11-19 | [Set 15 Q3](../sets/2026-11-19-set15.md) | Aurora Global Database | ⭕ |
 | 2026-11-19 | [Set 15 Q4](../sets/2026-11-19-set15.md) | DynamoDB グローバルテーブル | ⭕ |
 | 2026-11-21 | [Set 17 Q3](../sets/2026-11-21-set17.md) | クロスリージョンリードレプリカ | ⭕ |
+| 2026-12-22 | [Set 34 Q5](../sets/2026-12-22-set34.md) | マルチリージョンキー | 未回答 |
 <!-- AUTO:history:end -->
 
 ## 図
@@ -44,3 +45,4 @@ domain: 高可用性・災害対策
 - [DR 戦略と RTO・RPO](dr-strategies.md)：パイロットライト・マルチサイトの DB 複製
 - [Aurora の高可用性と RDS Proxy](aurora-ha.md)：Aurora グローバルデータベース
 - [AWS Direct Connect](direct-connect.md)：DX ゲートウェイで複数リージョンにつなぐ
+- [AWS KMS（キー・キーポリシー・エンベロープ暗号化）](kms.md)：リージョンをまたぐ暗号化データの復号（マルチリージョンキー）

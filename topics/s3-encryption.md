@@ -75,3 +75,4 @@ Q5。OAI では SSE-KMS のバケットを読めない理由、OAC に切り替�
 - [S3 バケットポリシーと経路の制限](s3-bucket-policy.md)：チェック①の S3 側の権限
 - [CloudFront のオリジン保護とアクセス制限（OAC・署名付き URL / Cookie・地理的制限）](cloudfront-origin-protection.md)：OAI は SSE-KMS 非対応、OAC ならキーポリシーで kms:Decrypt を許可できる
 - [AWS CloudTrail（API の操作履歴）](cloudtrail.md)：KMS の Decrypt の記録（誰が・いつ・どの鍵）
+- [AWS KMS（キー・キーポリシー・エンベロープ暗号化）](kms.md)：KMS キーの種類・キーポリシー・ローテーション

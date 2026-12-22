@@ -5,11 +5,11 @@ AI はまず [AGENTS.md](AGENTS.md) を読みます。出題ルールは [rules/
 ## 現状サマリー
 
 <!-- AUTO:summary:start -->
-_自動生成: 2026-12-22 17:30 JST（`export_kb.py`）_
+_自動生成: 2026-12-22 22:57 JST（`export_kb.py`）_
 
 - 全体の正答率: **67.4%**（97/144 問）
-- 問題数 144、レッスン 30 回、セット 33 個
-- 未回答のセット: なし
+- 問題数 149、レッスン 31 回、セット 34 個
+- 未回答のセット: [Set 34](sets/2026-12-22-set34.md)
 
 ### 分野ごとの正答率
 
@@ -139,6 +139,7 @@ _期日順。全件は [data/due.json](data/due.json)。_
 
 ### データ保護・暗号化
 
+- [AWS KMS（キー・キーポリシー・エンベロープ暗号化）](topics/kms.md) — 回答なし
 - [S3 の暗号化（SSE-S3 と SSE-KMS）](topics/s3-encryption.md) — 回答なし
 - [AWS Secrets Manager](topics/secrets-manager.md) — 100.0%（1/1）
 

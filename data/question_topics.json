@@ -466,5 +466,21 @@
     "route53-dns-firewall",
     "security-detection-services"
   ],
+  "145": [
+    "kms"
+  ],
+  "146": [
+    "kms"
+  ],
+  "147": [
+    "kms"
+  ],
+  "148": [
+    "kms"
+  ],
+  "149": [
+    "kms",
+    "cross-region-replication"
+  ],
   "_note": "問題 ID → topics/ のスラッグ。新しい問題を作ったら必ず追記する。"
 }
