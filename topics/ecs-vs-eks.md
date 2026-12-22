@@ -42,6 +42,17 @@ domain: コンピューティング
 | 追加部品 | IAM タスクロール・ALB 連携が組み込み | AWS Load Balancer Controller などを自分で入れる |
 | 動かす場所 | EC2 / Fargate | EC2 / Fargate |
 
+### メリット・デメリット（トレードオフ）
+
+まとめると、ECS は簡単に使えますが AWS でしか使えず、EKS は自由度が高くほかの環境にも持ち運べますが、手間とお金がかかります。
+
+| | ECS | EKS |
+|---|---|---|
+| メリット | 管理部分（コントロールプレーン）が無料で、覚える概念が少ない。Kubernetes のバージョンアップがない。IAM のタスクロール、ALB、CloudWatch Logs、Secrets Manager との連携を、タスク定義に数行書くだけで設定できる | Kubernetes の YAML や知識を、オンプレミスやほかのクラウドにも持ち運べる。Helm、Argo CD、Karpenter、Istio などの周辺ツールが使える。1つのクラスターに多数のチーム・サービスを載せ、細かく制御できる |
+| デメリット | AWS の外では動かないので、ほかのクラウドやオンプレミスへ移すときは作り直しになる。独自のスケジューリングや Operator のような細かい制御は限られる。周辺ツールは Kubernetes より少ない | 管理部分の料金がクラスター1つにつき月 $73 ほど（$0.10/時間）かかる。標準サポート（バージョンごとに約14か月）が終わる前にバージョンアップが必要で、終わると拡張サポートの $0.60/時間（月 $430 ほど）になる。IRSA（IAM Roles for Service Accounts）や、AWS Load Balancer Controller・VPC CNI などの追加部品を管理する。IAM と Kubernetes の RBAC の両方で権限を管理する |
+
+- **選ぶときの基準**：運用するチームが小さく、AWS だけで使うなら ECS（＋Fargate）です。Kubernetes に慣れたチームがいる、マルチクラウドの方針がある、すでに Kubernetes を使っている、のいずれかなら EKS です。
+
 ### SAA での見分け方
 
 - 「既存の Kubernetes を移行」「オープンソース」「オンプレやほかのクラウドと同じ運用」と書いてあれば EKS を選びます。
@@ -62,6 +73,17 @@ domain: コンピューティング
 - **SAA での見分け方**：「既存の Kubernetes を移行」「オープンソース」「オンプレやほかのクラウドと同じ運用」と書いてあれば EKS を選びます。「運用負荷を最小に」「AWS ネイティブ」と書いてあれば、ECS（＋Fargate）を選びます。
 - **実際の会社だと**：AWS だけで使うなら ECS＋Fargate で Terraform を書くのがいちばん楽です。もともと Kubernetes に慣れたチームがいる場合や、マルチクラウドの方針がある場合に EKS を選ぶことが多いです。
 - 根拠：https://aws.amazon.com/eks/pricing/ 、https://aws.amazon.com/ecs/pricing/
+
+### メリデメやトレードオフ（2026-12-23）
+
+- まとめると、ECS は簡単ですが AWS でしか使えず、EKS は自由度が高く持ち運べますが、手間とお金がかかります。
+- **ECS のメリット**：管理部分（コントロールプレーン）が無料で、覚える概念が少ないです。Kubernetes のバージョンアップもありません。IAM のタスクロール、ALB、CloudWatch Logs、Secrets Manager との連携を、タスク定義に数行書くだけで設定できます。
+- **ECS のデメリット**：AWS の外では動かないので、ほかのクラウドやオンプレミスへ移すときは作り直しになります。独自のスケジューリングや Operator のような細かい制御は限られ、周辺ツールも Kubernetes より少ないです。
+- **EKS のメリット**：Kubernetes の YAML や知識を、オンプレミスやほかのクラウドにも持ち運べます。Helm、Argo CD、Karpenter、Istio などの周辺ツールが使えます。1つのクラスターに多数のチーム・サービスを載せ、細かく制御できます。
+- **EKS のデメリット**：管理部分の料金がクラスター1つにつき月 $73 ほど（$0.10/時間）かかります。標準サポート（バージョンごとに約14か月）が終わる前にバージョンアップが必要で、終わると拡張サポートの $0.60/時間（月 $430 ほど）になります。IRSA（IAM Roles for Service Accounts）や、AWS Load Balancer Controller・VPC CNI などの追加部品を管理する必要があり、IAM と Kubernetes の RBAC の両方で権限を管理します。
+- **選ぶときの基準**：運用するチームが小さく、AWS だけで使うなら ECS（＋Fargate）です。Kubernetes に慣れたチームがいる、マルチクラウドの方針がある、すでに Kubernetes を使っている、のいずれかなら EKS です。
+- **実際の会社だと**：サービスが少ないうちは ECS＋Fargate を Terraform で作ります。専任の基盤チームができ、数十のサービスを1つの基盤に載せたくなったら、EKS を検討します。
+- 根拠：https://aws.amazon.com/eks/pricing/ 、https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html 、https://aws.amazon.com/ecs/pricing/
 
 ## 実際の会社だと
 
