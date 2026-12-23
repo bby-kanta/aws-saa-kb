@@ -1,6 +1,8 @@
 - 動画ファイル: renders/video05_dns_firewall_full.mp4
 - サムネイル: thumbnail.png
-- 公開設定: public
+- 公開設定: **非公開**でアップ。子ども向けではない。再生リストなし。確認後に YouTube Studio で公開へ切り替える
+- YouTube: https://youtu.be/oNgEsyuAFnI（非公開、2026-12-23 アップ）
+- YouTube Studio: https://studio.youtube.com/video/oNgEsyuAFnI/edit
 
 ## タイトル
 
