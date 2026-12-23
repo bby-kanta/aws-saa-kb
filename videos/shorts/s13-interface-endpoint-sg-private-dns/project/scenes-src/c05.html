@@ -1,0 +1,26 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c05" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c05-title" class="s-title" style="font-size:52px">確認2: プライベート DNS</div>
+    <div id="c05-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c05-card" class="s-card" style="opacity:0;left:90px;top:130px;width:660px;height:230px;font-size:44px"><div>プライベート DNS が<br><b style="color:#2E7D4F">有効</b>になっているか</div></div>
+        <div id="c05-note" class="arch-note" style="opacity:0;left:170px;top:420px;width:500px;height:52px">エンドポイントの設定を見る</div>
+        <div id="c05-hl" class="s-hl g" data-layout-allow-overlap style="left:80px;top:120px;width:680px;height:250px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterSlide("#root", 0);
+    slam("#c05-card", {{c05-01}});
+    hl("#c05-hl", {{c05-01}} + 1.2);
+    pop("#c05-note", {{c05-01}} + 2.2);
+    hl("#c05-hl", {{c05-01}} + 3.2);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c05"] = tl;
+  </script>
+</template>

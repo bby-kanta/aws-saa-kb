@@ -1,0 +1,33 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c10" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c10-title" class="s-title" style="font-size:56px">実際の会社では</div>
+    <div id="c10-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c10-pc" class="arch-node" style="opacity:0;left:40px;top:220px;width:190px;height:110px;font-size:32px">管理者PC</div>
+        <div id="c10-sm" class="arch-node o" style="opacity:0;left:320px;top:200px;width:210px;height:150px;font-size:32px">Session<br>Manager</div>
+        <div id="c10-ec2" class="arch-node b" style="opacity:0;left:620px;top:220px;width:180px;height:110px">EC2</div>
+        <div id="c10-a1" class="arch-arrow o" style="opacity:0;left:240px;top:265px;width:70px"></div>
+        <div id="c10-a2" class="arch-arrow g" style="opacity:0;left:540px;top:265px;width:70px"></div>
+        <div id="c10-note" class="arch-note g" style="opacity:0;left:150px;top:440px;width:540px;height:52px">踏み台を置かずに入れる</div>
+        <div id="c10-hl" class="s-hl" data-layout-allow-overlap style="left:310px;top:190px;width:230px;height:170px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterRise("#root", 0);
+    pop("#c10-pc", {{c10-01}});
+    pop("#c10-sm", {{c10-01}} + 0.6);
+    pop("#c10-a1", {{c10-01}} + 1.2);
+    pop("#c10-a2", {{c10-02}});
+    pop("#c10-ec2", {{c10-02}} + 0.4);
+    hl("#c10-hl", {{c10-02}} + 1.8);
+    pop("#c10-note", {{c10-02}} + 0.8);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c10"] = tl;
+  </script>
+</template>

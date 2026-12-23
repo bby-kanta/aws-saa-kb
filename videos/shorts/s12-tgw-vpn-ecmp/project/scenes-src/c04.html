@@ -1,0 +1,33 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c04" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c04-title" class="s-title">ECMP は使えない</div>
+    <div id="c04-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c04-t1" class="arch-line b" style="left:120px;top:110px;width:600px;height:10px"></div>
+        <div id="c04-t2" class="arch-line b" style="left:120px;top:170px;width:600px;height:10px"></div>
+        <div id="c04-t3" class="arch-line b" style="left:120px;top:230px;width:600px;height:10px"></div>
+        <div id="c04-lbl" class="arch-note" style="opacity:0;left:170px;top:60px;width:500px;height:52px">接続を増やしても…</div>
+        <div id="c04-no" class="arch-note r" style="opacity:0;left:150px;top:300px;width:540px;height:52px">トンネルを束ねられません</div>
+        <div id="c04-cap" class="s-card r" style="opacity:0;left:120px;top:400px;width:600px;height:110px;font-size:48px"><div>上限は約1.25 Gbps のまま</div></div>
+        <div id="c04-ng" class="s-mark ng" data-layout-allow-overlap style="left:620px;top:60px;width:150px;height:150px;font-size:100px">×</div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterRise("#root", 0);
+    shake("#c04-t1", {{c04-01}});
+    pop("#c04-ng", {{c04-01}});
+    pop("#c04-lbl", {{c04-01}} + 0.4);
+    pop("#c04-no", {{c04-01}} + 1.8);
+    shake("#c04-t2", {{c04-02}});
+    pop("#c04-cap", {{c04-02}} + 0.2);
+    shake("#c04-t3", {{c04-02}} + 1.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c04"] = tl;
+  </script>
+</template>

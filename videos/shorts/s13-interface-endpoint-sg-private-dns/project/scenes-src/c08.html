@@ -1,0 +1,29 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c08" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c08-title" class="s-title" style="font-size:52px">ゲートウェイ型との違い</div>
+    <div id="c08-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c08-s3" class="arch-node o" style="opacity:0;left:110px;top:130px;width:260px;height:120px">S3</div>
+        <div id="c08-ddb" class="arch-node b" style="opacity:0;left:470px;top:130px;width:260px;height:120px">DynamoDB</div>
+        <div id="c08-note" class="arch-note o" style="opacity:0;left:120px;top:310px;width:600px;height:60px">行を足すのはゲートウェイ型</div>
+        <div id="c08-mini" class="arch-note" style="opacity:0;left:150px;top:430px;width:540px;height:52px">ルートテーブルに行を足すタイプ</div>
+        <div id="c08-hl" class="s-hl" data-layout-allow-overlap style="left:100px;top:120px;width:640px;height:140px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterSlide("#root", 0);
+    pop("#c08-s3", {{c08-01}});
+    pop("#c08-ddb", {{c08-01}} + 0.4);
+    pop("#c08-note", {{c08-01}} + 1.4);
+    pop("#c08-mini", {{c08-01}} + 2.4);
+    hl("#c08-hl", {{c08-01}} + 3.4);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c08"] = tl;
+  </script>
+</template>

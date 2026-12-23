@@ -1,0 +1,669 @@
+{
+ "tts_provider": "recording",
+ "voice_id": "zundamon (VOICEVOX speaker 3, speedScale 1.32; hook ささやき 1.32)",
+ "voice_credit": "VOICEVOX:ずんだもん",
+ "bgm": null,
+ "bgm_pending": false,
+ "bgm_provider": null,
+ "bgm_pid": null,
+ "bgm_log": null,
+ "bgm_mode": null,
+ "bgm_target_duration_s": null,
+ "bgm_seed_duration_s": null,
+ "bgm_loop_count": null,
+ "bgm_replaces": null,
+ "voices": [
+  {
+   "id": "hook-01",
+   "path": "assets/voice/hook-01.wav",
+   "duration_s": 2.261,
+   "words": [
+    {
+     "id": "w0",
+     "text": "エスエスエムニ",
+     "start": 0.091,
+     "end": 0.846
+    },
+    {
+     "id": "w1",
+     "text": "ツナガラナイ",
+     "start": 1.375,
+     "end": 1.998
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c01-01",
+   "path": "assets/voice/c01-01.wav",
+   "duration_s": 3.403,
+   "words": [
+    {
+     "id": "w0",
+     "text": "プライベエト",
+     "start": 0.091,
+     "end": 0.708
+    },
+    {
+     "id": "w1",
+     "text": "サブネットノ",
+     "start": 0.708,
+     "end": 1.355
+    },
+    {
+     "id": "w2",
+     "text": "イイシイツウカラ",
+     "start": 1.355,
+     "end": 2.156
+    },
+    {
+     "id": "w3",
+     "text": "エスエスエムエ",
+     "start": 2.401,
+     "end": 3.247
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c01-02",
+   "path": "assets/voice/c01-02.wav",
+   "duration_s": 2.08,
+   "words": [
+    {
+     "id": "w0",
+     "text": "インタアネットニ",
+     "start": 0.091,
+     "end": 0.866
+    },
+    {
+     "id": "w1",
+     "text": "デズニ",
+     "start": 0.866,
+     "end": 1.179
+    },
+    {
+     "id": "w2",
+     "text": "セツゾク",
+     "start": 1.179,
+     "end": 1.617
+    },
+    {
+     "id": "w3",
+     "text": "シタイ",
+     "start": 1.617,
+     "end": 1.964
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c02-01",
+   "path": "assets/voice/c02-01.wav",
+   "duration_s": 2.848,
+   "words": [
+    {
+     "id": "w0",
+     "text": "インタアフェエスガタノ",
+     "start": 0.091,
+     "end": 1.151
+    },
+    {
+     "id": "w1",
+     "text": "エンドポイントオ",
+     "start": 1.151,
+     "end": 1.926
+    },
+    {
+     "id": "w2",
+     "text": "ツクリマシタガ",
+     "start": 1.926,
+     "end": 2.701
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c02-02",
+   "path": "assets/voice/c02-02.wav",
+   "duration_s": 3.083,
+   "words": [
+    {
+     "id": "w0",
+     "text": "サアビスメエデ",
+     "start": 0.091,
+     "end": 0.86
+    },
+    {
+     "id": "w1",
+     "text": "セツゾク",
+     "start": 0.86,
+     "end": 1.286
+    },
+    {
+     "id": "w2",
+     "text": "スルト",
+     "start": 1.286,
+     "end": 1.673
+    },
+    {
+     "id": "w3",
+     "text": "タイムアウト",
+     "start": 1.975,
+     "end": 2.594
+    },
+    {
+     "id": "w4",
+     "text": "シマス",
+     "start": 2.594,
+     "end": 2.956
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c03-01",
+   "path": "assets/voice/c03-01.wav",
+   "duration_s": 4.245,
+   "words": [
+    {
+     "id": "w0",
+     "text": "インタアフェエスガタノ",
+     "start": 0.091,
+     "end": 1.151
+    },
+    {
+     "id": "w1",
+     "text": "エンドポイントワ",
+     "start": 1.151,
+     "end": 1.99
+    },
+    {
+     "id": "w2",
+     "text": "サブネットニ",
+     "start": 2.201,
+     "end": 2.901
+    },
+    {
+     "id": "w3",
+     "text": "イイエヌアイオ",
+     "start": 2.901,
+     "end": 3.538
+    },
+    {
+     "id": "w4",
+     "text": "ツクリマス",
+     "start": 3.538,
+     "end": 4.112
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c04-01",
+   "path": "assets/voice/c04-01.wav",
+   "duration_s": 2.773,
+   "words": [
+    {
+     "id": "w0",
+     "text": "マズ",
+     "start": 0.091,
+     "end": 0.423
+    },
+    {
+     "id": "w1",
+     "text": "エンドポイントノ",
+     "start": 0.744,
+     "end": 1.585
+    },
+    {
+     "id": "w2",
+     "text": "セキュリティグルウプガ",
+     "start": 1.585,
+     "end": 2.621
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c04-02",
+   "path": "assets/voice/c04-02.wav",
+   "duration_s": 3.68,
+   "words": [
+    {
+     "id": "w0",
+     "text": "イイシイツウカラノ",
+     "start": 0.091,
+     "end": 0.997
+    },
+    {
+     "id": "w1",
+     "text": "ヨンヨンサンオ",
+     "start": 0.997,
+     "end": 1.65
+    },
+    {
+     "id": "w2",
+     "text": "キョカ",
+     "start": 1.65,
+     "end": 1.9
+    },
+    {
+     "id": "w3",
+     "text": "シテ",
+     "start": 1.9,
+     "end": 2.101
+    },
+    {
+     "id": "w4",
+     "text": "イルカ",
+     "start": 2.101,
+     "end": 2.434
+    },
+    {
+     "id": "w5",
+     "text": "カクニン",
+     "start": 2.736,
+     "end": 3.166
+    },
+    {
+     "id": "w6",
+     "text": "シマス",
+     "start": 3.166,
+     "end": 3.524
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c05-01",
+   "path": "assets/voice/c05-01.wav",
+   "duration_s": 3.936,
+   "words": [
+    {
+     "id": "w0",
+     "text": "ツギニ",
+     "start": 0.091,
+     "end": 0.542
+    },
+    {
+     "id": "w1",
+     "text": "プライベエトディイエヌエスガ",
+     "start": 0.846,
+     "end": 2.198
+    },
+    {
+     "id": "w2",
+     "text": "ユウコオカ",
+     "start": 2.198,
+     "end": 2.764
+    },
+    {
+     "id": "w3",
+     "text": "カクニン",
+     "start": 3.006,
+     "end": 3.431
+    },
+    {
+     "id": "w4",
+     "text": "シマス",
+     "start": 3.431,
+     "end": 3.789
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c06-01",
+   "path": "assets/voice/c06-01.wav",
+   "duration_s": 4.565,
+   "words": [
+    {
+     "id": "w0",
+     "text": "ユウコオナラ",
+     "start": 0.091,
+     "end": 0.768
+    },
+    {
+     "id": "w1",
+     "text": "サアビスメエガ",
+     "start": 0.997,
+     "end": 1.823
+    },
+    {
+     "id": "w2",
+     "text": "イイエヌアイノ",
+     "start": 1.823,
+     "end": 2.456
+    },
+    {
+     "id": "w3",
+     "text": "プライベエト",
+     "start": 2.456,
+     "end": 3.074
+    },
+    {
+     "id": "w4",
+     "text": "アイピイニ",
+     "start": 3.074,
+     "end": 3.537
+    },
+    {
+     "id": "w5",
+     "text": "カイケツ",
+     "start": 3.537,
+     "end": 3.932
+    },
+    {
+     "id": "w6",
+     "text": "サレマス",
+     "start": 3.932,
+     "end": 4.408
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c07-01",
+   "path": "assets/voice/c07-01.wav",
+   "duration_s": 3.499,
+   "words": [
+    {
+     "id": "w0",
+     "text": "ルウトテエブルニ",
+     "start": 0.091,
+     "end": 0.965
+    },
+    {
+     "id": "w1",
+     "text": "コベツノ",
+     "start": 1.237,
+     "end": 1.696
+    },
+    {
+     "id": "w2",
+     "text": "ルウトオ",
+     "start": 1.696,
+     "end": 2.064
+    },
+    {
+     "id": "w3",
+     "text": "タス",
+     "start": 2.064,
+     "end": 2.274
+    },
+    {
+     "id": "w4",
+     "text": "ヒツヨオワアリマセン",
+     "start": 2.274,
+     "end": 3.338
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c07-02",
+   "path": "assets/voice/c07-02.wav",
+   "duration_s": 3.915,
+   "words": [
+    {
+     "id": "w0",
+     "text": "イイエヌアイワ",
+     "start": 0.091,
+     "end": 0.81
+    },
+    {
+     "id": "w1",
+     "text": "ブイ",
+     "start": 0.81,
+     "end": 1.014
+    },
+    {
+     "id": "w2",
+     "text": "ピイ",
+     "start": 1.014,
+     "end": 1.214
+    },
+    {
+     "id": "w3",
+     "text": "スィイノ",
+     "start": 1.214,
+     "end": 1.517
+    },
+    {
+     "id": "w4",
+     "text": "ナカニ",
+     "start": 1.517,
+     "end": 1.847
+    },
+    {
+     "id": "w5",
+     "text": "アリ",
+     "start": 1.847,
+     "end": 2.087
+    },
+    {
+     "id": "w6",
+     "text": "ロオカル",
+     "start": 2.376,
+     "end": 2.805
+    },
+    {
+     "id": "w7",
+     "text": "ルウトデ",
+     "start": 2.805,
+     "end": 3.177
+    },
+    {
+     "id": "w8",
+     "text": "トドキマス",
+     "start": 3.177,
+     "end": 3.756
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c08-01",
+   "path": "assets/voice/c08-01.wav",
+   "duration_s": 4.213,
+   "words": [
+    {
+     "id": "w0",
+     "text": "ギョウオ",
+     "start": 0.091,
+     "end": 0.426
+    },
+    {
+     "id": "w1",
+     "text": "タス",
+     "start": 0.426,
+     "end": 0.629
+    },
+    {
+     "id": "w2",
+     "text": "ノワ",
+     "start": 0.629,
+     "end": 0.904
+    },
+    {
+     "id": "w3",
+     "text": "エススリイト",
+     "start": 1.191,
+     "end": 1.803
+    },
+    {
+     "id": "w4",
+     "text": "ダイナモディイビイノ",
+     "start": 1.803,
+     "end": 2.755
+    },
+    {
+     "id": "w5",
+     "text": "ゲエトウェイガタデス",
+     "start": 3.038,
+     "end": 4.044
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c09-01",
+   "path": "assets/voice/c09-01.wav",
+   "duration_s": 2.944,
+   "words": [
+    {
+     "id": "w0",
+     "text": "インタアネットゲエトウェイヤ",
+     "start": 0.091,
+     "end": 1.472
+    },
+    {
+     "id": "w1",
+     "text": "ナットゲエトウェイワ",
+     "start": 1.774,
+     "end": 2.82
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c09-02",
+   "path": "assets/voice/c09-02.wav",
+   "duration_s": 1.931,
+   "words": [
+    {
+     "id": "w0",
+     "text": "インタアネットニ",
+     "start": 0.091,
+     "end": 0.865
+    },
+    {
+     "id": "w1",
+     "text": "デル",
+     "start": 0.865,
+     "end": 1.053
+    },
+    {
+     "id": "w2",
+     "text": "タメノ",
+     "start": 1.053,
+     "end": 1.365
+    },
+    {
+     "id": "w3",
+     "text": "モノデス",
+     "start": 1.365,
+     "end": 1.838
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c10-01",
+   "path": "assets/voice/c10-01.wav",
+   "duration_s": 2.613,
+   "words": [
+    {
+     "id": "w0",
+     "text": "ジッサイノ",
+     "start": 0.091,
+     "end": 0.613
+    },
+    {
+     "id": "w1",
+     "text": "カイシャデワ",
+     "start": 0.613,
+     "end": 1.188
+    },
+    {
+     "id": "w2",
+     "text": "フミダイオ",
+     "start": 1.458,
+     "end": 1.978
+    },
+    {
+     "id": "w3",
+     "text": "オカズニ",
+     "start": 1.978,
+     "end": 2.487
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "c10-02",
+   "path": "assets/voice/c10-02.wav",
+   "duration_s": 2.528,
+   "words": [
+    {
+     "id": "w0",
+     "text": "セッションマネエジャアデ",
+     "start": 0.091,
+     "end": 1.112
+    },
+    {
+     "id": "w1",
+     "text": "ハイル",
+     "start": 1.112,
+     "end": 1.393
+    },
+    {
+     "id": "w2",
+     "text": "トキニモ",
+     "start": 1.393,
+     "end": 1.819
+    },
+    {
+     "id": "w3",
+     "text": "ツカイマス",
+     "start": 1.819,
+     "end": 2.378
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "end-01",
+   "path": "assets/voice/end-01.wav",
+   "duration_s": 1.355,
+   "words": [
+    {
+     "id": "w0",
+     "text": "インタアフェエスガタワ",
+     "start": 0.091,
+     "end": 1.195
+    }
+   ],
+   "source": "recording"
+  },
+  {
+   "id": "end-02",
+   "path": "assets/voice/end-02.wav",
+   "duration_s": 3.819,
+   "words": [
+    {
+     "id": "w0",
+     "text": "セキュリティグルウプノ",
+     "start": 0.091,
+     "end": 1.086
+    },
+    {
+     "id": "w1",
+     "text": "ヨンヨンサント",
+     "start": 1.086,
+     "end": 1.827
+    },
+    {
+     "id": "w2",
+     "text": "プライベエトディイエヌエスデス",
+     "start": 2.178,
+     "end": 3.66
+    }
+   ],
+   "source": "recording"
+  }
+ ],
+ "sfx": [],
+ "total_duration_s": 59.691
+}

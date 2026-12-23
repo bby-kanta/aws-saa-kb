@@ -1,0 +1,151 @@
+{
+ "engine_url": "http://127.0.0.1:50021",
+ "speaker": 3,
+ "speed_scale": 1.32,
+ "voice_overrides": [
+  {
+   "prefix": "hook-",
+   "character": "ずんだもん",
+   "style": "ささやき",
+   "speed_scale": 1.32,
+   "speaker": 22
+  }
+ ],
+ "target_lufs": -10.0,
+ "lines": [
+  {
+   "id": "hook-01",
+   "duration_s": 2.763,
+   "text": "専用線1本で、複数リージョンへ。",
+   "speaker": 22,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c01-01",
+   "duration_s": 2.315,
+   "text": "1本のダイレクトコネクト接続で、",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c01-02",
+   "duration_s": 4.075,
+   "text": "東京と大阪の複数のブイピーシーへ、本社から接続したい。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c02-01",
+   "duration_s": 2.272,
+   "text": "ブイピーシーごとに専用線を引くと、",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c02-02",
+   "duration_s": 1.813,
+   "text": "コストも手間も大きくなります。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c03-01",
+   "duration_s": 3.659,
+   "text": "ブイピーシーピアリングは、ブイピーシー同士をつなぐものです。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c03-02",
+   "duration_s": 2.475,
+   "text": "本社のネットワークとは、つなげません。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c04-01",
+   "duration_s": 2.304,
+   "text": "インターネットゲートウェイを経由すると、",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c04-02",
+   "duration_s": 3.157,
+   "text": "専用線ではなく、インターネット経由になります。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c05-01",
+   "duration_s": 2.667,
+   "text": "答えは、ダイレクトコネクトゲートウェイです。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c05-02",
+   "duration_s": 3.115,
+   "text": "プライベート仮想インターフェイスで、関連付けます。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c06-01",
+   "duration_s": 3.392,
+   "text": "ダイレクトコネクトゲートウェイは、グローバルなリソースです。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c06-02",
+   "duration_s": 3.893,
+   "text": "このゲートウェイは、複数のアカウントのブイピーシーにもつなげます。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c07-01",
+   "duration_s": 4.768,
+   "text": "プライベート仮想インターフェイスでつなぐと、どのリージョンのブイピーシーにも届きます。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c08-01",
+   "duration_s": 4.181,
+   "text": "つなぐ相手は、各ブイピーシーの、仮想プライベートゲートウェイです。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c09-01",
+   "duration_s": 4.683,
+   "text": "実際の会社では、東京と大阪の、開発と本番のブイピーシーを、",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "c09-02",
+   "duration_s": 3.264,
+   "text": "専用線を増やさずに、まとめて本社へつなぎます。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "end-01",
+   "duration_s": 2.389,
+   "text": "専用線1本で複数リージョンへ。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  },
+  {
+   "id": "end-02",
+   "duration_s": 1.952,
+   "text": "ダイレクトコネクトゲートウェイです。",
+   "speaker": 3,
+   "speed_scale": 1.32
+  }
+ ],
+ "total_s": 59.137
+}

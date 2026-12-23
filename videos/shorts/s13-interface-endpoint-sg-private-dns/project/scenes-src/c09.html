@@ -1,0 +1,32 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c09" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c09-title" class="s-title" style="font-size:52px">外に出るためのもの</div>
+    <div id="c09-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c09-igw" class="arch-node o" style="opacity:0;left:70px;top:200px;width:230px;height:120px;font-size:34px">インターネット<br>ゲートウェイ</div>
+        <div id="c09-nat" class="arch-node b" style="opacity:0;left:70px;top:380px;width:230px;height:120px;font-size:34px">NAT<br>ゲートウェイ</div>
+        <div id="c09-net" class="arch-cloud" style="opacity:0;left:520px;top:250px;width:250px;height:150px;font-size:34px">インターネット</div>
+        <div id="c09-ar" class="arch-line gray" style="opacity:0;left:320px;top:330px;width:190px;height:10px"></div>
+        <div id="c09-note" class="arch-note r" style="opacity:0;left:180px;top:60px;width:480px;height:52px">SSM とは別のもの</div>
+        <div id="c09-hl" class="s-hl" data-layout-allow-overlap style="left:510px;top:240px;width:270px;height:170px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterSlide("#root", 0);
+    pop("#c09-igw", {{c09-01}});
+    pop("#c09-nat", {{c09-01}} + 0.4);
+    pop("#c09-net", {{c09-01}} + 1.2);
+    pop("#c09-ar", {{c09-01}} + 1.8);
+    shake("#c09-net", {{c09-02}});
+    pop("#c09-note", {{c09-02}} + 0.1);
+    hl("#c09-hl", {{c09-02}} + 1.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c09"] = tl;
+  </script>
+</template>

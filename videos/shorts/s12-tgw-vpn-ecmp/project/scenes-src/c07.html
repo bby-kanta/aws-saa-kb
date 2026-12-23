@@ -1,0 +1,34 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c07" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c07-title" class="s-title">接続2本なら</div>
+    <div id="c07-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c07-b1" class="arch-line b" style="opacity:0;left:170px;top:80px;width:500px;height:10px"></div>
+        <div id="c07-b2" class="arch-line b" style="opacity:0;left:170px;top:130px;width:500px;height:10px"></div>
+        <div id="c07-b3" class="arch-line b" style="opacity:0;left:170px;top:180px;width:500px;height:10px"></div>
+        <div id="c07-b4" class="arch-line b" style="opacity:0;left:170px;top:230px;width:500px;height:10px"></div>
+        <div id="c07-lbl" class="arch-note" style="opacity:0;left:200px;top:280px;width:440px;height:52px">トンネルは 4本</div>
+        <div id="c07-big" class="s-big g mono" style="opacity:0;left:150px;top:380px;width:540px;font-size:110px">約<span id="c07-n">0</span> Gbps</div>
+        <div id="c07-hl" class="s-hl g" data-layout-allow-overlap style="left:140px;top:370px;width:560px;height:140px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterSlide("#root", 0);
+    pop("#c07-b1", {{c07-01}});
+    pop("#c07-b2", {{c07-01}} + 0.3);
+    pop("#c07-b3", {{c07-01}} + 0.6);
+    pop("#c07-b4", {{c07-01}} + 0.9);
+    pop("#c07-lbl", {{c07-01}} + 1.4);
+    countUp("#c07-n", 0, 5, {{c07-02「ケイサンジョオ」}});
+    pop("#c07-big", {{c07-02「ケイサンジョオ」}});
+    hl("#c07-hl", {{c07-02}} + 2.2);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c07"] = tl;
+  </script>
+</template>

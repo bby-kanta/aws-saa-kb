@@ -1,0 +1,37 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c04" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c04-title" class="s-title">インターネット<br>ゲートウェイでは？</div>
+    <div id="c04-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c04-vpc" class="arch-node p" style="left:300px;top:20px;width:240px;height:100px">VPC</div>
+        <div id="c04-igw" class="arch-node b" style="opacity:0;left:320px;top:160px;width:200px;height:90px">IGW</div>
+        <div id="c04-ar1" class="arch-varrow" style="opacity:0;left:415px;top:122px;height:28px"></div>
+        <div id="c04-cloud" class="arch-cloud" style="opacity:0;left:340px;top:285px;width:320px;height:110px">インターネット</div>
+        <div id="c04-ar2" class="arch-varrow" style="opacity:0;left:415px;top:252px;height:30px"></div>
+        <div id="c04-ar3" class="arch-varrow" style="opacity:0;left:415px;top:397px;height:32px"></div>
+        <div id="c04-hq" class="arch-node o" style="left:315px;top:432px;width:210px;height:110px">本社<small>オンプレミス</small></div>
+        <div id="c04-no" class="arch-note r" style="opacity:0;left:15px;top:310px;width:310px;height:96px">専用線ではなく<br>インターネット経由</div>
+        <div id="c04-ng" class="s-mark ng" data-layout-allow-overlap style="left:660px;top:250px;width:150px;height:150px;font-size:100px">×</div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterSlide("#root", 0);
+    pop("#c04-igw", {{c04-01}});
+    pop("#c04-ar1", {{c04-01}} + 0.3);
+    pop("#c04-cloud", {{c04-01}} + 0.7);
+    pop("#c04-ar2", {{c04-01}} + 0.9);
+    pop("#c04-ar3", {{c04-01}} + 1.1);
+    shake("#c04-cloud", {{c04-02}});
+    pop("#c04-no", {{c04-02}});
+    pop("#c04-ng", {{c04-02}} + 0.1);
+    shake("#c04-cloud", {{c04-02}} + 1.6);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c04"] = tl;
+  </script>
+</template>

@@ -1,0 +1,31 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c03" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c03-title" class="s-title" style="font-size:52px">使われるのは1本だけ</div>
+    <div id="c03-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:1459px;height:728px">
+        <img src="assets/diagrams/set33-q7-vgw-vpn-single-tunnel.drawio.svg" width="1459" height="728" alt="" style="left:0;top:0">
+        <div id="c03-use" class="arch-note g" style="opacity:0;left:520px;top:280px;width:190px;height:52px">通信中</div>
+        <div id="c03-std" class="arch-note" style="opacity:0;left:520px;top:430px;width:190px;height:52px">予備</div>
+        <div id="c03-ng" class="s-mark ng" data-layout-allow-overlap style="left:740px;top:390px;width:140px;height:140px;font-size:96px">×</div>
+        <div id="c03-hl" class="s-hl g" data-layout-allow-overlap style="left:150px;top:305px;width:750px;height:70px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterSlide("#root", 0);
+    zoomTo("#c03-cam", [100, 250, 900, 300], 0);
+    shake("#c03-std", {{c03-01「デモ」}});
+    pop("#c03-ng", {{c03-01「デモ」}} + 0.05);
+    pop("#c03-use", {{c03-01}} + 0.5);
+    pop("#c03-std", {{c03-01}} + 0.9);
+    hl("#c03-hl", {{c03-01}} + 2.4);
+    hl("#c03-hl", {{c03-01}} + 3.6);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c03"] = tl;
+  </script>
+</template>

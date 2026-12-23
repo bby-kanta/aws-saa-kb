@@ -1,0 +1,29 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c07" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c07-title" class="s-title" style="font-size:52px">ルートの追加は不要</div>
+    <div id="c07-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c07-rt" class="s-card" style="left:170px;top:100px;width:500px;height:270px;font-size:34px"><div><b style="font-size:36px">ルートテーブル</b><br><span class="mono" style="font-size:32px">10.0.0.0/16 → <b style="color:#2E7D4F">local</b></span></div></div>
+        <div id="c07-no" class="arch-note r" style="opacity:0;left:170px;top:460px;width:500px;height:52px">行を足す必要はありません</div>
+        <div id="c07-note" class="arch-note g" style="opacity:0;left:220px;top:390px;width:400px;height:52px">local ルートで届く</div>
+        <div id="c07-hl" class="s-hl g" data-layout-allow-overlap style="left:160px;top:90px;width:520px;height:290px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterSlide("#root", 0);
+    punch("#c07-rt", {{c07-01}});
+    pop("#c07-no", {{c07-01}} + 1.2);
+    hl("#c07-hl", {{c07-01}} + 3.4);
+    pop("#c07-note", {{c07-02}});
+    punch("#c07-rt", {{c07-02}} + 0.5);
+    punch("#c07-rt", {{c07-02}} + 1.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c07"] = tl;
+  </script>
+</template>

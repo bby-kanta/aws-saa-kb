@@ -1,0 +1,20 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="hook-chip" class="s-chip warn" style="left:330px;top:330px;width:420px;text-align:center">AWS 1分解説</div>
+    <div id="hook-text" class="s-hook" style="top:520px;font-size:76px">専用線1本で、<br><b>複数リージョン</b>へ。</div>
+    <div id="hook-sub" class="s-chip" style="left:220px;top:880px;width:640px;text-align:center;font-size:40px">Direct Connect ゲートウェイ</div>
+  </div>
+  <script>
+/*@shorts-js*/
+    punch("#hook-text", 0);
+    pop("#hook-chip", {{hook-01}});
+    pop("#hook-sub", {{hook-01}} + 1.2);
+    punch("#hook-text", {{hook-01.end}});
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

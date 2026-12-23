@@ -1,0 +1,30 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c01" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c01-title" class="s-title" style="font-size:56px">つなげたい場面</div>
+    <div id="c01-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div class="arch-vpc" style="left:30px;top:40px;width:430px;height:490px"><span data-layout-allow-safe-zone>VPC</span></div>
+        <div class="arch-subnet" style="left:70px;top:150px;width:350px;height:300px"><span data-layout-allow-safe-zone>プライベートサブネット</span></div>
+        <div id="c01-ec2" class="arch-node b" style="left:130px;top:260px;width:230px;height:120px">EC2</div>
+        <div id="c01-ssm" class="arch-node o" style="left:580px;top:230px;width:220px;height:120px">SSM</div>
+        <div id="c01-ar" class="arch-arrow g" style="opacity:0;left:370px;top:270px;width:200px"></div>
+        <div id="c01-note" class="arch-note g" style="opacity:0;left:200px;top:470px;width:440px;height:52px">インターネットに出ずに接続</div>
+        <div id="c01-hl" class="s-hl g" data-layout-allow-overlap style="left:360px;top:250px;width:230px;height:80px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterSlide("#root", 0);
+    pop("#c01-ar", {{c01-01}});
+    pop("#c01-note", {{c01-01}} + 1.5);
+    hl("#c01-hl", {{c01-02}});
+    punch("#c01-ssm", {{c01-02}} + 0.8);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c01"] = tl;
+  </script>
+</template>

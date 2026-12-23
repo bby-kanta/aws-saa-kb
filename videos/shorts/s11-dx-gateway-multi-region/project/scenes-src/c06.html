@@ -1,0 +1,43 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c06" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c06-title" class="s-title">グローバルなリソース</div>
+    <div id="c06-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c06-dxgw" class="arch-node o" style="left:300px;top:30px;width:240px;height:110px;font-size:34px">Direct Connect<br>ゲートウェイ</div>
+        <div id="c06-chip" class="arch-note o" style="opacity:0;left:250px;top:160px;width:340px;height:52px">グローバルなリソース</div>
+        <div id="c06-junc" class="arch-line v" style="opacity:0;left:415px;top:140px;width:10px;height:165px"></div>
+        <div id="c06-bar" class="arch-line gray" style="opacity:0;left:150px;top:300px;width:540px;height:8px"></div>
+        <div id="c06-a1" class="arch-varrow g" style="opacity:0;left:146px;top:306px;height:70px"></div>
+        <div id="c06-a2" class="arch-varrow g" style="opacity:0;left:416px;top:306px;height:70px"></div>
+        <div id="c06-a3" class="arch-varrow g" style="opacity:0;left:686px;top:306px;height:70px"></div>
+        <div id="c06-v1" class="arch-node p" style="opacity:0;left:40px;top:382px;width:220px;height:130px">VPC<small>東京</small></div>
+        <div id="c06-v2" class="arch-node p" style="opacity:0;left:310px;top:382px;width:220px;height:130px">VPC<small>大阪</small></div>
+        <div id="c06-v3" class="arch-node b" style="opacity:0;left:580px;top:382px;width:220px;height:130px">VPC<small>別アカウント</small></div>
+        <div id="c06-hl" class="s-hl" data-layout-allow-overlap style="left:290px;top:20px;width:260px;height:130px"></div>
+        <div id="c06-hl3" class="s-hl g" data-layout-allow-overlap style="left:570px;top:372px;width:240px;height:150px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterSlide("#root", 0);
+    hl("#c06-hl", {{c06-01}});
+    pop("#c06-junc", {{c06-01}} + 0.3);
+    pop("#c06-bar", {{c06-01}} + 0.5);
+    pop("#c06-a1", {{c06-01}} + 0.7);
+    pop("#c06-a2", {{c06-01}} + 0.8);
+    pop("#c06-v1", {{c06-01}} + 1.0);
+    pop("#c06-v2", {{c06-01}} + 1.2);
+    pop("#c06-chip", {{c06-01}} + 1.9);
+    pop("#c06-a3", {{c06-02}});
+    pop("#c06-v3", {{c06-02}} + 0.15);
+    hl("#c06-hl3", {{c06-02}} + 1.6);
+    punch("#c06-dxgw", {{c06-02}} + 2.6);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c06"] = tl;
+  </script>
+</template>

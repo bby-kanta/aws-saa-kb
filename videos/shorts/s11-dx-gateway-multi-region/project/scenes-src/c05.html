@@ -1,0 +1,34 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c05" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c05-title" class="s-title">答え</div>
+    <div id="c05-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c05-hq" class="arch-node o" style="left:30px;top:215px;width:150px;height:120px">本社</div>
+        <div class="arch-line" style="left:182px;top:264px;width:132px;height:12px"></div>
+        <div id="c05-dxgw" class="arch-node o" style="opacity:0;left:320px;top:180px;width:260px;height:180px;font-size:38px">Direct<br>Connect<br>ゲートウェイ</div>
+        <div id="c05-ar" class="arch-arrow g" style="opacity:0;left:582px;top:264px;width:58px"></div>
+        <div id="c05-vpc" class="arch-node p" style="opacity:0;left:660px;top:210px;width:160px;height:130px">VPC</div>
+        <div id="c05-vif" class="arch-note g" style="opacity:0;left:490px;top:390px;width:320px;height:96px">プライベート仮想<br>インターフェイス</div>
+        <div id="c05-hl" class="s-hl g" data-layout-allow-overlap style="left:574px;top:246px;width:110px;height:60px"></div>
+        <div id="c05-hl2" class="s-hl" data-layout-allow-overlap style="left:310px;top:170px;width:280px;height:200px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterRise("#root", 0);
+    slam("#c05-dxgw", {{c05-01}});
+    hl("#c05-hl2", {{c05-01}} + 0.6);
+    pop("#c05-ar", {{c05-02}});
+    pop("#c05-vpc", {{c05-02}} + 0.15);
+    pop("#c05-vif", {{c05-02}} + 0.3);
+    hl("#c05-hl", {{c05-02}} + 1.2);
+    hl("#c05-hl2", {{c05-02}} + 2.4);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c05"] = tl;
+  </script>
+</template>

@@ -1,0 +1,30 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c01" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c01-title" class="s-title">トンネル1本の上限</div>
+    <div id="c01-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div id="c01-pipe" class="arch-node" style="left:70px;top:120px;width:700px;height:110px;font-size:40px">Site-to-Site VPN のトンネル</div>
+        <div id="c01-chip" class="arch-note" style="opacity:0;left:220px;top:60px;width:400px;height:52px">標準のトンネル 1本あたり</div>
+        <div id="c01-big" class="s-big o mono" style="opacity:0;left:140px;top:330px;width:560px;font-size:120px">約1.25 Gbps</div>
+        <div id="c01-max" class="arch-note o" style="opacity:0;left:290px;top:250px;width:260px;height:52px">最大で</div>
+        <div id="c01-hl" class="s-hl" data-layout-allow-overlap style="left:130px;top:320px;width:580px;height:150px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterSlide("#root", 0);
+    pop("#c01-chip", {{c01-01}});
+    hl("#c01-hl", {{c01-01}} + 2.0);
+    pop("#c01-max", {{c01-02}});
+    pop("#c01-big", {{c01-02「サイダイ」}});
+    hl("#c01-hl", {{c01-02「サイダイ」}} + 0.5);
+    punch("#c01-big", {{c01-02}} + 2.5);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c01"] = tl;
+  </script>
+</template>

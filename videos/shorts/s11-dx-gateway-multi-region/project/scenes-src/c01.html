@@ -1,0 +1,39 @@
+<template>
+  <style>
+/*@shorts*/
+  </style>
+  <div id="root" data-composition-id="c01" data-width="1080" data-height="1920">
+    <div class="s-bg"></div>
+    <div id="c01-title" class="s-title">本社と複数リージョン</div>
+    <div id="c01-cam" class="s-cam" data-layout-allow-overflow style="left:48px;top:450px;width:840px;height:570px">
+      <div class="s-stage" style="width:840px;height:570px">
+        <div class="arch-region" style="left:450px;top:20px;width:370px;height:240px"><span data-layout-allow-safe-zone>東京リージョン</span></div>
+        <div id="c01-vpcA" class="arch-node p" style="left:480px;top:95px;width:310px;height:120px">VPC</div>
+        <div class="arch-region" style="left:450px;top:310px;width:370px;height:240px"><span data-layout-allow-safe-zone>大阪リージョン</span></div>
+        <div id="c01-vpcB" class="arch-node p" style="left:480px;top:385px;width:310px;height:120px">VPC</div>
+        <div id="c01-hq" class="arch-node o" style="left:30px;top:210px;width:170px;height:140px">本社</div>
+        <div id="c01-line" class="arch-line" style="left:205px;top:272px;width:200px;height:12px"></div>
+        <div id="c01-lbl" class="arch-note o" style="opacity:0;left:205px;top:206px;width:270px;height:52px">Direct Connect 1本</div>
+        <div id="c01-junc" class="arch-line v" style="opacity:0;left:400px;top:155px;width:10px;height:295px"></div>
+        <div id="c01-ar1" class="arch-arrow g" style="opacity:0;left:400px;top:150px;width:60px"></div>
+        <div id="c01-ar2" class="arch-arrow g" style="opacity:0;left:400px;top:440px;width:60px"></div>
+        <div id="c01-hl1" class="s-hl g" data-layout-allow-overlap style="left:472px;top:87px;width:326px;height:136px"></div>
+        <div id="c01-hl2" class="s-hl g" data-layout-allow-overlap style="left:472px;top:377px;width:326px;height:136px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+/*@shorts-js*/
+    enterSlide("#root", 0);
+    pop("#c01-hq", {{c01-01}});
+    pop("#c01-line", {{c01-01}} + 0.1);
+    pop("#c01-lbl", {{c01-01}} + 0.2);
+    pop("#c01-junc", {{c01-02}});
+    pop("#c01-ar1", {{c01-02}} + 0.1);
+    pop("#c01-ar2", {{c01-02}} + 0.2);
+    hl("#c01-hl1", {{c01-02}} + 1.6);
+    hl("#c01-hl2", {{c01-02}} + 2.6);
+    tl.to({}, { duration: {{@dur}} }, 0);
+    window.__timelines["c01"] = tl;
+  </script>
+</template>
