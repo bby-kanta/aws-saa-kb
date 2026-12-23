@@ -162,6 +162,8 @@ search ap-northeast-1.compute.internal
 - 実際の会社だと：お客様向けの Web サイトでは、前段の CloudFront に aws_wafv2_web_acl（Web ACL）を関連付けて内向きの攻撃を防ぎます。同じアカウントの VPC では、aws_route53_resolver_firewall_rule_group（DNS ファイアウォールルールグループ）で AWS マネージドドメインリストを BLOCK にして、EC2 から悪意あるドメインへの名前解決を防ぎます。
 - 根拠：https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works-resources.html 、https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall.html
 
+- 2026-12-23：「外のDNSサーバーに名前解決する時プライベートサブネットのec2でもENI通してアクセスできるの？ natゲートウェイは必須？」への回答は、[Route 53 Resolver（ハイブリッド DNS）](route53-resolver.md) の「勘太さんの質問と回答」にある「プライベートサブネットの EC2 から外の名前を引くとき、NAT ゲートウェイは必要か（2026-12-23）」を参照してください。VPC の DNS（+2）への問い合わせは NAT ゲートウェイを通らず、8.8.8.8 への直接の問い合わせは NAT ゲートウェイを通ります。
+
 ## 出題履歴
 <!-- AUTO:history:start -->
 | 日付 | 問題 | 論点 | 結果 |

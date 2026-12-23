@@ -139,6 +139,26 @@ Set 28 Q4 で、勘太さんは「プライベートホストゾーンをオン�
 
 社員は Okta で認証し、入口の aws_iam_role（入口ロール）からスイッチロールして dev / 本番アカウントに入ります。本社の Active Directory が corp.example.com を管理し、本番 VPC には app.internal のプライベートホストゾーンがあります。Direct Connect で本社と本番 VPC をつないだうえで、インバウンドエンドポイントの IP を本社 DNS の条件付き転送先にし、アウトバウンドの転送ルールで corp.example.com を本社 DNS へ送ります。本社の運用サーバーから app.internal の名前で接続でき、VPC 内の EC2 は社内のディレクトリ名を解決できます。DHCP オプションセットを本社 DNS に切り替えてしまうと、app.internal やインターフェイス型エンドポイントの名前が引けなくなるため、社内ドメインだけを送りたい場合は転送ルールを使います。Terraform やアプリの設定では、RDS や ALB の IP を直書きせず、`aws_db_instance.main.address` のようなエンドポイント名や、`db.app.internal` などのプライベートホストゾーンの名前を使います。フェイルオーバーやサーバーの入れ替えがあっても、使う側の設定を変えずに済みます。
 
+## 勘太さんの質問と回答
+
+### プライベートサブネットの EC2 から外の名前を引くとき、NAT ゲートウェイは必要か（2026-12-23）
+
+質問：「外のDNSサーバーに名前解決する時プライベートサブネットのec2でもENI通してアクセスできるの？ natゲートウェイは必須？」
+
+- **前提**：EC2 が送るパケットは、すべて自分の ENI（EC2 のネットワークカード、aws_network_interface）を通って出ていきます。ENI を通ったあと、どの経路を通るかは宛先によって変わります。
+- **(1) ふつうの名前解決：NAT ゲートウェイは不要です。**
+  - /etc/resolv.conf に書かれた VPC の DNS（VPC の CIDR の +2、例：10.0.0.2。Route 53 Resolver、Amazon Provided DNS）に、EC2 が自分の ENI から問い合わせます。
+  - この問い合わせは VPC の中で Resolver に直接届きます。サブネットのルートテーブル（aws_route_table）で行き先が決まる通信ではないので、NAT ゲートウェイ（aws_nat_gateway）は通りません。
+  - インターネット上のドメインを問い合わせた場合は、Resolver が AWS 側でインターネットの DNS サーバーに問い合わせて、結果を EC2 に返します。そのため、外に出る経路がないプライベートサブネットでも、インターネット上の名前を引けます。
+- **(2) EC2 が 8.8.8.8 などの外部 DNS サーバーに直接問い合わせる場合：NAT ゲートウェイが必要です。**
+  - 宛先がインターネット上の IP なので、サブネットのルートテーブルで行き先が決まります。プライベートサブネットでは、0.0.0.0/0 の行き先が aws_nat_gateway（NAT ゲートウェイ）になっているルートを通って外へ出ます。
+  - NAT ゲートウェイがなければ、この問い合わせは外に出られず失敗します。
+- **Set 33 Q3 との関係**：[Route 53 Resolver DNS Firewall](route53-dns-firewall.md) の Set 33 Q3 で止めたすり抜けは、(2) の経路で NAT ゲートウェイを通って外へ出る通信です。そのため、aws_network_acl（ネットワーク ACL）のアウトバウンドで 53 番ポートを拒否すると止められます。
+  - (1) の Route 53 Resolver 宛ての通信は、aws_network_acl（ネットワーク ACL）や aws_security_group（セキュリティグループ）の判定の対象外です。そのため、外への 53 番を塞いでも、ふつうの名前解決はそのまま使えます。
+  - (1) の問い合わせは Resolver を通るので、Route 53 Resolver DNS Firewall の検査は受けます。
+- **実際の会社だと**：外に出る経路を持たないプライベートサブネットの EC2 でも、名前解決には Route 53 Resolver を使います。本社の DNS で管理している社内ドメインを引くときは、NAT ゲートウェイではなく、aws_route53_resolver_endpoint（アウトバウンド Resolver エンドポイント）と転送ルールを使い、VPN や Direct Connect 経由で本社 DNS へ送ります。
+- 根拠：「You cannot filter traffic to or from the Amazon DNS server using network ACLs or security groups.」（https://docs.aws.amazon.com/vpc/latest/userguide/AmazonDNS-concepts.html ）、「Network ACLs can't block DNS requests to or from the Route 53 Resolver」（https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html ）
+
 ## 出題履歴
 <!-- AUTO:history:start -->
 | 日付 | 問題 | 論点 | 結果 |
