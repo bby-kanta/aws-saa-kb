@@ -159,6 +159,26 @@ Set 28 Q4 で、勘太さんは「プライベートホストゾーンをオン�
 - **実際の会社だと**：外に出る経路を持たないプライベートサブネットの EC2 でも、名前解決には Route 53 Resolver を使います。本社の DNS で管理している社内ドメインを引くときは、NAT ゲートウェイではなく、aws_route53_resolver_endpoint（アウトバウンド Resolver エンドポイント）と転送ルールを使い、VPN や Direct Connect 経由で本社 DNS へ送ります。
 - 根拠：「You cannot filter traffic to or from the Amazon DNS server using network ACLs or security groups.」（https://docs.aws.amazon.com/vpc/latest/userguide/AmazonDNS-concepts.html ）、「Network ACLs can't block DNS requests to or from the Route 53 Resolver」（https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html ）
 
+### Route 53 Resolver は外（インターネット）の名前も解決できるか（2026-12-23）
+
+質問：「53リボルバーは外にも名前解決できるのか」（53リボルバー＝Route 53 Resolver）
+
+- **できます。** Route 53 Resolver（現在の公式ドキュメントでの名前は Route 53 VPC Resolver。VPC の CIDR の +2、例：10.0.0.2）は、VPC の中の名前だけでなく、インターネット上の公開の名前への問い合わせにも答えます。公式ドキュメントには「Route 53 VPC Resolver responds recursively to DNS queries from AWS resources for public records, Amazon VPC-specific DNS names, and Amazon Route 53 private hosted zones」とあります。
+- Resolver は、問い合わせたドメイン名を、その VPC に関連付けられたルールと照らし合わせて振り分けます。対象になるのは次のものです。
+  - **転送ルール**（AWS::Route53Resolver::ResolverRule / aws_route53_resolver_rule）：例 corp.example.com。一致すると、アウトバウンドエンドポイント経由で本社 DNS などへ転送します。
+  - **プライベートホストゾーン**（aws_route53_zone、その VPC に関連付けたもの）：ゾーンのレコードで答えます。
+  - **EC2 の VPC 内の名前**：例 ip-10-0-1-5.ap-northeast-1.compute.internal。EC2 のプライベート IP で答えます。
+  - **それ以外**（例 google.com）：Resolver が、インターネット上の公開の DNS サーバーに再帰的に問い合わせて答えます。
+- **優先順位は、公式ドキュメントでは「より具体的なドメイン名が優先」です。** 問い合わせのドメイン名に複数のルールやゾーンが一致するときは、ドメイン名がいちばん具体的なものが使われます。
+  - プライベートホストゾーンと転送ルールに関連付けられた VPC では、Resolver はプライベートホストゾーンごとに自動でルール（autodefined system rule）を作ります。そのため、"." や "com" のような広く一致する転送ルールを作っても、プライベートホストゾーンや EC2 の名前は引き続き Resolver が答えます。
+  - 同じドメイン名（例 example.com）のプライベートホストゾーンと転送ルールが両方ある場合は、転送ルールが優先されます。
+  - どれにも一致しない問い合わせは、"." のルール（すべてのドメインに当てはまるルール）によって、公開の DNS への再帰的な問い合わせになります。
+  - そのため、上の4つを「転送ルール → プライベートホストゾーン → EC2 の名前 → それ以外」という固定の順番で並べるのではなく、「一致したもののうち、いちばん具体的なドメイン名のものが使われ、同じドメイン名なら転送ルールがプライベートホストゾーンより優先され、どれにも一致しなければ公開の DNS を引く」と覚えるのが正確です。
+- 公開の名前を引く再帰的な問い合わせは、Resolver が AWS 側で行います。EC2 のサブネットのルートテーブルや NAT ゲートウェイは通らないので、外に出る経路がないプライベートサブネットからでも、インターネット上の名前を引けます。この問い合わせは Resolver を通るので、Route 53 Resolver DNS Firewall でドメインごとに検査・ブロックできます。
+- **実際の会社だと**：すべての EC2 は Route 53 Resolver に問い合わせます。社内の名前はプライベートホストゾーンや転送ルールで解決し、外部の名前は Resolver に任せます。危険なドメインは DNS Firewall でブロックします。
+- 根拠：https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html 、https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-overview-forward-vpc-to-network-domain-name-matches.html 、https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-overview-forward-vpc-to-network-autodefined-rules.html 、https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html
+
+
 ## 出題履歴
 <!-- AUTO:history:start -->
 | 日付 | 問題 | 論点 | 結果 |
