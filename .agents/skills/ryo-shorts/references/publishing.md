@@ -1,6 +1,6 @@
 # ショートの公開（BGM・YouTube）
 
-`ryo-shorts` の公開手順です。mp4、mp3、OAuth のトークンはコミットしません。
+`ryo-shorts` の公開手順です。mp4、mp3、OAuth のトークンはコミットしません。ショートは制作後に YouTube へアップロードし、公開状態（public）にするまでが作業です。
 
 ## BGM を選ぶ
 
@@ -63,15 +63,15 @@ https://soundeffect-lab.info/
 音声: VOICEVOX:ずんだもん
 ```
 
-## YouTube へアップロードする
+## YouTube へアップロードして公開する
 
-最初にチャンネルを確かめます。OAuth の 3 つ（`YOUTUBE_OAUTH_CLIENT_ID`、`YOUTUBE_OAUTH_CLIENT_SECRET`、`YOUTUBE_OAUTH_REFRESH_TOKEN`）は環境変数に入れ、コマンドやログに値を書きません。
+最初にチャンネルを確かめます。OAuth の 3 つ（`YOUTUBE_OAUTH_CLIENT_ID`、`YOUTUBE_OAUTH_CLIENT_SECRET`、`YOUTUBE_OAUTH_REFRESH_TOKEN`）は環境変数に入れ、コマンドやログに値を書きません。YouTube へアップロードし、公開（public）に設定するところまでを必須とします。
 
 ```bash
 python3 videos/tools/upload_youtube.py whoami
 ```
 
-必ず `--dry-run` でタイトル・説明文・公開設定を確かめてから送ります。アップロード直後は動画処理が終わっていないことがあるので、この段階では `--no-thumbnail` を付けます。子ども向けではないので `--no-made-for-kids` を付けます。
+必ず `--dry-run` でタイトル・説明文・公開設定を確かめてから送ります。公開設定は `--privacy public` を指定します。アップロード直後は動画処理が終わっていないことがあるので、この段階では `--no-thumbnail` を付けます。子ども向けではないので `--no-made-for-kids` を付けます。
 
 ```bash
 python3 videos/tools/upload_youtube.py upload \
@@ -85,7 +85,7 @@ python3 videos/tools/upload_youtube.py upload \
   --dry-run
 ```
 
-エラーがなければ `--dry-run` を外して同じコマンドを実行します。返ってきた JSON の `privacy_status` が `public` であることも確かめ、`https://youtu.be/<id>` と Studio URL を `youtube.md` と最終報告に残します。OAuth アプリの審査状況によって `private` に固定される場合は、そのことを報告し、公開へ変えるには YouTube Studio での操作が要ることを伝えます。1 日に送れる本数には API クォータの上限があるため、複数本を送る前に残り本数を意識します。
+エラーがなければ `--dry-run` を外して同じコマンドを実行します。返ってきた JSON の `privacy_status` が `public` であることを確かめ、`https://youtu.be/<id>` と Studio URL、公開状態を `youtube.md` と最終報告に残します。`private` または `unlisted` のままなら作業は完了ではありません。原因を確かめて公開状態（public）に変更し、OAuth アプリの審査状況などで API から公開できないときは、公開できていないことをエラーとして報告します。公開状態の確認までを作業の完了条件にします。1 日に送れる本数には API クォータの上限があるため、複数本を送る前に残り本数を意識します。
 
 ## ショートのサムネイルを作って設定する
 

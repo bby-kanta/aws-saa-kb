@@ -1,6 +1,6 @@
 ---
 name: ryo-shorts
-description: aws-saa-kb リポジトリの videos/shorts/sNN-<topic>/script.md（ショート台本）から、縦 1080×1920 の YouTube ショートを作る。声の合成、縦の画面・カット・ズーム・アニメーション、効果音、BGM のミックス、チェック、YouTube へのアップロードまでを行う。
+description: aws-saa-kb リポジトリの videos/shorts/sNN-<topic>/script.md（ショート台本）から、縦 1080×1920 の YouTube ショートを作る。声の合成、縦の画面・カット・ズーム・アニメーション、効果音、BGM のミックス、チェック、YouTube へのアップロードと公開（public）までを行う。
 argument-hint: <videos/shorts/sNN-<topic> へのパス>
 triggers: ["user"]
 allowed-tools:
@@ -41,13 +41,13 @@ permissions:
 
 # ryo-shorts
 
-`$1` はショートのフォルダ（`videos/shorts/sNN-<topic>`）です。台本（`script.md`）は動画 Bot が [`short-format.md`](../video-script/references/short-format.md) の形で書き、勘太さんが OK したものです。このスキルでは台本から声・画面・効果音を作り、BGM 付き mp4 を作り、YouTube へアップロードするところまでを行います。
+`$1` はショートのフォルダ（`videos/shorts/sNN-<topic>`）です。台本（`script.md`）は動画 Bot が [`short-format.md`](../video-script/references/short-format.md) の形で書き、勘太さんが OK したものです。このスキルでは台本から声・画面・効果音を作り、BGM 付き mp4 を作ります。制作後は YouTube へアップロードし、公開（public）に設定して状態を確認するところまでを行います。
 
 ## 役割
 
-- **あなた**: 声の合成、縦の画面とカットの設計・実装、効果音の配置、チェック、見た目のレビュー、レンダー、BGM のミックス、YouTube へのアップロードを受け持つ。
+- **あなた**: 声の合成、縦の画面とカットの設計・実装、効果音の配置、チェック、見た目のレビュー、レンダー、BGM のミックス、YouTube へのアップロードと公開状態（public）の設定・確認を受け持つ。
 - **動画 Bot**: 候補出し（`videos/shorts/plan.md`）と台本。台本の中身（何を言うか、カットの分け方、効果音の合図）は勘太さんと詰め終わっている。
-- **勘太さん**: 内容と公開結果を確認する。Shorts プレーヤーの「関連動画」を付けるときだけ、YouTube Studio で手動設定する。
+- **勘太さん**: 内容と公開結果を確認する。Shorts プレーヤーの「関連動画」を付けるときだけ、YouTube Studio で手動設定する。YouTube の公開設定はりょうが行う。
 
 ## 読むもの
 
@@ -119,15 +119,15 @@ permissions:
     1080×1920、尺、声と効果音が無音でないこと、デコードエラーがないことを確かめます。抜き出したコマでカットの切り替わりと最後のフレームを見ます。
 11. **BGM**: [`references/publishing.md`](references/publishing.md) に従って OpenTracks の曲を選び、公式ダウンロードページから取り、BGM 付き mp4 を作ります。`review_rendered_mp4.py` を通し、ナレーションが BGM に負けないことを確かめます。
 12. **`youtube.md`**: タイトルに `#AWS #SAA` を付け、説明文に元の長尺動画へのリンク、`#Shorts #AWS #SAA`、BGM・効果音・VOICEVOX のクレジットを書きます。形は `publishing.md` の例に合わせます。
-13. **YouTube アップロード**: `publishing.md` に従って `videos/tools/upload_youtube.py` の `--dry-run` を通し、問題がなければ公開設定で送ります。返ってきた URL を `youtube.md` に残します。Shorts の「関連動画」は API では設定できないので、説明文のリンクを必ず入れます。サムネイルは動画の 1 コマではなく、`publishing.md` の型で作った静止画を設定します。
-14. **`build-notes.md`**: 台本で確かめたこと、カットごとの表 `| カットid | OK または 直した | メモ |`、尺、効果音の数（台本の分と `sfx_extra.json` の分）、チェックの結果 2 行（`shorts_check: exit 0`、`hyperframes check: エラー 0 件`）、mp4 のパス・尺・容量、使った BGM、アップロード URL、気になったことを書きます。
+13. **YouTube アップロードと公開**: `publishing.md` に従って `videos/tools/upload_youtube.py` の `--dry-run` を通し、問題がなければ公開（public）で送ります。アップロード後に公開状態が `public` であることを確かめ、返ってきた URL と公開状態を `youtube.md` に残します。公開状態の確認までを完了条件にします。Shorts の「関連動画」は API では設定できないので、説明文のリンクを必ず入れます。サムネイルは動画の 1 コマではなく、`publishing.md` の型で作った静止画を設定します。
+14. **`build-notes.md`**: 台本で確かめたこと、カットごとの表 `| カットid | OK または 直した | メモ |`、尺、効果音の数（台本の分と `sfx_extra.json` の分）、チェックの結果 2 行（`shorts_check: exit 0`、`hyperframes check: エラー 0 件`）、mp4 のパス・尺・容量、使った BGM、アップロード URL、公開状態、気になったことを書きます。
 15. **コミットと push**: `git status` と diff を見て、`$S` の中のソース（`script.md` 以外の自分が作ったもの）だけをコミットし、`shorts/sNN-<topic>` を通常の `git push` で push します。
 
 ## 最終報告
 
 勘太さんに、次だけを日本語で伝えます。
 
-- YouTube URL と Studio URL、mp4 のパス、尺、カット数、効果音の数
+- YouTube URL と Studio URL、公開状態、mp4 のパス、尺、カット数、効果音の数
 - 使った BGM とクレジットを説明文に入れたこと
 - チェック 2 つの結果と、見たコマの枚数
 - ブランチと push の状態、直せなかったことや迷ったこと
