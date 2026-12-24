@@ -4,7 +4,7 @@
 - 旧版: https://youtu.be/qRzQHwJ1EUI（冒頭タイトルに主語がない版。YouTube Studio で非公開にする）
 - 旧版: https://youtu.be/WYj89qBOJdc（ENI の位置を修正する前の版。YouTube Studio で非公開にする）
 - 公開設定: 公開。子ども向けではない
-- サムネイル: AWSロゴ・Terraformコード・具体例を使った静止画を作成済み。YouTube のサムネイル投稿レート制限解除後に設定する
+- サムネイル: AWSロゴ・Terraformコード・具体例を使った静止画を設定済み
 - BGM: 「情動カタルシス」 / まんぼう二等兵（OpenTracks、トラック1）
 
 ## タイトル

@@ -8,7 +8,7 @@
 - 見た目: `snapshot --review` の beat sheet と phone sheet で全カットを確認し、タイトルの主語、図の文字サイズ、カードの収まり、字幕の安全領域を確認した。
 - レンダー: `~/aws-saa-kb-shorts/s07-mfa-condition.mp4`。57.9 秒、1080×1920、30fps、AAC、約5.3MB。`review_rendered_mp4.py` は errors 0、integrated loudness -9.5 LUFS、true peak -1.3 dBFS。
 - BGM: 「かけっこ競争」 / ハヤシユウ（OpenTracks）を -26 LUFS 目標でミックス。BGM の補正ゲインは -11.37 dB。出力は `~/aws-saa-kb-shorts/with-bgm/s07-mfa-condition-bgm.mp4`、約5.4MB。`review_rendered_mp4.py` は errors 0、integrated loudness -10.5 LUFS、true peak -1.2 dBFS。
-- YouTube: 公開中の https://youtu.be/oTxW5upF34Q は Terraform 試作の反映前の映像。公開中の旧版には 1 秒時点のサムネイルが設定済み。新しい静止画サムネイルは作成済みだが、YouTube の `uploadRateLimitExceeded` のため差し替えできていない。Terraform 試作版は `uploadLimitExceeded` のため未公開。
+- YouTube: Terraform 試作版を https://youtu.be/-am4VeltoEo として公開し、AWSロゴ・Terraformコード・具体例を使った静止画サムネイルを設定した。旧版 https://youtu.be/oTxW5upF34Q は公開URL・APIで見つからない状態。
 
 ## カットの確認
 

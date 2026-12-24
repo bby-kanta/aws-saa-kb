@@ -96,6 +96,7 @@ python3 videos/tools/upload_youtube.py upload \
 - 中央には Terraform のコードを暗いコードパネルで見せます。完全な IaC ではなく、その動画で説明する設定が分かる行に絞ります。
 - 下部には `例：MFAなしなら本番S3削除は Deny` のような具体例を入れ、最後に条件キーやリソース名を帯で見せます。
 - 白または薄い色を背景にし、AWS ロゴ・タイトル・コード・具体例を大きく使います。動画の安全領域ではなく、静止画としての読みやすさを優先します。
+- Shorts の表示では上下が欠けやすいため、主要な要素は上 120px・下 160px 程度の内側に収めます。横幅は画面いっぱいに使い、縦方向だけ上下へ余白を作ります。
 
 生成には `.agents/skills/ryo-shorts/scripts/make_thumbnail.py` を使います。JSON には `title1`、`title2`、`label`、`code`、`example1`、`example2`、`key` を書きます。`code` は行の配列か改行入りの文字列にします。AWS ロゴは `.agents/skills/ryo-shorts/assets/aws-logo-transparent.png` に入っています。
 
