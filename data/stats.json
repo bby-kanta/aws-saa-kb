@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23 00:50 JST",
+ "generated_at": "2026-12-30 03:17 JST",
  "overall": {
   "answered": 144,
   "correct": 97,
@@ -465,7 +465,7 @@
    "weak_reasons": [
     "正答率 60.0%"
    ],
-   "priority": 5
+   "priority": 4
   },
   "global-accelerator": {
    "title": "AWS Global Accelerator",
@@ -748,7 +748,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 17
+   "priority": 16
   },
   "route53-routing": {
    "title": "Route 53 のルーティングポリシー",
@@ -883,7 +883,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 10
+   "priority": 9
   },
   "sns-fanout": {
    "title": "Amazon SNS とファンアウト",
@@ -1000,7 +1000,7 @@
     "直近の回答が誤答",
     "「不明」で回答"
    ],
-   "priority": 8
+   "priority": 7
   },
   "vpc-basics": {
    "title": "VPC ネットワーク基礎（CIDR・サブネット・ENI・ルートテーブル・CIDR の重複）",
